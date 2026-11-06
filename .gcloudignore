@@ -20,3 +20,4 @@ carousel-output
 output
 tmp
 services/bms-api/.test-tmp*
+google-cloud-cli-*.tar.gz
