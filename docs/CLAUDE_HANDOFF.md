@@ -384,3 +384,10 @@ times out at 10 s on a cold start (seen 21 Oct 12:45 IST); not worth fixing in V
   so L&T/Infosys/HCL Tech/Persistent are offered repeat reviews again. Not changed by Claude; asked the owner.
 - NEXT: rerun BEL on a later day (~3 calls) after the owner's C1 batch.
 - 29 Oct (owner approved): beta tag `expectation-pilot` moved back to `fcsbeta1028b`; L&T report_ready again.
+
+## 6 Nov 2026: watch-list beta deployed (owner approved)
+- New beta revision `alphasynth-equity-watchlist1106` (branch `claude/watchlist-landing`, built in worktree `Documents/Claude-AlphaSynth/alphasynth-watchlist`). Deployed `--no-traffic`, checked on its own tag, then `expectation-pilot` moved to it. Main still 100% `dossier17`.
+- Content: Watch list landing, Track record (Cohort 002, frozen 6 Nov 2026), Radar "On watch list" badge/filter (33 rows with the filter, matches the 33 radar-eligible overlap). FCS code and cohort 001 untouched.
+- Deploy needed 3 attempts: two uploads reset by the network; third succeeded after excluding the unused 58 MB `google-cloud-cli-*.tar.gz` in `.gcloudignore`.
+- Rollback: `gcloud run services update-traffic alphasynth-equity --project=my-nse-research-app --region=us-central1 --update-tags=expectation-pilot=alphasynth-equity-fcsbeta1028b`
+- Note: the fcs-beta work lives on `claude/fcs-mixed-source`; the new branch was cut from its head at 2822b6f, so later FCS commits there are not in this revision until merged.
