@@ -10,9 +10,9 @@ import { setReviewJobs, reviewActivityLabel } from "../fundamental-review-activi
 import type { FcsEvidencePreflightRecord } from "../fcs-evidence-preflight";
 import DiscoverTabs from "./DiscoverTabs";
 import PlainLanguageTooltip from "./PlainLanguageTooltip";
-import { watchCohort } from "./watchlistStats";
+import { currentList } from "./watchlistStats";
 
-const watchBySymbol = new Map(watchCohort.companies.map((c) => [c.symbol, c]));
+const watchBySymbol = new Map(currentList.companies.map((c) => [c.symbol, c]));
 import FeaturedFcs from "./FeaturedFcs";
 import { lifecycleDisplay } from "../lifecycle-copy";
 import {

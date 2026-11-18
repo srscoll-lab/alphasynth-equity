@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { ArrowRight, Search, ShieldAlert } from "lucide-react";
-import { cohortStats, fmtDate, pct, routeLabel, watchCohort, type WatchCompany } from "./watchlistStats";
+import { cohortStats, currentList, fmtDate, pct, routeLabel, watchCohort, type WatchCompany } from "./watchlistStats";
 
 type Props = {
   onOpenTrack: () => void;
@@ -27,12 +27,12 @@ export default function WatchList({ onOpenTrack, onOpenRadar, onDeepDive }: Prop
   const [radarOnly, setRadarOnly] = useState(false);
   const stats = cohortStats();
   const focus = useMemo(
-    () => watchCohort.companies.filter((c) => c.focus_rank).sort((a, b) => (a.focus_rank ?? 0) - (b.focus_rank ?? 0)),
+    () => currentList.companies.filter((c) => c.focus_rank).sort((a, b) => (a.focus_rank ?? 0) - (b.focus_rank ?? 0)),
     [],
   );
   const rows = useMemo(
     () =>
-      watchCohort.companies.filter((c) => {
+      currentList.companies.filter((c) => {
         if (route !== "all" && !c.route.split("+").includes(route)) return false;
         if (radarOnly && !c.radar_eligible) return false;
         const q = query.trim().toLowerCase();
@@ -40,14 +40,15 @@ export default function WatchList({ onOpenTrack, onOpenRadar, onDeepDive }: Prop
       }),
     [query, route, radarOnly],
   );
-  const radarCount = watchCohort.companies.filter((c) => c.radar_eligible).length;
+  const radarCount = currentList.companies.filter((c) => c.radar_eligible).length;
+  const addedCount = currentList.companies.filter((c) => !c.in_frozen_cohort).length;
   const open = (c: { symbol: string; name: string }) => onDeepDive({ symbol: c.symbol, company_name: c.name, bms_status: "not_requested" });
 
   return (
     <main className="min-h-screen bg-app-bg pt-24 pb-16 px-4 md:px-6 text-zinc-100">
       <div className="mx-auto max-w-6xl">
         <div className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.22em] text-teal-300">
-          Research watch list · Beta · Frozen {fmtDate(watchCohort.signalDate)}
+          Research watch list · Beta · List of {fmtDate(currentList.listDate)}
         </div>
         <h1 className="mt-3 max-w-3xl text-3xl font-semibold tracking-tight text-white md:text-5xl">
           Stocks that look like past multibaggers, after their business has started to change.
@@ -59,7 +60,7 @@ export default function WatchList({ onOpenTrack, onOpenRadar, onDeepDive }: Prop
         </p>
 
         <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <Metric label="On the list" value={String(watchCohort.companies.length)} note="passed price momentum and a change signal" />
+          <Metric label="On the list" value={String(currentList.companies.length)} note={addedCount ? `passed momentum and a change signal. ${addedCount} added after the 6 Nov freeze` : "passed price momentum and a change signal"} />
           <Metric label="Focus list" value={String(focus.length)} note="a tighter pick. Untested ranking" />
           <Metric label="Market state" value={watchCohort.marketState.mf2 === "OFF" ? "Cautious" : "Supportive"} note="Nifty 500 vs its 20-week average. Information only" />
           <Metric label="Past test" value={`${watchCohort.study.lift.toFixed(1)}×`} note={`vs ${watchCohort.study.momentumLift.toFixed(1)}× for momentum alone`} />
@@ -96,10 +97,10 @@ export default function WatchList({ onOpenTrack, onOpenRadar, onDeepDive }: Prop
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <div className="text-[10px] font-black uppercase tracking-[0.18em] text-zinc-500">Live track record</div>
-              <div className="mt-1 text-lg font-semibold text-white">Day {stats.sessions + 1} of about {stats.horizon}</div>
+              <div className="mt-1 text-lg font-semibold text-white">{stats.sessions} trading days in, of about {stats.horizon}</div>
               <p className="mt-1 max-w-xl text-sm text-zinc-400">
                 {stats.early
-                  ? "Far too early to read anything. The first honest check is after three months (early February 2027); the verdict after twelve."
+                  ? "Far too early to read anything. It follows the 100 stocks frozen on 6 Nov. The first honest check is after three months (early February 2027); the verdict after twelve."
                   : `List median ${pct(stats.listMed)} vs random stocks ${pct(stats.ctrlMed)} and Nifty 500 ${pct(stats.bench)}.`}
               </p>
             </div>

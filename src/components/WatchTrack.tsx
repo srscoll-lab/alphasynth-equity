@@ -35,7 +35,7 @@ export default function WatchTrack({ onBack, onOpenFcsCohort }: Props) {
 
         <section className="mt-6 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <div className="text-lg font-semibold text-white">Day {s.sessions + 1} of about {s.horizon}</div>
+            <div className="text-lg font-semibold text-white">{s.sessions} trading days in, of about {s.horizon}</div>
             <div className="text-xs text-zinc-500">Latest prices: {fmtDate(watchCohort.asOfDate)}</div>
           </div>
           <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-teal-300" style={{ width: `${Math.max(1, progress * 100)}%` }} /></div>

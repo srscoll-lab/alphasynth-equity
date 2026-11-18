@@ -1,7 +1,10 @@
 import cohort from "../data/watchlistCohort002.json";
+import current from "../data/watchlistCurrent.json";
 
-export type WatchCompany = (typeof cohort.companies)[number];
+/** Frozen Cohort 002 (never changes) and the CURRENT list (follows the monthly snapshot). */
+export type WatchCompany = (typeof current.companies)[number];
 export const watchCohort = cohort;
+export const currentList = current;
 
 const median = (xs: number[]) => {
   if (!xs.length) return null;
