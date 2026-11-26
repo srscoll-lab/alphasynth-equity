@@ -549,3 +549,4 @@ which look like IT-services measures, not ITC's.
 - Homepage: bundled radar refreshed to 2026-11-26 (owner-approved one-off Yahoo download; live beta already reads a daily cloud copy
   refreshed 19:31 IST today). data/nse-xbrl-manual added to .gcloudignore/.dockerignore/.gitignore. 15 verify suites pass.
   Deploy steps + security note (RESEND_API_KEY plain env var) in docs/FCS_RESEARCH_BATCH_REVIEW_20261126.md. Awaiting owner's word to commit/deploy.
+- Committed a049dbb on claude/fcs-mixed-source (26 Nov night, owner 'Yes, commit'). Not pushed, not deployed; owner runs the gcloud deploy.
