@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { discoverTapetideFcsSources, fetchTapetideFinancialCandidates, financialObservationsFromPayload } from "../src/tapetide-fcs-provider.ts";
+import { TapetideMcpClient, discoverTapetideFcsSources, fetchTapetideFinancialCandidates, financialObservationsFromPayload } from "../src/tapetide-fcs-provider.ts";
 import { providerAssistedFcsPreflight, type FcsEvidencePreflightRecord } from "../src/fcs-evidence-preflight.ts";
 
 process.env.TAPETIDE_TOKEN = "test-token";
@@ -99,4 +99,13 @@ assert.equal(snapshot.candidates.length, 2);
 assert.equal(snapshot.candidates[0].verificationStatus, "candidate_only");
 assert.equal(snapshot.candidates[0].currentPeriodEnd, "2026-06-30");
 assert.equal((snapshot as any).publicationEligible, undefined);
+// FCS_DISABLE_TAPETIDE forces every provider path off even when a token exists (no-Tapetide Phase A runs).
+process.env.FCS_DISABLE_TAPETIDE = "true";
+assert.equal(new TapetideMcpClient().configured(), false);
+const callsBeforeDisabled = calls.length;
+const disabledDiscovery = await discoverTapetideFcsSources({ symbol: "TEST", issuerDomains: ["investor.example.com"], cutoff: "2026-10-13", fetchImpl });
+assert.equal(disabledDiscovery.configured, false);
+assert.equal(calls.length, callsBeforeDisabled, "no provider call may be made while disabled");
+delete process.env.FCS_DISABLE_TAPETIDE;
+assert.equal(new TapetideMcpClient().configured(), true);
 console.log("Tapetide structured-financial candidate adapter verified without creating publishable evidence.");

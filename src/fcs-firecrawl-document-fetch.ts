@@ -13,7 +13,7 @@ export function createFirecrawlDocumentFetch(options:{directFetch:typeof fetch;t
     const cached=responses.get(url);if(cached)return cached.clone();
     let direct:Response|undefined;
     try{direct=await options.directFetch(input,init);if(direct.ok||![403,429,502,503,504].includes(direct.status))return direct;}catch(error){if(!allowed(url))throw error;}
-    if(!allowed(url)||calls>=Math.min(4,options.maxCalls??4)||init?.signal?.aborted)return direct||new Response(null,{status:503});
+    if(!allowed(url)||calls>=Math.min(8,options.maxCalls??4)||init?.signal?.aborted)return direct||new Response(null,{status:503});
     calls++;
     try{
       const isHtml=allowedNseHtml(url);

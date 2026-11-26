@@ -4,9 +4,10 @@
  */
 export function fcsExtractionGenerationConfig(model: string, attempt = 0) {
   return {
-    maxOutputTokens: attempt === 0 ? 6144 : 8192,
+    maxOutputTokens: attempt === 0 ? 6144 : 12288,
+    // The retry gets a larger thinking budget: 30 empty reads on 19 Nov 2026 had used all 2,048 tokens.
     ...(/(?:^|\/)gemini-2\.5-(?:flash(?:-lite)?|pro)(?:$|-)/i.test(model)
-      ? { thinkingConfig: { thinkingBudget: attempt === 0 ? 2048 : 1024, includeThoughts: false } }
+      ? { thinkingConfig: { thinkingBudget: attempt === 0 ? 2048 : 4096, includeThoughts: false } }
       : {}),
   };
 }
@@ -94,13 +95,18 @@ export async function extractFcsFactors(factors:readonly string[],run:(factor:st
       }
       // Execution may list each named segment so segments common to all quarters can be chosen.
       const candidates=parsed.rows.filter((r:any)=>r && typeof r==='object' && r.factor===factor).slice(0,factor==='execution'?6:2);
+      // No rows after spending the whole thinking budget: try once more with a larger budget.
+      const thoughts=typeof response!=='string'?Number(response.usageMetadata?.thoughtsTokenCount||0):0;
+      if(!candidates.length&&attempt===0&&thoughts>=2000){
+        const error:any=new Error('Thinking budget used up before any row.');error.code='MODEL_THINKING_EXHAUSTED';throw error;
+      }
       rows.push(...candidates);diagnostics.push({outcome:'factor_extraction_completed',factor,candidate_count:candidates.length,
         ...(typeof response !== 'string' ? safeUsageDiagnostic(response) : {})});
       break;
     }catch(error){
       if(error && typeof error==='object' && response && typeof response!=='string') Object.assign(error,{finishReason:response.finishReason,usageMetadata:response.usageMetadata});
       const diagnostic=safeFailureDiagnostic(factor,error);
-      const retry=attempt===0 && (['MODEL_JSON_INVALID','MODEL_SCHEMA_INVALID','MODEL_OUTPUT_TRUNCATED'].includes(diagnostic.error_code??'')
+      const retry=attempt===0 && (['MODEL_JSON_INVALID','MODEL_SCHEMA_INVALID','MODEL_OUTPUT_TRUNCATED','MODEL_THINKING_EXHAUSTED'].includes(diagnostic.error_code??'')
         || (diagnostic.error_code==='MODEL_TEXT_EMPTY' && diagnostic.finish_reason==='MAX_TOKENS'));
       diagnostics.push({...diagnostic,attempt:attempt+1,retry_scheduled:retry});
       if(!retry) break;

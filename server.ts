@@ -5,6 +5,7 @@ import { createHash } from "crypto";
 import { createServer as createViteServer } from "vite";
 import { Resend } from "resend";
 import Firecrawl from "@mendable/firecrawl-js";
+import { GoogleAuth } from "google-auth-library";
 import { isOfficialDossierSource, isResearchDossier } from "./src/dossier";
 import { collectOfficialEvidence, exactEvidenceDate, financialReportingPeriodCount, mergeOfficialEvidenceAdmissions } from "./src/dossier-evidence";
 import { dossierCompanyProfile } from "./src/dossier-companies";
@@ -29,12 +30,16 @@ import { metadataSourceCandidates } from "./src/fcs-metadata-source-candidates";
 import { verifyDirectIssuerIdentity } from "./src/fcs-direct-issuer-identity";
 import { cachedIssuerIdentity } from "./src/fcs-cached-issuer-identity";
 import { discoverIssuerIndexLinks } from "./src/fcs-issuer-index-discovery";
-import { discoverFirecrawlFcsSources } from "./src/fcs-firecrawl-discovery";
+import { executionHintText, profileCandidateUrls, profileExcludes, profileSeedPages, profileTrustedDomains, siteProfileFor } from "./src/fcs-site-profiles";
+import { discoverFirecrawlFcsSources, latestResultsQuarterEnd, rankCompanyCandidates, isNonResultsDocument } from "./src/fcs-firecrawl-discovery";
 import { createFirecrawlDocumentFetch } from "./src/fcs-firecrawl-document-fetch";
 import { extractFcsFactors, fcsExtractionGenerationConfig } from "./src/fcs-factor-extraction";
 import { selectFcsFactorContext, type FcsFactor } from "./src/fcs-factor-context";
 import { nseStructuredFilingMatchesSymbol } from "./src/fcs-structured-issuer";
+import { nseStructuredFilingContextLine } from "./src/fcs-nse-structured-filings";
+import { withRateLimitRetry } from "./src/vertex-retry";
 import { normalizeFcsComparisonValues, normalizeFcsPeriodLabel, sourceSupportsFcsUnit } from "./src/fcs-evidence-normalization";
+import { computedMargin, guidanceBalancePeriodsSensible, guidanceUnitAlias, guidanceUnitKey, guidanceBasisKey, guidanceCroresPerUnit, assessGuidanceRow, estimatedPublicationDate, fcsGuidanceGradeEnabled, GUIDANCE_GRADE_LABEL, guidanceVolumeValues, isExchangeHostUrl, latestHalfYearEnd, pickCompanyDomains, previousQuarterEnd, quarterMentioned } from "./src/fcs-guidance-grade";
 import { ACCOUNTING_BASES, balanceSheetPeriodEnd } from "./src/fundamental-review-history";
 import { rankSourcesForTargetPeriod } from "./src/fcs-target-source-ranking";
 import { normalizeComparisonBasis } from "./src/fcs-comparison-basis";
@@ -291,13 +296,7 @@ async function readCloudMomentumRadar(): Promise<any> {
 
 async function archiveFundamentalReviewDocument(bytes: Buffer, sha256: string, mediaType: string): Promise<string | null> {
   if (!FUNDAMENTAL_REVIEW_ARCHIVE_BUCKET) return null;
-  const tokenResponse = await fetch(
-    "http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token",
-    { headers: { "Metadata-Flavor": "Google" } },
-  );
-  if (!tokenResponse.ok) throw new Error(`Archive token request failed: ${tokenResponse.status}`);
-  const tokenPayload = await tokenResponse.json() as { access_token?: string };
-  if (!tokenPayload.access_token) throw new Error("Archive token response did not contain an access token");
+  const accessToken = await googleAccessToken();
   const extension = mediaType.includes("pdf") ? "pdf" : mediaType.includes("html") ? "html" : mediaType.includes("json") ? "json"
     : mediaType.includes("markdown") ? "md" : "bin";
   const objectName = `fundamental-review-evidence/${sha256}.${extension}`;
@@ -306,7 +305,7 @@ async function archiveFundamentalReviewDocument(bytes: Buffer, sha256: string, m
     {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${tokenPayload.access_token}`,
+        Authorization: `Bearer ${accessToken}`,
         "Content-Type": mediaType || "application/octet-stream",
         "x-goog-content-sha256": sha256,
       },
@@ -328,13 +327,25 @@ async function metadataAccessToken(): Promise<string> {
   return tokenPayload.access_token;
 }
 
+// Cloud Run uses the metadata server. A local run (no metadata server, no K_SERVICE)
+// falls back to Application Default Credentials so evidence can still be archived.
+async function googleAccessToken(): Promise<string> {
+  try { return await metadataAccessToken(); }
+  catch (error) {
+    if (process.env.K_SERVICE) throw error;
+    const token = await new GoogleAuth({ scopes: ["https://www.googleapis.com/auth/cloud-platform"] }).getAccessToken();
+    if (!token) throw error;
+    return token;
+  }
+}
+
 /** OCR text is cached beside the archived evidence, keyed by the PDF's SHA-256. */
 const fundamentalReviewOcrCache: OcrCache = {
   async get(sha256) {
     if (!FUNDAMENTAL_REVIEW_ARCHIVE_BUCKET || !/^[a-f0-9]{64}$/.test(sha256)) return null;
     const objectName = encodeURIComponent(`fundamental-review-ocr/${sha256}.json`);
     const response = await fetch(`https://storage.googleapis.com/storage/v1/b/${encodeURIComponent(FUNDAMENTAL_REVIEW_ARCHIVE_BUCKET)}/o/${objectName}?alt=media`,
-      { headers: { Authorization: `Bearer ${await metadataAccessToken()}` } });
+      { headers: { Authorization: `Bearer ${await googleAccessToken()}` } });
     if (response.status === 404) return null;
     if (!response.ok) throw new Error(`OCR cache read failed: ${response.status}`);
     return await response.json() as CachedOcr;
@@ -342,7 +353,7 @@ const fundamentalReviewOcrCache: OcrCache = {
   async put(sha256, value) {
     if (!FUNDAMENTAL_REVIEW_ARCHIVE_BUCKET || !/^[a-f0-9]{64}$/.test(sha256)) return;
     const response = await fetch(`https://storage.googleapis.com/upload/storage/v1/b/${encodeURIComponent(FUNDAMENTAL_REVIEW_ARCHIVE_BUCKET)}/o?uploadType=media&name=${encodeURIComponent(`fundamental-review-ocr/${sha256}.json`)}&ifGenerationMatch=0`,
-      { method: "POST", headers: { Authorization: `Bearer ${await metadataAccessToken()}`, "Content-Type": "application/json" }, body: JSON.stringify(value) });
+      { method: "POST", headers: { Authorization: `Bearer ${await googleAccessToken()}`, "Content-Type": "application/json" }, body: JSON.stringify(value) });
     if (!response.ok && response.status !== 412) throw new Error(`OCR cache write failed: ${response.status}`);
   },
 };
@@ -352,7 +363,7 @@ function createFundamentalReviewOcr() {
   const processor = String(process.env.FCS_OCR_PROCESSOR || "").trim();
   if (process.env.FCS_OCR_ENABLED !== "true" || !processor) return null;
   try {
-    return createFcsScannedDocumentOcr({ processor, accessToken: metadataAccessToken, cache: fundamentalReviewOcrCache });
+    return createFcsScannedDocumentOcr({ processor, accessToken: googleAccessToken, cache: fundamentalReviewOcrCache });
   } catch (error) {
     console.error("[fundamental-review] OCR disabled:", error instanceof Error ? error.message : error);
     return null;
@@ -462,6 +473,10 @@ function getGenAI(): GoogleGenAI {
       project: process.env.GCP_PROJECT_ID || 'your-gcp-project-id',
       location: process.env.GCP_REGION || 'us-central1',
     });
+    // A quota burst (HTTP 429) is retried after a pause instead of failing the request.
+    const generateContent = genAI.models.generateContent.bind(genAI.models);
+    genAI.models.generateContent = ((params: Parameters<typeof generateContent>[0]) =>
+      withRateLimitRetry(() => generateContent(params))) as typeof generateContent;
   }
   return genAI;
 }
@@ -3930,7 +3945,9 @@ For each item, preserve source_id and url. Return sentiment as positive, neutral
     if (targetPeriodEnd && (!/^\d{4}-(03-31|06-30|09-30|12-31)$/.test(targetPeriodEnd) || targetPeriodEnd > cutoff)) {
       return res.status(400).json({ error: "A historical target must be a completed quarter on or before the information cutoff." });
     }
-    const officialDomains = Array.isArray(req.body?.official_domains)
+    // Guidance grade: every factor uses the latest results quarter, never an older mix.
+    if (!targetPeriodEnd && fcsGuidanceGradeEnabled()) targetPeriodEnd = latestResultsQuarterEnd(cutoff);
+    const officialDomains =Array.isArray(req.body?.official_domains)
       ? req.body.official_domains.map((value: unknown) => String(value).trim().toLowerCase()).filter(Boolean)
       : [];
     const requestedFactors = [...new Set((Array.isArray(req.body?.missing_factor_ids)
@@ -4165,6 +4182,13 @@ For each item, preserve source_id and url. Return sentiment as positive, neutral
         });
       let trustedOfficialDomains = [...new Set([...officialDomains, ...knownCompanyDomains, ...(dossierCompanyProfile(ticker)?.officialDomains || [])])];
       let issuerMetadataDiagnostics:any[]=[];
+      // Guidance grade reads the company's site-quirks profile first (owner, 18 Nov 2026):
+      // its hand-checked or learned domains replace guesses, and its pages and patterns are tried first.
+      const siteProfile=fcsGuidanceGradeEnabled()?siteProfileFor(ticker):null;
+      if(siteProfile&&profileTrustedDomains(siteProfile).length){
+        trustedOfficialDomains=profileTrustedDomains(siteProfile);
+        issuerMetadataDiagnostics.push({outcome:'site_profile_used',domains:trustedOfficialDomains,results_pages:(siteProfile.results_pages||[]).length,url_templates:(siteProfile.url_templates||[]).length,known_documents:(siteProfile.known_documents||[]).length,link_hiding:siteProfile.link_hiding||'unknown'});
+      }
       if(!trustedOfficialDomains.length) {
         const cachedIdentity=await cachedIssuerIdentity(ticker,companyName);
         if(cachedIdentity.domains.length) {
@@ -4172,7 +4196,17 @@ For each item, preserve source_id and url. Return sentiment as positive, neutral
           issuerMetadataDiagnostics.push({outcome:'cached_original_issuer_identity',identity_sources:cachedIdentity.proofs});
         }
       }
-      if(!trustedOfficialDomains.length) {
+      if(!trustedOfficialDomains.length && fcsGuidanceGradeEnabled()) {
+        // Guidance grade never reads NSE/BSE, so find the company's own site by search:
+        // the domain must carry the symbol or the company's leading name words.
+        const finder=getFirecrawl();
+        try {
+          const found=finder?await finder.search(`${companyName} official website investor relations`,{limit:8,sources:['web'],timeout:30000} as any):null;
+          const web:any[]=Array.isArray((found as any)?.web)?(found as any).web:Array.isArray((found as any)?.data?.web)?(found as any).data.web:[];
+          trustedOfficialDomains=pickCompanyDomains(companyName,ticker,web.map(row=>String(row?.url||'')));
+          issuerMetadataDiagnostics.push({outcome:'company_website_domain_search',result_count:web.length,domains:trustedOfficialDomains});
+        } catch { issuerMetadataDiagnostics.push({outcome:'company_website_domain_search_failed'}); }
+      } else if(!trustedOfficialDomains.length) {
         const metadata=await discoverFcsIssuerDomains({ticker,companyName,fetchImpl:officialDocumentFetch,search:async(instruction)=>{
           const result=await ai.models.generateContent({model,contents:instruction+' Include the literal official PDF URL in the response body, not just a citation. Do not invent a URL.',config:{tools:[{googleSearch:{}}],maxOutputTokens:2048}});
           const cited=((result as any)?.candidates?.[0]?.groundingMetadata?.groundingChunks||[]).flatMap((chunk:any)=>chunk.web?.uri?[{uri:String(chunk.web.uri),title:String(chunk.web.title||'')}]:[]);
@@ -4188,11 +4222,17 @@ For each item, preserve source_id and url. Return sentiment as positive, neutral
         published_at: source.publishedAt,
         source_type: "tapetide_discovered_official_filing",
       }))].filter((source: any, index: number, all: any[]) => all.findIndex(item => item.url === source.url) === index);
+      // Guidance-grade route (owner, 18 Nov 2026): company websites only, broad acceptance.
+      const guidanceGrade=fcsGuidanceGradeEnabled();
+      if(guidanceGrade){
+        trustedOfficialDomains=trustedOfficialDomains.filter(domain=>!/(^|\.)(nseindia|bseindia)\.com$/i.test(domain));
+        knownOfficialSources=knownOfficialSources.filter((source:any)=>!isExchangeHostUrl(source.url));
+      }
       const discoveryClient=getFirecrawl();
-      const firecrawlDiscovery=discoveryClient?await discoverFirecrawlFcsSources({ticker,companyName,cutoff,targetPeriodEnd,trustedIssuerDomains:trustedOfficialDomains,search:(query,options)=>discoveryClient.search(query,options)}):{candidates:[],diagnostics:[]};
+      const firecrawlDiscovery=discoveryClient?await discoverFirecrawlFcsSources({ticker,companyName,cutoff,targetPeriodEnd,trustedIssuerDomains:trustedOfficialDomains,companyOnly:guidanceGrade,search:(query,options)=>discoveryClient.search(query,options)}):{candidates:[],diagnostics:[]};
       issuerMetadataDiagnostics.push(...firecrawlDiscovery.diagnostics);
       let structuredExchangeHints: Array<{uri:string;title?:string}>=[];
-      if (!firecrawlDiscovery.candidates.some(source=>/^https:\/\/nsearchives\.nseindia\.com\/corporate\/ixbrl\/[^?#]+\.html(?:[?#]|$)/i.test(source.uri))) {
+      if (!guidanceGrade && !firecrawlDiscovery.candidates.some(source=>/^https:\/\/nsearchives\.nseindia\.com\/corporate\/ixbrl\/[^?#]+\.html(?:[?#]|$)/i.test(source.uri))) {
         try {
           const filingYear=Number((targetPeriodEnd||cutoff).slice(0,4));
           const structuredSearch=await ai.models.generateContent({model,contents:
@@ -4207,11 +4247,23 @@ For each item, preserve source_id and url. Return sentiment as positive, neutral
           issuerMetadataDiagnostics.push({outcome:'structured_exchange_url_discovery_unavailable'});
         }
       }
-      const issuerIndexDiscovery=trustedOfficialDomains.length&&firecrawlDiscovery.candidates.length<2?await discoverIssuerIndexLinks(trustedOfficialDomains,officialDocumentFetch):{candidates:[],diagnostics:[]};
+      // Guidance grade always scans the company's own investor pages: the newest results
+      // are often on the site before search engines index them.
+      // Result lists filled in by JavaScript are rendered with Firecrawl (guidance grade only);
+      // the rendered page must stay on the company's own host.
+      const renderIssuerPage=guidanceGrade&&discoveryClient?async(url:string):Promise<string|null>=>{
+        const doc:any=await discoveryClient.scrape(url,{formats:['rawHtml'],onlyMainContent:false,waitFor:3000,timeout:30000} as any);
+        let finalHost='';try{finalHost=new URL(String(doc?.metadata?.url||doc?.metadata?.sourceURL||url)).hostname.toLowerCase();}catch{return null;}
+        if(!trustedOfficialDomains.some(root=>finalHost===root||finalHost.endsWith('.'+root)))return null;
+        return typeof doc?.rawHtml==='string'?doc.rawHtml.slice(0,6_000_000):null;
+      }:undefined;
+      const issuerIndexDiscovery=trustedOfficialDomains.length&&(guidanceGrade||firecrawlDiscovery.candidates.length<2)?await discoverIssuerIndexLinks(trustedOfficialDomains,officialDocumentFetch,guidanceGrade?{seedPages:profileSeedPages(siteProfile),render:renderIssuerPage,renderSeeds:Boolean(siteProfile?.render_pages),maxRenders:3}:{}):{candidates:[],diagnostics:[]};
       issuerMetadataDiagnostics.push(...issuerIndexDiscovery.diagnostics);
-      const officialScope = ["nseindia.com", "nsearchives.nseindia.com", "bseindia.com", ...trustedOfficialDomains]
+      const officialScope = [...(guidanceGrade ? [] : ["nseindia.com", "nsearchives.nseindia.com", "bseindia.com"]), ...trustedOfficialDomains]
         .map(domain => `site:${domain}`).join(" OR ");
-      const sourceScopeGuidance = trustedOfficialDomains.length
+      const sourceScopeGuidance = guidanceGrade
+        ? `Use only the company's own investor-relations website (${officialScope || "find the company's official domain"}): results PDFs, press releases and investor presentations. Never use NSE, BSE, aggregators, news sites or broker reports.`
+        : trustedOfficialDomains.length
         ? `Use only official company documents or NSE/BSE filings (${officialScope}).`
         : `Use only the company's own investor-relations website or NSE/BSE filings. Find the company's official investor-relations domain when necessary; never use an aggregator, news site, broker report or search-result page.`;
       const researchMode = anchors.length ? "anchor_or_factor_discovery" : "factor_discovery";
@@ -4261,21 +4313,36 @@ For each item, preserve source_id and url. Return sentiment as positive, neutral
         url: String(source.url),
         published_at: source.published_at || null,
       })), ...structuredExchangeHints.map(source=>({url:source.uri,title:source.title||'NSE structured filing URL hint',published_at:null})), ...firecrawlDiscovery.candidates.map(source=>({url:source.uri,title:source.title,published_at:null})), ...issuerIndexDiscovery.candidates.map(source=>({url:source.uri,title:source.title||'Issuer results index link',published_at:null})), ...directSourceHints,...searchedSources].filter((source: any, index: number, all: any[]) =>
-        all.findIndex(item => item.url === source.url) === index);
+        all.findIndex(item => item.url === source.url) === index && !(guidanceGrade && isExchangeHostUrl(source.url)));
       // Structured exchange filings avoid the damaged OCR layers found in some
       // PDFs, so they lead within each group. Only six documents are read, so documents from the requested period's
       // results window must come first (e.g. March results for a March balance sheet).
-      groundedSources.splice(0, groundedSources.length, ...rankSourcesForTargetPeriod(groundedSources, targetPeriodEnd));
+      // Guidance grade: company documents for the target quarter first (fiscal label, month, year).
+      if (guidanceGrade) {
+        const profileQuarter=targetPeriodEnd || latestResultsQuarterEnd(cutoff);
+        const ranked=rankCompanyCandidates(groundedSources.map((s:any)=>({...s,uri:s.url})), profileQuarter);
+        // Site-profile patterns and documents used before for this quarter go first; unmatched
+        // template guesses that 404 cost one request each and are recorded as broken by the runner.
+        const fromProfile=profileCandidateUrls(siteProfile,profileQuarter).map(source=>({url:source.uri,uri:source.uri,title:source.title,published_at:null}));
+        if(fromProfile.length)issuerMetadataDiagnostics.push({outcome:'site_profile_candidates',count:fromProfile.length});
+        const skip=profileExcludes(siteProfile);
+        groundedSources.splice(0, groundedSources.length, ...[...fromProfile,...ranked].filter((source:any,index:number,all:any[])=>all.findIndex(item=>item.url===source.url)===index&&!skip(String(source.url))));
+      }
+      else groundedSources.splice(0, groundedSources.length, ...rankSourcesForTargetPeriod(groundedSources, targetPeriodEnd, cutoff));
       // Grounding often finds a filing but does not read its tables. Fetch a
       // bounded set of direct official PDFs before asking for structured values.
-      const providerTransport=discoveryClient?createFirecrawlDocumentFetch({directFetch:officialDocumentFetch,trustedIssuerDomains:trustedOfficialDomains,scrape:(url,options)=>discoveryClient.scrape(url,options)}):null;
+      // Guidance grade: up to 8 Firecrawl fetches for sites whose direct downloads fail (RITES' broken TLS chain, 19 Nov 2026).
+      const providerTransport=discoveryClient?createFirecrawlDocumentFetch({directFetch:officialDocumentFetch,trustedIssuerDomains:trustedOfficialDomains,maxCalls:guidanceGrade?8:4,scrape:(url,options)=>discoveryClient.scrape(url,options)}):null;
       // One bounded OCR budget per review, for scanned results filings only.
       const scannedDocumentOcr = createFundamentalReviewOcr();
       const retrieval = await retrieveGroundedFcsDocuments(groundedSources.map((s:any)=>({uri:s.url,title:s.title})),{
         // Results filings with the balance sheet often run 15-16 MB (e.g. Solar's
         // Q4 FY26 filings); text extraction stays capped at 40 pages.
-        trustedIssuerDomains:trustedOfficialDomains,maxDocuments:6,maxRequests:24,timeoutMs:45_000,maximumPages:40,
+        trustedIssuerDomains:trustedOfficialDomains,// Guidance grade: 10 documents for an earlier quarter (a June/December quarter also needs the
+        // half-year results that print the balance sheet; ITC, 19 Nov 2026).
+        maxDocuments:guidanceGrade?(String(req.body?.target_period_end||"").trim()?10:8):6,maxRequests:guidanceGrade?(String(req.body?.target_period_end||"").trim()?40:32):24,timeoutMs:45_000,maximumPages:40,
         maxDocumentBytes:20*1024*1024,maxTotalBytes:64*1024*1024,fetchImpl:providerTransport?.fetchImpl||officialDocumentFetch,
+        ...(guidanceGrade?{orderLandingLinks:(links:any[])=>rankCompanyCandidates(links.filter((link:any)=>!isNonResultsDocument(link.uri,link.title||'')),targetPeriodEnd||latestResultsQuarterEnd(cutoff))}:{}),
         ...(scannedDocumentOcr?{ocr:scannedDocumentOcr.ocr}:{}),
       });
       issuerMetadataDiagnostics.push(...(providerTransport?.diagnostics||[]));
@@ -4288,11 +4355,48 @@ For each item, preserve source_id and url. Return sentiment as positive, neutral
         for(const doc of additional.documents)if(retrieval.documents.length<6&&!retrieval.documents.some(d=>d.sha256===doc.sha256))retrieval.documents.push(doc);
         retrieval.diagnostics.push(...additional.diagnostics);
       }
-      for (let index=retrieval.documents.length-1;index>=0;index--) {
-        const document=retrieval.documents[index];
-        if (!nseStructuredFilingMatchesSymbol(document.sourceUrl,document.text,ticker)) {
-          retrieval.diagnostics.push({stage:'extraction',code:'structured_filing_issuer_mismatch',url:document.sourceUrl});
-          retrieval.documents.splice(index,1);
+      // A short symbol also finds other issuers' NSE filings (ITC finds ITCHOTELS, SIEMENS
+      // finds Siemens Energy). Drop them, then refill the freed slots from the next
+      // candidates (at most twice) so the year-on-year pair is not crowded out.
+      const attempted=new Set<string>();
+      const dropOtherIssuers=()=>{
+        for (let index=retrieval.documents.length-1;index>=0;index--) {
+          const document=retrieval.documents[index];
+          if (guidanceGrade && isExchangeHostUrl(document.sourceUrl)) {
+            retrieval.diagnostics.push({stage:'extraction',code:'exchange_host_excluded',url:document.sourceUrl});
+            retrieval.documents.splice(index,1);
+          } else if (!nseStructuredFilingMatchesSymbol(document.sourceUrl,document.text,ticker)) {
+            retrieval.diagnostics.push({stage:'extraction',code:'structured_filing_issuer_mismatch',url:document.sourceUrl});
+            retrieval.documents.splice(index,1);
+          }
+        }
+      };
+      for(const d of retrieval.diagnostics)if(d.url)attempted.add(d.url);
+      for(const d of retrieval.documents){attempted.add(d.sourceUrl);if(d.discoveryUrl)attempted.add(d.discoveryUrl);}
+      dropOtherIssuers();
+      for(let pass=0;pass<2&&retrieval.documents.length<6;pass++){
+        const remaining=groundedSources.filter((s:any)=>!attempted.has(s.url)).slice(0,12);
+        if(!remaining.length)break;
+        const refill=await retrieveGroundedFcsDocuments(remaining.map((s:any)=>({uri:s.url,title:s.title})),{trustedIssuerDomains:trustedOfficialDomains,
+          maxDocuments:6-retrieval.documents.length,maxRequests:12,timeoutMs:25_000,maximumPages:40,maxDocumentBytes:20*1024*1024,maxTotalBytes:64*1024*1024,
+          fetchImpl:providerTransport?.fetchImpl||officialDocumentFetch,...(scannedDocumentOcr?{ocr:scannedDocumentOcr.ocr}:{})});
+        for(const s of remaining)attempted.add(s.url);
+        for(const d of refill.diagnostics)if(d.url)attempted.add(d.url);
+        for(const doc of refill.documents){attempted.add(doc.sourceUrl);if(!retrieval.documents.some(d=>d.sha256===doc.sha256))retrieval.documents.push(doc);}
+        retrieval.diagnostics.push(...refill.diagnostics,{stage:'extraction',code:'structured_filing_refill',url:'',detail:String(refill.documents.length)});
+        dropOtherIssuers();
+      }
+      // Guidance grade: if the company's site lacks the latest quarter's results, use the
+      // quarter before it for every factor (never a mix of quarters).
+      if (guidanceGrade && targetPeriodEnd && !String(req.body?.target_period_end || "").trim()) {
+        const named = (quarter: string) => retrieval.documents.some(doc => {
+          let url = doc.sourceUrl; try { url = decodeURIComponent(url); } catch { /* keep */ }
+          return quarterMentioned(`${url}\n${doc.text.slice(0, 6000)}`, quarter);
+        });
+        const earlier = previousQuarterEnd(targetPeriodEnd);
+        if (!named(targetPeriodEnd) && named(earlier)) {
+          issuerMetadataDiagnostics.push({ outcome: "guidance_quarter_fallback", from: targetPeriodEnd, to: earlier });
+          targetPeriodEnd = earlier;
         }
       }
       if (scannedDocumentOcr) issuerMetadataDiagnostics.push(...scannedDocumentOcr.diagnostics);
@@ -4302,9 +4406,15 @@ For each item, preserve source_id and url. Return sentiment as positive, neutral
         const document=retrieval.documents.find(doc=>doc.sourceUrl===url);
         return document && (!document.textSource || document.sha256===sha256) ? document : undefined;
       };
-      const discoveredTexts=retrieval.documents.map(doc=>({sourceUrl:doc.sourceUrl,
-        sourceDate:knownOfficialSources.find((s:any)=>s.url===doc.sourceUrl)?.published_at || null,
-        text:doc.text}));
+      // NSE structured filings state their period and basis deep inside; lead with them so the
+      // extractor can pair a quarter with the same quarter a year earlier on the same basis.
+      // Only the model's context gets this line; verification reads the original text.
+      const discoveredTexts=retrieval.documents.map(doc=>{
+        const label=nseStructuredFilingContextLine(doc.sourceUrl,doc.text);
+        return {sourceUrl:doc.sourceUrl,
+          sourceDate:knownOfficialSources.find((s:any)=>s.url===doc.sourceUrl)?.published_at || null,
+          text:label?`${label}\n${doc.text}`:doc.text};
+      });
       const resolveEvidenceUrl=(url:string)=>{
         const matches=retrieval.documents.filter(doc=>doc.discoveryUrl===url||doc.sourceUrl===url);
         return matches.length===1?matches[0].sourceUrl:url;
@@ -4346,11 +4456,15 @@ For each item, preserve source_id and url. Return sentiment as positive, neutral
           `Extract comparisons directly from the supplied original document text into JSON for ALL requested factors (${requestedFactors.join(", ")}). Search prose and stored anchors are discovery context only, not numeric evidence. Every row must have a direct official-company, NSE or BSE URL and an exact publication date. `
           + (targetPeriodEnd ? `Every currentPeriodEndDate must equal ${targetPeriodEnd}; flow metrics must cover that quarter only, not annual or cumulative totals. ` : "")
           + (!targetPeriodEnd ? `Choose the latest explicitly reported completed quarter supported by the documents, on or before the cutoff, and use that SAME currentPeriodEndDate for every factor. Do not combine different quarters or annual/YTD flow totals. Older stored anchors are context, not permission to replace the latest quarter with stale data. ` : "")
-          + `Prefer official structured exchange HTML tables to PDF text when both cover the requested metric and periods. PDF text can contain OCR-corrupted digits; never repair ambiguous digits by guessing. Current-quarter and year-to-date columns are not two comparison periods. Use a separate prior-period filing when needed. `
+          + `Prefer official structured exchange HTML tables to PDF text when both cover the requested metric and periods. PDF text can contain OCR-corrupted digits; never repair ambiguous digits by guessing. Current-quarter and year-to-date columns are not two comparison periods. Use a separate prior-period filing when needed. NSE structured results filings print one quarter each and begin with a bracketed line giving that quarter and its basis: take the current value from the current quarter's filing and the previous value from the filing for the same quarter a year earlier on the same basis (Consolidated with Consolidated, Standalone with Standalone), with previousSourceUrl set to that earlier filing. `
           + `For sourceUrl, copy the exact url paired with the cited title in the supplied source index; never put a title in sourceUrl. `
           + `Use at most two candidate comparisons per requested factor (Execution segment rows: up to six) so a rejected candidate does not suppress a valid alternative. Previous and current values may come from separate supplied official documents: provide previousSourceUrl/previousSourceDate as well as sourceUrl/sourceDate. Use the supplied publication date when present; otherwise extract an explicit release/filing date from that document's header. Never use a reporting-period end or download date as a publication date. Never invent or convert values or units. `
           + `Give the exact previousPeriodEndDate and currentPeriodEndDate as YYYY-MM-DD. Set comparisonBasis to exactly one of same_quarter_prior_year, year_to_date_prior_year, sequential_quarter, annual_prior_year, or point_in_time_prior_period. Use one of these registered consolidation bases: ${JSON.stringify([...ACCOUNTING_BASES])}; choose only a basis explicitly supported by the document, and obey required metric definitions for history. quotedLabel must briefly identify the table or exact reported comparison. `
           + `Copy each number and unit EXACTLY as printed in its OWN filing. unit is the current document's denomination; previousUnit is the previous document's denomination. If the earlier filing says INR (in Actuals) and the newer filing says INR Lakhs, use those different units and copy each unscaled printed number (for example, 21544500000 and 366820), even though their magnitudes differ. Never divide or multiply source values yourself. INR mn means INR million, not INR crore. Parentheses indicate negative amounts. EBITDAR is not EBITDA; omit an unsupported metric rather than rename it. For Economics use a separately reported registered margin when available. For Execution use a registered operating measure. When the issuer prints an order book, return order_book: the order book as at currentPeriodEndDate versus the order book as at the previous quarter end (point_in_time_prior_period), each from the filing that states it (previousSourceUrl may be the earlier filing). Otherwise return each named business segment row as segment_revenue (up to six rows, quotedLabel = that segment's printed name); never use a Total, consolidated or company-wide revenue row as segment_revenue. For Balance Sheet look for comparable debt/liquidity tables; balances and ratios as at a date (debt, net debt, equity, current ratio) use comparisonBasis point_in_time_prior_period, never annual_prior_year. total_debt must be the issuer's own printed "Total Debt" line (quotedLabel containing "Total Debt"); never add up borrowings lines yourself. Prefer consolidated statements over standalone when both exist. Never infer missing values. Return an empty rows array when evidence is inadequate.\n\n`
+          + (guidanceGrade && targetPeriodEnd && latestHalfYearEnd(targetPeriodEnd) !== targetPeriodEnd ? `Exception: Balance Sheet items come from the latest half-year balance sheet, as at ${latestHalfYearEnd(targetPeriodEnd)}, compared with the balance sheet a year or half-year earlier. ` : "")
+          + (guidanceGrade ? `COLUMNS: results tables print the current quarter next to BOTH the preceding quarter and the same quarter last year, in an order that differs by company (e.g. Sep 2026 | Jun 2026 | Sep 2025, or Sep 2026 | Sep 2025 | Jun 2026). Read the column-header dates and take previousValue from the column dated the same quarter one year earlier, never from the preceding quarter. LAYOUT: PDF text often prints a table's row labels first and then its numbers as a separate block in the same row order, one line per row with the current column first (e.g. labels 'Equity share capital, Other equity, Total equity' followed later by the lines 'a1 b1', 'a2 b2', 'a3 b3', where a3 is current Total equity and b3 its comparison); match numbers to labels by their order, and use the statement's column headings for the dates. ` : "")
+          + (guidanceGrade ? `COMPANY FILINGS: a company's results PDF or press release prints the quarter together with the same quarter a year earlier (and the previous year-end beside the half-year balance sheet). Take BOTH values from that one table: set previousSourceUrl to the same URL as sourceUrl and comparisonBasis to same_quarter_prior_year (point_in_time_prior_period for balance-sheet items). If the document gives no publication date, leave sourceDate as an empty string rather than guessing. For Balance Sheet, prefer net_worth (the printed Total equity line) or the printed debt_to_equity ratio; a printed total borrowings line may be reported as total_debt (this replaces the Total Debt rule above). Never add lines up yourself. For Earnings return revenue (Revenue from operations) and pat (Profit after tax / Profit for the period) as the two rows; use net_total_income only when no revenue line is printed. For Execution prefer order book, volumes or named segment revenue from the investor presentation, press release or segment table. Volumes (sales_volume, production_volume) may use the unit exactly as printed (for example units, vehicles, MMT, million cases, KL, tonnes) even if it is not in the unit list, as long as both periods use the same unit. If the document gives only a growth rate, use volume_growth in percent. ` : "")
+          + (guidanceGrade ? executionHintText(siteProfile) : "")
           + definitionInstruction
           + registryInstruction
           + `\nPROVIDER CANDIDATE HINTS (navigation only, never evidence): ${JSON.stringify(providerFinancialCandidates)}. A hinted number may be returned only if the same value, period, unit and accounting basis are explicitly visible in the original document text below. Otherwise omit it.\n`
@@ -4628,63 +4742,99 @@ For each item, preserve source_id and url. Return sentiment as positive, neutral
           normalizeSourceLabel(source.title) === normalizeSourceLabel(rawSourceUrl))?.url;
         const sourceUrl = resolveEvidenceUrl(markdownUrl || (/^https?:\/\//i.test(rawSourceUrl) ? rawSourceUrl : indexedUrl || rawSourceUrl));
         // Company words in a hostname are not proof of official ownership.
-        const sourceDate = exactEvidenceDate(candidate?.sourceDate);
+        let sourceDate = exactEvidenceDate(candidate?.sourceDate);
         const previousSourceUrl = resolveEvidenceUrl(String(candidate?.previousSourceUrl || sourceUrl).trim());
-        const previousSourceDate = exactEvidenceDate(candidate?.previousSourceDate || sourceDate);
+        let previousSourceDate = exactEvidenceDate(candidate?.previousSourceDate || sourceDate);
         const previousPeriodEndDate = exactEvidenceDate(candidate?.previousPeriodEndDate);
         const currentPeriodEndDate = exactEvidenceDate(candidate?.currentPeriodEndDate);
-        const previousPeriod = normalizeFcsPeriodLabel(candidate?.previousPeriod,previousPeriodEndDate);
-        const currentPeriod = normalizeFcsPeriodLabel(candidate?.currentPeriod,currentPeriodEndDate);
+        // Guidance grade: a missing date line no longer rejects a row. Use the indexed
+        // date, else about 60 days after period end (never after the cutoff).
+        let sourceDateEstimated = false;
+        if (guidanceGrade) {
+          if (!sourceDate && currentPeriodEndDate) {
+            sourceDate = exactEvidenceDate(indexedSources.find(s => s.url === sourceUrl)?.published_at) || estimatedPublicationDate(currentPeriodEndDate, cutoff);
+            sourceDateEstimated = Boolean(sourceDate);
+          }
+          if (!previousSourceDate || previousSourceUrl === sourceUrl) previousSourceDate = previousSourceUrl === sourceUrl ? sourceDate
+            : (previousPeriodEndDate ? estimatedPublicationDate(previousPeriodEndDate, cutoff) : null);
+        }
+        let previousPeriod = normalizeFcsPeriodLabel(candidate?.previousPeriod,previousPeriodEndDate);
+        let currentPeriod = normalizeFcsPeriodLabel(candidate?.currentPeriod,currentPeriodEndDate);
+        // Guidance grade: the same printed heading over two dated columns ("Half Year Ended") is
+        // named by its end dates instead (Sarda, 19 Nov 2026).
+        if (guidanceGrade && previousPeriod && previousPeriod === currentPeriod && previousPeriodEndDate && currentPeriodEndDate && previousPeriodEndDate !== currentPeriodEndDate) {
+          previousPeriod = `${previousPeriod} ${previousPeriodEndDate}`; currentPeriod = `${currentPeriod} ${currentPeriodEndDate}`;
+        }
         // Balances as at a date are point-in-time comparisons, whatever the model labelled them.
         const comparisonBasis = normalizeComparisonBasis(mapping?.factor, mapping?.metric,
           String(candidate?.comparisonBasis || "").trim().toLowerCase());
         const consolidationBasis = String(candidate?.consolidationBasis || "").trim().toLowerCase();
         const quotedLabel = String(candidate?.quotedLabel || "").trim();
-        const previousValue = Number(candidate?.previousValue);
+        let previousValue = Number(candidate?.previousValue);
         const currentValue = Number(candidate?.currentValue);
-        const unit = String(candidate?.unit || "").trim();
-        const previousUnit = String(candidate?.previousUnit || unit).trim();
+        const allowedForAlias = (fundamentalMetricRegistry.metrics as Record<string, any>)[mapping?.metric ?? '']?.allowed_units ?? [];
+        // Guidance grade: unit spellings such as "Rs.in Lakhs" or "INR Crs" (19 Nov 2026).
+        const unit = guidanceGrade ? guidanceUnitAlias(String(candidate?.unit || "").trim(), allowedForAlias) : String(candidate?.unit || "").trim();
+        const previousUnit = guidanceGrade ? guidanceUnitAlias(String(candidate?.previousUnit || candidate?.unit || "").trim(), allowedForAlias) : String(candidate?.previousUnit || unit).trim();
         const anchor = anchors.length ? matchingAnchor(candidate, mapping) : null;
-        const normalizedValues = normalizeFcsComparisonValues(previousUnit || anchor?.unit,unit || anchor?.unit,previousValue,currentValue,
+        let normalizedValues = normalizeFcsComparisonValues(previousUnit || anchor?.unit,unit || anchor?.unit,previousValue,currentValue,
           (fundamentalMetricRegistry.metrics as Record<string, any>)[mapping?.metric ?? '']?.allowed_units ?? []);
+        // Guidance grade: volumes in "MMT" or "million cases" are fine when both periods use the same unit.
+        let guidanceVolumeUnit = false;
+        if (guidanceGrade && mapping) {
+          const allowedUnits = (fundamentalMetricRegistry.metrics as Record<string, any>)[mapping.metric]?.allowed_units ?? [];
+          if (!normalizedValues || !allowedUnits.includes(normalizedValues.unit)) {
+            const volume = guidanceVolumeValues(mapping.metric, previousUnit, unit, previousValue, currentValue);
+            if (volume) { normalizedValues = volume as any; guidanceVolumeUnit = true; }
+          }
+        }
         const resolvedUnit = normalizedValues?.unit || unit;
         // Distinct segments are distinct comparisons; keep each issuer segment row.
         const segmentLabel = mapping?.metric === "segment_revenue" ? `|${sourceLabelVariants(quotedLabel)[0] ?? ""}` : "";
         const key = `${mapping?.factor}|${mapping?.metric}|${previousPeriod}|${currentPeriod}${segmentLabel}`;
-        const candidateSnapshot={previous_period:previousPeriod,current_period:currentPeriod,previous_period_end:previousPeriodEndDate,current_period_end:currentPeriodEndDate,previous_value:previousValue,current_value:currentValue,unit:resolvedUnit,original_unit:unit,original_previous_unit:previousUnit,original_previous_period:candidate?.previousPeriod,original_current_period:candidate?.currentPeriod,quoted_label:quotedLabel.slice(0,500)};
+        const candidateSnapshot={previous_period:previousPeriod,current_period:currentPeriod,previous_period_end:previousPeriodEndDate,current_period_end:currentPeriodEndDate,previous_value:previousValue,current_value:currentValue,unit:resolvedUnit,original_unit:unit,original_previous_unit:previousUnit,original_previous_period:candidate?.previousPeriod,original_current_period:candidate?.currentPeriod,quoted_label:quotedLabel.slice(0,500),consolidation_basis:consolidationBasis,comparison_basis:comparisonBasis};
         let rejection: string | null = null;
         // The deterministic metric taxonomy is authoritative. Model-supplied factor
         // labels are advisory because otherwise valid metrics are often labelled
         // "operating" or "financial strength" instead of our internal IDs.
         if (!mapping || !(mapping.metric in fundamentalMetricRegistry.metrics)) rejection = "factor_mapping_mismatch";
         else if (!normalizedValues) rejection = "incompatible_or_unregistered_source_units";
-        else if (!(fundamentalMetricRegistry.metrics as Record<string, any>)[mapping.metric].allowed_units.includes(resolvedUnit)) rejection = "unregistered_metric_unit";
+        else if (!guidanceVolumeUnit && !(fundamentalMetricRegistry.metrics as Record<string, any>)[mapping.metric].allowed_units.includes(resolvedUnit)) rejection = "unregistered_metric_unit";
         else if (!anchor && !requestedFactors.includes(mapping.factor)) rejection = "factor_not_requested";
         else if (!sourceDate) rejection = "missing_exact_source_date";
-        else if (indexedSources.some(source => source.url === sourceUrl && source.published_at !== sourceDate)) rejection = "indexed_publication_date_mismatch";
+        else if (!guidanceGrade && indexedSources.some(source => source.url === sourceUrl && source.published_at !== sourceDate)) rejection = "indexed_publication_date_mismatch";
+        else if (guidanceGrade && (isExchangeHostUrl(sourceUrl) || isExchangeHostUrl(previousSourceUrl))) rejection = "exchange_host_excluded";
         else if (sourceDate > cutoff) rejection = "post_cutoff_evidence";
         else if (!previousSourceDate || previousSourceDate > cutoff
           || !isOfficialDossierSource(previousSourceUrl, trustedOfficialDomains)) rejection = "invalid_previous_document";
-        else if (indexedSources.some(source => source.url === previousSourceUrl && source.published_at !== previousSourceDate)) rejection = "previous_indexed_publication_date_mismatch";
+        else if (!guidanceGrade && indexedSources.some(source => source.url === previousSourceUrl && source.published_at !== previousSourceDate)) rejection = "previous_indexed_publication_date_mismatch";
         else if (!isOfficialDossierSource(sourceUrl, trustedOfficialDomains)
           && !/^https:\/\/vertexaisearch\.cloud\.google\.com\/grounding-api-redirect\//i.test(sourceUrl)) rejection = "unverified_source_domain";
         else if (!previousPeriod || !currentPeriod || previousPeriod === currentPeriod) rejection = "invalid_comparison_periods";
         else if (!previousPeriodEndDate || !currentPeriodEndDate || previousPeriodEndDate >= currentPeriodEndDate) rejection = "invalid_period_end_dates";
-        else if (targetPeriodEnd && currentPeriodEndDate !== targetPeriodEnd) rejection = "historical_target_period_mismatch";
+        else if (targetPeriodEnd && currentPeriodEndDate !== targetPeriodEnd
+          && !(guidanceGrade && mapping.factor === "balance_sheet" && currentPeriodEndDate === latestHalfYearEnd(targetPeriodEnd))) rejection = "historical_target_period_mismatch";
         else if (!["same_quarter_prior_year", "year_to_date_prior_year", "sequential_quarter", "annual_prior_year", "point_in_time_prior_period"].includes(comparisonBasis)) rejection = "invalid_comparison_basis";
         else if (!ACCOUNTING_BASES.has(consolidationBasis)) rejection = "invalid_consolidation_basis";
         else if (requiredDefinitions.length && !requiredDefinitions.some((definition: any) =>
           definition.factor === mapping.factor && definition.metric === mapping.metric
-          && definition.unit === resolvedUnit && definition.consolidation_basis === consolidationBasis
+          && (definition.unit === resolvedUnit || (guidanceGrade && (guidanceUnitKey(definition.unit) === guidanceUnitKey(resolvedUnit)
+            // Rupee amounts in another scale (crore / million / lakh / billion) are the same measure (26 Nov 2026).
+            || (guidanceCroresPerUnit(definition.unit) !== null && guidanceCroresPerUnit(resolvedUnit) !== null))))
+          && (definition.consolidation_basis === consolidationBasis || (guidanceGrade && guidanceBasisKey(definition.consolidation_basis) === guidanceBasisKey(consolidationBasis)))
           // Named segments are not filtered here: segments common to every
           // quarter are chosen afterwards (fcs-segment-alignment.ts).
           && definition.comparison_basis === comparisonBasis)) rejection = "historical_metric_definition_mismatch";
         else if (!quotedLabel) rejection = "missing_quoted_label";
+        // Guidance grade: a label naming two lines joined by "+" means the model added them (Asian Energy net worth, 19 Nov 2026).
+        else if (guidanceGrade && /\s\+\s/.test(quotedLabel)) rejection = "guidance_summed_lines";
         // Owner decision: total debt is the issuer's own printed "Total Debt" line, never a model-made sum.
-        else if (mapping.metric === "total_debt" && !isPrintedTotalDebtLabel(quotedLabel)) rejection = "total_debt_not_printed_line";
+        // Guidance grade also accepts a printed total borrowings line (owner D2, 18 Nov 2026).
+        else if (mapping.metric === "total_debt" && !isPrintedTotalDebtLabel(quotedLabel)
+          && !(guidanceGrade && /borrowing|\bdebt\b/i.test(quotedLabel))) rejection = "total_debt_not_printed_line";
         else if (!Number.isFinite(previousValue) || !Number.isFinite(currentValue)) rejection = "invalid_numeric_values";
         else if (!resolvedUnit) rejection = "missing_unit";
-        else if (previousSourceUrl === sourceUrl && previousUnit !== unit) rejection = "mixed_units_same_document";
+        else if (!guidanceGrade && previousSourceUrl === sourceUrl && previousUnit !== unit) rejection = "mixed_units_same_document";
         else if (seen.has(key)) rejection = "duplicate_comparison";
         if (rejection || !normalizedValues) {
           diagnostics.push({ metric: mapping?.metric || candidate?.metricName || null, sourceUrl, outcome: rejection,candidate:candidateSnapshot });
@@ -4698,6 +4848,7 @@ For each item, preserve source_id and url. Return sentiment as positive, neutral
         let contentLength: number | null = null;
         let previousDocument: { source_ref: string; source_date: string; document_sha256: string; archived_document_uri: string; media_type: string; content_length: number; text_source?: string } | null = null;
         let currentTextSource: string | undefined;
+        let guidanceAssessment: ReturnType<typeof assessGuidanceRow> | null = null;
         try {
           const verification = await fetchEvidenceDocument(sourceUrl, {
             method: "GET", redirect: "follow", signal: AbortSignal.timeout(20_000),
@@ -4719,6 +4870,52 @@ For each item, preserve source_id and url. Return sentiment as positive, neutral
           const documentText = retrievedCurrent?.text || (contentType.includes("pdf") || /\.pdf(?:[?#]|$)/i.test(verifiedUrl)
             ? await extractPdfTextLocally(bytes, 40)
             : bytes.toString("utf8").replace(/<[^>]+>/g, " "));
+          if (guidanceGrade) {
+            // Guidance grade: broadly right is enough (±2% presence, sensible periods,
+            // plausibility). The AI's stated units are accepted; no date-line check.
+            let priorText: string | null = null;
+            if (previousSourceUrl !== sourceUrl) {
+              try {
+                const priorResponse = await fetchEvidenceDocument(previousSourceUrl, { signal: AbortSignal.timeout(15_000) });
+                const priorUrl = priorResponse.url || previousSourceUrl;
+                if (!priorResponse.ok || isExchangeHostUrl(priorUrl) || !isOfficialDossierSource(priorUrl, trustedOfficialDomains)) throw new Error("previous_document_unavailable");
+                const priorBytes = Buffer.from(await priorResponse.arrayBuffer());
+                if (!priorBytes.length || priorBytes.length > maximumBytes) throw new Error("invalid_previous_document_size");
+                const priorType = priorResponse.headers.get("content-type") || "application/octet-stream";
+                const priorHash = createHash("sha256").update(priorBytes).digest("hex");
+                const retrievedPrior = retrievedDocumentText(priorUrl, priorHash);
+                priorText = retrievedPrior?.text || (priorType.includes("pdf") || /\.pdf(?:[?#]|$)/i.test(priorUrl)
+                  ? await extractPdfTextLocally(priorBytes, 40) : priorBytes.toString("utf8").replace(/<[^>]+>/g, " "));
+                const priorArchive = await archiveFundamentalReviewDocument(priorBytes, priorHash, priorType);
+                if (priorArchive && previousSourceDate) previousDocument = { source_ref: priorUrl, source_date: previousSourceDate, document_sha256: priorHash,
+                  archived_document_uri: priorArchive, media_type: priorType, content_length: priorBytes.length,
+                  ...(retrievedPrior?.textSource ? { text_source: retrievedPrior.textSource } : {}) };
+              } catch {
+                diagnostics.push({ metric: mapping.metric, sourceUrl: previousSourceUrl, outcome: "guidance_previous_document_unavailable" });
+              }
+            }
+            guidanceAssessment = assessGuidanceRow({ currentText: documentText, previousText: priorText,
+              previousValue, currentValue, unit: resolvedUnit, comparisonBasis, metric: mapping.metric,
+              previousPeriodEndDate: previousPeriodEndDate!, currentPeriodEndDate: currentPeriodEndDate! });
+            if (!guidanceAssessment.accept) {
+              diagnostics.push({ metric: mapping.metric, sourceUrl: verifiedUrl, outcome: guidanceAssessment.reason, candidate: candidateSnapshot }); continue;
+            }
+            // The AI read the preceding-quarter column: use the same quarter last year instead.
+            if (guidanceAssessment.correctedPreviousValue !== undefined) {
+              diagnostics.push({ metric: mapping.metric, sourceUrl: verifiedUrl, outcome: "guidance_column_corrected",
+                ai_previous_value: previousValue, corrected_previous_value: guidanceAssessment.correctedPreviousValue });
+              previousValue = guidanceAssessment.correctedPreviousValue;
+              normalizedValues = guidanceVolumeUnit
+                ? guidanceVolumeValues(mapping.metric, previousUnit, unit, previousValue, currentValue) as any
+                : normalizeFcsComparisonValues(previousUnit, unit, previousValue, currentValue,
+                  (fundamentalMetricRegistry.metrics as Record<string, any>)[mapping.metric]?.allowed_units ?? []);
+              if (!normalizedValues) { diagnostics.push({ metric: mapping.metric, sourceUrl: verifiedUrl, outcome: "guidance_column_correction_units_failed" }); continue; }
+            }
+            archivedDocumentUri = await archiveFundamentalReviewDocument(bytes, documentSha256, mediaType);
+            if (!archivedDocumentUri) {
+              diagnostics.push({ metric: mapping.metric, sourceUrl: verifiedUrl, outcome: "immutable_archive_not_configured" }); continue;
+            }
+          } else {
           if (!sourceSupportsFcsUnit(documentText, unit)) {
             diagnostics.push({metric:mapping.metric,sourceUrl:verifiedUrl,outcome:'current_source_unit_not_verified',candidate:candidateSnapshot});continue;
           }
@@ -4776,6 +4973,7 @@ For each item, preserve source_id and url. Return sentiment as positive, neutral
               archived_document_uri: priorArchive, media_type: priorType, content_length: priorBytes.length,
               ...(retrievedPrior?.textSource ? { text_source: retrievedPrior.textSource } : {}) };
           }
+          }
         } catch {
           // NSE/BSE frequently block server-side PDF downloads. Permit a lower-
           // confidence fallback only when this exact official URL came from the
@@ -4825,14 +5023,56 @@ For each item, preserve source_id and url. Return sentiment as positive, neutral
           content_length: contentLength,
           previous_document: previousDocument,
           ...(currentTextSource ? { text_source: currentTextSource } : {}),
+          ...(guidanceAssessment ? { evidence_grade: GUIDANCE_GRADE_LABEL, confidence: 0.6,
+            guidance_check: { current_found: guidanceAssessment.currentFound, previous_found: guidanceAssessment.previousFound, source_date_estimated: sourceDateEstimated } } : {}),
         });
         diagnostics.push({ metric: mapping.metric, sourceUrl: verifiedUrl,
-          outcome: verificationMethod === "direct_official_document" ? "admitted" : "admitted_grounded_official_fallback" });
+          outcome: guidanceAssessment ? "admitted_guidance_grade" : verificationMethod === "direct_official_document" ? "admitted" : "admitted_grounded_official_fallback" });
+      }
+      // Guidance grade: a "segment" equal to total revenue is the company total, not an Execution signal.
+      if (guidanceGrade) {
+        const totals = rows.filter(row => row.metric_name === "revenue");
+        const close = (a: number, b: number) => Math.abs(a - b) <= Math.abs(b) * 0.01;
+        for (let index = rows.length - 1; index >= 0; index--) {
+          const row = rows[index];
+          // Units may be spelt differently ("Rs.Cr" / "INR crore"); equal values on both sides decide it.
+          // A "segment" labelled as the company total, or equal to total revenue in the current period,
+          // is not an Execution signal (Nelco's "Revenue from operations" row: 19 Nov 2026 spot check).
+          const totalLabel = /^(?:total\b|revenue from operations|income from operations|total (?:revenue|income)|net sales)/i.test(String(row.quoted_label || "").trim());
+          const allTotals = rows.filter(r => r.metric_name === "revenue" || r.metric_name === "net_total_income");
+          if (row.metric_name === "segment_revenue" && (totalLabel || allTotals.some(total => close(Number(row.current_value), Number(total.current_value))))) {
+            diagnostics.push({ metric: "segment_revenue", sourceUrl: row.source_ref, outcome: "guidance_segment_equals_total_revenue" });
+            rows.splice(index, 1);
+          }
+        }
+      }
+      // Guidance grade (19 Nov 2026): results PDFs often print revenue and profit but no margin line.
+      // When Economics is missing, margin = printed profit / printed revenue from the same table.
+      if (guidanceGrade && requestedFactors.includes("economics") && !rows.some(row => row.factor === "economics")) {
+        const revenue = rows.find(row => row.metric_name === "revenue") || rows.find(row => row.metric_name === "net_total_income");
+        for (const [profitMetric, marginMetric] of [["ebitda", "ebitda_margin"], ["pat", "pat_margin"]] as const) {
+          const profit = rows.find(row => row.metric_name === profitMetric);
+          if (!revenue || !profit) continue;
+          const margin = computedMargin(
+            { previous: Number(revenue.previous_value), current: Number(revenue.current_value), doc: revenue.source_ref, prevEnd: revenue.previous_period_end_date, curEnd: revenue.current_period_end_date, unit: revenue.unit },
+            { previous: Number(profit.previous_value), current: Number(profit.current_value), doc: profit.source_ref, prevEnd: profit.previous_period_end_date, curEnd: profit.current_period_end_date, unit: profit.unit });
+          if (!margin) continue;
+          rows.push({ ...profit, factor: "economics", metric_name: marginMetric,
+            previous_value: margin.previous, current_value: margin.current, unit: "percent",
+            source_previous_value: margin.previous, source_current_value: margin.current, source_unit: "percent", previous_source_unit: "percent",
+            unit_conversion: `computed:${profitMetric}/revenue`,
+            quoted_label: `Computed from printed figures: ${profit.quoted_label} / ${revenue.quoted_label}`.slice(0, 500),
+            guidance_check: { ...(profit.guidance_check || {}), computed_from: [profitMetric, "revenue"] } });
+          diagnostics.push({ metric: marginMetric, sourceUrl: profit.source_ref, outcome: "guidance_margin_computed_from_printed_figures" });
+          break;
+        }
       }
       return res.json({ ticker, cutoff, method: `gemini_grounded_official_evidence_${researchMode}`, modelJsonRepaired, rows, diagnostics });
     } catch (error: any) {
       console.error(`[factor-evidence/${ticker}]`, error?.message || error);
-      return res.status(502).json({ error: "Grounded factor-evidence research failed.", ticker, rows: [] });
+      // Guidance grade (local only): return the error text so repeated failures can be diagnosed (RITES, 19 Nov 2026).
+      return res.status(502).json({ error: "Grounded factor-evidence research failed.", ticker, rows: [],
+        ...(fcsGuidanceGradeEnabled() ? { detail: String(error?.message || error).slice(0, 400) } : {}) });
     }
   });
 
@@ -5198,6 +5438,8 @@ For each item, preserve source_id and url. Return sentiment as positive, neutral
       return res.status(502).json({
         error: "Dynamic official-document evidence retrieval could not be completed.",
         code: "FUNDAMENTAL_REVIEW_DYNAMIC_EVIDENCE_UNAVAILABLE",
+        // Guidance grade (local only): the cause, for diagnosis (RITES, 19 Nov 2026).
+        ...(fcsGuidanceGradeEnabled() ? { detail: String(error?.message || error).slice(0, 400) } : {}),
       });
     }
   });

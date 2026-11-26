@@ -1,0 +1,29 @@
+# Starts the FCS evidence service on this PC for the no-Tapetide Phase A run.
+# Tapetide is switched off (no token, FCS_DISABLE_TAPETIDE=true). Uses your gcloud login
+# (Application Default Credentials) for Gemini on Vertex AI and the evidence archive bucket,
+# and the Firecrawl key from Secret Manager. Secrets stay in this PowerShell process only.
+# Then, in a second window: node scripts/run-fcs-official-phase-a.mjs --base-url http://localhost:3105 --limit 5
+param([int]$Port = 3105, [switch]$GuidanceGrade, [switch]$Ocr)
+$ErrorActionPreference = 'Stop'
+# -GuidanceGrade: company websites only (no NSE/BSE) and broad, directional acceptance (owner, 18 Nov 2026).
+if ($GuidanceGrade) { $env:FCS_GUIDANCE_GRADE = 'true' } else { Remove-Item Env:FCS_GUIDANCE_GRADE -ErrorAction SilentlyContinue }
+$g = 'C:/Users/admin/AppData/Local/Google/Cloud SDK/google-cloud-sdk/bin/gcloud.cmd'
+$project = 'my-nse-research-app'
+Remove-Item Env:TAPETIDE_TOKEN -ErrorAction SilentlyContinue
+$env:FCS_DISABLE_TAPETIDE = 'true'
+# -Ocr: read scanned results PDFs with the existing Document AI processor (owner approved 19 Nov 2026; a few cents per run).
+if ($Ocr) { $env:FCS_OCR_ENABLED = 'true'; $env:FCS_OCR_PROCESSOR = 'projects/470912802345/locations/us/processors/53e6c39477719bd7' } else { Remove-Item Env:FCS_OCR_ENABLED -ErrorAction SilentlyContinue }
+$env:PORT = "$Port"
+$env:NODE_ENV = 'production'
+$env:GCP_PROJECT_ID = $project
+$env:GCP_REGION = 'us-central1'
+# Read-only anchor lookup service, same as the beta uses.
+$env:BMS_API_URL = 'https://bms-evidence-pilot---bms-api-oqc2y4ogda-uc.a.run.app'
+$env:FUNDAMENTAL_REVIEW_ARCHIVE_BUCKET = 'my-nse-research-app-signal-tracker-470912802345'
+$env:FIRECRAWL_API_KEY = (& $g secrets versions access latest --secret=firecrawl-api-key --project=$project)
+# Local-only tokens: the runner and the research route only need to agree with each other.
+if (-not $env:FUNDAMENTAL_REVIEW_INTERNAL_TOKEN) { $env:FUNDAMENTAL_REVIEW_INTERNAL_TOKEN = [guid]::NewGuid().ToString() }
+$env:DOSSIER_INTERNAL_TOKEN = [guid]::NewGuid().ToString()
+$env:FUNDAMENTAL_REVIEW_DYNAMIC_EVIDENCE_URL = "http://localhost:$Port/api/bms/factor-evidence/research"
+Write-Host "Runner token for this session: set FUNDAMENTAL_REVIEW_INTERNAL_TOKEN=$($env:FUNDAMENTAL_REVIEW_INTERNAL_TOKEN) in the runner window."
+npx tsx server.ts

@@ -1,0 +1,1812 @@
+{
+ "ITC": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-26",
+  "definitions": [
+   {
+    "factor": "earnings",
+    "metric": "revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "earnings",
+    "metric": "pat",
+    "unit": "INR crore",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "ebitda",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "execution",
+    "metric": "capacity_utilization",
+    "unit": "percent",
+    "consolidation_basis": "not_applicable",
+    "comparison_basis": "same_quarter_prior_year",
+    "label_hint": "Utilisation (ex-trainees)"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "segment revenue: fmcg : cigarettes",
+    "label_hint": "Segment Revenue: FMCG : Cigarettes"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "segment revenue: fmcg : others",
+    "label_hint": "Segment Revenue: FMCG : Others"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "segment revenue: paperboards, paper & packaging",
+    "label_hint": "Segment Revenue: Paperboards, Paper & Packaging"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "segment revenue: agri business",
+    "label_hint": "Segment Revenue: Agri Business"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "net_worth",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "total_debt",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period"
+   }
+  ]
+ },
+ "SIEMENS": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-26",
+  "definitions": [
+   {
+    "factor": "earnings",
+    "metric": "revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "earnings",
+    "metric": "pat",
+    "unit": "INR crore",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "operating_income",
+    "unit": "INR crore",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "smart infrastructure",
+    "label_hint": "Smart Infrastructure"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "mobility",
+    "label_hint": "Mobility"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "digital industries",
+    "label_hint": "Digital Industries"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "label_hint": "Others"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "net_worth",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period"
+   }
+  ]
+ },
+ "HYUNDAI": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-26",
+  "definitions": [
+   {
+    "factor": "earnings",
+    "metric": "revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "earnings",
+    "metric": "pat",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "ebitda",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "pat_margin",
+    "unit": "percent",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "execution",
+    "metric": "sales_volume",
+    "unit": "units",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "label_hint": "Total Sales"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "net_worth",
+    "unit": "INR crore",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "point_in_time_prior_period"
+   }
+  ]
+ },
+ "VBL": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-26",
+  "definitions": [
+   {
+    "factor": "earnings",
+    "metric": "revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "earnings",
+    "metric": "pat",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "ebitda",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "ebitda_margin",
+    "unit": "percent",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "execution",
+    "metric": "sales_volume",
+    "unit": "million units",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "label_hint": "Consolidated sales volume"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "net_worth",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period"
+   }
+  ]
+ },
+ "BPCL": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-26",
+  "definitions": [
+   {
+    "factor": "earnings",
+    "metric": "revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "earnings",
+    "metric": "pat",
+    "unit": "INR crore",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "ebitda",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "execution",
+    "metric": "production_volume",
+    "unit": "million tonnes",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "label_hint": "Refinery Throughput"
+   },
+   {
+    "factor": "execution",
+    "metric": "sales_volume",
+    "unit": "million tonnes",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "label_hint": "Sale of Petroleum Products a. Domestic - Total Domestic"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "segment revenue - exploration & production of hydrocarbons",
+    "label_hint": "SEGMENT REVENUE - Exploration & Production of Hydrocarbons"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "debt_to_equity",
+    "unit": "ratio",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "point_in_time_prior_period"
+   }
+  ]
+ },
+ "ADANIPORTS": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-26",
+  "definitions": [
+   {
+    "factor": "earnings",
+    "metric": "revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "earnings",
+    "metric": "net_total_income",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "ebitda",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "operating_margin",
+    "unit": "percent",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "execution",
+    "metric": "sales_volume",
+    "unit": "million tonnes",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "label_hint": "Domestic & International ports \u2013 Cargo volume handled"
+   },
+   {
+    "factor": "execution",
+    "metric": "market_share",
+    "unit": "percent",
+    "consolidation_basis": "not_applicable",
+    "comparison_basis": "same_quarter_prior_year",
+    "label_hint": "All-India cargo market share"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated_segment",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "domestic ports revenue",
+    "label_hint": "Domestic ports Revenue"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated_segment",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "international ports revenue",
+    "label_hint": "International ports Revenue"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "net_worth",
+    "unit": "INR crore",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "point_in_time_prior_period"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "debt_to_equity",
+    "unit": "ratio",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "point_in_time_prior_period"
+   }
+  ]
+ },
+ "PERSISTENT": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-26",
+  "definitions": [
+   {
+    "factor": "earnings",
+    "metric": "revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "earnings",
+    "metric": "pat",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "ebitda_margin",
+    "unit": "percent",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "execution",
+    "metric": "deal_tcv",
+    "unit": "USD million",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "label_hint": "Coming to the order book for the quarter, the total contract value for the quart"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "net_worth",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period"
+   }
+  ]
+ },
+ "APOLLOTYRE": {
+  "target": "2025-12-31",
+  "cutoff": "2026-11-26",
+  "definitions": [
+   {
+    "factor": "earnings",
+    "metric": "revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "earnings",
+    "metric": "pat",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "ebitda",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "ebitda_margin",
+    "unit": "percent",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "apmea",
+    "label_hint": "APMEA"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "europe",
+    "label_hint": "Europe"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "label_hint": "Others"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "net_debt",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "net_debt_to_ebitda_ratio",
+    "unit": "ratio",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period"
+   }
+  ]
+ },
+ "BIOCON": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-26",
+  "definitions": [
+   {
+    "factor": "earnings",
+    "metric": "revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "earnings",
+    "metric": "pat",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "ebitda",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "ebitda_margin",
+    "unit": "percent",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "biosimilars",
+    "label_hint": "Biosimilars"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "generics",
+    "label_hint": "Generics"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "services",
+    "label_hint": "Services"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "total_debt",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "net_worth",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period"
+   }
+  ]
+ },
+ "HEROMOTOCO": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-26",
+  "definitions": [
+   {
+    "factor": "earnings",
+    "metric": "revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "earnings",
+    "metric": "pat",
+    "unit": "INR crore",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "ebitda",
+    "unit": "INR crore",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "ebitda_margin",
+    "unit": "percent",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "execution",
+    "metric": "market_share",
+    "unit": "percent",
+    "consolidation_basis": "provider_reported_basis",
+    "comparison_basis": "same_quarter_prior_year",
+    "label_hint": "ICE Scooter Performance - Market Share"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "net_worth",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "total_debt",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period"
+   }
+  ]
+ },
+ "APLAPOLLO": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-26",
+  "definitions": [
+   {
+    "factor": "earnings",
+    "metric": "revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "earnings",
+    "metric": "net_total_income",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "ebitda",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "execution",
+    "metric": "sales_volume",
+    "unit": "kilotonnes",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "label_hint": "Volume (k Ton)"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "net_worth",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "debt_to_equity",
+    "unit": "ratio",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period"
+   }
+  ]
+ },
+ "INDUSTOWER": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-26",
+  "definitions": [
+   {
+    "factor": "earnings",
+    "metric": "revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "earnings",
+    "metric": "pat",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "ebitda",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "ebitda_margin",
+    "unit": "percent",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "execution",
+    "metric": "customer_franchise",
+    "unit": "count",
+    "consolidation_basis": "not_applicable",
+    "comparison_basis": "point_in_time_prior_period",
+    "label_hint": "total macro tower and co-location base reached approximately ... 440,200"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "net_debt",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "net_debt_to_ebitda_ratio",
+    "unit": "ratio",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period"
+   }
+  ]
+ },
+ "BHARATFORG": {
+  "target": "2025-12-31",
+  "cutoff": "2026-11-26",
+  "definitions": [
+   {
+    "factor": "earnings",
+    "metric": "revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "earnings",
+    "metric": "net_total_income",
+    "unit": "INR crore",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "operating_margin",
+    "unit": "percent",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "pat_margin",
+    "unit": "percent",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "forgings",
+    "label_hint": "Forgings"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "defence",
+    "label_hint": "Defence"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "label_hint": "Others"
+   },
+   {
+    "factor": "execution",
+    "metric": "order_book",
+    "unit": "INR crore",
+    "consolidation_basis": "not_applicable",
+    "comparison_basis": "point_in_time_prior_period",
+    "label_hint": "The outstanding order book in defense now stands at INR11,196 crores as of end o"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "debt_to_equity",
+    "unit": "ratio",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "net_worth",
+    "unit": "INR crore",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "point_in_time_prior_period"
+   }
+  ]
+ },
+ "TBOTEK": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-26",
+  "definitions": [
+   {
+    "factor": "earnings",
+    "metric": "revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "earnings",
+    "metric": "pat",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "ebitda",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "air ticketing",
+    "label_hint": "Air ticketing"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "hotels and packages",
+    "label_hint": "Hotels and packages"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "label_hint": "Others"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "net_worth",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "total_debt",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period"
+   }
+  ]
+ },
+ "CARBORUNIV": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-26",
+  "definitions": [
+   {
+    "factor": "earnings",
+    "metric": "revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "operating_income",
+    "unit": "INR crore",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "abrasives standalone",
+    "label_hint": "Abrasives (Standalone)"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "ceramics standalone",
+    "label_hint": "Ceramics (Standalone)"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "electrominerals standalone",
+    "label_hint": "Electrominerals (Standalone)"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "abrasives consolidated",
+    "label_hint": "Abrasives (Consolidated)"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "ceramics consolidated",
+    "label_hint": "Ceramics (Consolidated)"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "electrominerals consolidated",
+    "label_hint": "Electrominerals (Consolidated)"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "net_worth",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "total_debt",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period"
+   }
+  ]
+ },
+ "PGEL": {
+  "target": "2025-12-31",
+  "cutoff": "2026-11-26",
+  "definitions": [
+   {
+    "factor": "earnings",
+    "metric": "revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "earnings",
+    "metric": "pat",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "ebitda",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "ebitda_margin",
+    "unit": "percent",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "ac business",
+    "label_hint": "AC business"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "washing machines business",
+    "label_hint": "Washing Machines business"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "coolers",
+    "label_hint": "Coolers"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "electronics business",
+    "label_hint": "Electronics business"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "plastic moulding and components",
+    "label_hint": "Plastic Moulding and components"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "net_debt",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period"
+   }
+  ]
+ },
+ "ANURAS": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-26",
+  "definitions": [
+   {
+    "factor": "earnings",
+    "metric": "revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "earnings",
+    "metric": "pat",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "ebitda",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "ebitda_margin",
+    "unit": "percent",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "execution",
+    "metric": "order_book",
+    "unit": "INR crore",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "point_in_time_prior_period",
+    "label_hint": "OIs and long-term contracts now stands at approximately INR17,496 crores"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "net_worth",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "net_cash",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period"
+   }
+  ]
+ },
+ "CARTRADE": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-26",
+  "definitions": [
+   {
+    "factor": "earnings",
+    "metric": "revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "earnings",
+    "metric": "net_total_income",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "ebitda_margin",
+    "unit": "percent",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "segment revenue - consumer",
+    "label_hint": "Segment Revenue - Consumer"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "segment revenue - remarketing",
+    "label_hint": "Segment Revenue - Remarketing"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "segment revenue - classifieds",
+    "label_hint": "Segment Revenue - Classifieds"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "net_worth",
+    "unit": "INR crore",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "point_in_time_prior_period"
+   }
+  ]
+ },
+ "CHALET": {
+  "target": "2025-12-31",
+  "cutoff": "2026-11-26",
+  "definitions": [
+   {
+    "factor": "earnings",
+    "metric": "revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "earnings",
+    "metric": "pat",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "ebitda",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "ebitda_margin",
+    "unit": "percent",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "hospitality total income",
+    "label_hint": "HOSPITALITY Total Income"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "rental annuity total income",
+    "label_hint": "RENTAL ANNUITY Total Income"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "net_debt",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "net_worth",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period"
+   }
+  ]
+ },
+ "SARDAEN": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-26",
+  "definitions": [
+   {
+    "factor": "earnings",
+    "metric": "revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "earnings",
+    "metric": "net_total_income",
+    "unit": "INR crore",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "ebitda",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "segment revenue a steel",
+    "label_hint": "Segment Revenue a) Steel"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "segment revenue b ferro alloys",
+    "label_hint": "Segment Revenue b) Ferro Alloys"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "segment revenue c power",
+    "label_hint": "Segment Revenue c) Power"
+   },
+   {
+    "factor": "execution",
+    "metric": "production_volume",
+    "unit": "tonnes",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "label_hint": "PRODUCTION Iron Ore Pellet"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "net_cash",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period"
+   }
+  ]
+ },
+ "HCG": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-26",
+  "definitions": [
+   {
+    "factor": "earnings",
+    "metric": "revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "earnings",
+    "metric": "pat",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "ebitda",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "ebitda_margin",
+    "unit": "percent",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "south revenue inr mn",
+    "label_hint": "South Revenue (INR Mn)"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "west revenue inr mn",
+    "label_hint": "West Revenue (INR Mn)"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "net_debt",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "total_debt",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period"
+   }
+  ]
+ },
+ "AZAD": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-26",
+  "definitions": [
+   {
+    "factor": "earnings",
+    "metric": "revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "earnings",
+    "metric": "net_total_income",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "ebitda",
+    "unit": "INR crore",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "ebitda_margin",
+    "unit": "percent",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "energy and oil and gas",
+    "label_hint": "Energy and oil and gas"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "aerospace and defense",
+    "label_hint": "aerospace and defense"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "net_worth",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "total_debt",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period"
+   }
+  ]
+ },
+ "IMFA": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-26",
+  "definitions": [
+   {
+    "factor": "earnings",
+    "metric": "revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "earnings",
+    "metric": "net_total_income",
+    "unit": "INR crore",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "operating_income",
+    "unit": "INR crore",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "operating_margin",
+    "unit": "percent",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "power",
+    "label_hint": "Power"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "mining",
+    "label_hint": "Mining"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year",
+    "label_hint": "Others"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "net_worth",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period"
+   }
+  ]
+ },
+ "ELLEN": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-26",
+  "definitions": [
+   {
+    "factor": "earnings",
+    "metric": "revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "earnings",
+    "metric": "pat",
+    "unit": "INR crore",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "pat_margin",
+    "unit": "percent",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "gases, related products & services",
+    "label_hint": "Gases, related products & services"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "project engineering",
+    "label_hint": "Project Engineering"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "net_worth",
+    "unit": "INR crore",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "point_in_time_prior_period"
+   }
+  ]
+ },
+ "SKYGOLD": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-26",
+  "definitions": [
+   {
+    "factor": "earnings",
+    "metric": "revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "earnings",
+    "metric": "pat",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "ebitda_margin",
+    "unit": "percent",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "exports",
+    "label_hint": "exports"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "net_debt",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period"
+   }
+  ]
+ },
+ "TIPSMUSIC": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-26",
+  "definitions": [
+   {
+    "factor": "earnings",
+    "metric": "revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "not_applicable",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "earnings",
+    "metric": "pat",
+    "unit": "INR crore",
+    "consolidation_basis": "not_applicable",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "ebitda",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "ebitda_margin",
+    "unit": "percent",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "execution",
+    "metric": "product_launch_count",
+    "unit": "count",
+    "consolidation_basis": "not_applicable",
+    "comparison_basis": "same_quarter_prior_year",
+    "label_hint": "New releases in Q2FY27"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "net_worth",
+    "unit": "INR crore",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "point_in_time_prior_period"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "net_cash",
+    "unit": "INR crore",
+    "consolidation_basis": "not_applicable",
+    "comparison_basis": "point_in_time_prior_period"
+   }
+  ]
+ },
+ "SAKAR": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-26",
+  "definitions": [
+   {
+    "factor": "earnings",
+    "metric": "revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "earnings",
+    "metric": "pat",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "ebitda",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "ebitda_margin",
+    "unit": "percent",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "execution",
+    "metric": "capacity_utilization",
+    "unit": "percent",
+    "consolidation_basis": "not_applicable",
+    "comparison_basis": "same_quarter_prior_year",
+    "label_hint": "capacity utilization of oncology plant"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "net_worth",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period"
+   }
+  ]
+ },
+ "APARINDS": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-26",
+  "definitions": [
+   {
+    "factor": "earnings",
+    "metric": "revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "earnings",
+    "metric": "pat",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "ebitda",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "ebitda_margin",
+    "unit": "percent",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "execution",
+    "metric": "order_book",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period",
+    "label_hint": "Pending order book stands at \u20b9 12,025 crores, up 67.2% v/s H1 FY26."
+   },
+   {
+    "factor": "execution",
+    "metric": "order_inflow",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "label_hint": "New order of \u20b9 4,775 crores received during Q2 FY27, up 123.1% v/s Q2 FY26."
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "conductor division - revenue from operations",
+    "label_hint": "Conductor Division - Revenue from Operations"
+   },
+   {
+    "factor": "execution",
+    "metric": "sales_volume",
+    "unit": "tonnes",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "label_hint": "Conductor Division - Volume"
+   },
+   {
+    "factor": "execution",
+    "metric": "premium_product_mix",
+    "unit": "percent",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "label_hint": "Conductor Division - Premium product mix"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "oil division - revenue from operations",
+    "label_hint": "Oil Division - Revenue from Operations"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "net_worth",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period"
+   }
+  ]
+ }
+}

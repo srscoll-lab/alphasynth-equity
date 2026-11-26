@@ -3,7 +3,7 @@ import type {GroundedDocumentCandidate} from './fcs-grounded-document-retrieval.
  * These are untrusted discovery hints; downloaded cover identity is mandatory. */
 export function metadataSourceCandidates(text: string,trustedIssuerDomains:readonly string[]=[]): GroundedDocumentCandidate[] {
  const candidates=new Map<string,GroundedDocumentCandidate>();
- for(const match of text.slice(0,24_000).matchAll(/https:\/\/[^\s<>"']+/gi)) {
+ for(const match of unglueMarkdownLinks(text.slice(0,24_000)).matchAll(/https:\/\/[^\s<>"']+/gi)) {
   try {
    let url=new URL(match[0].replace(/[),.;\]*]+$/g,''));
    if(url.username||url.password||url.port)continue;
@@ -19,4 +19,10 @@ export function metadataSourceCandidates(text: string,trustedIssuerDomains:reado
   }catch{/* A malformed model URL is not evidence. */}
  }
  return [...candidates.values()];
+}
+
+/** Markdown image-links glue two URLs together ("…/pdf.png)](https://…/results.pdf"): split them
+ * before URLs are read from search text (Hyundai's results file was requested at a broken address, 19 Nov 2026). */
+export function unglueMarkdownLinks(text: string): string {
+ return String(text||'').replace(/\]\(/g,' ').replace(/\)\[/g,' ');
 }

@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, BookOpen } from "lucide-react";
-import { fundamentalChangeLibrary, onDemandLibraryRecord } from "../data/fundamentalChangeLibrary";
+import { fundamentalChangeLibrary, onDemandLibraryRecord, researchBatchLibraryRecord } from "../data/fundamentalChangeLibrary";
 import { mergeFcsPublications, type FcsPublicationSummary } from "../fcs-publications";
+import { mergeResearchBatch, useResearchBatch } from "../fcs-research-batch";
 import { lifecycleDisplay } from "../lifecycle-copy";
 
 type RadarCompany = {
@@ -77,7 +78,8 @@ export default function FeaturedFcs({ companies, radarAsOf, onBrowseLibrary, onD
       .catch(() => undefined);
     return () => controller.abort();
   }, []);
-  const library = useMemo(() => mergeFcsPublications(fundamentalChangeLibrary, publications, onDemandLibraryRecord), [publications]);
+  const researchBatch = useResearchBatch();
+  const library = useMemo(() => mergeResearchBatch(mergeFcsPublications(fundamentalChangeLibrary, publications, onDemandLibraryRecord), researchBatch, researchBatchLibraryRecord), [publications, researchBatch]);
   const libraryBySymbol = useMemo(() => new Map(library.map((record) => [record.symbol, record])), [library]);
   const lifecycleSymbols = useMemo(() => new Set(library
     .filter((record) => record.lifecycleReady && record.checkpoints >= 3 && record.lifecycle)

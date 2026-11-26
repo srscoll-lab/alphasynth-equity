@@ -3,6 +3,7 @@ import momentumExpansionStudies from "./momentumExpansionStudies.json";
 import signalTrackerV2Comparison from "./signalTrackerV2Comparison.json";
 import finalBuildFcsScores from "./finalBuildFcsScores.json";
 import type {FcsPublicationSummary} from '../fcs-publications';
+import type {ResearchBatchCompany} from '../fcs-research-batch';
 
 export type FundamentalChangeRecord = {
   symbol: string;
@@ -17,16 +18,29 @@ export type FundamentalChangeRecord = {
   lifecycleReady: boolean;
   lifecycleAsOf?: string | null;
   livePublication?: boolean;
+  /** From the owner's 26 Nov 2026 research batch (NSE XBRL); opens the batch report view. */
+  researchBatch?: boolean;
   checkpoints: number;
   momentumState: string;
   momentumScore: number | null;
   momentumAsOf: string;
   universeRelativeStrength: number | null;
   sectorRelativeStrength: number | null;
-  sourceCohort: "controlled_50" | "momentum_expansion" | "final_build" | "on_demand";
+  sourceCohort: "controlled_50" | "momentum_expansion" | "final_build" | "on_demand" | "research_batch";
 };
 
 const radarBySymbol = new Map(expandedRadarData.companies.map((company) => [company.symbol, company]));
+
+export function researchBatchLibraryRecord(company:ResearchBatchCompany,informationCutoff:string):FundamentalChangeRecord {
+ const radar=radarBySymbol.get(company.symbol);
+ const ready=!!company.lifecycle&&company.checkpoints.length===3;
+ return {symbol:company.symbol,companyName:company.companyName,sector:radar?.market_cap_segment.industry||'Unclassified',capSegment:radar?.market_cap_segment.label||'Unclassified',
+  fcsScore:company.fcsScore,fcsPeriod:company.fcsPeriod,fcsAsOf:informationCutoff,evidenceReadiness:'FOUR_FACTOR_READY',
+  lifecycle:ready?company.lifecycle:null,lifecycleReady:ready,lifecycleAsOf:ready?company.periodEnd:null,checkpoints:company.checkpoints.length,
+  momentumState:radar?.radar_state||'UNAVAILABLE',momentumScore:radar?.experimental_rank_score??null,momentumAsOf:radar?.as_of_date||'',
+  universeRelativeStrength:radar?.relative_strength_to_universe??null,sectorRelativeStrength:radar?.relative_strength_to_sector??null,
+  sourceCohort:'research_batch',researchBatch:true};
+}
 
 export function onDemandLibraryRecord(publication:FcsPublicationSummary):FundamentalChangeRecord {
  const radar=radarBySymbol.get(publication.symbol);

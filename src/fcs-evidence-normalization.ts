@@ -156,6 +156,13 @@ export function normalizeFcsComparisonValues(
   // cited original before the comparison can be admitted.
   if (previousDivisor !== null && currentDivisor === null) currentDivisor = bareInrScaleDivisor(currentSourceUnit);
   if (currentDivisor !== null && previousDivisor === null) previousDivisor = bareInrScaleDivisor(previousSourceUnit);
+  // NSE structured filings print "Lakhs" in the table and INR only as the presentation
+  // currency (SHREECEM, 18 Nov). Two bare scales are allowed for the same reason: each
+  // cited original must still prove INR + that scale in sourceSupportsFcsUnit.
+  if (previousDivisor === null && currentDivisor === null) {
+    previousDivisor = bareInrScaleDivisor(previousSourceUnit);
+    currentDivisor = bareInrScaleDivisor(currentSourceUnit);
+  }
   if (!croreUnit || previousDivisor === null || currentDivisor === null) return null;
   return {
     unit: croreUnit,
@@ -174,10 +181,26 @@ export function normalizeFcsComparisonValues(
  */
 const INR_CRORE_WORDING = /(?:INR|Rs\.?|₹)\s*(?:in\s*)?(?:crores?|cr\.?)\b|(?:INR|Rs\.?|₹)\s*\d[\d,]*(?:\.\d+)?\s*(?:crores?|cr\.?)(?![a-z])/i;
 
+/**
+ * NSE structured results filings declare currency and scale once, in two separate rows:
+ * "Description of presentation currency | INR" and "Level of rounding used in financial
+ * results | Lakhs". Together they establish INR + scale for the results table (VBL, 18 Nov).
+ */
+function nseDeclaredInrDivisor(text: string): number | null {
+  if (!/Description of presentation currency\s*\|\s*INR\b/i.test(text)) return null;
+  const level = text.match(/Level of rounding used in financial results\s*\|\s*(lakhs?|crores?|millions?|billions?|actuals?)\b/i)?.[1].toLowerCase();
+  if (!level) return null;
+  return level.startsWith('lakh') ? 100 : level.startsWith('crore') ? 1 : level.startsWith('million') ? 10
+    : level.startsWith('billion') ? 0.01 : 10_000_000;
+}
+
 /** Require a currency denomination to be visible in the cited original. */
 export function sourceSupportsFcsUnit(documentText: string, rawUnit: unknown): boolean {
   const sourceUnit = String(rawUnit ?? '').trim();
   const text = documentText.replace(/\s+/g, ' ');
+  // Only ever adds acceptance: a matching NSE declaration proves the unit; otherwise the rules below apply.
+  const declared = nseDeclaredInrDivisor(text);
+  if (declared !== null && (bareInrScaleDivisor(sourceUnit) ?? inrCroreDivisor(sourceUnit)) === declared) return true;
   const bareDivisor = bareInrScaleDivisor(sourceUnit);
   if (bareDivisor !== null) {
     // A bare scale from the model is acceptable only when the cited original

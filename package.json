@@ -66,7 +66,12 @@
     "render:ai-transition": "node --import tsx scripts/render-ai-transition-history.ts",
     "build:ai-transition-outcomes": "node --import tsx scripts/build-ai-transition-outcomes.ts",
     "generate:ai-transition-pdf": "python scripts/generate_ai_transition_pilot_pdf.py",
-    "collect:ai-transition": "node --import tsx scripts/collect-ai-transition-sources.ts"
+    "collect:ai-transition": "node --import tsx scripts/collect-ai-transition-sources.ts",
+    "verify:fcs-phase-a-runner": "node scripts/verify-fcs-phase-a-runner.mjs",
+    "verify:vertex-retry": "node --experimental-strip-types scripts/verify-vertex-retry.ts",
+    "verify:fcs-guidance-grade": "node --experimental-strip-types scripts/verify-fcs-guidance-grade.ts",
+    "verify:fcs-site-profiles": "node --experimental-strip-types scripts/verify-fcs-site-profiles.ts",
+    "verify:fcs-xbrl-local": "tsx scripts/verify-fcs-xbrl-local.ts"
   },
   "dependencies": {
     "@google/genai": "^2.0.1",

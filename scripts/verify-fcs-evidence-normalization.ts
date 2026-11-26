@@ -48,7 +48,8 @@ assert.deepEqual(splitCurrencyAndScale, {
   previousSourceUnit: 'INR (in Actuals)', currentSourceUnit: 'Lakhs',
   previousConversion: 'INR_10000000_to_crore', currentConversion: 'INR_100_to_crore',
 });
-assert.equal(normalizeFcsComparisonValues('Lakhs', 'Crores', 100, 2, ['INR crore']), null);
+// Changed 18 Nov (owner-approved Phase A fixes): two bare scales are paired; each filing must still prove INR + scale.
+assert.deepEqual([normalizeFcsComparisonValues('Lakhs', 'Crores', 100, 2, ['INR crore'])?.previousValue, normalizeFcsComparisonValues('Lakhs', 'Crores', 100, 2, ['INR crore'])?.currentValue], [1, 2]);
 assert.equal(sourceSupportsFcsUnit(
   'Description of presentation currency INR Level of rounding used in financial results Lakhs Amount in (Lakhs)',
   'Lakhs'), true);
@@ -87,4 +88,20 @@ assert.equal(sourceSupportsFcsUnit('The order book position of the company as on
 assert.equal(sourceSupportsFcsUnit('order book of ₹73,882.5 crores as on 1 April 2026', 'INR crore'), true);
 assert.equal(sourceSupportsFcsUnit('order book of USD 72,258 crore', 'Crore'), false, 'another currency is not INR');
 assert.equal(sourceSupportsFcsUnit('Rs. 72,258 Lakhs', 'INR crore'), false, 'a different scale is not crore');
+// NSE structured filings declare currency and rounding in two separate rows (VBL, 18 Nov).
+const nseFiling = 'General information about company\nDescription of presentation currency | INR |\nLevel of rounding used in financial results | Lakhs |\nFinancial Results Ind-AS\nAmount in (Lakhs)\nRevenue from operations | 5,10,744.00 |';
+assert.equal(sourceSupportsFcsUnit(nseFiling, 'INR lakh'), true);
+assert.equal(sourceSupportsFcsUnit(nseFiling, 'INR in lakhs'), true);
+assert.equal(sourceSupportsFcsUnit(nseFiling, 'Lakhs'), true);
+assert.equal(sourceSupportsFcsUnit(nseFiling, 'INR million'), false, 'a different scale is not proved by the declaration');
+assert.equal(sourceSupportsFcsUnit(nseFiling.replace('| INR |', '| USD |'), 'INR lakh'), false, 'the declaration must name INR');
+assert.equal(sourceSupportsFcsUnit(nseFiling.replace('Description of presentation currency | INR |\n', ''), 'INR lakh'), false, 'rounding alone does not prove INR');
+// Two bare "Lakhs" units (NSE structured filings, SHREECEM 18 Nov) normalize to crore; each filing still proves INR.
+const bareLakhs = normalizeFcsComparisonValues('Lakhs', 'Lakhs', 476107, 589651, ['INR crore']);
+assert.equal(bareLakhs?.unit, 'INR crore');
+assert.equal(bareLakhs?.previousValue, 4761.07);
+assert.equal(bareLakhs?.currentValue, 5896.51);
+assert.equal(normalizeFcsComparisonValues('Lakhs', 'Millions', 1, 2, ['%']), null, 'no crore unit allowed: unchanged refusal');
+assert.equal(normalizeFcsComparisonValues('USD', 'USD', 1, 2, ['INR crore']), null, 'no INR scale: unchanged refusal');
+assert.equal(sourceSupportsFcsUnit('Revenue 5,10,744 Lakhs', 'Lakhs'), false, 'a bare scale with no INR declaration is still refused');
 console.log('FCS denomination normalization passed: source values retained; explicit INR scale conversions verified.');

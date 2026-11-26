@@ -43,10 +43,10 @@ const emptyRecovered=await extractFcsFactors(['economics'],async(_factor,attempt
 assert.equal(emptyRecovered.diagnostics.length,2);
 assert.equal(emptyRecovered.diagnostics[1].thoughts_token_count,1024);
 assert.equal(fcsExtractionGenerationConfig('gemini-2.5-flash').thinkingConfig?.thinkingBudget,2048);
-assert.equal(fcsExtractionGenerationConfig('publishers/google/models/gemini-2.5-pro',1).thinkingConfig?.thinkingBudget,1024);
+assert.equal(fcsExtractionGenerationConfig('publishers/google/models/gemini-2.5-pro',1).thinkingConfig?.thinkingBudget,4096); // raised 19 Nov 2026
 assert.equal(fcsExtractionGenerationConfig('gemini-2.5-flash-lite').thinkingConfig?.thinkingBudget,2048);
 assert.equal(fcsExtractionGenerationConfig('gemini-3-flash-preview').thinkingConfig,undefined);
-assert.equal(fcsExtractionGenerationConfig('gemini-2.5-flash',1).maxOutputTokens,8192);
+assert.equal(fcsExtractionGenerationConfig('gemini-2.5-flash',1).maxOutputTokens,12288); // raised 19 Nov 2026
 const exhausted=await extractFcsFactors(['earnings'],async()=>'{');
 assert.equal(exhausted.rows.length,0);assert.equal(exhausted.diagnostics.length,2);
 assert.equal(normalizeFcsUnit('%',['percent','basis points']),'percent');
@@ -58,3 +58,17 @@ assert.equal(normalizeFcsPeriodLabel('Quarter ended','2026-06-30'),'Quarter ende
 assert.equal(normalizeFcsPeriodLabel('FY2025','2026-06-30'),'FY2025');
 assert.equal(normalizeFcsPeriodLabel('As on',null),'As on');
 console.log('Factor extraction: bounded sequential calls, independent failures, wrong-factor rejection passed.');
+
+// 19 Nov 2026: an empty read that used the whole thinking budget is retried once.
+{
+  let calls = 0;
+  const result = await extractFcsFactors(["balance_sheet"], async () => {
+    calls++;
+    return calls === 1
+      ? { text: '{"rows":[]}', finishReason: "STOP", usageMetadata: { thoughtsTokenCount: 2048 } }
+      : { text: '{"rows":[{"factor":"balance_sheet","metricName":"net_worth"}]}', finishReason: "STOP", usageMetadata: { thoughtsTokenCount: 3000 } };
+  });
+  assert.equal(calls, 2); assert.equal(result.rows.length, 1);
+  assert.equal(result.diagnostics[0].error_code, "MODEL_THINKING_EXHAUSTED");
+  console.log("thinking-exhausted retry passed");
+}

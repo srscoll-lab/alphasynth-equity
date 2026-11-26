@@ -1,0 +1,266 @@
+{
+  "note": "Hand-checked website quirks (19 Nov 2026). Applied over data/fcs-company-site-profiles.json by `node scripts/fcs-site-profiles-learn.mjs --apply-manual`; these fields are never overwritten by learning.",
+  "profiles": {
+    "HYUNDAI": {
+      "domains": [
+        "hyundai.com"
+      ],
+      "exclude_url_patterns": [
+        "/ww/",
+        "/worldwide/",
+        "hyundaimotorgroup.com"
+      ],
+      "notes": [
+        "hyundai.com is shared with Hyundai Motor Company (Korea): its /ww/ investor files (e.g. q3-2026-earnings-call) are another company. Hyundai Motor India files are under /in/en/ (checked 19 Nov).",
+        "19 Nov: results statements are at investor-relations/quaterly-financials/financial-results-Q<n>.pdf (note the site's spelling 'quaterly'). Search snippets glued them to an image URL ('pdf.png)](https://...'), so they 404ed until the Markdown link fix.",
+        "19 Nov (later): FY27 files carry the fiscal year (q2-26-27-result.pdf); financial-results-Q2.pdf is LAST YEAR's statement (Sep 2025 vs Mar 2025) under a reused name. Do not use name-only templates for Hyundai."
+      ],
+      "results_pages": [
+        "https://www.hyundai.com/in/en/investor-relations/financial-information/quaterly-financials"
+      ],
+      "url_templates": [
+        "https://www.hyundai.com/content/dam/hyundai/in/en/data/investor-relations/quaterly-financials/q{q}-{fys}-{fy}-result.pdf",
+        "https://www.hyundai.com/content/dam/hyundai/in/en/data/investor-relations/quaterly-financials/q{q}-{fys}-{fy}-investor-presentation.pdf"
+      ]
+    },
+    "EMSLIMITED": {
+      "domains": [
+        "ems.co.in"
+      ],
+      "notes": [
+        "ems-group.com is EMS-Chemie, an unrelated Swiss company; name search picked it on 18 Nov and its reports filled the reading slots.",
+        "EMS Limited's own financial-statement PDFs (ems.co.in/home/images/pdfs/) have no text layer (scans): they need OCR.",
+        "19 Nov: reading slots were taken by the IPO prospectus (DRHP/RHP), code of conduct and an industry research report; these now rank down. Results file pattern seen: EMS-FR-FY-2025-26-Q1.pdf. One OCR request timed out."
+      ],
+      "url_templates": [
+        "https://ems.co.in/home/images/pdfs/EMS-FR-FY-{fystart}-{fy}-Q{q}.pdf"
+      ]
+    },
+    "SAKSOFT": {
+      "domains": [
+        "saksoft.com"
+      ],
+      "results_pages": [
+        "https://www.saksoft.com/investor/financials/"
+      ],
+      "link_hiding": "javascript",
+      "render_pages": true,
+      "notes": [
+        "Investor pages answer only on www. and redirect (307); the financials list is filled in by JavaScript (1,019 links once rendered, 19 Nov). WordPress uploads, file names vary by quarter."
+      ]
+    },
+    "SARDAEN": {
+      "domains": [
+        "seml.co.in"
+      ],
+      "results_pages": [
+        "https://www.seml.co.in/"
+      ],
+      "link_hiding": "plain",
+      "url_templates": [
+        "https://www.seml.co.in/uploads-seml/pressrelease_documents/Q{q}_Unaudited_Results_for_the_quarter_ended_30th_Sept_{yyyy}.pdf"
+      ],
+      "file_name_examples": [
+        "Q2_Unaudited_Results_for_the_quarter_ended_30th_Sept_2026.pdf",
+        "Q1_Unaudited_Results_for_the_quarter_ended_30th_June_2026.pdf"
+      ],
+      "notes": [
+        "Sarda Energy & Minerals' site is seml.co.in; sardagroup.in (found by name search on 18 Nov) is the group site with no results files.",
+        "Results links on the home page are plain http:// (the https copy is the same file); the scanner now reads them over https.",
+        "Month spelling in file names varies (Sept / September / June), so the template only fits September quarters."
+      ]
+    },
+    "BHARATFORG": {
+      "domains": [
+        "bharatforge.com"
+      ],
+      "results_pages": [
+        "https://www.bharatforge.com/investors/reports/quarterly-results",
+        "https://www.bharatforge.com/investors/reports/analyst-updates"
+      ],
+      "link_hiding": "plain",
+      "render_pages": false,
+      "file_name_examples": [
+        "Results-Q1-FY-2026-27-60year-logo-revisednotesnew.pdf",
+        "ResultsQ2FY2025-26.pdf",
+        "Q1FY27-Analyst-update_vF.pdf"
+      ],
+      "url_templates": [
+        "https://www.bharatforge.com/assets/pdf/reports/analystUpdate/Q{q}FY{fy}-Analyst-update_vF.pdf",
+        "https://www.bharatforge.com/assets/pdf/reports/ResultsQ{q}FY{fystart}-{fy}.pdf"
+      ],
+      "execution_hint": {
+        "metric": "sales_volume",
+        "label": "tonnage / volumes by segment",
+        "where": "the quarterly Analyst update PDF (assets/pdf/reports/analystUpdate/)"
+      },
+      "notes": [
+        "The financial-information/quarterly-results page is empty; the real list is investors/reports/quarterly-results (quoted PDF paths, no JavaScript needed).",
+        "Governance pages under /investors used up the 8-page scan budget on 18 Nov, so the results page was never reached.",
+        "On 19 Nov the newest results on the site were Q1 FY27; Q2 FY27 not yet posted, so the quarter-before fallback applies.",
+        "File names are inconsistent between quarters (Results-Q1-FY-2026-27-..., ResultsQ2FY2025-26, Q3FY26 Result)."
+      ]
+    },
+    "CARBORUNIV": {
+      "domains": [
+        "cumi-murugappa.com"
+      ],
+      "results_pages": [
+        "https://www.cumi-murugappa.com/press-release-presentations"
+      ],
+      "link_hiding": "plain",
+      "notes": [
+        "Website name differs from the company name (Carborundum Universal = CUMI, Murugappa group), so name-based search found no site on 18 Nov.",
+        "WordPress uploads (wp-content/uploads/YYYY/MM/); titles use 'Q2 FY 2026-27'. On 19 Nov the Q2 FY27 earnings-call transcript was posted (uploads/2026/11)."
+      ]
+    },
+    "ANURAS": {
+      "domains": [
+        "anupamrasayan.com"
+      ],
+      "document_hosts": [
+        "anupamcms.tinglabs.in"
+      ],
+      "results_pages": [
+        "https://www.anupamrasayan.com/investors/results-reports"
+      ],
+      "link_hiding": "javascript",
+      "render_pages": true,
+      "file_name_examples": [
+        "Unaudited_Consolidated_Financial_Results_Q1_FY_2026_27_9797caceb6.pdf"
+      ],
+      "notes": [
+        "Results list is filled in by JavaScript; files are served from the company's CMS host anupamcms.tinglabs.in (linked from its own results page; checked 19 Nov). File names end in a random suffix, so no template.",
+        "On 19 Nov the newest results on the site were Q1 FY27."
+      ]
+    },
+    "NUVOCO": {
+      "domains": [
+        "nuvoco.com"
+      ],
+      "results_pages": [
+        "https://www.nuvoco.com/investors-corner",
+        "https://www.nuvoco.com/media/Press-Releases"
+      ],
+      "link_hiding": "javascript",
+      "render_pages": true,
+      "file_name_examples": [
+        "Final - 22October26 - Q2 FY27 Press Release.pdf"
+      ],
+      "execution_hint": {
+        "metric": "sales_volume",
+        "label": "cement sales volume (MMT)",
+        "where": "the quarterly press release (admin.nuvoco.com/public/MediaRalationsDetails/)"
+      },
+      "notes": [
+        "Whole site is a JavaScript app; the investors-corner page showed no documents even in a browser on 19 Nov.",
+        "Press releases are on admin.nuvoco.com. On 18 Nov the Q2 FY27 press release was read but the AI returned no rows: a reading problem, not a finding problem.",
+        "19 Nov (later): the Q2 FY27 press release prints only current figures and YoY growth rates (revenue Rs 2,790 Cr +13.5%, EBITDA Rs 411 Cr +11%, PAT Rs 65 Cr +78%, volume 4.7 MMT +9%), never last year's values; no results statement is on the site. Under the no-derivation rule Nuvoco cannot be completed from its website (disclosure gap)."
+      ]
+    },
+    "RAILTEL": {
+      "domains": [
+        "railtel.in"
+      ],
+      "link_hiding": "coded_links",
+      "render_pages": true,
+      "notes": [
+        "railtelindia.com redirects to www.railtel.in. Investor files use coded links (download.php?f=<base64>); the scanner now decodes the file name for ranking.",
+        "18 Nov: railtel.in redirect was rejected as off-site (likely an http:// redirect); the scanner now follows same-company http redirects as https."
+      ]
+    },
+    "RITES": {
+      "domains": [
+        "rites.com"
+      ],
+      "notes": [
+        "rites.com fails TLS checks (incomplete certificate chain: UNABLE_TO_VERIFY_LEAF_SIGNATURE) for direct downloads; only the Firecrawl fallback can fetch its PDFs (budget 4 per run).",
+        "rites.businesstowork.com is a recruitment portal, not the company's investor site."
+      ]
+    },
+    "SIEMENS": {
+      "domains": [
+        "siemens.com"
+      ],
+      "notes": [
+        "siemens-energy.com is a different listed company and must not be used. Files are on assets.new.siemens.com (SL-Q2-FY-2027-...)."
+      ]
+    },
+    "TBOTEK": {
+      "domains": [
+        "tbo.com"
+      ],
+      "document_hosts": [
+        "tbo-static-files.s3.eu-west-1.amazonaws.com"
+      ],
+      "notes": [
+        "Investor files are served from the company's S3 bucket tbo-static-files (path tbo-investor-relations/Financial-Reporting/)."
+      ]
+    },
+    "SHREECEM": {
+      "domains": [
+        "shreecement.com"
+      ],
+      "results_pages": [
+        "https://www.shreecement.com/investors/financials-results",
+        "https://www.shreecement.com/newsroom/press-release"
+      ],
+      "link_hiding": "year_selector",
+      "execution_hint": {
+        "metric": "sales_volume",
+        "label": "cement sales volume (million tonnes)",
+        "where": "the quarterly press release only (newsroom/press-release); results PDFs have no segment table"
+      },
+      "notes": [
+        "Execution taken up again at the owner's request (19 Nov 2026).",
+        "19 Nov: newest press release on the site is Q4 FY26 (May 2026); no Q1/Q2 FY27 press release, so cement sales volumes for those quarters are not on the site. Results PDFs (investors/shareholder/) carry the segment table.",
+        "Results are listed on investors/financials-results with relative ./uploads paths; press releases on newsroom/press-release (uploads/cleanupload/, irregular names).",
+        "19 Nov: the June 2026 results PDF states 'There are no separate reportable segments as per Ind AS 108' and prints no volumes; with no Q1/Q2 FY27 press release on the site, Execution for those quarters is NOT DISCLOSED on the company website (disclosure gap, not a code gap)."
+      ]
+    },
+    "ADANIPORTS": {
+      "domains": [
+        "adaniports.com"
+      ],
+      "execution_hint": {
+        "metric": "sales_volume",
+        "label": "cargo volumes (MMT)",
+        "where": "the operational-highlights PDF for the quarter"
+      },
+      "notes": [
+        "Predictable file names: investor-downloads/quarterly-results/q{q}-fy{fy}.pdf and operational-highlights/q{q}-fy{fy}.pdf."
+      ]
+    },
+    "IMFA": {
+      "domains": [
+        "imfa.in"
+      ],
+      "results_pages": [
+        "https://www.imfa.in/media-hub/press-release"
+      ],
+      "link_hiding": "javascript",
+      "notes": [
+        "Results PDFs are under /api/pdf/Report/ with a random suffix (e.g. Quarterlyresults04112026_Q2_3273dee1bc.pdf), linked from media-hub/press-release.",
+        "19 Nov: the Q2 FY27 results PDF is a scan with no text layer: it needs OCR. Press-release files are named in the page data (IMFAQ2FY27PressRelease.pdf) but no working link exists; the card opens nothing.",
+        "Root-relative guesses of those names (imfa.in/<name>.pdf, media-hub/<name>.pdf) all answer 404."
+      ]
+    },
+    "ASIANPAINT": {
+      "domains": [
+        "asianpaints.com"
+      ],
+      "results_pages": [
+        "https://www.asianpaints.com/more/investors/investors-landing-page.html?q=financial-results"
+      ],
+      "link_hiding": "javascript",
+      "render_pages": true,
+      "url_templates": [
+        "https://www.asianpaints.com/content/dam/asianpaints/website/secondary-navigation/investors/financial-results-2/{fystart}-{fyyyy}/Q{q}/APL-Q{q}FY{fy}-Results.pdf"
+      ],
+      "notes": [
+        "Results files: financial-results-2/<FY>/<Qn>/APL-Q<n>FY<yy>-Results.pdf (Q1 FY27 present). The governance file '30th-September-2026.pdf' is not results.",
+        "19 Nov: Q2 FY27 results file not yet posted (404); only the Q2 press release, which has no balance sheet. Under the no-mixing rule the Sep 2026 Balance Sheet is unavailable until it is posted."
+      ]
+    }
+  }
+}

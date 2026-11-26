@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, BookOpen, BookOpenCheck, Calculator, FileCheck2, Library, Search, ShieldCheck } from "lucide-react";
-import { fundamentalChangeLibrary, onDemandLibraryRecord, type FundamentalChangeRecord } from "../data/fundamentalChangeLibrary";
+import { fundamentalChangeLibrary, onDemandLibraryRecord, researchBatchLibraryRecord, type FundamentalChangeRecord } from "../data/fundamentalChangeLibrary";
 import scoreDetails from "../data/fundamentalChangeScoreDetails.json";
 import FundamentalReviewLauncher from "./FundamentalReviewLauncher";
 import LatestPublishedFcs from "./LatestPublishedFcs";
 import {mergeFcsPublications,type FcsPublicationSummary} from '../fcs-publications';
+import {mergeResearchBatch,useResearchBatch} from '../fcs-research-batch';
+import ResearchBatchReport from './ResearchBatchReport';
 import { lifecycleDisplay } from "../lifecycle-copy";
 
 type SortKey = "fcsScore" | "momentumScore" | "companyName" | "fcsAsOf";
@@ -113,7 +115,8 @@ export default function FundamentalChangeLibrary({ initialSymbol = null, onBack,
       .catch(()=>{if(!controller.signal.aborted)setPublicationLookupFailed(true);});
     return ()=>controller.abort();
   },[]);
-  const currentLibrary=useMemo(()=>mergeFcsPublications(fundamentalChangeLibrary,publications,onDemandLibraryRecord),[publications]);
+  const researchBatch=useResearchBatch();
+  const currentLibrary=useMemo(()=>mergeResearchBatch(mergeFcsPublications(fundamentalChangeLibrary,publications,onDemandLibraryRecord),researchBatch,researchBatchLibraryRecord),[publications,researchBatch]);
   const [query, setQuery] = useState(librarySessionState.query);
   const [momentumState, setMomentumState] = useState(librarySessionState.momentumState);
   const [capSegment, setCapSegment] = useState(librarySessionState.capSegment);
@@ -170,6 +173,11 @@ export default function FundamentalChangeLibrary({ initialSymbol = null, onBack,
 
   const selectedRecord = selectedSymbol ? currentLibrary.find((record) => record.symbol === selectedSymbol) : null;
   const selectedDetail = selectedSymbol ? scoreDetailBySymbol.get(selectedSymbol) : null;
+  if(selectedRecord?.researchBatch)return <main className="min-h-screen bg-app-bg px-4 pb-16 pt-24 text-zinc-100 md:px-6"><div className="mx-auto max-w-7xl">
+    <button type="button" onClick={()=>setSelectedSymbol(null)} className="mb-6 text-cyan-100 underline">Back to Fundamental Change Library</button>
+    <ResearchBatchReport symbol={selectedRecord.symbol}/>
+    <button type="button" onClick={()=>onDeepDive({symbol:selectedRecord.symbol,company_name:selectedRecord.companyName,bms_status:selectedRecord.lifecycleReady?'ready':'fcs_ready'})} className="mt-4 text-gold underline">Open company Deep Dive</button>
+  </div></main>;
   if(selectedRecord?.livePublication)return <main className="min-h-screen bg-app-bg px-4 pb-16 pt-24 text-zinc-100 md:px-6"><div className="mx-auto max-w-7xl">
     <button type="button" onClick={()=>setSelectedSymbol(null)} className="mb-6 text-cyan-100 underline">Back to Fundamental Change Library</button>
     <LatestPublishedFcs symbol={selectedRecord.symbol} companyName={selectedRecord.companyName} hasEarlierSnapshot={false}/>
@@ -198,6 +206,7 @@ export default function FundamentalChangeLibrary({ initialSymbol = null, onBack,
               <h1 className="text-3xl font-display font-semibold tracking-tight text-white md:text-5xl">Fundamental Change Library</h1>
               <p className="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400 md:text-base">Compare every currently available four-factor Fundamental Change Score at a glance, alongside each company’s separate Momentum Radar classification.</p>
               <p className="mt-2 max-w-3xl text-xs leading-relaxed text-zinc-500">Fundamental Change Score uses the BMS V2 methodology. It measures reported business change; the Momentum Radar score measures market behaviour. The two scores are not interchangeable.</p>
+              {researchBatch && <p className="mt-2 max-w-3xl text-xs leading-relaxed text-amber-100">Includes a research batch of {researchBatch.companies.length} companies (evidence as of {researchBatch.informationCutoff}) read from NSE results XBRL filings. Personal research output, not investment advice; each report links its source filings.</p>}
             </div>
             <div className="max-w-md rounded-2xl border border-amber-400/25 bg-amber-400/[0.07] px-4 py-3 text-xs leading-relaxed text-amber-100"><strong className="mb-1 block">Research comparison—not a recommendation</strong>Sorting does not create an investment ranking. Dates, lifecycle readiness and market state remain visible so unlike records are not mistaken for equivalent signals.</div>
           </div>

@@ -35,6 +35,12 @@ export interface GroundedRetrievalOptions {
   ocr?: (input: { data: Uint8Array; sha256: string; text: string; pageCount: number }) =>
     Promise<{ text: string; textSource: "document_ai_ocr" } | null>;
   countPages?: typeof countPdfPages;
+  /**
+   * Orders (and may drop) the PDF links found on an HTML landing page before the first 12
+   * are followed. Guidance grade ranks results first and drops governance papers: Bharat
+   * Forge's menu PDFs (memorandum, KYC form, postal ballot) filled all 6 slots on 19 Nov.
+   */
+  orderLandingLinks?: (links: GroundedDocumentCandidate[]) => GroundedDocumentCandidate[];
 }
 
 const EXCHANGE_DOMAINS = ["nseindia.com", "nsearchives.nseindia.com", "bseindia.com"];
@@ -267,14 +273,28 @@ export async function retrieveGroundedFcsDocuments(
       if (allowHtml && (contentType === "text/html" || /^\s*(?:<!doctype html|<html)/i.test(html))) {
         const links = [...html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a\s*>/gi)].slice(0, 500);
         let followed = 0;
+        const pagePdfs: GroundedDocumentCandidate[] = [];
         for (const match of links) {
           const href = match[1].match(/\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
           if (!href) continue;
           const link = parseUrl(decodeAttribute(href[1] ?? href[2] ?? href[3]), url.href);
           if (!link || !( /\.pdf(?:$|\?)/i.test(link.href) || /application\/pdf|\bpdf\b/i.test(`${match[1]} ${match[2].replace(/<[^>]+>/g, " ")}`))) continue;
           if (!trusted(link)) { diagnostic("discovery", "rejected_domain", link.href, link.hostname); continue; }
+          if (!pagePdfs.some(item => item.uri === link.href)) pagePdfs.push({ uri: link.href, title: match[2].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() });
+        }
+        // With an ordering hook (guidance grade), quoted .pdf paths in scripts count too:
+        // Bharat Forge lists its results files that way, not in <a> links (19 Nov).
+        if (options.orderLandingLinks) {
+          for (const match of html.matchAll(/["']([^"'<>\s][^"'<>]*?\.pdf)(?:\\)?["']/gi)) {
+            let raw = match[1].replace(/\\\//g, "/");
+            try { raw = encodeURI(decodeURI(raw)); } catch { /* keep as printed */ }
+            const link = parseUrl(raw, url.href);
+            if (link && trusted(link) && !pagePdfs.some(item => item.uri === link.href)) pagePdfs.push({ uri: link.href, title: match[1] });
+          }
+        }
+        for (const link of options.orderLandingLinks ? options.orderLandingLinks(pagePdfs) : pagePdfs) {
           if (followed++ >= 12 || stop()) break;
-          await visit(link.href, candidate, false);
+          await visit(link.uri, candidate, false);
         }
         diagnostic("discovery", "landing_page_scanned", url.href, `${Math.min(followed, 12)} PDF links considered`);
         const text = financialHtmlText(html);

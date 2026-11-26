@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { rankSourcesForTargetPeriod } from "../src/fcs-target-source-ranking.ts";
 import { retrieveGroundedFcsDocuments } from "../src/fcs-grounded-document-retrieval.ts";
+import { latestNseResultsQuarter, nseStructuredFilingContextLine, parseNseStructuredFilingUrl, quarterEndBeforeFiling,
+  readNseStructuredFilingHeader, sameQuarterPriorYear } from "../src/fcs-nse-structured-filings.ts";
 
 // Shaped like the 19 Oct Solar Industries source list (Tapetide-dated links,
 // undated Firecrawl hints). Order is the provider's newest-first order.
@@ -30,6 +32,35 @@ assert.deepEqual(order(), ["INTEGRATED_FILING_INDAS_186457_13082026161339_iXBRL_
 assert.equal(rankSourcesForTargetPeriod([{ url: "https://x/a", published_at: "2026-03-31" }, { url: "https://x/b", published_at: "2026-04-20" }],
   "2026-03-31")[0].url, "https://x/b");
 
+// NSE structured filings (Phase A, 18 Nov): each prints one period, so the year-ago filing must be read too,
+// and governance filings (no results) must not take the six document slots.
+const nse = (name: string) => `https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_${name}_iXBRL_WEB.html`;
+assert.deepEqual(parseNseStructuredFilingUrl(nse("INDAS_203666_23102026185843")), { kind: "INDAS", filedOn: "2026-10-23", quarterEnd: "2026-09-30" });
+assert.equal(parseNseStructuredFilingUrl(nse("GOVERNANCE_201109_14102026160346"))?.kind, "GOVERNANCE");
+assert.equal(parseNseStructuredFilingUrl(nse("INDAS_140870_06022026181116"))?.quarterEnd, "2025-12-31");
+assert.equal(parseNseStructuredFilingUrl(nse("INDAS_155877_06052026195527"))?.quarterEnd, "2026-03-31");
+assert.equal(parseNseStructuredFilingUrl("https://www.bseindia.com/x.pdf"), null);
+assert.equal(quarterEndBeforeFiling("2026-01-02"), "2025-12-31");
+// SHREECEM-shaped list: two governance filings first, no year-ago filing in the search results.
+const shree = [
+  nse("GOVERNANCE_151514_20042026131018"), nse("INDAS_155877_06052026195527"), nse("INDAS_181278_31072026183412"),
+  nse("GOVERNANCE_201109_14102026160346"), nse("INDAS_140870_06022026181116"), nse("INDAS_203666_23102026185843"),
+  nse("INDAS_122630_29102025143014"), "https://www.shreecement.com/q2-results.pdf",
+].map((url) => ({ url, published_at: null }));
+const shreeOrder = rankSourcesForTargetPeriod(shree, undefined, "2026-11-18").map((s) => s.url.split("/").pop()!.replace("INTEGRATED_FILING_", "").replace("_iXBRL_WEB.html", ""));
+assert.deepEqual(shreeOrder.slice(0, 2), ["INDAS_203666_23102026185843", "INDAS_122630_29102025143014"], "current quarter, then the same quarter a year earlier");
+assert.deepEqual(shreeOrder.slice(-2), ["GOVERNANCE_151514_20042026131018", "GOVERNANCE_201109_14102026160346"], "governance filings last");
+// A cutoff before the October filing makes June 2026 the current quarter.
+assert.equal(latestNseResultsQuarter(shree.map((s) => s.url), "2026-10-01"), "2026-06-30");
+assert.equal(sameQuarterPriorYear("2026-09-30"), "2025-09-30");
+// The filing's own header gives its period and basis; the context line has no unit words.
+const header = "Financial Results Ind-AS\nAmount in (Lakhs)\nA | Date of start of reporting period | 01-07-2026 | 01-04-2026 |\nB | Date of end of reporting period | 30-09-2026 | 30-09-2026 |\nD | Nature of report standalone or consolidated | Standalone |";
+assert.deepEqual(readNseStructuredFilingHeader(header), { periodEnd: "2026-09-30", basis: "Standalone" });
+const line = nseStructuredFilingContextLine(nse("INDAS_203666_23102026185843"), header)!;
+assert.ok(line.includes("Standalone, quarter ending 2026-09-30"));
+assert.ok(!/lakh|crore|million|INR|Rs\b|₹/i.test(line));
+assert.equal(nseStructuredFilingContextLine("https://www.bseindia.com/x.pdf", header), null);
+
 // Byte limit through the real retrieval module, with no network.
 const bigPdf = Buffer.concat([Buffer.from("%PDF-1.7\n"), Buffer.alloc(Math.round(15.8 * 1024 * 1024), 32)]);
 const fakeFetch = (async () => new Response(bigPdf, { status: 200, headers: {
@@ -45,8 +76,10 @@ assert.equal(raised.documents.length, 1, JSON.stringify(raised.diagnostics));
 
 // The server passes the raised limits to both retrieval calls and carries the segment rule.
 const server = readFileSync(new URL("../server.ts", import.meta.url), "utf8");
-assert.equal((server.match(/maxDocumentBytes:20\*1024\*1024,maxTotalBytes:64\*1024\*1024/g) || []).length, 2);
+// 18 Nov 2026: three calls now (main, issuer-hint top-up and the other-issuer refill).
+assert.equal((server.match(/maxDocumentBytes:20\*1024\*1024,maxTotalBytes:64\*1024\*1024/g) || []).length, 3);
 assert.ok(server.includes("never use a Total, consolidated or company-wide revenue row as segment_revenue"));
-assert.ok(server.includes("rankSourcesForTargetPeriod(groundedSources, targetPeriodEnd)"));
+assert.ok(server.includes("rankSourcesForTargetPeriod(groundedSources, targetPeriodEnd, cutoff)"));
+assert.ok(server.includes("nseStructuredFilingContextLine(doc.sourceUrl,doc.text)"));
 
 console.log("FCS target-period source ranking, 20 MB results filings and segment-row rule verified offline.");

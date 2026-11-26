@@ -5,8 +5,17 @@ type SourceText = { sourceUrl: string; sourceDate: string | null; text: string }
 const TERMS: Record<FcsFactor, RegExp> = {
   earnings: /\b(?:revenue|income|sales|profit|earnings|ebitda|eps|turnover)\b/gi,
   economics: /\b(?:margin|realization|realisation|yield|spread|pricing|unit economics|ebitda|nim)\b/gi,
-  execution: /\b(?:order book|order inflow|volume|capacity|utili[sz]ation|commissioning|delivery|deal wins|contract value|market share|production|offtake|attrition|client additions)\b/gi,
+  // Segment tables, tonnage, despatches, occupancy and bookings added 19 Nov 2026: segment
+  // tables and cement/steel volumes were never shown to the reader (Phase A, 20 of 28 missing Execution).
+  execution: /\b(?:order book|order inflow|order backlog|orders? received|volumes?|capacity|utili[sz]ation|commissioning|delivery|deliveries|deal wins|contract value|market share|production|offtake|attrition|client additions|segments?|segmental|segment[- ]wise|despatch(?:es)?|dispatch(?:es)?|tonnes|tonnage|MT|MMT|LMT|KT|occupancy|RevPAR|ARR|bookings|pre-?sales|units sold|sold|subscribers|customers|ARPU|footfalls?|stores|cases)\b/gi,
   balance_sheet: /\b(?:debt|equity|net worth|cash flow|cash and cash|liquidity|working capital|receivables|inventory|coverage|capital adequacy|asset quality|gnpa|nnpa)\b/gi,
+};
+
+/** Statement headings whose whole table is kept (labels and numbers may be printed in separate blocks). */
+const STATEMENTS: Partial<Record<FcsFactor, RegExp>> = {
+  // "Balance Sheet / Particulars / CONSOLIDATED / As at" (ITC, 19 Nov 2026): a few words may sit between.
+  balance_sheet: /statement of (?:standalone |consolidated )?assets (?:and|&) liabilities|(?:consolidated |standalone )?balance sheet\b[^.]{0,60}?\bas (?:at|on)\b/gi,
+  execution: /segment[- ]?wise (?:revenue|information)|segment (?:revenue|information|reporting|results)|operating segments?|operational highlights|key operating (?:metrics|parameters)/gi,
 };
 
 /** A retrieval aid, never evidence admission. The verifier still reads the full
@@ -18,6 +27,12 @@ export function selectFcsFactorContext(documents: readonly SourceText[], factor:
     const text = document.text;
     if (text.length <= 6000) return { ...document, text };
     const ranges: Array<[number, number]> = [[0, Math.min(1600, text.length)]];
+    // PDF text often prints a statement's row labels first and its numbers ~1,500 characters
+    // later; keyword windows then catch the labels without the numbers (TBO, Hero: 19 Nov 2026).
+    // Keep each whole statement after its heading (at most two per document).
+    const statements = STATEMENTS[factor] ? [...text.matchAll(new RegExp(STATEMENTS[factor]!.source, 'gi'))].slice(0, 2) : [];
+    const statementRanges: Array<[number, number]> = statements.map(match => [match.index, Math.min(text.length, match.index + 5500)]);
+    ranges.push(...statementRanges);
     const pattern = new RegExp(TERMS[factor].source, 'gi');
     const candidates: Array<{ start: number; end: number; score: number }> = [];
     for (const match of text.matchAll(pattern)) {
@@ -32,7 +47,7 @@ export function selectFcsFactorContext(documents: readonly SourceText[], factor:
       candidates.push({ start, end, score: Math.min(numbers, 30) + Math.min(dates, 5) * 2 });
     }
     candidates.sort((a, b) => b.score - a.score || a.start - b.start);
-    ranges.push(...candidates.slice(0, 12).map(({ start, end }): [number, number] => [start, end]));
+    ranges.push(...candidates.slice(0, factor === 'execution' ? 16 : 12).map(({ start, end }): [number, number] => [start, end]));
     // If the issuer uses unfamiliar labels, expose both ends rather than an
     // empty context. This does not grant any exemption from source verification.
     if (ranges.length === 1) ranges.push([Math.max(0, text.length - 2400), text.length]);
@@ -44,6 +59,6 @@ export function selectFcsFactorContext(documents: readonly SourceText[], factor:
       else merged.push([start, end]);
     }
     const selected = merged.map(([start, end]) => text.slice(start, end)).join('\n[Unrelated filing text omitted]\n');
-    return { ...document, text: selected.slice(0, 12000) };
+    return { ...document, text: selected.slice(0, (factor === 'execution' || factor === 'balance_sheet') ? 16000 : 12000) };
   });
 }

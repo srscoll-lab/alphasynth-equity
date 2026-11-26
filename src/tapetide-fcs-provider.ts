@@ -161,7 +161,8 @@ export class TapetideMcpClient {
     this.timeoutMs = Math.max(2_000, Math.min(options.timeoutMs || 20_000, 60_000));
   }
 
-  configured() { return Boolean(this.token && validHttpsUrl(this.endpoint)); }
+  /** FCS_DISABLE_TAPETIDE=true forces every Tapetide path off (used by the no-Tapetide Phase A runs). */
+  configured() { return process.env.FCS_DISABLE_TAPETIDE !== "true" && Boolean(this.token && validHttpsUrl(this.endpoint)); }
 
   private async post(body: unknown): Promise<any> {
     const response = await this.fetchImpl(this.endpoint, {

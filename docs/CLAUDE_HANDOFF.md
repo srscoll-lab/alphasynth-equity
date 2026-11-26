@@ -384,3 +384,168 @@ times out at 10 s on a cold start (seen 21 Oct 12:45 IST); not worth fixing in V
   so L&T/Infosys/HCL Tech/Persistent are offered repeat reviews again. Not changed by Claude; asked the owner.
 - NEXT: rerun BEL on a later day (~3 calls) after the owner's C1 batch.
 - 29 Oct (owner approved): beta tag `expectation-pilot` moved back to `fcsbeta1028b`; L&T report_ready again.
+
+## 18 Nov: Tapetide free access ended; no-Tapetide Phase A prepared (offline only)
+- Owner reported Tapetide free access ended (18 Nov). Without a token the on-demand FCS cannot run: quarterly financials, annual balance sheet, filing discovery and execution documents all use it; request scope falls back to controlled beta; the "daily limit" message would be wrong for a permanent loss. Published reports still display.
+- Licence: the repo trial note says to get written commercial permission before public paid use or redistribution; owner to confirm with Tapetide. NSE/BSE site terms not yet checked.
+- Plan: `docs/FCS_NON_TAPETIDE_SOURCE_PLAN_20261118.md`. Phase A approved by owner; pass line 24 of 40 confirmed; financial companies are replaced from the reserve list.
+- Built (uncommitted): `data/fcs-non-tapetide-phase-a-sample-v1.json`, `scripts/run-fcs-official-phase-a.mjs`, `scripts/fcs-phase-a-lib.mjs`, `scripts/verify-fcs-phase-a-runner.mjs` (`npm run verify:fcs-phase-a-runner`), `FCS_DISABLE_TAPETIDE` switch + test in the provider. Related verify scripts pass.
+- NEXT: owner to decide where the no-Tapetide evidence service runs (local or isolated test service; a service change needs approval), then run `node scripts/run-fcs-official-phase-a.mjs --base-url <service> --limit 5` in batches, spot-check 8 admitted companies, report against 24 of 40. No Tapetide calls are used. Also still open: wording of the daily-limit message once Tapetide is removed.
+- 18 Nov (later): owner approved building fixes; built and retested the same 8 locally (details in the plan doc §9–10). Still 0 of 8 with four factors. Next blockers: Execution needs a reserved slot for investor presentations/results PDFs; previous-filing date can come from the NSE file name. Local server stopped. Nothing committed; no deploy.
+- 18 Nov (later): AI-reading route 0 of 8 again. Owner approved the NSE XBRL route, but NSE's Terms of Use (updated 29/10/2025) forbid automated collection and republishing without written permission, so that build was stopped (`docs/FCS_NSE_XBRL_ROUTE_PROPOSAL_20261118.md` §6). Owner then chose company websites with **guidance-grade** acceptance (broad direction, ±2%, approximate label): design `docs/FCS_COMPANY_FILINGS_TRIAL_DESIGN_20261118.md`. **APPROVED to build and run on the same 8 companies after the 5-hour usage window resets (08:30 UTC 18 Nov).** Company domains only (no NSE/BSE hosts), no Tapetide, no n8n change, nothing committed or deployed. Local launcher: `scripts/start-local-fcs-evidence.ps1`; runner: `scripts/run-fcs-official-phase-a.mjs --limit 8 --out output/fcs-company-filings-trial`.
+
+## 18 Nov 2026 (after reset): guidance-grade company-filings trial run
+
+- Built `FCS_GUIDANCE_GRADE` mode: company websites only, broad acceptance. It's local only, and nothing is committed or deployed.
+- **Result:** 3 of 8 have all four factors (ITC, Siemens, Adani Ports). Earnings and Economics came through for 8 of 8, Balance Sheet 5 of 8, Execution 3 of 8.
+- **Hand check:**
+  - ITC is correct.
+  - Adani Ports' margins came from the wrong column (previous quarter taken as a year earlier), so net margin shows a fall where the filing shows a rise.
+- **Needed before any wider run:** a same-quarter-last-year column fix.
+- Details: `docs/FCS_COMPANY_FILINGS_TRIAL_DESIGN_20261118.md` section 7.
+- **Later on 18 Nov: column fix done.** It reads table-header dates; the first attempt assumed the third column and broke ITC, so it was reverted.
+  - Rerun: 2 of 8 have all four factors; Earnings 8, Economics 7, Balance Sheet 6, Execution 3.
+  - Directions verified for ITC and Adani.
+  - Next gap: Execution. Shree Cement's Execution is pending, per the owner.
+  - Details: trial doc section 8. Nothing committed or deployed.
+- **Execution fixes, later on 18 Nov:**
+  - Volume units, junk-file ranking, "segment = total" drop, and a sanity limit on column corrections.
+  - Result: **5 of 8 have all four factors** (ITC, Siemens, VBL, BPCL, Adani), meeting the guide. Earnings 8, Economics 8, Execution 5, Balance Sheet 6.
+  - Open: Hyundai, Asian Paints, Shree Cement Execution (pending).
+  - Details: trial doc section 9. Nothing committed or deployed.
+
+## 18 Nov 2026 (end of day): 40-company Phase A STOPPED by owner. Resume 19 Nov
+
+- **Where it stands:** 11 of 40 complete, 15 partial, 10 nothing, 4 not yet rerun (NELCO, MAYURUNIQ, SAKSOFT, SAKAR). Pass line 24 not reached.
+- **Read first:** `docs/FCS_COMPANY_FILINGS_TRIAL_DESIGN_20261118.md` sections 7–10, which cover the whole day's process, every fix, the results, and how to resume.
+- **Main remaining gap:** finding results files on harder company websites (JavaScript lists, coded links, a website name unlike the company's).
+- **Owner rules from today:**
+  - Accept figures that are directionally right; never reject for exact matching.
+  - Shree Cement's Execution stays pending.
+  - Company websites only; no NSE or BSE (NSE's terms bar automated collection).
+  - Financial companies are replaced by the next reserve company.
+- **Nothing committed or deployed.** The uncommitted work is on branch `claude/fcs-mixed-source`:
+  - new `src/fcs-guidance-grade.ts` and `scripts/verify-fcs-guidance-grade.ts`;
+  - edits to `server.ts`, `src/fcs-firecrawl-discovery.ts`, `src/fcs-issuer-index-discovery.ts`, `scripts/start-local-fcs-evidence.ps1`, `package.json`, and the discovery and ranking tests;
+  - plus the earlier Phase A tooling.
+- **Owner direction for the 19 Nov resume (follow this only):**
+  - All FCS data comes from company websites. No vendors and no paid NSE data during beta.
+  - Execution is the most important factor; get the best coverage possible.
+  - Build a robust gathering system with a **per-company website-quirks store** (proposed `data/fcs-company-site-profiles.json`): domain, results page, link-hiding method, file-name patterns, where volumes and order book sit, broken links. Reuse it on every later run to speed up gathering.
+  - Then fix the open gaps (JavaScript pages, base64 links, Nuvoco) and rerun the incomplete Phase A companies.
+
+## 19 Nov 2026: website-quirks store built; Phase A rerun → 12 of 40
+
+- **Built** (local, uncommitted, not deployed; guidance-grade only): per-company quirks store `data/fcs-company-site-profiles.json` (40 profiles, seeded from 108 earlier run files, updated by the runner after each company) plus hand-checked `data/fcs-company-site-profiles-manual.json`. Code: `src/fcs-site-profiles.ts`, `scripts/fcs-site-profiles-learn.mjs`, and changes to `src/fcs-issuer-index-discovery.ts` (www fallback, 4 MB pages, base64 links, http→https on company host, Firecrawl render of JavaScript lists), `src/fcs-grounded-document-retrieval.ts` (results-first ordering of PDF links on a page), `src/fcs-firecrawl-discovery.ts` ("FY 2026-27" labels, quarter-before ranking), `server.ts` wiring, and runner flags `--only`, `--rerun-incomplete`, `--no-learn`. Tests: `npm run verify:fcs-site-profiles` plus related suites; type check clean.
+- **Result:** 12 of 40 complete (Sakar new); 9 at 3 factors, 14 at 2, 2 at 1, 3 at 0 (was 10 at 0). Pass line 24 not reached. Missing: Execution 20, Balance Sheet 15, Economics 12, Earnings 8. Details: trial doc §11.
+- Yesterday's state is backed up at `output/fcs-phase-a-guidance-40/state-before-20261119.json`. Today's logs: `pass3*-20261119.log`.
+- **NEXT (needs owner's choice):** Execution coverage first (5 companies are one Execution short); then half-year Balance Sheet; then the "read but no rows" cases (Nuvoco, IMFA, Saksoft) and OCR for EMS. Local service stopped; nothing committed or deployed.
+
+## 19 Nov 2026 (later): all-factor push → 21 of 40
+- Owner asked to complete all factors for all 40 and take up Shree Cement Execution. Fixes and results: trial doc §12. **21 of 40 complete**; 10 one factor short (8 of them Balance Sheet or Execution).
+- Disclosure gaps (not code): Shree Cement Execution (no segments, no volumes, no Q1/Q2 FY27 press release on site), Asian Paints Q2 results not posted, Saksoft. OCR needed (needs owner approval): IMFA, EMS.
+- Spot-check error: Tips Q2 FY26 PAT 23.5 admitted vs 53.2 printed (chart value). Next safeguard: same-row check.
+- Local service stopped. Nothing committed or deployed. State snapshots: `state-before-pass4-20261119.json`, `state-before-pass5-20261119.json`.
+
+## 19 Nov 2026 (end of day): Phase A 28 of 40 complete
+- OCR (owner approved; launcher `-Ocr`) and the same-row check built; many further fixes (trial doc §13–14). **28 of 40 complete**, above the pass line of 24 on automatic checks.
+- Not on the company's website: Shree Cement Execution, Asian Paints Q2 results, Nuvoco, Saksoft, EMS. Open: RITES (site refuses downloads / 502), Anant Raj results statement, Execution for Nelco, Mayur and Asian Energy.
+- Spot check still owed line by line for Ellenbarrie, Sky Gold and Hyundai. Local service stopped. Nothing committed or deployed. Snapshots: `state-before-pass4..10-20261119.json`.
+
+## 19 Nov 2026 (evening) — lifecycle quarters started; STOPPED at owner's request, resume 20 Nov
+
+Owner approved (19 Nov): back-calculation from figures printed on company websites is fine (labelled
+"computed"; no guessing), and running the two earlier quarters for the 28 complete companies to form
+lifecycles. Nothing committed or deployed; local service on 3105 stopped.
+
+Built (uncommitted):
+- `scripts/run-fcs-official-phase-a.mjs --targets <file>`: per-company `target` quarter, `cutoff`, and
+  `definitions` (sent as `required_metric_definitions`, so earlier quarters use the latest quarter's measures).
+- `data/fcs-lifecycle-targets-back1.json` / `-back2.json`: quarter-before and two-before for the 28
+  (24 measured on Sep 2026 → Jun 2026, Mar 2026; APOLLOTYRE, BHARATFORG, PGEL, CHALET measured on Jun 2026
+  → Mar 2026, Dec 2025). Definitions regenerated with `npx tsx scripts/fcs-lifecycle-score.ts definitions <in> <out>`.
+- `scripts/fcs-lifecycle-score.ts`: `definitions` mode, and `lifecycle <latest> <back1> <back2>` mode =
+  app's authoritative scorer (alphasynth-bms-v2) + checkpointFromScore + alignExecutionAcrossQuarters +
+  assessLifecycle (V2.1 rules unchanged). Presentation-only normalising: quarter names ("3 Months ended
+  30.09.2026" → "Q2 FY27"), unit spellings (guidanceUnitKey), basis spellings (guidanceBasisKey), a 0-base
+  figure dropped when its factor has another (VBL D/E 0→0). Non-Execution factors keep only measures
+  common to all three quarters when aligning. Writes `output/fcs-lifecycle-summary.json`.
+  `scripts/fcs-lifecycle-why.ts` = diagnosis helper.
+- server.ts (guidance grade): definition match tolerant of unit/basis spellings; 10 documents / 40
+  requests when a historical target is given. `src/fcs-guidance-grade.ts`: guidanceUnitKey, guidanceBasisKey.
+- `src/fcs-factor-context.ts`: balance-sheet heading allows words between "Balance Sheet" and "As at"
+  (ITC March statement was being skipped). verify-fcs-factor-context and verify-fcs-site-profiles pass; tsc clean.
+
+Findings: with the normalising, the app's scorer gives a checkpoint for all 28 latest quarters (before:
+3 failed on unit spellings, 10 on quarter names).
+
+Progress: back1 (output/fcs-lifecycle-back1): ITC Jun 2026 = 4/4. Other 27 not run. back2 not started.
+
+RESUME (20 Nov): check usage; start service (`$env:FUNDAMENTAL_REVIEW_INTERNAL_TOKEN=(Get-Content "$env:TEMP\fcs_local_token.txt").Trim(); .\scripts\start-local-fcs-evidence.ps1 -GuidanceGrade -Ocr`);
+`node scripts/run-fcs-official-phase-a.mjs --base-url http://localhost:3105 --limit 40 --out output/fcs-lifecycle-back1 --targets data/fcs-lifecycle-targets-back1.json --rerun-incomplete --keep-better`;
+then the same with back2; then `npx tsx scripts/fcs-lifecycle-score.ts lifecycle output/fcs-phase-a-guidance-40 output/fcs-lifecycle-back1 output/fcs-lifecycle-back2`.
+Still owed: 8-company spot check (owner had been asked); widen back-calculation (summed lines, growth %) needs owner go-ahead.
+Flag for spot check: ITC latest-quarter Execution includes "Utilisation (ex-trainees)" and "Voluntary Attrition",
+which look like IT-services measures, not ITC's.
+
+## 26 Nov 2026 — feed run; lifecycle quarter-before 13/28; NSE recheck; owner chose manual XBRL download
+
+- Feed: 7 new posts (Sigma Advanced Systems, SMT, Park Medi World [vaibhavtambade, off allow-list] + 4 non-company); no NSE cross-check.
+- Lifecycle, first earlier quarter (output/fcs-lifecycle-back1): 13/28 complete (ITC, SIEMENS, HYUNDAI, VBL, ADANIPORTS, PERSISTENT,
+  APOLLOTYRE, BIOCON, INDUSTOWER, CARBORUNIV, PGEL, CHALET, SARDAEN). Stopped at owner's request with SKYGOLD, TIPSMUSIC, SAKAR re-runs
+  not done. Second earlier quarter (back2) not started. Fixes today: rupee scale (crore/million/lakh/billion) treated as one measure
+  in the reader and converted to crore in the lifecycle step (guidanceCroresPerUnit); "₹ M" = INR million; date window for earlier
+  quarters widened to today (target quarter still fixed); rejection notes now record consolidation/comparison basis.
+- NSE terms rechecked 26 Nov: unchanged (29/10/2025), automated collection still barred (docs/FCS_NSE_XBRL_ROUTE_PROPOSAL_20261118.md §7).
+- Owner chose route: OWNER downloads NSE results XBRL by hand into data/nse-xbrl-manual/<SYMBOL>/ (NSE file names kept); the app reads
+  locally, never contacts NSE. Built (uncommitted): src/fcs-xbrl-local.ts (both taxonomies: in-bse-fin and integrated in-capmkt),
+  scripts/fcs-xbrl-local.ts (status | build | show SYMBOL; build writes output/fcs-xbrl-local/q0,q1,q2 in the lifecycle step's format),
+  scripts/verify-fcs-xbrl-local.ts (npm run verify:fcs-xbrl-local; passes on Gravita 2026 and 20 Microns samples), download list
+  docs/NSE_XBRL_DOWNLOAD_LIST.md (176 files for 28 companies; pilot suggested: BPCL, Hero, CarTrade).
+  Balance Sheet uses owners' equity only; borrowings (two printed lines added) wait for the owner's go-ahead.
+  Open design point: single-segment companies still need Execution from the website route; whether one quarter may combine XBRL
+  factors with website Execution is the owner's call.
+- NEXT: owner downloads pilot files → `npx tsx scripts/fcs-xbrl-local.ts build` → compare with website figures → then the rest;
+  lifecycle: `npx tsx scripts/fcs-lifecycle-score.ts lifecycle output/fcs-xbrl-local/q0 output/fcs-xbrl-local/q1 output/fcs-xbrl-local/q2`.
+
+## 26 Nov 2026 (evening) — NSE XBRL fetched (owner's risk); 16/28 lifecycles; Phase A 37/40
+
+- Owner accepted the risk of polite automated NSE XBRL collection for personal research (memory feedback_nse_collection_owner_risk).
+  `scripts/fetch-nse-xbrl.mjs` (≥3 s apart, stop on 401/403/429, no circumvention; NSE now serves nsearchives.nseindia.in;
+  exact address/broadcast saved in data/nse-xbrl-manual/<SYM>/_sources.json). ~230 requests today, all 200, none refused.
+- Reader fixes: OneD context dates first + filing's own "Quarterly"/"Half Yearly" type (Siemens mis-tagged start; Sky Gold/RailTel
+  half-year filings → quarter = half-year − Q1, labelled computed); segment names in source_metric_label; candidate ids unique per quarter;
+  HTML entities in segment names.
+- Lifecycle (XBRL first, missing factors from the SAME quarter's website run; `npx tsx scripts/fcs-lifecycle-score.ts lifecycle
+  output/fcs-xbrl-local/q0 q1 q2 --fill output/fcs-phase-a-guidance-40,output/fcs-lifecycle-back1,output/fcs-lifecycle-back2`):
+  16/28 — ESTABLISHED APARINDS, CARBORUNIV, TBOTEK; REBOUNDING HYUNDAI; WATCH BPCL, BHARATFORG, ITC, SIEMENS; FADING ADANIPORTS,
+  APOLLOTYRE, BIOCON, CARTRADE, CHALET, IMFA, PERSISTENT, SARDAEN. Pending 12 single-segment companies (website Execution) + ELLEN
+  (no NSE files). Website gap-fill run (back2 for 11, then back1 for 5) was in progress; marker file output/fcs-lifecycle-gaps-done.txt.
+- Phase A latest quarter: 37/40 (`score output/fcs-xbrl-phase-a output/fcs-phase-a-guidance-40`): +ASTERDM 87, ANANTRAJ 75, ASIANENE 70,
+  NUVOCO 66, RAILTEL 66, ASIANPAINT 64, EMSLIMITED 54, RITES 46, SAKSOFT 34. Still missing Execution: SHREECEM, NELCO, MAYURUNIQ.
+  Filled website rows now pass the same "segment labelled as a total" guard (old Nelco run dropped).
+- Widened cohort (26 Nov, owner "Yes, widen it"): data/fcs-widened-universe-v1.json = 477 monitored − 40 Phase A − 64 financials
+  (name filter, hand-corrected) = 385. Fetched Q2 FY27 + Q2 FY26 XBRL (1,152 requests) + Q1 FY26 for half-year filers (56); all 200.
+  `build --quarter 2026-09-30 --out output/fcs-xbrl-widened` then `score output/fcs-xbrl-widened output/fcs-phase-a-guidance-40`:
+  176 companies with a four-factor FCS; ~191 single-segment companies have 3/4 (Execution missing); ~13 can't pair quarters or are
+  calendar-year (Jun/Dec balance sheets). Reader skips accounting lines as segments (inter-segment, eliminations, unallocated).
+  Total four-factor FCS for Q2 FY27: Phase A 37 + widened 176 = 213 companies. Lifecycles still 16 (the 28).
+- NEXT options: (a) lifecycles for the widened 176 (4 more XBRL files each: Jun/Mar quarters and year-ago); (b) Execution for
+  single-segment companies from investor presentations (website route, slow).
+- Lifecycles widened (26 Nov night, owner "Go ahead with the life cycles for the 176"): data/fcs-lifecycle-widened-symbols.json
+  (185 = 176 widened + 9 Phase A with new FCS). Fetched Jun/Mar 2026 + year-ago (909 requests, all 200). Built with
+  `build --quarters 2026-09-30,2026-06-30,2026-03-31 --out output/fcs-xbrl-multi`; lifecycle → output/fcs-lifecycle-widened-20261126.txt
+  and output/fcs-lifecycle-widened-summary.json. 153/185 formed: ESTABLISHED 36, BUILDING 14, EMERGING 3, RECOVERING 13,
+  REBOUNDING 9, WATCH 26, FADING 52. Pending 32: mostly a quarter lacking a factor, or segments not common across quarters.
+  TOTAL lifecycles: 169 (16 of the 28 + 153). Total NSE requests on 26 Nov ≈ 2,370, none refused.
+- Spot check (26 Nov night, owner "Yes, spot-check first"): 10 companies across labels (INFY, TITAN, RELIANCE, CROMPTON, PVRINOX,
+  HINDUNILVR, APOLLOHOSP, TCS, BAJAJ-AUTO, TATASTEEL) vs independent news/aggregator reports of Q2 FY27: revenue matched in all 10
+  (to the crore); profit matched in 8, the other two differ only as total vs attributable (INFY) or ~1.5% (BAJAJ-AUTO). Notes: FCS
+  uses total profit for the period incl. one-offs (Titan's doubled profit includes a fair-value/duty gain). 360ONE (wealth manager)
+  had slipped through the financial filter: removed. Counts now: widened FCS 175, widened lifecycles 152; totals FCS 212, lifecycles 168.
+- App update prepared for review (26 Nov night, owner "Yes, prepare it"), NOT deployed: research batch of 212 companies / 168 lifecycles
+  as public/data/fcs-research-batch-20261126.json + new report view; see docs/FCS_RESEARCH_BATCH_REVIEW_20261126.md. tsc clean, vite build OK,
+  previewed locally (library shows 242 records / 178 lifecycle-ready). Awaiting owner's review and go-ahead to commit/deploy.
+- Homepage: bundled radar refreshed to 2026-11-26 (owner-approved one-off Yahoo download; live beta already reads a daily cloud copy
+  refreshed 19:31 IST today). data/nse-xbrl-manual added to .gcloudignore/.dockerignore/.gitignore. 15 verify suites pass.
+  Deploy steps + security note (RESEND_API_KEY plain env var) in docs/FCS_RESEARCH_BATCH_REVIEW_20261126.md. Awaiting owner's word to commit/deploy.
