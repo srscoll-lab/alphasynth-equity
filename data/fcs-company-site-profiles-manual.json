@@ -261,6 +261,30 @@
         "Results files: financial-results-2/<FY>/<Qn>/APL-Q<n>FY<yy>-Results.pdf (Q1 FY27 present). The governance file '30th-September-2026.pdf' is not results.",
         "19 Nov: Q2 FY27 results file not yet posted (404); only the Q2 press release, which has no balance sheet. Under the no-mixing rule the Sep 2026 Balance Sheet is unavailable until it is posted."
       ]
+    },
+    "CAMS": {
+      "domains": [
+        "camsonline.com"
+      ],
+      "notes": [
+        "27 Nov: name search found no company domain in the Execution pilot; camsonline.com set by hand."
+      ]
+    },
+    "PFOCUS": {
+      "domains": [
+        "primefocus.com"
+      ],
+      "notes": [
+        "27 Nov: name search found no company domain in the Execution pilot; primefocus.com set by hand."
+      ]
+    },
+    "SYNGENE": {
+      "domains": [
+        "syngeneintl.com"
+      ],
+      "notes": [
+        "27 Nov: name search found no company domain in the Execution pilot; syngeneintl.com set by hand."
+      ]
     }
   }
 }

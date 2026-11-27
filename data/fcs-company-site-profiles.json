@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_on": "2026-11-26",
+  "updated_on": "2026-11-27",
   "profiles": {
     "ADANIPORTS": {
       "symbol": "ADANIPORTS",
@@ -83,7 +83,7 @@
         ],
         "missing": []
       },
-      "updated_on": "2026-11-26",
+      "updated_on": "2026-11-27",
       "execution_hint": {
         "metric": "sales_volume",
         "label": "cargo volumes (MMT)",
@@ -156,7 +156,7 @@
           "balance_sheet"
         ]
       },
-      "updated_on": "2026-11-26",
+      "updated_on": "2026-11-27",
       "document_hosts": [
         "anupamcms.tinglabs.in"
       ],
@@ -592,7 +592,7 @@
           "balance_sheet"
         ]
       },
-      "updated_on": "2026-11-19",
+      "updated_on": "2026-11-27",
       "company_name": "Asian Paints Limited",
       "results_pages": [
         "https://www.asianpaints.com/more/investors/investors-landing-page.html?q=financial-results",
@@ -786,7 +786,7 @@
           "earnings"
         ]
       },
-      "updated_on": "2026-11-26",
+      "updated_on": "2026-11-27",
       "render_pages": false,
       "file_name_examples": [
         "Results-Q1-FY-2026-27-60year-logo-revisednotesnew.pdf",
@@ -1027,6 +1027,36 @@
       ],
       "render_pages": true
     },
+    "CAMS": {
+      "symbol": "CAMS",
+      "domains": [
+        "camsonline.com"
+      ],
+      "source": "manual+learned",
+      "company_name": "Computer Age Management Services Ltd.",
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [],
+        "missing": [
+          "earnings",
+          "economics",
+          "execution",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "notes": [
+        "27 Nov: name search found no company domain in the Execution pilot; camsonline.com set by hand."
+      ],
+      "results_pages": [
+        "https://www.camsonline.com/Investors",
+        "https://www.camsonline.com/Investors/Transactions/Transact-online",
+        "https://www.camsonline.com/Investors/Transactions/Paper-Financial-Transaction-request",
+        "https://www.camsonline.com/Investors/Transactions/Paper-Financial-Transaction-request/Additional-purchase-slip",
+        "https://www.camsonline.com/Investors/Support/InvestorSurveyResults"
+      ]
+    },
     "CARBORUNIV": {
       "symbol": "CARBORUNIV",
       "domains": [
@@ -1044,7 +1074,7 @@
         ],
         "missing": []
       },
-      "updated_on": "2026-11-26",
+      "updated_on": "2026-11-27",
       "results_pages": [
         "https://www.cumi-murugappa.com/press-release-presentations",
         "https://www.cumi-murugappa.com/investor-services"
@@ -1173,6 +1203,45 @@
       },
       "updated_on": "2026-11-26",
       "company_name": "Cartrade Tech Limited"
+    },
+    "CEATLTD": {
+      "symbol": "CEATLTD",
+      "domains": [
+        "ceat.com"
+      ],
+      "source": "learned",
+      "company_name": "Ceat Ltd.",
+      "known_documents": [
+        {
+          "url": "https://www.ceat.com/content/dam/ceat/pdf/CEATInvestorPresentationQ2FY27signed.pdf",
+          "period_end": "2026-09-30",
+          "factors": [
+            "earnings",
+            "economics",
+            "balance_sheet"
+          ],
+          "seen_on": "2026-11-27"
+        }
+      ],
+      "url_templates": [
+        "https://www.ceat.com/content/dam/ceat/pdf/CEATInvestorPresentationQ{q}FY{fy}signed.pdf"
+      ],
+      "file_name_examples": [
+        "CEATInvestorPresentationQ2FY27signed.pdf"
+      ],
+      "link_hiding": "plain",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [
+          "balance_sheet",
+          "earnings",
+          "economics"
+        ],
+        "missing": [
+          "execution"
+        ]
+      },
+      "updated_on": "2026-11-27"
     },
     "CHALET": {
       "symbol": "CHALET",
@@ -1327,7 +1396,7 @@
           "balance_sheet"
         ]
       },
-      "updated_on": "2026-11-19",
+      "updated_on": "2026-11-27",
       "company_name": "EMS Limited",
       "notes": [
         "ems-group.com is EMS-Chemie, an unrelated Swiss company; name search picked it on 18 Nov and its reports filled the reading slots.",
@@ -1357,6 +1426,56 @@
           "seen_on": "2026-11-19"
         }
       ]
+    },
+    "GVT&D": {
+      "symbol": "GVT&D",
+      "domains": [
+        "gevernova.com"
+      ],
+      "source": "learned",
+      "company_name": "GE Vernova T&D India Ltd.",
+      "known_documents": [
+        {
+          "url": "https://www.gevernova.com/gev/sites/default/files/2026-10/getdintimationofinvestorpresentation30oct2026.pdf",
+          "period_end": "2026-09-30",
+          "factors": [
+            "earnings"
+          ],
+          "seen_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.gevernova.com/sites/default/files/gev_webcast_pressrelease_10282026.pdf",
+          "period_end": "2026-09-30",
+          "factors": [
+            "economics"
+          ],
+          "seen_on": "2026-11-27"
+        }
+      ],
+      "file_name_examples": [
+        "getdintimationofinvestorpresentation30oct2026.pdf",
+        "gev_webcast_pressrelease_10282026.pdf"
+      ],
+      "results_pages": [
+        "https://www.gevernova.com/financial-services",
+        "https://www.gevernova.com/investors",
+        "https://www.gevernova.com/news/articles/ge-vernova-releases-third-quarter-2026-financial-results-announces-agreement-acquire",
+        "https://www.gevernova.com/investors/events/2nd-quarter-2026-earnings-webcast",
+        "https://www.gevernova.com/investors/updates"
+      ],
+      "link_hiding": "plain",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [
+          "earnings",
+          "economics"
+        ],
+        "missing": [
+          "execution",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27"
     },
     "HCG": {
       "symbol": "HCG",
@@ -1659,7 +1778,7 @@
         ],
         "missing": []
       },
-      "updated_on": "2026-11-26",
+      "updated_on": "2026-11-27",
       "company_name": "Hyundai Motor India Limited",
       "results_pages": [
         "https://www.hyundai.com/in/en/investor-relations/financial-information/quaterly-financials",
@@ -1731,7 +1850,7 @@
           "execution"
         ]
       },
-      "updated_on": "2026-11-26",
+      "updated_on": "2026-11-27",
       "company_name": "Indian Metals & Ferro Alloys Limited",
       "notes": [
         "Results PDFs are under /api/pdf/Report/ with a random suffix (e.g. Quarterlyresults04112026_Q2_3273dee1bc.pdf), linked from media-hub/press-release.",
@@ -1881,6 +2000,50 @@
       "updated_on": "2026-11-26",
       "company_name": "Indus Towers Limited"
     },
+    "IPCALAB": {
+      "symbol": "IPCALAB",
+      "domains": [
+        "ipcalabs.com"
+      ],
+      "source": "learned",
+      "company_name": "Ipca Laboratories Ltd.",
+      "known_documents": [
+        {
+          "url": "https://www.ipcalabs.com/wp-content/pdf/financials/financials-unaudited-financial-results/unaudited_financial_result_september-2026.pdf",
+          "period_end": "2026-09-30",
+          "factors": [
+            "economics",
+            "execution",
+            "balance_sheet"
+          ],
+          "seen_on": "2026-11-27"
+        }
+      ],
+      "url_templates": [
+        "https://www.ipcalabs.com/wp-content/pdf/financials/financials-unaudited-financial-results/unaudited_financial_result_{month}-{yyyy}.pdf"
+      ],
+      "file_name_examples": [
+        "unaudited_financial_result_september-2026.pdf"
+      ],
+      "results_pages": [
+        "https://www.ipcalabs.com/investors-annual-reports/",
+        "https://www.ipcalabs.com/financial-results"
+      ],
+      "link_hiding": "javascript",
+      "render_pages": true,
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [
+          "balance_sheet",
+          "economics",
+          "execution"
+        ],
+        "missing": [
+          "earnings"
+        ]
+      },
+      "updated_on": "2026-11-27"
+    },
     "ITC": {
       "symbol": "ITC",
       "domains": [
@@ -1989,6 +2152,76 @@
       },
       "updated_on": "2026-11-26",
       "company_name": "ITC Limited"
+    },
+    "JSL": {
+      "symbol": "JSL",
+      "domains": [
+        "jindalstainless.com"
+      ],
+      "source": "learned",
+      "company_name": "Jindal Stainless Ltd.",
+      "known_documents": [
+        {
+          "url": "https://www.jindalstainless.com/wp-content/uploads/2026/10/JSLQ2FY27-Earning-Results.pdf",
+          "period_end": "2026-09-30",
+          "factors": [
+            "earnings",
+            "economics",
+            "execution",
+            "balance_sheet"
+          ],
+          "seen_on": "2026-11-27"
+        }
+      ],
+      "file_name_examples": [
+        "JSLQ2FY27-Earning-Results.pdf"
+      ],
+      "results_pages": [
+        "https://www.jindalstainless.com/press-releases/jindal-stainless-announces-financial-results-for-the-quarter-ended-june-30-2025/",
+        "https://www.jindalstainless.com/investors/",
+        "https://www.jindalstainless.com/financials/",
+        "https://www.jindalstainless.com/financials/audited-results/",
+        "https://www.jindalstainless.com/investors-assistance/"
+      ],
+      "link_hiding": "plain",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [
+          "balance_sheet",
+          "earnings",
+          "economics",
+          "execution"
+        ],
+        "missing": []
+      },
+      "updated_on": "2026-11-27"
+    },
+    "JSWSTEEL": {
+      "symbol": "JSWSTEEL",
+      "domains": [
+        "jswsteel.in"
+      ],
+      "source": "learned",
+      "company_name": "JSW Steel Ltd.",
+      "results_pages": [
+        "https://www.jswsteel.in/quarterly-reports",
+        "https://www.jswsteel.in/investors/summary-financial-results-last-three-financial-years",
+        "https://www.jswsteel.in/investors/environmental-clearances",
+        "https://www.jswsteel.in/investors-overview",
+        "https://www.jswsteel.in/investors/business-responsibility-sustainability-report"
+      ],
+      "link_hiding": "plain",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [],
+        "missing": [
+          "earnings",
+          "economics",
+          "execution",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27"
     },
     "MAYURUNIQ": {
       "symbol": "MAYURUNIQ",
@@ -2109,7 +2342,7 @@
           "balance_sheet"
         ]
       },
-      "updated_on": "2026-11-19",
+      "updated_on": "2026-11-27",
       "results_pages": [
         "https://www.nuvoco.com/investors-corner",
         "https://www.nuvoco.com/media/Press-Releases"
@@ -2236,6 +2469,36 @@
       ],
       "render_pages": true
     },
+    "PFOCUS": {
+      "symbol": "PFOCUS",
+      "domains": [
+        "primefocus.com"
+      ],
+      "source": "manual+learned",
+      "company_name": "Prime Focus Ltd.",
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [],
+        "missing": [
+          "earnings",
+          "economics",
+          "execution",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "notes": [
+        "27 Nov: name search found no company domain in the Execution pilot; primefocus.com set by hand."
+      ],
+      "results_pages": [
+        "https://www.primefocus.com/investor-centre/financial/",
+        "https://www.primefocus.com/investor-centre/resources/",
+        "https://www.primefocus.com/investor-centre/regulatory-filings/",
+        "https://www.primefocus.com/financial-results-on-conclusion-of-the-meeting-of-the-board-of-directors-2/",
+        "https://www.primefocus.com/investor-centre/stock-info/"
+      ]
+    },
     "PGEL": {
       "symbol": "PGEL",
       "domains": [
@@ -2349,7 +2612,7 @@
           "balance_sheet"
         ]
       },
-      "updated_on": "2026-11-19",
+      "updated_on": "2026-11-27",
       "render_pages": true,
       "notes": [
         "railtelindia.com redirects to www.railtel.in. Investor files use coded links (download.php?f=<base64>); the scanner now decodes the file name for ranking.",
@@ -2379,6 +2642,33 @@
         "https://www.railtel.in/profile-4/smart-odr-portal-for-investors.html"
       ]
     },
+    "RAINBOW": {
+      "symbol": "RAINBOW",
+      "domains": [
+        "rainbowhospitals.in"
+      ],
+      "source": "learned",
+      "company_name": "Rainbow Childrens Medicare Ltd.",
+      "results_pages": [
+        "https://www.rainbowhospitals.in/investors-relations/quarterly-results",
+        "https://www.rainbowhospitals.in/investors-relations/board-of-directors",
+        "https://www.rainbowhospitals.in/investors-relations/board-&-board-committees",
+        "https://www.rainbowhospitals.in/investors-relations/financials",
+        "https://www.rainbowhospitals.in/investors-relations/subsidiary-financials"
+      ],
+      "link_hiding": "plain",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [],
+        "missing": [
+          "earnings",
+          "economics",
+          "execution",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27"
+    },
     "RITES": {
       "symbol": "RITES",
       "domains": [
@@ -2403,7 +2693,7 @@
           "balance_sheet"
         ]
       },
-      "updated_on": "2026-11-19",
+      "updated_on": "2026-11-27",
       "notes": [
         "rites.com fails TLS checks (incomplete certificate chain: UNABLE_TO_VERIFY_LEAF_SIGNATURE) for direct downloads; only the Firecrawl fallback can fetch its PDFs (budget 4 per run).",
         "rites.businesstowork.com is a recruitment portal, not the company's investor site."
@@ -2523,7 +2813,7 @@
           "balance_sheet"
         ]
       },
-      "updated_on": "2026-11-19",
+      "updated_on": "2026-11-27",
       "company_name": "Saksoft Limited",
       "results_pages": [
         "https://www.saksoft.com/investor/financials/",
@@ -2555,7 +2845,7 @@
         ],
         "missing": []
       },
-      "updated_on": "2026-11-26",
+      "updated_on": "2026-11-27",
       "company_name": "Sarda Energy & Minerals Limited",
       "url_templates": [
         "https://www.seml.co.in/uploads-seml/pressrelease_documents/Q{q}_Unaudited_Results_for_the_quarter_ended_30th_Sept_{yyyy}.pdf",
@@ -2679,7 +2969,7 @@
           "execution"
         ]
       },
-      "updated_on": "2026-11-19",
+      "updated_on": "2026-11-27",
       "notes": [
         "Execution taken up again at the owner's request (19 Nov 2026).",
         "19 Nov: newest press release on the site is Q4 FY26 (May 2026); no Q1/Q2 FY27 press release, so cement sales volumes for those quarters are not on the site. Results PDFs (investors/shareholder/) carry the segment table.",
@@ -2803,7 +3093,7 @@
           "balance_sheet"
         ]
       },
-      "updated_on": "2026-11-26",
+      "updated_on": "2026-11-27",
       "notes": [
         "siemens-energy.com is a different listed company and must not be used. Files are on assets.new.siemens.com (SL-Q2-FY-2027-...)."
       ],
@@ -2860,6 +3150,69 @@
         "https://skygold.co.in/investor-relation/?tab=governance",
         "https://skygold.co.in/investor-relation/?tab=financial",
         "https://skygold.co.in/investor-relation/?tab=annual-report"
+      ]
+    },
+    "SYNGENE": {
+      "symbol": "SYNGENE",
+      "domains": [
+        "syngeneintl.com"
+      ],
+      "source": "manual+learned",
+      "company_name": "Syngene International Ltd.",
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [
+          "balance_sheet",
+          "earnings",
+          "economics"
+        ],
+        "missing": [
+          "execution"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "notes": [
+        "27 Nov: name search found no company domain in the Execution pilot; syngeneintl.com set by hand."
+      ],
+      "known_documents": [
+        {
+          "url": "https://www.syngeneintl.com/wp-content/uploads/2026/10/Financial-Results-Q2.pdf",
+          "period_end": "2026-09-30",
+          "factors": [
+            "earnings",
+            "balance_sheet"
+          ],
+          "seen_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.syngeneintl.com/wp-content/uploads/2026/10/Syngene-Q2FY27-Press-Release_Final-27Oct26.pdf",
+          "period_end": "2026-09-30",
+          "factors": [
+            "economics"
+          ],
+          "seen_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.syngeneintl.com/wp-content/uploads/2026/10/Earnings-call-presentation-Q2-FY27.pdf",
+          "period_end": "2026-09-30",
+          "factors": [
+            "balance_sheet"
+          ],
+          "seen_on": "2026-11-27"
+        }
+      ],
+      "file_name_examples": [
+        "Financial-Results-Q2.pdf",
+        "Syngene-Q2FY27-Press-Release_Final-27Oct26.pdf",
+        "Earnings-call-presentation-Q2-FY27.pdf"
+      ],
+      "results_pages": [
+        "https://www.syngeneintl.com/investors/",
+        "https://www.syngeneintl.com/investors/investor-fact-sheet/",
+        "https://www.syngeneintl.com/investors/share-holder-services/",
+        "https://www.syngeneintl.com/investors/analyst-coverage/",
+        "https://www.syngeneintl.com/investors/investor-contact/"
       ]
     },
     "TBOTEK": {
@@ -2934,7 +3287,7 @@
           "balance_sheet"
         ]
       },
-      "updated_on": "2026-11-26",
+      "updated_on": "2026-11-27",
       "document_hosts": [
         "tbo-static-files.s3.eu-west-1.amazonaws.com"
       ],
@@ -2943,6 +3296,66 @@
       ],
       "company_name": "TBO Tek Limited",
       "render_pages": true
+    },
+    "TEJASNET": {
+      "symbol": "TEJASNET",
+      "domains": [
+        "tejasnetworks.com"
+      ],
+      "source": "learned",
+      "company_name": "Tejas Networks Ltd.",
+      "known_documents": [
+        {
+          "url": "https://www.tejasnetworks.com/wp-content/uploads/2026/10/Consolidated-Published-Statement-Sep-26-Signed.pdf",
+          "period_end": "2026-09-30",
+          "factors": [
+            "earnings",
+            "balance_sheet"
+          ],
+          "seen_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.tejasnetworks.com/wp-content/uploads/2026/10/Tejas-PR-Q2FY27-Final.pdf",
+          "period_end": "2026-09-30",
+          "factors": [
+            "economics",
+            "balance_sheet"
+          ],
+          "seen_on": "2026-11-27"
+        },
+        {
+          "url": "https://www.tejasnetworks.com/wp-content/uploads/2026/10/Q2FY27-Earnings-Call-Presentation.pdf",
+          "period_end": "2026-09-30",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27"
+        }
+      ],
+      "file_name_examples": [
+        "Consolidated-Published-Statement-Sep-26-Signed.pdf",
+        "Tejas-PR-Q2FY27-Final.pdf",
+        "Q2FY27-Earnings-Call-Presentation.pdf"
+      ],
+      "results_pages": [
+        "https://www.tejasnetworks.com/investor-relations/",
+        "https://www.tejasnetworks.com/press-and-news/tejas-networks-announces-q2fy27-results/",
+        "https://www.tejasnetworks.com/quarterly-financial-results/",
+        "https://www.tejasnetworks.com/financial-results-earnings-call/",
+        "https://www.tejasnetworks.com/quarterly-filings/"
+      ],
+      "link_hiding": "plain",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [
+          "balance_sheet",
+          "earnings",
+          "economics",
+          "execution"
+        ],
+        "missing": []
+      },
+      "updated_on": "2026-11-27"
     },
     "TIPSMUSIC": {
       "symbol": "TIPSMUSIC",
