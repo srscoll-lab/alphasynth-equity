@@ -86,7 +86,9 @@ export function profileTrustedDomains(profile: SiteProfile | null): string[] {
   if (!profile) return [];
   const hosts = [...(profile.domains || []), ...(profile.document_hosts || [])]
     .map(host => String(host).toLowerCase().trim().replace(/^www\./, ""))
-    .filter(host => HOST.test(host) && !/(^|\.)(nseindia|bseindia)\.com$/.test(host));
+    // Exchange hosts never count, except NSE's company-filing archive when the owner's NSE-presentations switch is on.
+    .filter(host => HOST.test(host) && (!/(^|\.)(nseindia|bseindia)\.(com|in)$/.test(host)
+      || (process.env.FCS_ALLOW_NSE_PRESENTATIONS === "true" && /^nsearchives\.nseindia\.(com|in)$/.test(host))));
   return [...new Set(hosts)];
 }
 

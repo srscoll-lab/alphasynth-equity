@@ -16,10 +16,24 @@ export function fcsGuidanceGradeEnabled(): boolean {
   return process.env.FCS_GUIDANCE_GRADE === "true";
 }
 
+/**
+ * Owner decision (27 Nov 2026): company presentations filed on NSE may be read for Execution, only when the
+ * local service is started with FCS_ALLOW_NSE_PRESENTATIONS=true (personal research; NSE terms risk accepted by
+ * the owner). Only company filings under nsearchives.nseindia.{com,in}/corporate/ are let through.
+ */
+export function nsePresentationsAllowed(): boolean { return process.env.FCS_ALLOW_NSE_PRESENTATIONS === "true"; }
+export function isNseCompanyFilingUrl(url: unknown): boolean {
+  try {
+    const parsed = new URL(String(url || ""));
+    return /^nsearchives\.nseindia\.(com|in)$/i.test(parsed.hostname) && /^\/corporate\/[^/]+\.pdf$/i.test(parsed.pathname);
+  } catch { return false; }
+}
 export function isExchangeHostUrl(url: unknown): boolean {
   try {
     const host = new URL(String(url || "")).hostname.toLowerCase();
-    return /(^|\.)nseindia\.com$/.test(host) || /(^|\.)bseindia\.com$/.test(host);
+    // .in added 26-27 Nov 2026: NSE now serves its archive from nseindia.in as well.
+    const exchange = /(^|\.)nseindia\.(com|in)$/.test(host) || /(^|\.)bseindia\.com$/.test(host);
+    return exchange && !(nsePresentationsAllowed() && isNseCompanyFilingUrl(url));
   } catch {
     return false;
   }

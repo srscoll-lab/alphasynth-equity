@@ -50,7 +50,9 @@ const queue = state.sample.companies.filter((c) => targets ? only.includes(c.sym
 const body = (company) => targets?.[company.symbol]
   ? { ticker: company.symbol, company_name: company.company_name, sector: "Unclassified", information_cutoff: targets[company.symbol].cutoff, target_period_end: targets[company.symbol].target,
       // Same measures as the latest quarter (scripts/fcs-lifecycle-score.ts definitions), so the quarters compare.
-      ...(targets[company.symbol].definitions?.length ? { required_metric_definitions: targets[company.symbol].definitions } : {}) }
+      ...(targets[company.symbol].definitions?.length ? { required_metric_definitions: targets[company.symbol].definitions } : {}),
+      // --only-factors execution: ask the reader for just these factors (NSE XBRL covers the others).
+      ...(value("only-factors", "") ? { only_factors: value("only-factors", "").split(",") } : {}) }
   : { ticker: company.symbol, company_name: company.company_name, sector: "Unclassified", information_cutoff: cutoff };
 
 if (flag("dry-run")) {

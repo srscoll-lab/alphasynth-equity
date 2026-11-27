@@ -565,3 +565,15 @@ which look like IT-services measures, not ITC's.
   domain found (CAMS, PFOCUS, SYNGENE — domains added by hand to the manual profile store; rerun still no Execution), wrong company's
   site (GVT&D read US parent GE Vernova), old documents (JSWSTEEL 2022-24 files, RAINBOW), right docs but no usable figure (CEATLTD,
   likely growth % only). Domain fix alone added nothing. output/fcs-xbrl-widened/scores.json restored to the deployed state (175).
+- 27 Nov watch-list FCS (owner: "Watch-list names only"; then "Yes, use the NSE presentations route"):
+  * 71 watch-list names outside the 477 list (data/fcs-watchlist-extension-20261127.json; PAISALO, SATIN excluded as lenders):
+    six XBRL quarters fetched (497 requests, all 200); built output/fcs-xbrl-watchlist/q0..q2 — 18/71 complete from XBRL, 48 single-segment.
+  * NSE presentations route: switch FCS_ALLOW_NSE_PRESENTATIONS (start script -NsePresentations) lets only nsearchives…/corporate/*.pdf
+    through (isNseCompanyFilingUrl; .in hosts now also blocked when off). scripts/fetch-nse-presentations.mjs: one announcements listing
+    per company → quarter's Investor Presentation / Press Release recorded as known_documents (factors execution) + document_hosts.
+    Tested: NAVINFLUOR Execution HPP 404→604, Specialty 220→348, CDMO 134→239 cr (matches published); PFOCUS order book c.$1bn (flat, coarse).
+  * Runner --only-factors execution → evidence endpoint only_factors (reads just Execution).
+  * Finder for 69 names needing Execution (data/fcs-watchlist-execution-needed-20261127.json): 57 have documents, 52 for Q2 FY27.
+    Running: Execution-only reads Q2 FY27 → output/fcs-nse-pres-q0 (targets data/fcs-nse-pres-q0-targets.json).
+  * NEXT: score with `score output/fcs-xbrl-watchlist/q0 output/fcs-nse-pres-q0` (and widened names via output/fcs-xbrl-widened);
+    spot-check Execution values; then q1/q2 reads for lifecycles; rebuild app batch to include watch-list names; deploy needs owner.

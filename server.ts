@@ -39,7 +39,7 @@ import { nseStructuredFilingMatchesSymbol } from "./src/fcs-structured-issuer";
 import { nseStructuredFilingContextLine } from "./src/fcs-nse-structured-filings";
 import { withRateLimitRetry } from "./src/vertex-retry";
 import { normalizeFcsComparisonValues, normalizeFcsPeriodLabel, sourceSupportsFcsUnit } from "./src/fcs-evidence-normalization";
-import { computedMargin, guidanceBalancePeriodsSensible, guidanceUnitAlias, guidanceUnitKey, guidanceBasisKey, guidanceCroresPerUnit, assessGuidanceRow, estimatedPublicationDate, fcsGuidanceGradeEnabled, GUIDANCE_GRADE_LABEL, guidanceVolumeValues, isExchangeHostUrl, latestHalfYearEnd, pickCompanyDomains, previousQuarterEnd, quarterMentioned } from "./src/fcs-guidance-grade";
+import { computedMargin, guidanceBalancePeriodsSensible, guidanceUnitAlias, guidanceUnitKey, guidanceBasisKey, guidanceCroresPerUnit, nsePresentationsAllowed, assessGuidanceRow, estimatedPublicationDate, fcsGuidanceGradeEnabled, GUIDANCE_GRADE_LABEL, guidanceVolumeValues, isExchangeHostUrl, latestHalfYearEnd, pickCompanyDomains, previousQuarterEnd, quarterMentioned } from "./src/fcs-guidance-grade";
 import { ACCOUNTING_BASES, balanceSheetPeriodEnd } from "./src/fundamental-review-history";
 import { rankSourcesForTargetPeriod } from "./src/fcs-target-source-ranking";
 import { normalizeComparisonBasis } from "./src/fcs-comparison-basis";
@@ -4225,7 +4225,8 @@ For each item, preserve source_id and url. Return sentiment as positive, neutral
       // Guidance-grade route (owner, 18 Nov 2026): company websites only, broad acceptance.
       const guidanceGrade=fcsGuidanceGradeEnabled();
       if(guidanceGrade){
-        trustedOfficialDomains=trustedOfficialDomains.filter(domain=>!/(^|\.)(nseindia|bseindia)\.com$/i.test(domain));
+        trustedOfficialDomains=trustedOfficialDomains.filter(domain=>!/(^|\.)(nseindia|bseindia)\.(com|in)$/i.test(domain)
+          || (nsePresentationsAllowed() && /^nsearchives\.nseindia\.(com|in)$/i.test(domain)));
         knownOfficialSources=knownOfficialSources.filter((source:any)=>!isExchangeHostUrl(source.url));
       }
       const discoveryClient=getFirecrawl();
@@ -5331,7 +5332,9 @@ For each item, preserve source_id and url. Return sentiment as positive, neutral
     };
     try {
       if (!providerSourced) {
-        const result = await requestOfficial(["earnings", "economics", "execution", "balance_sheet"], targetPeriodEnd);
+        // only_factors (27 Nov 2026, research runs): read just these factors, e.g. ["execution"] when NSE XBRL covers the rest.
+        const onlyFactors = Array.isArray(req.body?.only_factors) ? req.body.only_factors.filter((f: any) => ["earnings", "economics", "execution", "balance_sheet"].includes(f)) : [];
+        const result = await requestOfficial(onlyFactors.length ? onlyFactors : ["earnings", "economics", "execution", "balance_sheet"], targetPeriodEnd);
         if (!result.ok) {
           return res.status(502).json({
             error: "Dynamic official-document evidence retrieval failed.",

@@ -3,7 +3,7 @@
 # (Application Default Credentials) for Gemini on Vertex AI and the evidence archive bucket,
 # and the Firecrawl key from Secret Manager. Secrets stay in this PowerShell process only.
 # Then, in a second window: node scripts/run-fcs-official-phase-a.mjs --base-url http://localhost:3105 --limit 5
-param([int]$Port = 3105, [switch]$GuidanceGrade, [switch]$Ocr)
+param([int]$Port = 3105, [switch]$GuidanceGrade, [switch]$Ocr, [switch]$NsePresentations)
 $ErrorActionPreference = 'Stop'
 # -GuidanceGrade: company websites only (no NSE/BSE) and broad, directional acceptance (owner, 18 Nov 2026).
 if ($GuidanceGrade) { $env:FCS_GUIDANCE_GRADE = 'true' } else { Remove-Item Env:FCS_GUIDANCE_GRADE -ErrorAction SilentlyContinue }
@@ -13,6 +13,8 @@ Remove-Item Env:TAPETIDE_TOKEN -ErrorAction SilentlyContinue
 $env:FCS_DISABLE_TAPETIDE = 'true'
 # -Ocr: read scanned results PDFs with the existing Document AI processor (owner approved 19 Nov 2026; a few cents per run).
 if ($Ocr) { $env:FCS_OCR_ENABLED = 'true'; $env:FCS_OCR_PROCESSOR = 'projects/470912802345/locations/us/processors/53e6c39477719bd7' } else { Remove-Item Env:FCS_OCR_ENABLED -ErrorAction SilentlyContinue }
+# -NsePresentations: read company presentations filed on NSE (nsearchives .../corporate/*.pdf) for Execution (owner, 27 Nov 2026).
+if ($NsePresentations) { $env:FCS_ALLOW_NSE_PRESENTATIONS = 'true' } else { Remove-Item Env:FCS_ALLOW_NSE_PRESENTATIONS -ErrorAction SilentlyContinue }
 $env:PORT = "$Port"
 $env:NODE_ENV = 'production'
 $env:GCP_PROJECT_ID = $project
