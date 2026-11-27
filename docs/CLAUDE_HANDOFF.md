@@ -556,3 +556,4 @@ which look like IT-services measures, not ITC's.
 - Deploy needed 3 attempts: two uploads reset by the network; third succeeded after excluding the unused 58 MB `google-cloud-cli-*.tar.gz` in `.gcloudignore`.
 - Rollback: `gcloud run services update-traffic alphasynth-equity --project=my-nse-research-app --region=us-central1 --update-tags=expectation-pilot=alphasynth-equity-fcsbeta1028b`
 - Note: the fcs-beta work lives on `claude/fcs-mixed-source`; the new branch was cut from its head at 2822b6f, so later FCS commits there are not in this revision until merged.
+- 27 Nov: merged claude/watchlist-landing into claude/fcs-mixed-source (2a6b840; conflicts only .gcloudignore + handoff, kept both). tsc clean, tests pass, vite build OK; preview shows watch-list landing, radar 26 Nov, FCS library 242. Next: owner runs gcloud deploy (no traffic, tag fcsbatch1126).
