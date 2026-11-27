@@ -23,3 +23,4 @@ services/bms-api/.test-tmp*
 
 # NSE XBRL files fetched for research (26 Nov 2026); only public/data/fcs-research-batch-*.json ships
 data/nse-xbrl-manual/
+google-cloud-cli-*.tar.gz

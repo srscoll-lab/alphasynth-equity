@@ -567,8 +567,8 @@ export default function App() {
         ? 'discovery'
         : 'tracker'
   );
-  const [trackerInitialMode, setTrackerInitialMode] = useState<'v1' | 'v2' | 'momentum' | 'sector' | 'library'>(
-    requestedLibraryView ? 'library' : requestedValidationView ? 'v2' : requestedDiscoverView && requestedDiscoverMode === 'sectors' ? 'sector' : 'momentum'
+  const [trackerInitialMode, setTrackerInitialMode] = useState<'v1' | 'v2' | 'momentum' | 'sector' | 'library' | 'watchlist' | 'watchtrack'>(
+    requestedLibraryView ? 'library' : requestedValidationView ? 'v2' : requestedView === 'track' ? 'watchtrack' : requestedDiscoverView && requestedDiscoverMode === 'sectors' ? 'sector' : requestedDiscoverView ? 'momentum' : 'watchlist'
   );
   const [activeTab, setActiveTab] = useState<'news' | 'equity' | 'filings' | 'portfolio' | 'marketing' | 'community' | 'aiTransition'>('equity');
 
@@ -588,9 +588,9 @@ export default function App() {
     setAppView('discovery');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
-  const openSignalTracker = (mode: 'v2' | 'momentum' | 'sector' | 'library' = 'momentum') => {
+  const openSignalTracker = (mode: 'v2' | 'momentum' | 'sector' | 'library' | 'watchlist' | 'watchtrack' = 'watchlist') => {
     const url = new URL(window.location.href);
-    url.searchParams.set('view', mode === 'momentum' || mode === 'sector' ? 'discover' : mode === 'library' ? 'fcs' : 'validation');
+    if (mode === 'watchlist') url.searchParams.delete('view'); else url.searchParams.set('view', mode === 'momentum' || mode === 'sector' ? 'discover' : mode === 'library' ? 'fcs' : mode === 'watchtrack' ? 'track' : 'validation');
     if (mode === 'momentum' || mode === 'sector') url.searchParams.set('mode', mode === 'sector' ? 'sectors' : 'companies'); else url.searchParams.delete('mode');
     if (mode === 'momentum' || mode === 'sector' || mode === 'library') url.searchParams.set('radar', 'expanded');
     window.history.replaceState({}, '', `${url.pathname}${url.search}`);
@@ -4120,9 +4120,9 @@ ${list}
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
           <button
             type="button"
-            onClick={standaloneResearchMode ? scrollToResearchSearch : () => openSignalTracker('momentum')}
+            onClick={standaloneResearchMode ? scrollToResearchSearch : () => openSignalTracker('watchlist')}
             className="flex items-center gap-2 group relative cursor-pointer"
-            title={standaloneResearchMode ? 'Open company research' : 'Open Discover'}
+            title={standaloneResearchMode ? 'Open company research' : 'Open the watch list'}
           >
             <div className={`w-8 h-8 bg-amber rounded flex items-center justify-center group-hover:scale-105 transition-transform`}>
               <TrendingUp className="text-black w-5 h-5" />
@@ -4132,7 +4132,7 @@ ${list}
               <span className="hidden ml-1.5 text-sm opacity-40">⌂</span>
             </span>
             <span className="absolute top-full left-0 mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-zinc-900 text-zinc-300 text-xs px-2.5 py-1 rounded-lg whitespace-nowrap pointer-events-none border border-zinc-800 hidden md:block z-50">
-              {standaloneResearchMode ? 'Open company research' : 'Open Discover'}
+              {standaloneResearchMode ? 'Open company research' : 'Open the watch list'}
             </span>
           </button>
           <div className="flex items-center gap-2 md:gap-4">
@@ -4166,25 +4166,32 @@ ${list}
               <div className="hidden md:flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] p-1">
                 <button
                   type="button"
-                  onClick={() => openSignalTracker('momentum')}
-                  className={`rounded-lg px-3 py-2 text-[10px] font-black uppercase tracking-[0.14em] transition-all ${trackerInitialMode === 'momentum' || trackerInitialMode === 'sector' ? 'bg-teal-400/[0.14] text-teal-200' : 'text-zinc-400 hover:bg-white/[0.06] hover:text-white'}`}
+                  onClick={() => openSignalTracker('watchlist')}
+                  className={`rounded-lg px-3 py-2 text-[10px] font-black uppercase tracking-[0.14em] transition-all ${trackerInitialMode === 'watchlist' ? 'bg-teal-400/[0.14] text-teal-200' : 'text-zinc-400 hover:bg-white/[0.06] hover:text-white'}`}
                 >
-                  Discover
+                  Watch list
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openSignalTracker('watchtrack')}
+                  className={`rounded-lg px-3 py-2 text-[10px] font-black uppercase tracking-[0.14em] transition-all ${trackerInitialMode === 'watchtrack' || trackerInitialMode === 'v2' || trackerInitialMode === 'v1' ? 'bg-violet-400/[0.14] text-violet-200' : 'text-zinc-400 hover:bg-white/[0.06] hover:text-white'}`}
+                  title="Live track record of the frozen watch list"
+                >
+                  Track record
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openSignalTracker('momentum')}
+                  className={`rounded-lg px-3 py-2 text-[10px] font-black uppercase tracking-[0.14em] transition-all ${trackerInitialMode === 'momentum' || trackerInitialMode === 'sector' ? 'bg-cyan-400/[0.14] text-cyan-200' : 'text-zinc-400 hover:bg-white/[0.06] hover:text-white'}`}
+                >
+                  Radar
                 </button>
                 <button
                   type="button"
                   onClick={() => openSignalTracker('library')}
                   className={`rounded-lg px-3 py-2 text-[10px] font-black uppercase tracking-[0.14em] transition-all ${trackerInitialMode === 'library' ? 'bg-amber/15 text-amber' : 'text-zinc-400 hover:bg-white/[0.06] hover:text-white'}`}
                 >
-                  Fundamental Change
-                </button>
-                <button
-                  type="button"
-                  onClick={() => openSignalTracker('v2')}
-                  className={`rounded-lg px-3 py-2 text-[10px] font-black uppercase tracking-[0.14em] transition-all ${trackerInitialMode === 'v2' ? 'bg-violet-400/[0.14] text-violet-200' : 'text-zinc-400 hover:bg-white/[0.06] hover:text-white'}`}
-                  title="Open the frozen-signal forward validation tracker"
-                >
-                  Validation
+                  FCS Library
                 </button>
               </div>
             )}
@@ -4281,7 +4288,7 @@ ${list}
           onModeChange={(mode) => {
             setTrackerInitialMode(mode);
             const url = new URL(window.location.href);
-            url.searchParams.set('view', mode === 'momentum' || mode === 'sector' ? 'discover' : mode === 'library' ? 'fcs' : 'validation');
+            if (mode === 'watchlist') url.searchParams.delete('view'); else url.searchParams.set('view', mode === 'momentum' || mode === 'sector' ? 'discover' : mode === 'library' ? 'fcs' : mode === 'watchtrack' ? 'track' : 'validation');
             if (mode === 'momentum' || mode === 'sector') url.searchParams.set('mode', mode === 'sector' ? 'sectors' : 'companies'); else url.searchParams.delete('mode');
             if (mode === 'momentum' || mode === 'sector' || mode === 'library') url.searchParams.set('radar', 'expanded');
             window.history.replaceState({}, '', `${url.pathname}${url.search}`);

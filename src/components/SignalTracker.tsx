@@ -38,6 +38,10 @@ import SignalTrackerV2Comparison from "./SignalTrackerV2Comparison";
 import MomentumRadar from "./MomentumRadar";
 import SectorLens from "./SectorLens";
 import FundamentalChangeLibrary from "./FundamentalChangeLibrary";
+import WatchList from "./WatchList";
+import WatchTrack from "./WatchTrack";
+
+export type TrackerMode = "v1" | "v2" | "momentum" | "sector" | "library" | "watchlist" | "watchtrack";
 
 type Lifecycle =
   | "Watch"
@@ -293,14 +297,14 @@ function forwardComparison(
 
 type SignalTrackerProps = {
   onBack: () => void;
-  initialMode?: "v1" | "v2" | "momentum" | "sector" | "library";
+  initialMode?: TrackerMode;
   initialCompanySymbol?: string | null;
-  onModeChange?: (mode: "v1" | "v2" | "momentum" | "sector" | "library") => void;
+  onModeChange?: (mode: TrackerMode) => void;
   onDeepDive: (company: { symbol: string; company_name: string; bms_status: "ready" | "fcs_ready" | "processing" | "not_requested" }) => void;
 };
 
-export default function SignalTracker({ onBack, initialMode = "v2", initialCompanySymbol = null, onModeChange, onDeepDive }: SignalTrackerProps) {
-  const [studyMode, setStudyMode] = useState<"v1" | "v2" | "momentum" | "sector" | "library">(initialMode);
+export default function SignalTracker({ onBack, initialMode = "watchlist", initialCompanySymbol = null, onModeChange, onDeepDive }: SignalTrackerProps) {
+  const [studyMode, setStudyMode] = useState<TrackerMode>(initialMode);
   const [libraryInitialSymbol, setLibraryInitialSymbol] = useState<string | null>(null);
   const [radarInitialSymbol, setRadarInitialSymbol] = useState<string | null>(null);
   const [radarInitialSector, setRadarInitialSector] = useState<string | null>(new URLSearchParams(window.location.search).get("sector"));
@@ -315,9 +319,10 @@ export default function SignalTracker({ onBack, initialMode = "v2", initialCompa
     setStudyMode(initialMode);
   }, [initialMode]);
 
-  const changeMode = (mode: "v1" | "v2" | "momentum" | "sector" | "library") => {
+  const changeMode = (mode: TrackerMode) => {
     setStudyMode(mode);
     onModeChange?.(mode);
+    window.scrollTo({ top: 0 });
   };
   const [selectedSymbol, setSelectedSymbol] = useState("SUNPHARMA");
   const companyChartRef = useRef<HTMLElement>(null);
@@ -444,20 +449,28 @@ export default function SignalTracker({ onBack, initialMode = "v2", initialCompa
     ...(selected.qualityGateReasons ?? []),
   ].filter((reason, index, reasons) => reason && reasons.indexOf(reason) === index);
 
+  if (studyMode === "watchlist") {
+    return <WatchList onOpenTrack={() => changeMode("watchtrack")} onOpenRadar={(symbol) => { setRadarInitialSector(null); setRadarInitialSymbol(symbol ?? null); changeMode("momentum"); }} onDeepDive={onDeepDive} />;
+  }
+
+  if (studyMode === "watchtrack") {
+    return <WatchTrack onBack={() => changeMode("watchlist")} onOpenFcsCohort={() => changeMode("v2")} />;
+  }
+
   if (studyMode === "v2") {
     return <SignalTrackerV2Comparison onShowFrozen={() => changeMode("v1")} onShowMomentum={() => changeMode("momentum")} />;
   }
 
   if (studyMode === "momentum") {
-    return <MomentumRadar initialCompanySymbol={radarInitialSymbol} initialSectorIndustry={radarInitialSector} onOpenSectorLens={() => changeMode("sector")} onBack={() => changeMode("v2")} onBrowseLibrary={(symbol) => { setLibraryInitialSymbol(symbol ?? null); changeMode("library"); }} onDeepDive={onDeepDive} />;
+    return <MomentumRadar initialCompanySymbol={radarInitialSymbol} initialSectorIndustry={radarInitialSector} onOpenSectorLens={() => changeMode("sector")} onBack={() => changeMode("watchlist")} onBrowseLibrary={(symbol) => { setLibraryInitialSymbol(symbol ?? null); changeMode("library"); }} onDeepDive={onDeepDive} />;
   }
 
   if (studyMode === "sector") {
-    return <SectorLens onOpenCompanies={(industry, symbol) => { setRadarInitialSector(symbol ? null : industry ?? null); setRadarInitialSymbol(symbol ?? null); changeMode("momentum"); }} onShowValidation={() => changeMode("v2")} onBrowseLibrary={(symbol) => { setLibraryInitialSymbol(symbol ?? null); changeMode("library"); }} />;
+    return <SectorLens onOpenCompanies={(industry, symbol) => { setRadarInitialSector(symbol ? null : industry ?? null); setRadarInitialSymbol(symbol ?? null); changeMode("momentum"); }} onShowValidation={() => changeMode("watchtrack")} onBrowseLibrary={(symbol) => { setLibraryInitialSymbol(symbol ?? null); changeMode("library"); }} />;
   }
 
   if (studyMode === "library") {
-    return <FundamentalChangeLibrary initialSymbol={libraryInitialSymbol} onBack={() => { setLibraryInitialSymbol(null); changeMode("momentum"); }} onDeepDive={onDeepDive} />;
+    return <FundamentalChangeLibrary initialSymbol={libraryInitialSymbol} onBack={() => { setLibraryInitialSymbol(null); changeMode("watchlist"); }} onDeepDive={onDeepDive} />;
   }
 
   if (evidenceOpen) {
