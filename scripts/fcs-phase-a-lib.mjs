@@ -71,7 +71,7 @@ export function summarize(sample, results) {
     verdict: !finished ? "in_progress" : complete.length >= PASS_MIN ? "pass_on_automatic_checks" : "fail",
     note: "Pass also needs a manual spot check: no admitted value may disagree with its official original.",
     spotCheck: finished ? spotCheckSample(complete, sample.seed) : [],
-    replacements: sample.replacement_rule.replacements_used,
+    replacements: sample.replacement_rule?.replacements_used ?? [],
     missingByFactor: Object.fromEntries(FACTORS.map((f) => [f, failed.filter((s) => results[s].missingFactors.includes(f)).length])),
   };
 }

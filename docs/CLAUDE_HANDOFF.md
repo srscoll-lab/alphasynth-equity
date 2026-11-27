@@ -577,3 +577,10 @@ which look like IT-services measures, not ITC's.
     Running: Execution-only reads Q2 FY27 → output/fcs-nse-pres-q0 (targets data/fcs-nse-pres-q0-targets.json).
   * NEXT: score with `score output/fcs-xbrl-watchlist/q0 output/fcs-nse-pres-q0` (and widened names via output/fcs-xbrl-widened);
     spot-check Execution values; then q1/q2 reads for lifecycles; rebuild app batch to include watch-list names; deploy needs owner.
+- 27 Nov evening: watch-list lifecycles + rebuilt batch. Q2 FY27 Execution from NSE presentations 32/52; Jun 25/34; Mar done (one stuck
+  service restarted). New: 40 latest-quarter FCS, 20 lifecycles (ESTABLISHED Akums, Arvind, Centum, Entero, Paras, Sterlite Tech;
+  REBOUNDING Balaji Amines, Seamec, Welspun Ent, West Coast Paper; RECOVERING Aurum, Ceigall; WATCH Aeroflex, MTAR; FADING GAEL,
+  JNK India, KRN, Pashupati, Ram Ratna, SBC). Five main-list single-segment names: no lifecycle (measures differ / missing quarter).
+  Spot check: MTAR order book 5,143.3→5,976.5 cr matches independent reports exactly. Batch now public/data/fcs-research-batch-20261127.json:
+  252 FCS / 188 lifecycles (55 watch-list names, 31 with lifecycle); label "Company presentation (NSE filing)". Tests + build pass.
+  Fixed: Phase A summary crash on custom samples. Next deploy tag: fcsbatch1127 (owner runs).

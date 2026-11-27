@@ -6,7 +6,7 @@
  */
 import { useEffect, useState } from "react";
 
-export const RESEARCH_BATCH_URL = "/data/fcs-research-batch-20261126.json";
+export const RESEARCH_BATCH_URL = "/data/fcs-research-batch-20261127.json";
 
 export type ResearchBatchFactor = {
   factor: "earnings" | "economics" | "execution" | "balance_sheet"; metric: string; label: string; printed: string;

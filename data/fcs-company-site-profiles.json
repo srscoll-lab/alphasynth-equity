@@ -4,24 +4,25 @@
   "profiles": {
     "ACUTAAS": {
       "symbol": "ACUTAAS",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
         {
-          "url": "https://nsearchives.nseindia.in/corporate/AMIORG_30042026123816_PRsigned.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/AMIORG_27102026130054_PresentationSignedFinal.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/AMIORG_16052026131318_PresentationswSigned.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/AMIORG_27102026125648_PressrealeaseSigned.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
@@ -47,8 +48,8 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/AMIORG_27102026125648_PressrealeaseSigned.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/AMIORG_30042026123816_PRsigned.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
@@ -56,8 +57,8 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/AMIORG_27102026130054_PresentationSignedFinal.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/AMIORG_16052026131318_PresentationswSigned.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
@@ -67,7 +68,24 @@
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "Acutaas Chemicals Limited",
+      "file_name_examples": [
+        "AMIORG_27102026130054_PresentationSignedFinal.pdf"
+      ],
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [],
+        "missing": [
+          "earnings",
+          "economics",
+          "execution",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "ADANIPORTS": {
       "symbol": "ADANIPORTS",
@@ -163,15 +181,25 @@
     },
     "AETHER": {
       "symbol": "AETHER",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
         {
-          "url": "https://nsearchives.nseindia.in/corporate/AETHER_15052026160245_inv.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/AETHER_30102026120512_41A.pdf",
+          "period_end": "2026-09-30",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/AETHER_17112026114202_47.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
@@ -197,27 +225,36 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/AETHER_17112026114202_47.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/AETHER_15052026160245_inv.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
-        },
-        {
-          "url": "https://nsearchives.nseindia.in/corporate/AETHER_30102026120512_41A.pdf",
-          "period_end": "2026-09-30",
-          "factors": [
-            "execution"
-          ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         }
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "Aether Industries Limited",
+      "file_name_examples": [
+        "AETHER_30102026120512_41A.pdf",
+        "AETHER_15052026160245_inv.pdf"
+      ],
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [
+          "execution"
+        ],
+        "missing": [
+          "earnings",
+          "economics",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "ANANTRAJ": {
       "symbol": "ANANTRAJ",
@@ -461,15 +498,17 @@
     },
     "APCOTEXIND": {
       "symbol": "APCOTEXIND",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
         {
-          "url": "https://nsearchives.nseindia.in/corporate/APCOTEXIND_01062026174714_Investor_Presentation_-_Signed.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/APCOTEXIND_28102026202950_IP_-_signed.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
@@ -486,8 +525,8 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/APCOTEXIND_28102026202950_IP_-_signed.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/APCOTEXIND_01062026174714_Investor_Presentation_-_Signed.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
@@ -497,19 +536,35 @@
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "Apcotex Industries Limited",
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [],
+        "missing": [
+          "earnings",
+          "economics",
+          "execution",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "APEX": {
       "symbol": "APEX",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
         {
-          "url": "https://nsearchives.nseindia.in/corporate/APEX_01062026164031_InvestorPresentation__1_.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/APEX_13112026203849_q2presentation.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
@@ -526,8 +581,8 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/APEX_13112026203849_q2presentation.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/APEX_01062026164031_InvestorPresentation__1_.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
@@ -537,7 +592,21 @@
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "Apex Frozen Foods Limited",
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [],
+        "missing": [
+          "earnings",
+          "economics",
+          "execution",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "APLAPOLLO": {
       "symbol": "APLAPOLLO",
@@ -614,15 +683,25 @@
     },
     "APOLLO": {
       "symbol": "APOLLO",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
         {
-          "url": "https://nsearchives.nseindia.in/corporate/APOLLO_18052026184131_AMS_Press_Release.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/CLEANMAX_03112026213525_Outcome031126.pdf",
+          "period_end": "2026-09-30",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/APOLLO_24102026165256_AMS_press_release.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
@@ -630,8 +709,8 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/APOLLO_12062026110420_Investor_Presentation.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/APOLLO_24102026163833_AMS_Investorpresentation_30092026.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
@@ -657,8 +736,8 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/APOLLO_24102026165256_AMS_press_release.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/APOLLO_18052026184131_AMS_Press_Release.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
@@ -666,8 +745,8 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/APOLLO_24102026163833_AMS_Investorpresentation_30092026.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/APOLLO_12062026110420_Investor_Presentation.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
@@ -677,7 +756,24 @@
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "Apollo Micro Systems Limited",
+      "file_name_examples": [
+        "CLEANMAX_03112026213525_Outcome031126.pdf"
+      ],
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [],
+        "missing": [
+          "earnings",
+          "economics",
+          "execution",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "APOLLOTYRE": {
       "symbol": "APOLLOTYRE",
@@ -753,20 +849,21 @@
     },
     "ASHIANA": {
       "symbol": "ASHIANA",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
         {
-          "url": "https://nsearchives.nseindia.in/corporate/ASHIANA_28052026172328_PDFInvestorUpdateFinal.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/ASHIANA_05112026110259_InvestoupdateQ2FY27.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         },
         {
           "url": "https://nsearchives.nseindia.in/corporate/ASHIANA_11082026233739_InvestorupdateQ1FY27SIGNED.pdf",
@@ -774,12 +871,11 @@
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/ASHIANA_05112026110259_InvestoupdateQ2FY27.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/ASHIANA_28052026172328_PDFInvestorUpdateFinal.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
@@ -789,7 +885,25 @@
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "Ashiana Housing Limited",
+      "file_name_examples": [
+        "ASHIANA_05112026110259_InvestoupdateQ2FY27.pdf",
+        "ASHIANA_11082026233739_InvestorupdateQ1FY27SIGNED.pdf"
+      ],
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [],
+        "missing": [
+          "earnings",
+          "economics",
+          "execution",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "ASIANENE": {
       "symbol": "ASIANENE",
@@ -998,12 +1112,48 @@
     },
     "AUROPHARMA": {
       "symbol": "AUROPHARMA",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/AUROPHARMA_04112026201054_LtrToSEsInvestorPresentation04112026.pdf",
+          "period_end": "2026-09-30",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/AUROPHARMA_04112026200852_LtrToSEsPressRelease04112026.pdf",
+          "period_end": "2026-09-30",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27",
+          "source": "nse_company_presentation"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/AUROPHARMA_05082026195712_LtrToSEsInvestorPresentation05082026.pdf",
+          "period_end": "2026-06-30",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/AUROPHARMA_15092026130257_LtrToSEsPressReleaseUSFDAapproval15092026.pdf",
+          "period_end": "2026-06-30",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27",
+          "source": "nse_company_presentation"
+        },
         {
           "url": "https://nsearchives.nseindia.in/corporate/AUROPHARMA_04062026181259_LtrToSEsPressReleaseUSFDAapproval04062026.pdf",
           "period_end": "2026-03-31",
@@ -1021,47 +1171,29 @@
           ],
           "seen_on": "2026-11-27",
           "source": "nse_company_presentation"
-        },
-        {
-          "url": "https://nsearchives.nseindia.in/corporate/AUROPHARMA_15092026130257_LtrToSEsPressReleaseUSFDAapproval15092026.pdf",
-          "period_end": "2026-06-30",
-          "factors": [
-            "execution"
-          ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
-        },
-        {
-          "url": "https://nsearchives.nseindia.in/corporate/AUROPHARMA_05082026195712_LtrToSEsInvestorPresentation05082026.pdf",
-          "period_end": "2026-06-30",
-          "factors": [
-            "execution"
-          ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
-        },
-        {
-          "url": "https://nsearchives.nseindia.in/corporate/AUROPHARMA_04112026200852_LtrToSEsPressRelease04112026.pdf",
-          "period_end": "2026-09-30",
-          "factors": [
-            "execution"
-          ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
-        },
-        {
-          "url": "https://nsearchives.nseindia.in/corporate/AUROPHARMA_04112026201054_LtrToSEsInvestorPresentation04112026.pdf",
-          "period_end": "2026-09-30",
-          "factors": [
-            "execution"
-          ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
         }
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "Aurobindo Pharma Limited",
+      "file_name_examples": [
+        "AUROPHARMA_04112026201054_LtrToSEsInvestorPresentation04112026.pdf",
+        "AUROPHARMA_05082026195712_LtrToSEsInvestorPresentation05082026.pdf"
+      ],
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [],
+        "missing": [
+          "earnings",
+          "economics",
+          "execution",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "AYMSYNTEX": {
       "symbol": "AYMSYNTEX",
@@ -1155,30 +1287,14 @@
     },
     "BAJAJCON": {
       "symbol": "BAJAJCON",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
-        {
-          "url": "https://nsearchives.nseindia.in/corporate/BAJAJCON_17042026130637_Exchanges_Investor_Presentation.pdf",
-          "period_end": "2026-03-31",
-          "factors": [
-            "execution"
-          ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
-        },
-        {
-          "url": "https://nsearchives.nseindia.in/corporate/BAJAJCON_13072026131354_20260713_Exchanges_Investor_Presentation.pdf",
-          "period_end": "2026-06-30",
-          "factors": [
-            "execution"
-          ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
-        },
         {
           "url": "https://nsearchives.nseindia.in/corporate/BAJAJCON_16102026144058_20261016_Exchanges_Press_Release_Appointment_of_Jitendra_Mahajan.pdf",
           "period_end": "2026-09-30",
@@ -1196,11 +1312,43 @@
           ],
           "seen_on": "2026-11-27",
           "source": "nse_company_presentation"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/BAJAJCON_13072026131354_20260713_Exchanges_Investor_Presentation.pdf",
+          "period_end": "2026-06-30",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27",
+          "source": "nse_company_presentation"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/BAJAJCON_17042026130637_Exchanges_Investor_Presentation.pdf",
+          "period_end": "2026-03-31",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27",
+          "source": "nse_company_presentation"
         }
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "Bajaj Consumer Care Limited",
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [],
+        "missing": [
+          "earnings",
+          "economics",
+          "execution",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "BHARATFORG": {
       "symbol": "BHARATFORG",
@@ -1709,15 +1857,25 @@
     },
     "CENTUM": {
       "symbol": "CENTUM",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
         {
-          "url": "https://nsearchives.nseindia.in/corporate/CENTUME_26052026192512_IPintimation.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/CENTUME_18112026145616_Investor_Presentation.pdf",
+          "period_end": "2026-09-30",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/CENTUME_24112026200606_PixxelMOUIntimation.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
@@ -1730,31 +1888,40 @@
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/CENTUME_24112026200606_PixxelMOUIntimation.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/CENTUME_26052026192512_IPintimation.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
-        },
-        {
-          "url": "https://nsearchives.nseindia.in/corporate/CENTUME_18112026145616_Investor_Presentation.pdf",
-          "period_end": "2026-09-30",
-          "factors": [
-            "execution"
-          ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         }
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "Centum Electronics Limited",
+      "file_name_examples": [
+        "CENTUME_18112026145616_Investor_Presentation.pdf",
+        "CENTUME_01092026175536_IPIntimation.pdf",
+        "CENTUME_26052026192512_IPintimation.pdf"
+      ],
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [
+          "execution"
+        ],
+        "missing": [
+          "earnings",
+          "economics",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "CHALET": {
       "symbol": "CHALET",
@@ -1828,15 +1995,17 @@
     },
     "CHENNPETRO": {
       "symbol": "CHENNPETRO",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
         {
-          "url": "https://nsearchives.nseindia.in/corporate/CHENNPETRO_24042026190503_Reg30_-_Q4_Results.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/CHENNPETRO_22102026174355_Reg30_-_Press_Release.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
@@ -1853,8 +2022,8 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/CHENNPETRO_22102026174355_Reg30_-_Press_Release.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/CHENNPETRO_24042026190503_Reg30_-_Q4_Results.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
@@ -1864,43 +2033,32 @@
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "Chennai Petroleum Corporation Limited",
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [],
+        "missing": [
+          "earnings",
+          "economics",
+          "execution",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "CUPID": {
       "symbol": "CUPID",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
-        {
-          "url": "https://nsearchives.nseindia.in/corporate/CUPID_15052026194800_Press_Release.pdf",
-          "period_end": "2026-03-31",
-          "factors": [
-            "execution"
-          ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
-        },
-        {
-          "url": "https://nsearchives.nseindia.in/corporate/CUPID_15052026195150_Investor_Presentation.pdf",
-          "period_end": "2026-03-31",
-          "factors": [
-            "execution"
-          ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
-        },
-        {
-          "url": "https://nsearchives.nseindia.in/corporate/CUPID_28082026170826_SE_Intimation_PR_Cupid_Limited_South_African_Manufacturing_Venture.pdf",
-          "period_end": "2026-06-30",
-          "factors": [
-            "execution"
-          ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
-        },
         {
           "url": "https://nsearchives.nseindia.in/corporate/CUPID_11112026190931_SE_Intimation_PR_Q2H1FY27.pdf",
           "period_end": "2026-09-30",
@@ -1918,22 +2076,18 @@
           ],
           "seen_on": "2026-11-27",
           "source": "nse_company_presentation"
-        }
-      ],
-      "notes": [
-        "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
-    },
-    "DATAPATTNS": {
-      "symbol": "DATAPATTNS",
-      "domains": [],
-      "document_hosts": [
-        "nsearchives.nseindia.in",
-        "nsearchives.nseindia.com"
-      ],
-      "known_documents": [
+        },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/Datapatterns_14052026195022_IntimationofPressReleaseQ4FY26.pdf",
+          "url": "https://nsearchives.nseindia.in/corporate/CUPID_28082026170826_SE_Intimation_PR_Cupid_Limited_South_African_Manufacturing_Venture.pdf",
+          "period_end": "2026-06-30",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27",
+          "source": "nse_company_presentation"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/CUPID_15052026194800_Press_Release.pdf",
           "period_end": "2026-03-31",
           "factors": [
             "execution"
@@ -1942,8 +2096,54 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/Datapatterns_14052026222433_SubmissionofEarningsPresentationQ4FY202526.pdf",
+          "url": "https://nsearchives.nseindia.in/corporate/CUPID_15052026195150_Investor_Presentation.pdf",
           "period_end": "2026-03-31",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27",
+          "source": "nse_company_presentation"
+        }
+      ],
+      "notes": [
+        "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
+      ],
+      "company_name": "Cupid Limited",
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [],
+        "missing": [
+          "earnings",
+          "economics",
+          "execution",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
+    },
+    "DATAPATTNS": {
+      "symbol": "DATAPATTNS",
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
+      "document_hosts": [
+        "nsearchives.nseindia.in",
+        "nsearchives.nseindia.com"
+      ],
+      "known_documents": [
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/Datapatterns_06112026200123_IntimationofPressReleaseQ2FY27.pdf",
+          "period_end": "2026-09-30",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/Datapatterns_07112026174659_SubmissionofEarningsPresentationQ2FY202627.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
@@ -1956,8 +2156,7 @@
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         },
         {
           "url": "https://nsearchives.nseindia.in/corporate/Datapatterns_30072026234125_SubmissionofInvestorPresentation30Jul2026.pdf",
@@ -1965,52 +2164,72 @@
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/Datapatterns_06112026200123_IntimationofPressReleaseQ2FY27.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/Datapatterns_14052026195022_IntimationofPressReleaseQ4FY26.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/Datapatterns_07112026174659_SubmissionofEarningsPresentationQ2FY202627.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/Datapatterns_14052026222433_SubmissionofEarningsPresentationQ4FY202526.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         }
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "Data Patterns (India) Limited",
+      "file_name_examples": [
+        "Datapatterns_06112026200123_IntimationofPressReleaseQ2FY27.pdf",
+        "Datapatterns_30072026202825_IntimationofPressReleaseQ1FY27.pdf",
+        "Datapatterns_30072026234125_SubmissionofInvestorPresentation30Jul2026.pdf",
+        "Datapatterns_14052026195022_IntimationofPressReleaseQ4FY26.pdf",
+        "Datapatterns_14052026222433_SubmissionofEarningsPresentationQ4FY202526.pdf"
+      ],
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [
+          "execution"
+        ],
+        "missing": [
+          "earnings",
+          "economics",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "DEEDEV": {
       "symbol": "DEEDEV",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
         {
-          "url": "https://nsearchives.nseindia.in/corporate/DDEL_21052026144401_BSENSESIGNED.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/DDEL_15112026215304_NSEBSE_Press_release.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/DDEL_22052026153402_BSENSESIGNED.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/DDEL_15112026220602_NSEBSE_Presentations.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
@@ -2036,17 +2255,16 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/DDEL_15112026215304_NSEBSE_Press_release.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/DDEL_21052026144401_BSENSESIGNED.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/DDEL_15112026220602_NSEBSE_Presentations.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/DDEL_22052026153402_BSENSESIGNED.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
@@ -2056,37 +2274,48 @@
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "DEE Development Engineers Limited",
+      "file_name_examples": [
+        "DDEL_15112026215304_NSEBSE_Press_release.pdf",
+        "DDEL_21052026144401_BSENSESIGNED.pdf"
+      ],
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [
+          "execution"
+        ],
+        "missing": [
+          "earnings",
+          "economics",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "DEEPINDS": {
       "symbol": "DEEPINDS",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
         {
-          "url": "https://nsearchives.nseindia.in/corporate/DEEPINDS_14052026191300_Intimation.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/DEEPINDS_03112026222001_Intimation.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/DEEPINDS_14052026205130_Intimation.pdf",
-          "period_end": "2026-03-31",
-          "factors": [
-            "execution"
-          ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
-        },
-        {
-          "url": "https://nsearchives.nseindia.in/corporate/DEEPINDS_28072026141916_Intimation.pdf",
-          "period_end": "2026-06-30",
+          "url": "https://nsearchives.nseindia.in/corporate/DEEPINDS_03112026134454_Intimation.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
@@ -2099,12 +2328,11 @@
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/DEEPINDS_03112026134454_Intimation.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/DEEPINDS_28072026141916_Intimation.pdf",
+          "period_end": "2026-06-30",
           "factors": [
             "execution"
           ],
@@ -2112,8 +2340,16 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/DEEPINDS_03112026222001_Intimation.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/DEEPINDS_14052026205130_Intimation.pdf",
+          "period_end": "2026-03-31",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/DEEPINDS_14052026191300_Intimation.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
@@ -2123,19 +2359,49 @@
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "Deep Industries Limited",
+      "file_name_examples": [
+        "DEEPINDS_03112026222001_Intimation.pdf",
+        "DEEPINDS_31082026141233_Intimation_F.pdf",
+        "DEEPINDS_14052026205130_Intimation.pdf"
+      ],
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [
+          "execution"
+        ],
+        "missing": [
+          "earnings",
+          "economics",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "DIACABS": {
       "symbol": "DIACABS",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
         {
-          "url": "https://nsearchives.nseindia.in/corporate/DIACABS_03062026133337_PressRelease03062026.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/DIACABS_03112026130648_InvestorPresentation03112026.pdf",
+          "period_end": "2026-09-30",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/DIACABS_22102026111258_CCV_Line_addition_-_Press_release.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
@@ -2161,17 +2427,8 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/DIACABS_22102026111258_CCV_Line_addition_-_Press_release.pdf",
-          "period_end": "2026-09-30",
-          "factors": [
-            "execution"
-          ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
-        },
-        {
-          "url": "https://nsearchives.nseindia.in/corporate/DIACABS_03112026130648_InvestorPresentation03112026.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/DIACABS_03062026133337_PressRelease03062026.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
@@ -2181,19 +2438,38 @@
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "Diamond Power Infrastructure Limited",
+      "file_name_examples": [
+        "DIACABS_03112026130648_InvestorPresentation03112026.pdf"
+      ],
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [],
+        "missing": [
+          "earnings",
+          "economics",
+          "execution",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "DPABHUSHAN": {
       "symbol": "DPABHUSHAN",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
         {
-          "url": "https://nsearchives.nseindia.in/corporate/DPABHUSHAN_21052026163714_DPAL_PR_EY_Q4_FY_2025-26_SIG.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/DPABHUSHAN_11112026122903_PR_Seasonal_Signed.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
@@ -2201,8 +2477,8 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/DPABHUSHAN_22052026141720_Investor_Presentation_FY26Q4.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/DPABHUSHAN_12112026133941_IP_Q2_FY_2026-27.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
@@ -2228,8 +2504,8 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/DPABHUSHAN_11112026122903_PR_Seasonal_Signed.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/DPABHUSHAN_21052026163714_DPAL_PR_EY_Q4_FY_2025-26_SIG.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
@@ -2237,8 +2513,8 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/DPABHUSHAN_12112026133941_IP_Q2_FY_2026-27.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/DPABHUSHAN_22052026141720_Investor_Presentation_FY26Q4.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
@@ -2248,7 +2524,21 @@
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "D. P. Abhushan Limited",
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [],
+        "missing": [
+          "earnings",
+          "economics",
+          "execution",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "ELLEN": {
       "symbol": "ELLEN",
@@ -2312,15 +2602,33 @@
     },
     "EMCURE": {
       "symbol": "EMCURE",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
         {
-          "url": "https://nsearchives.nseindia.in/corporate/EMCURE_02042026152331_EPLIntimationPressReleasesd.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/EMCURE_03112026140137_IntimationOfInvestorPresentation.pdf",
+          "period_end": "2026-09-30",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/EMCURE_06082026135536_IntimationOfInvestorPresentation.pdf",
+          "period_end": "2026-06-30",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/EMCURE_20072026161942_EPLIntimationPressReleasesd.pdf",
+          "period_end": "2026-06-30",
           "factors": [
             "execution"
           ],
@@ -2333,30 +2641,11 @@
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/EMCURE_20072026161942_EPLIntimationPressReleasesd.pdf",
-          "period_end": "2026-06-30",
-          "factors": [
-            "execution"
-          ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
-        },
-        {
-          "url": "https://nsearchives.nseindia.in/corporate/EMCURE_06082026135536_IntimationOfInvestorPresentation.pdf",
-          "period_end": "2026-06-30",
-          "factors": [
-            "execution"
-          ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
-        },
-        {
-          "url": "https://nsearchives.nseindia.in/corporate/EMCURE_03112026140137_IntimationOfInvestorPresentation.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/EMCURE_02042026152331_EPLIntimationPressReleasesd.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
@@ -2366,37 +2655,49 @@
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "Emcure Pharmaceuticals Limited",
+      "file_name_examples": [
+        "EMCURE_03112026140137_IntimationOfInvestorPresentation.pdf",
+        "EMCURE_06082026135536_IntimationOfInvestorPresentation.pdf",
+        "EMCURE_12062026095825_IntimationOfInvestorPresentation.pdf"
+      ],
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [
+          "execution"
+        ],
+        "missing": [
+          "earnings",
+          "economics",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "EMIL": {
       "symbol": "EMIL",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
         {
-          "url": "https://nsearchives.nseindia.in/corporate/EMILTD_22052026155032_Intimation_PL_Q426.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/EMILTD_05112026141559_IntimationIPQ227.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/EMILTD_22052026143104_Intimation_IPQ426.pdf",
-          "period_end": "2026-03-31",
-          "factors": [
-            "execution"
-          ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
-        },
-        {
-          "url": "https://nsearchives.nseindia.in/corporate/EMILTD_07082026134947_Press_Release_Q127.pdf",
-          "period_end": "2026-06-30",
+          "url": "https://nsearchives.nseindia.in/corporate/EMILTD_05112026134636_Intimation_PRQ227.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
@@ -2409,12 +2710,11 @@
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/EMILTD_05112026134636_Intimation_PRQ227.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/EMILTD_07082026134947_Press_Release_Q127.pdf",
+          "period_end": "2026-06-30",
           "factors": [
             "execution"
           ],
@@ -2422,8 +2722,16 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/EMILTD_05112026141559_IntimationIPQ227.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/EMILTD_22052026143104_Intimation_IPQ426.pdf",
+          "period_end": "2026-03-31",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/EMILTD_22052026155032_Intimation_PL_Q426.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
@@ -2433,7 +2741,27 @@
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "Electronics Mart India Limited",
+      "file_name_examples": [
+        "EMILTD_05112026141559_IntimationIPQ227.pdf",
+        "EMILTD_07082026142004_InvestorpresentationQ127.pdf",
+        "EMILTD_22052026143104_Intimation_IPQ426.pdf"
+      ],
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [
+          "execution"
+        ],
+        "missing": [
+          "earnings",
+          "economics",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "EMSLIMITED": {
       "symbol": "EMSLIMITED",
@@ -2491,20 +2819,21 @@
     },
     "ENTERO": {
       "symbol": "ENTERO",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
         {
-          "url": "https://nsearchives.nseindia.in/corporate/ENTERO_25052026222416_Investorpresentationsd.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/ENTERO_04112026220424_Investor_Presentation.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         },
         {
           "url": "https://nsearchives.nseindia.in/corporate/ENTERO_07082026192616_SE_Intimation.pdf",
@@ -2512,34 +2841,54 @@
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/ENTERO_04112026220424_Investor_Presentation.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/ENTERO_25052026222416_Investorpresentationsd.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         }
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "Entero Healthcare Solutions Limited",
+      "file_name_examples": [
+        "ENTERO_04112026220424_Investor_Presentation.pdf",
+        "ENTERO_07082026192616_SE_Intimation.pdf",
+        "ENTERO_25052026222416_Investorpresentationsd.pdf"
+      ],
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [
+          "execution"
+        ],
+        "missing": [
+          "earnings",
+          "economics",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "GVPIL": {
       "symbol": "GVPIL",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
         {
-          "url": "https://nsearchives.nseindia.in/corporate/GEPILDEEP_11052026221518_IM.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/GEPIL_16112026140255_GEPIL_Intimation.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
@@ -2556,8 +2905,8 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/GEPIL_16112026140255_GEPIL_Intimation.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/GEPILDEEP_11052026221518_IM.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
@@ -2567,51 +2916,38 @@
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "GE Power India Limited",
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [],
+        "missing": [
+          "earnings",
+          "economics",
+          "execution",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "GVT&D": {
       "symbol": "GVT&D",
       "domains": [
+        "nsearchives.nseindia.in",
         "gevernova.com"
       ],
       "source": "learned",
       "company_name": "GE Vernova T&D India Ltd.",
       "known_documents": [
         {
-          "url": "https://nsearchives.nseindia.in/corporate/GETDIL1_18052026202005_GETDILPRESSRELEASEINTIMATIONMay182026.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://www.gevernova.com/gev/sites/default/files/2026-10/gevtdil-analyst-presentation-q2-fy-2026-27-002_0.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
-        },
-        {
-          "url": "https://nsearchives.nseindia.in/corporate/GETDIL1_01062026133004_GEVTDInvestorCallintimationpresetationJune12026.pdf",
-          "period_end": "2026-03-31",
-          "factors": [
-            "execution"
-          ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
-        },
-        {
-          "url": "https://nsearchives.nseindia.in/corporate/GETDIL1_05082026221733_GEVTDILIntimationofPressReleasesigned.pdf",
-          "period_end": "2026-06-30",
-          "factors": [
-            "execution"
-          ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
-        },
-        {
-          "url": "https://nsearchives.nseindia.in/corporate/GETDIL1_17092026174711_GEVTDInvestorCallpresentationintimation2026.pdf",
-          "period_end": "2026-06-30",
-          "factors": [
-            "execution"
-          ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         },
         {
           "url": "https://nsearchives.nseindia.in/corporate/GETDIL1_30102026170540_GETDILPRESSRELEASEINTIMATION30Oct2026signed.pdf",
@@ -2646,11 +2982,48 @@
             "economics"
           ],
           "seen_on": "2026-11-27"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/GETDIL1_05082026221733_GEVTDILIntimationofPressReleasesigned.pdf",
+          "period_end": "2026-06-30",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/GETDIL1_17092026174711_GEVTDInvestorCallpresentationintimation2026.pdf",
+          "period_end": "2026-06-30",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27",
+          "source": "nse_company_presentation"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/GETDIL1_18052026202005_GETDILPRESSRELEASEINTIMATIONMay182026.pdf",
+          "period_end": "2026-03-31",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/GETDIL1_01062026133004_GEVTDInvestorCallintimationpresetationJune12026.pdf",
+          "period_end": "2026-03-31",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27"
         }
       ],
       "file_name_examples": [
         "getdintimationofinvestorpresentation30oct2026.pdf",
-        "gev_webcast_pressrelease_10282026.pdf"
+        "gev_webcast_pressrelease_10282026.pdf",
+        "gevtdil-analyst-presentation-q2-fy-2026-27-002_0.pdf",
+        "GETDIL1_05082026221733_GEVTDILIntimationofPressReleasesigned.pdf",
+        "GETDIL1_18052026202005_GETDILPRESSRELEASEINTIMATIONMay182026.pdf",
+        "GETDIL1_01062026133004_GEVTDInvestorCallintimationpresetationJune12026.pdf"
       ],
       "results_pages": [
         "https://www.gevernova.com/financial-services",
@@ -2663,11 +3036,11 @@
       "last_run": {
         "date": "2026-11-27",
         "factors": [
-          "earnings",
-          "economics"
+          "execution"
         ],
         "missing": [
-          "execution",
+          "earnings",
+          "economics",
           "balance_sheet"
         ]
       },
@@ -2883,15 +3256,17 @@
     },
     "HONASA": {
       "symbol": "HONASA",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
         {
-          "url": "https://nsearchives.nseindia.in/corporate/HONASA16_21052026163108_PressRelease_S.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/HONASA16_06112026133000_PressRelease.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
@@ -2899,8 +3274,8 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/HONASA16_10062026171355_Investor_Day_PresentationS.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/HONASA16_06112026131805_InvestorPresentation.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
@@ -2926,8 +3301,8 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/HONASA16_06112026133000_PressRelease.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/HONASA16_21052026163108_PressRelease_S.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
@@ -2935,8 +3310,8 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/HONASA16_06112026131805_InvestorPresentation.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/HONASA16_10062026171355_Investor_Day_PresentationS.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
@@ -2946,7 +3321,21 @@
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "Honasa Consumer Limited",
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [],
+        "missing": [
+          "earnings",
+          "economics",
+          "execution",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "HYUNDAI": {
       "symbol": "HYUNDAI",
@@ -3118,24 +3507,25 @@
     },
     "ICIL": {
       "symbol": "ICIL",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
         {
-          "url": "https://nsearchives.nseindia.in/corporate/ICIL_30052026184710_PressReleaseIntimation.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/ICIL_04112026140407_InvestorPresentation.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/ICIL_12082026155138_PressRelease.pdf",
-          "period_end": "2026-06-30",
+          "url": "https://nsearchives.nseindia.in/corporate/ICIL_04112026140607_Press_Release.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
@@ -3148,12 +3538,11 @@
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/ICIL_04112026140607_Press_Release.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/ICIL_12082026155138_PressRelease.pdf",
+          "period_end": "2026-06-30",
           "factors": [
             "execution"
           ],
@@ -3161,8 +3550,8 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/ICIL_04112026140407_InvestorPresentation.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/ICIL_30052026184710_PressReleaseIntimation.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
@@ -3172,16 +3561,52 @@
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "Indo Count Industries Limited",
+      "file_name_examples": [
+        "ICIL_04112026140407_InvestorPresentation.pdf",
+        "ICIL_12082026154251_InvestorPresentation.pdf"
+      ],
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [],
+        "missing": [
+          "earnings",
+          "economics",
+          "execution",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "IDEA": {
       "symbol": "IDEA",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/IDEA_12112026193024_FinalSEIntimationsigned.pdf",
+          "period_end": "2026-09-30",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/IDEA_15092026113631_SEIntimationInvestorPresentation15092026signed.pdf",
+          "period_end": "2026-06-30",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27"
+        },
         {
           "url": "https://nsearchives.nseindia.in/corporate/IDEA_01092026175818_PressReleasefinalSIGNED.pdf",
           "period_end": "2026-06-30",
@@ -3190,29 +3615,30 @@
           ],
           "seen_on": "2026-11-27",
           "source": "nse_company_presentation"
-        },
-        {
-          "url": "https://nsearchives.nseindia.in/corporate/IDEA_15092026113631_SEIntimationInvestorPresentation15092026signed.pdf",
-          "period_end": "2026-06-30",
-          "factors": [
-            "execution"
-          ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
-        },
-        {
-          "url": "https://nsearchives.nseindia.in/corporate/IDEA_12112026193024_FinalSEIntimationsigned.pdf",
-          "period_end": "2026-09-30",
-          "factors": [
-            "execution"
-          ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
         }
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "Vodafone Idea Limited",
+      "file_name_examples": [
+        "IDEA_12112026193024_FinalSEIntimationsigned.pdf",
+        "IDEA_15092026113631_SEIntimationInvestorPresentation15092026signed.pdf"
+      ],
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [
+          "execution"
+        ],
+        "missing": [
+          "earnings",
+          "economics",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "IMFA": {
       "symbol": "IMFA",
@@ -3275,7 +3701,9 @@
     },
     "INDORAMA": {
       "symbol": "INDORAMA",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
@@ -3302,19 +3730,35 @@
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "Indo Rama Synthetics (India) Limited",
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [],
+        "missing": [
+          "earnings",
+          "economics",
+          "execution",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "INDOTECH": {
       "symbol": "INDOTECH",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
         {
-          "url": "https://nsearchives.nseindia.in/corporate/INDOTECH_11092026102639_Upload.pdf",
-          "period_end": "2026-06-30",
+          "url": "https://nsearchives.nseindia.in/corporate/INDOTECH_17112026184057_Upload.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
@@ -3322,8 +3766,8 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/INDOTECH_17112026184057_Upload.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/INDOTECH_11092026102639_Upload.pdf",
+          "period_end": "2026-06-30",
           "factors": [
             "execution"
           ],
@@ -3333,7 +3777,21 @@
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "Indo Tech Transformers Limited",
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [],
+        "missing": [
+          "earnings",
+          "economics",
+          "execution",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "INDUSTOWER": {
       "symbol": "INDUSTOWER",
@@ -3461,6 +3919,15 @@
       "company_name": "Ipca Laboratories Ltd.",
       "known_documents": [
         {
+          "url": "https://nsearchives.nseindia.in/corporate/IPCALAB_12062026173120_IpcaPressReleaseBhami12062026.pdf",
+          "period_end": "2026-03-31",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27",
+          "source": "nse_company_presentation"
+        },
+        {
           "url": "https://www.ipcalabs.com/wp-content/pdf/financials/financials-unaudited-financial-results/unaudited_financial_result_september-2026.pdf",
           "period_end": "2026-09-30",
           "factors": [
@@ -3494,7 +3961,14 @@
           "earnings"
         ]
       },
-      "updated_on": "2026-11-27"
+      "updated_on": "2026-11-27",
+      "document_hosts": [
+        "nsearchives.nseindia.in",
+        "nsearchives.nseindia.com"
+      ],
+      "notes": [
+        "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
+      ]
     },
     "ITC": {
       "symbol": "ITC",
@@ -3607,34 +4081,53 @@
     },
     "JAMNAAUTO": {
       "symbol": "JAMNAAUTO",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
         {
-          "url": "https://nsearchives.nseindia.in/corporate/JAMNAAUTO_29052026134246_Intimation.pdf",
-          "period_end": "2026-03-31",
-          "factors": [
-            "execution"
-          ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
-        },
-        {
           "url": "https://nsearchives.nseindia.in/corporate/JAMNAAUTO_14112026142934_investorpresentation.pdf",
           "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/JAMNAAUTO_29052026134246_Intimation.pdf",
+          "period_end": "2026-03-31",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27"
         }
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "Jamna Auto Industries Limited",
+      "file_name_examples": [
+        "JAMNAAUTO_14112026142934_investorpresentation.pdf",
+        "JAMNAAUTO_29052026134246_Intimation.pdf"
+      ],
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [
+          "execution"
+        ],
+        "missing": [
+          "earnings",
+          "economics",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "JINDALSAW": {
       "symbol": "JINDALSAW",
@@ -3650,33 +4143,25 @@
     },
     "JNKINDIA": {
       "symbol": "JNKINDIA",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
         {
-          "url": "https://nsearchives.nseindia.in/corporate/JNKINDIA23_08062026192919_Receipt_of_order_080626.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/JNKINDIA23_06112026112338_press_release_covering_letter.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/JNKINDIA23_20052026202543_Q4FY26_Earnings_presentation_new.pdf",
-          "period_end": "2026-03-31",
-          "factors": [
-            "execution"
-          ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
-        },
-        {
-          "url": "https://nsearchives.nseindia.in/corporate/JNKINDIA23_11082026235416_Q1FY27_Press_Release_11082026.pdf",
-          "period_end": "2026-06-30",
+          "url": "https://nsearchives.nseindia.in/corporate/JNKINDIA23_06112026110944_Q2FY27_investor_presentation.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
@@ -3689,12 +4174,11 @@
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/JNKINDIA23_06112026112338_press_release_covering_letter.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/JNKINDIA23_11082026235416_Q1FY27_Press_Release_11082026.pdf",
+          "period_end": "2026-06-30",
           "factors": [
             "execution"
           ],
@@ -3702,8 +4186,16 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/JNKINDIA23_06112026110944_Q2FY27_investor_presentation.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/JNKINDIA23_20052026202543_Q4FY26_Earnings_presentation_new.pdf",
+          "period_end": "2026-03-31",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/JNKINDIA23_08062026192919_Receipt_of_order_080626.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
@@ -3713,16 +4205,54 @@
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "JNK India Limited",
+      "file_name_examples": [
+        "JNKINDIA23_06112026112338_press_release_covering_letter.pdf",
+        "JNKINDIA23_12082026184956_Revised_Q1FY27_investr_presentation_12082026.pdf",
+        "JNKINDIA23_20052026202543_Q4FY26_Earnings_presentation_new.pdf"
+      ],
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [
+          "execution"
+        ],
+        "missing": [
+          "earnings",
+          "economics",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "JSL": {
       "symbol": "JSL",
       "domains": [
+        "nsearchives.nseindia.in",
         "jindalstainless.com"
       ],
       "source": "learned",
       "company_name": "Jindal Stainless Ltd.",
       "known_documents": [
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/JSL_22102026194701_JSLSTXEarningsPresentation.pdf",
+          "period_end": "2026-09-30",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/JSL_18112026165241_JSLSEintimatiPRsd.pdf",
+          "period_end": "2026-09-30",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27",
+          "source": "nse_company_presentation"
+        },
         {
           "url": "https://www.jindalstainless.com/wp-content/uploads/2026/10/JSLQ2FY27-Earning-Results.pdf",
           "period_end": "2026-09-30",
@@ -3733,10 +4263,47 @@
             "balance_sheet"
           ],
           "seen_on": "2026-11-27"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/JSL_03082026175228_JSLSEintimationearningspresentationsd.pdf",
+          "period_end": "2026-06-30",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/JSL_18092026165739_JSLSEintimation18092026sd.pdf",
+          "period_end": "2026-06-30",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27",
+          "source": "nse_company_presentation"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/JSL_04052026160416_EARNING.pdf",
+          "period_end": "2026-03-31",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/JSL_11052026141340_JSLSEintimationsd.pdf",
+          "period_end": "2026-03-31",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27",
+          "source": "nse_company_presentation"
         }
       ],
       "file_name_examples": [
-        "JSLQ2FY27-Earning-Results.pdf"
+        "JSLQ2FY27-Earning-Results.pdf",
+        "JSL_22102026194701_JSLSTXEarningsPresentation.pdf",
+        "JSL_03082026175228_JSLSEintimationearningspresentationsd.pdf",
+        "JSL_04052026160416_EARNING.pdf"
       ],
       "results_pages": [
         "https://www.jindalstainless.com/press-releases/jindal-stainless-announces-financial-results-for-the-quarter-ended-june-30-2025/",
@@ -3749,14 +4316,22 @@
       "last_run": {
         "date": "2026-11-27",
         "factors": [
-          "balance_sheet",
-          "earnings",
-          "economics",
           "execution"
         ],
-        "missing": []
+        "missing": [
+          "earnings",
+          "economics",
+          "balance_sheet"
+        ]
       },
-      "updated_on": "2026-11-27"
+      "updated_on": "2026-11-27",
+      "document_hosts": [
+        "nsearchives.nseindia.in",
+        "nsearchives.nseindia.com"
+      ],
+      "notes": [
+        "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
+      ]
     },
     "JSWSTEEL": {
       "symbol": "JSWSTEEL",
@@ -3799,24 +4374,25 @@
     },
     "LAURUSLABS": {
       "symbol": "LAURUSLABS",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
         {
-          "url": "https://nsearchives.nseindia.in/corporate/LAURUSLABS_30042026152603_PressRelease30042026.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/LAURUSLABS_29102026153754_1PressRelease29102026.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/LAURUSLABS_30042026152349_InvPresentation30042026.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/LAURUSLABS_29102026151833_InvPresentation29102026.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
@@ -3829,8 +4405,7 @@
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         },
         {
           "url": "https://nsearchives.nseindia.in/corporate/LAURUSLABS_18092026182315_InvPresentation18092026.pdf",
@@ -3842,17 +4417,16 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/LAURUSLABS_29102026153754_1PressRelease29102026.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/LAURUSLABS_30042026152349_InvPresentation30042026.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/LAURUSLABS_29102026151833_InvPresentation29102026.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/LAURUSLABS_30042026152603_PressRelease30042026.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
@@ -3862,7 +4436,27 @@
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "Laurus Labs Limited",
+      "file_name_examples": [
+        "LAURUSLABS_29102026153754_1PressRelease29102026.pdf",
+        "LAURUSLABS_24072026145845_PressRelease24072026.pdf",
+        "LAURUSLABS_30042026152349_InvPresentation30042026.pdf"
+      ],
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [
+          "execution"
+        ],
+        "missing": [
+          "earnings",
+          "economics",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "MANAKSTEEL": {
       "symbol": "MANAKSTEEL",
@@ -3878,15 +4472,17 @@
     },
     "MANORAMA": {
       "symbol": "MANORAMA",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
         {
-          "url": "https://nsearchives.nseindia.in/corporate/MANORAMA_11052026231221_Signedpressrelease.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/MANORAMA_12112026202242_SignedPressReleasemerged.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
@@ -3894,8 +4490,8 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/MANORAMA_11052026195348_InvestorPresentationSigned.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/MANORAMA_12112026203111_SignedInvestorpresentation.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
@@ -3921,8 +4517,8 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/MANORAMA_12112026202242_SignedPressReleasemerged.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/MANORAMA_11052026231221_Signedpressrelease.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
@@ -3930,8 +4526,8 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/MANORAMA_12112026203111_SignedInvestorpresentation.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/MANORAMA_11052026195348_InvestorPresentationSigned.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
@@ -3941,7 +4537,21 @@
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "Manorama Industries Limited",
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [],
+        "missing": [
+          "earnings",
+          "economics",
+          "execution",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "MAYURUNIQ": {
       "symbol": "MAYURUNIQ",
@@ -3991,20 +4601,21 @@
     },
     "MENONBE": {
       "symbol": "MENONBE",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
         {
-          "url": "https://nsearchives.nseindia.in/corporate/MENONBE_16052026143549_Final_FilingInvestor_Presentation___Signed_ocr.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/MENONBE_30102026103318_FILINGINVESTORPRESENTATION_SIGNED.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         },
         {
           "url": "https://nsearchives.nseindia.in/corporate/MENONBE_16072026232244_Filing_IVNP.pdf",
@@ -4016,8 +4627,8 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/MENONBE_30102026103318_FILINGINVESTORPRESENTATION_SIGNED.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/MENONBE_16052026143549_Final_FilingInvestor_Presentation___Signed_ocr.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
@@ -4027,7 +4638,24 @@
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "Menon Bearings Limited",
+      "file_name_examples": [
+        "MENONBE_30102026103318_FILINGINVESTORPRESENTATION_SIGNED.pdf"
+      ],
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [],
+        "missing": [
+          "earnings",
+          "economics",
+          "execution",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "MODISONLTD": {
       "symbol": "MODISONLTD",
@@ -4043,33 +4671,25 @@
     },
     "MTARTECH": {
       "symbol": "MTARTECH",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
         {
-          "url": "https://nsearchives.nseindia.in/corporate/MTARTECH_12052026192139_PR.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/MTARTECH_30102026172855_PRESENTATION.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/MTARTECH_13052026004231_MTAR_Q4_FY26_IP_Final.pdf",
-          "period_end": "2026-03-31",
-          "factors": [
-            "execution"
-          ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
-        },
-        {
-          "url": "https://nsearchives.nseindia.in/corporate/MTARTECH_29072026185508_Press_release_sw.pdf",
-          "period_end": "2026-06-30",
+          "url": "https://nsearchives.nseindia.in/corporate/MTARTECH_29102026173730_Pressrelease_sw.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
@@ -4082,12 +4702,11 @@
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/MTARTECH_29102026173730_Pressrelease_sw.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/MTARTECH_29072026185508_Press_release_sw.pdf",
+          "period_end": "2026-06-30",
           "factors": [
             "execution"
           ],
@@ -4095,8 +4714,16 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/MTARTECH_30102026172855_PRESENTATION.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/MTARTECH_13052026004231_MTAR_Q4_FY26_IP_Final.pdf",
+          "period_end": "2026-03-31",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/MTARTECH_12052026192139_PR.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
@@ -4106,7 +4733,27 @@
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "Mtar Technologies Limited",
+      "file_name_examples": [
+        "MTARTECH_30102026172855_PRESENTATION.pdf",
+        "MTARTECH_30072026001348_MTAR_Presentation_Q1FY27_final.pdf",
+        "MTARTECH_13052026004231_MTAR_Q4_FY26_IP_Final.pdf"
+      ],
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [
+          "execution"
+        ],
+        "missing": [
+          "earnings",
+          "economics",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "NAVINFLUOR": {
       "symbol": "NAVINFLUOR",
@@ -4122,10 +4769,23 @@
           "url": "https://nsearchives.nseindia.in/corporate/NAVINFLUOR_30102026160134_NFILIntimationofEarningsCallQ2FY27.pdf",
           "period_end": "2026-09-30",
           "factors": [
-            "earnings",
-            "economics",
-            "execution",
-            "balance_sheet"
+            "execution"
+          ],
+          "seen_on": "2026-11-27"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/NAVINFLUOR_05082026164351_Binder1.pdf",
+          "period_end": "2026-06-30",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/NAVINFLUOR_29042026171736_Binder1-signed.pdf",
+          "period_end": "2026-03-31",
+          "factors": [
+            "execution"
           ],
           "seen_on": "2026-11-27"
         }
@@ -4135,18 +4795,21 @@
       ],
       "company_name": "Navin Fluorine International Limited",
       "file_name_examples": [
-        "NAVINFLUOR_30102026160134_NFILIntimationofEarningsCallQ2FY27.pdf"
+        "NAVINFLUOR_30102026160134_NFILIntimationofEarningsCallQ2FY27.pdf",
+        "NAVINFLUOR_05082026164351_Binder1.pdf",
+        "NAVINFLUOR_29042026171736_Binder1-signed.pdf"
       ],
       "link_hiding": "unknown",
       "last_run": {
         "date": "2026-11-27",
         "factors": [
-          "balance_sheet",
-          "earnings",
-          "economics",
           "execution"
         ],
-        "missing": []
+        "missing": [
+          "earnings",
+          "economics",
+          "balance_sheet"
+        ]
       },
       "updated_on": "2026-11-27",
       "source": "learned"
@@ -4209,15 +4872,17 @@
     },
     "NGLFINE": {
       "symbol": "NGLFINE",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
         {
-          "url": "https://nsearchives.nseindia.in/corporate/NGL2022_22052026224758_Reg_30_Investors_Presentation_Q4_Signed.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/NGL2022_10112026223908_Intimation_Presentation_Q2_Signed.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
@@ -4234,8 +4899,8 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/NGL2022_10112026223908_Intimation_Presentation_Q2_Signed.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/NGL2022_22052026224758_Reg_30_Investors_Presentation_Q4_Signed.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
@@ -4245,19 +4910,35 @@
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "NGL Fine-Chem Limited",
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [],
+        "missing": [
+          "earnings",
+          "economics",
+          "execution",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "NINSYS": {
       "symbol": "NINSYS",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
         {
-          "url": "https://nsearchives.nseindia.in/corporate/NINSYS_19062026141448_DisclosureunderReg30.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/NINSYS_06112026111518_DisclosureunderReg30.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
@@ -4274,8 +4955,8 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/NINSYS_06112026111518_DisclosureunderReg30.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/NINSYS_19062026141448_DisclosureunderReg30.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
@@ -4285,7 +4966,21 @@
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "NINtec Systems Limited",
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [],
+        "missing": [
+          "earnings",
+          "economics",
+          "execution",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "NRAIL": {
       "symbol": "NRAIL",
@@ -4350,15 +5045,26 @@
     },
     "PANACHE": {
       "symbol": "PANACHE",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
         {
-          "url": "https://nsearchives.nseindia.in/corporate/PANACHE_30042026192902_NSE_InvestorPresentation_Signed.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/PANACHE_23102026225759_NSE_Press_Release_Q2_Results_Signed.pdf",
+          "period_end": "2026-09-30",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27",
+          "source": "nse_company_presentation"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/PANACHE_24102026202107_NSE_InvestorPresentation_Q227_Signed.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
@@ -4384,17 +5090,8 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/PANACHE_23102026225759_NSE_Press_Release_Q2_Results_Signed.pdf",
-          "period_end": "2026-09-30",
-          "factors": [
-            "execution"
-          ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
-        },
-        {
-          "url": "https://nsearchives.nseindia.in/corporate/PANACHE_24102026202107_NSE_InvestorPresentation_Q227_Signed.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/PANACHE_30042026192902_NSE_InvestorPresentation_Signed.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
@@ -4404,7 +5101,21 @@
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "Panache Digilife Limited",
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [],
+        "missing": [
+          "earnings",
+          "economics",
+          "execution",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "PERSISTENT": {
       "symbol": "PERSISTENT",
@@ -4511,13 +5222,13 @@
       "link_hiding": "unknown",
       "last_run": {
         "date": "2026-11-27",
-        "factors": [
-          "balance_sheet",
+        "factors": [],
+        "missing": [
           "earnings",
           "economics",
-          "execution"
-        ],
-        "missing": []
+          "execution",
+          "balance_sheet"
+        ]
       },
       "updated_on": "2026-11-27",
       "notes": [
@@ -4550,6 +5261,24 @@
         {
           "url": "https://nsearchives.nseindia.in/corporate/PFOCUS_17112026205047_PressReleasePFL171126signed.pdf",
           "period_end": "2026-09-30",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27",
+          "source": "nse_company_presentation"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/PFOCUS_06082026234634_InvestorPresentationQ12027PFL.pdf",
+          "period_end": "2026-06-30",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27",
+          "source": "nse_company_presentation"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/PFOCUS_29052026090636_InvestorPresentation_PFL.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
@@ -4658,12 +5387,56 @@
     },
     "POWERINDIA": {
       "symbol": "POWERINDIA",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/HitachiEnergy_12112026164010_outcome.pdf",
+          "period_end": "2026-09-30",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/INTERNATIONAL_04112026195825_KSHIntimationofQ2FY27InvestorPresentation_Signed.pdf",
+          "period_end": "2026-09-30",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/HitachiEnergy_16112026150329_investorpresentation-.pdf",
+          "period_end": "2026-09-30",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27",
+          "source": "nse_company_presentation"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/HitachiEnergy_07082026171934_Outcome.pdf",
+          "period_end": "2026-06-30",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/HitachiEnergy_16092026181357_InvestorPresentation.pdf",
+          "period_end": "2026-06-30",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27",
+          "source": "nse_company_presentation"
+        },
         {
           "url": "https://nsearchives.nseindia.in/corporate/POWERINDIA_12062026105400_PressRelease.pdf",
           "period_end": "2026-03-31",
@@ -4681,47 +5454,30 @@
           ],
           "seen_on": "2026-11-27",
           "source": "nse_company_presentation"
-        },
-        {
-          "url": "https://nsearchives.nseindia.in/corporate/HitachiEnergy_07082026171934_Outcome.pdf",
-          "period_end": "2026-06-30",
-          "factors": [
-            "execution"
-          ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
-        },
-        {
-          "url": "https://nsearchives.nseindia.in/corporate/HitachiEnergy_16092026181357_InvestorPresentation.pdf",
-          "period_end": "2026-06-30",
-          "factors": [
-            "execution"
-          ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
-        },
-        {
-          "url": "https://nsearchives.nseindia.in/corporate/HitachiEnergy_12112026164010_outcome.pdf",
-          "period_end": "2026-09-30",
-          "factors": [
-            "execution"
-          ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
-        },
-        {
-          "url": "https://nsearchives.nseindia.in/corporate/HitachiEnergy_16112026150329_investorpresentation-.pdf",
-          "period_end": "2026-09-30",
-          "factors": [
-            "execution"
-          ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
         }
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "Hitachi Energy India Limited",
+      "file_name_examples": [
+        "HitachiEnergy_12112026164010_outcome.pdf",
+        "INTERNATIONAL_04112026195825_KSHIntimationofQ2FY27InvestorPresentation_Signed.pdf",
+        "HitachiEnergy_07082026171934_Outcome.pdf"
+      ],
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [],
+        "missing": [
+          "earnings",
+          "economics",
+          "execution",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "PRECWIRE": {
       "symbol": "PRECWIRE",
@@ -4737,33 +5493,25 @@
     },
     "QUESS": {
       "symbol": "QUESS",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
         {
-          "url": "https://nsearchives.nseindia.in/corporate/Quesscorp_04052026230627_SE_Intimation_Press_Release.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/Quesscorp_30102026205953_Investor_Presentation_signed.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/Quesscorp_04052026231415_SE_Intimation_Investor_Presentation.pdf",
-          "period_end": "2026-03-31",
-          "factors": [
-            "execution"
-          ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
-        },
-        {
-          "url": "https://nsearchives.nseindia.in/corporate/Quesscorp_29072026204333_PressRelease_signed.pdf",
-          "period_end": "2026-06-30",
+          "url": "https://nsearchives.nseindia.in/corporate/Quesscorp_30102026205625_PressRelease_signed.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
@@ -4776,12 +5524,11 @@
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/Quesscorp_30102026205625_PressRelease_signed.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/Quesscorp_29072026204333_PressRelease_signed.pdf",
+          "period_end": "2026-06-30",
           "factors": [
             "execution"
           ],
@@ -4789,8 +5536,16 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/Quesscorp_30102026205953_Investor_Presentation_signed.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/Quesscorp_04052026231415_SE_Intimation_Investor_Presentation.pdf",
+          "period_end": "2026-03-31",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/Quesscorp_04052026230627_SE_Intimation_Press_Release.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
@@ -4800,7 +5555,27 @@
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "Quess Corp Limited",
+      "file_name_examples": [
+        "Quesscorp_30102026205953_Investor_Presentation_signed.pdf",
+        "Quesscorp_29072026204808_InvestorPresentation_signed.pdf",
+        "Quesscorp_04052026231415_SE_Intimation_Investor_Presentation.pdf"
+      ],
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [
+          "execution"
+        ],
+        "missing": [
+          "earnings",
+          "economics",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "RACLGEAR": {
       "symbol": "RACLGEAR",
@@ -4957,15 +5732,17 @@
     },
     "RPEL": {
       "symbol": "RPEL",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
         {
-          "url": "https://nsearchives.nseindia.in/corporate/RPEL2009_24042026144937_Investor_Presentation_March2026.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/RPEL2009_16102026152341_signRPEL_Q2FY27_Press_Release_Final_v1.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
@@ -4991,8 +5768,8 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/RPEL2009_16102026152341_signRPEL_Q2FY27_Press_Release_Final_v1.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/RPEL2009_24042026144937_Investor_Presentation_March2026.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
@@ -5002,19 +5779,35 @@
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "Raghav Productivity Enhancers Limited",
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [],
+        "missing": [
+          "earnings",
+          "economics",
+          "execution",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "SAILIFE": {
       "symbol": "SAILIFE",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
         {
-          "url": "https://nsearchives.nseindia.in/corporate/SAILIFE_14052026232822_Press_Release_F.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/SAILIFE_06112026001244_Stx_Press_Release_05112026_Signed.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
@@ -5022,8 +5815,8 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/SAILIFE_15052026142431_Investor_Presentation_F.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/SAILIFE_06112026001507_Stx_Investor_Presentation_05112026_Signed.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
@@ -5049,8 +5842,8 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/SAILIFE_06112026001244_Stx_Press_Release_05112026_Signed.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/SAILIFE_14052026232822_Press_Release_F.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
@@ -5058,8 +5851,8 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/SAILIFE_06112026001507_Stx_Investor_Presentation_05112026_Signed.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/SAILIFE_15052026142431_Investor_Presentation_F.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
@@ -5069,7 +5862,21 @@
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "Sai Life Sciences Limited",
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [],
+        "missing": [
+          "earnings",
+          "economics",
+          "execution",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "SAKAR": {
       "symbol": "SAKAR",
@@ -5181,24 +5988,25 @@
     },
     "SAMBHV": {
       "symbol": "SAMBHV",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
         {
-          "url": "https://nsearchives.nseindia.in/corporate/SAMBHAV2024_02042026175409_Sales_Volume_Update_Q4FY26_Signed.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/SAMBHAV2024_02102026122049_Sales_Volume_Update_Q2FY27.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/SAMBHAV2024_10052026144234_Sambhv_Q4FY26.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/SAMBHAV2024_29102026192048_IR.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
@@ -5211,8 +6019,7 @@
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         },
         {
           "url": "https://nsearchives.nseindia.in/corporate/SAMBHAV2024_03082026212932_Investor_Presentation.pdf",
@@ -5224,17 +6031,16 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/SAMBHAV2024_02102026122049_Sales_Volume_Update_Q2FY27.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/SAMBHAV2024_02042026175409_Sales_Volume_Update_Q4FY26_Signed.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/SAMBHAV2024_29102026192048_IR.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/SAMBHAV2024_10052026144234_Sambhv_Q4FY26.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
@@ -5244,33 +6050,61 @@
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "Sambhv Steel Tubes Limited",
+      "file_name_examples": [
+        "SAMBHAV2024_02102026122049_Sales_Volume_Update_Q2FY27.pdf",
+        "SAMBHAV2024_02072026203646_Sales_Volume_Update_Q1FY27_signed.pdf",
+        "SAMBHAV2024_02042026175409_Sales_Volume_Update_Q4FY26_Signed.pdf"
+      ],
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [
+          "execution"
+        ],
+        "missing": [
+          "earnings",
+          "economics",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "SANSERA": {
       "symbol": "SANSERA",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
         {
-          "url": "https://nsearchives.nseindia.in/corporate/SANSERA_21052026062942_earnings.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/SANSERA_05112026212139_Investorspresentation.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/SANSERA_21052026062418_investorspresentation.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/SANSERA_05112026211749_Earningrelease.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/SANSERA_12082026223916_Investorspresentation.pdf",
+          "period_end": "2026-06-30",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27"
         },
         {
           "url": "https://nsearchives.nseindia.in/corporate/SANSERA_12082026223625_Earningsrelease.pdf",
@@ -5282,26 +6116,16 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/SANSERA_12082026223916_Investorspresentation.pdf",
-          "period_end": "2026-06-30",
+          "url": "https://nsearchives.nseindia.in/corporate/SANSERA_21052026062942_earnings.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/SANSERA_05112026211749_Earningrelease.pdf",
-          "period_end": "2026-09-30",
-          "factors": [
-            "execution"
-          ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
-        },
-        {
-          "url": "https://nsearchives.nseindia.in/corporate/SANSERA_05112026212139_Investorspresentation.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/SANSERA_21052026062418_investorspresentation.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
@@ -5311,7 +6135,28 @@
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "Sansera Engineering Limited",
+      "file_name_examples": [
+        "SANSERA_05112026212139_Investorspresentation.pdf",
+        "SANSERA_05112026211749_Earningrelease.pdf",
+        "SANSERA_12082026223916_Investorspresentation.pdf",
+        "SANSERA_21052026062942_earnings.pdf"
+      ],
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [
+          "execution"
+        ],
+        "missing": [
+          "earnings",
+          "economics",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "SARDAEN": {
       "symbol": "SARDAEN",
@@ -5417,24 +6262,25 @@
     },
     "SENORES": {
       "symbol": "SENORES",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
         {
-          "url": "https://nsearchives.nseindia.in/corporate/SENORES_14052026170636_IntimationofCorrigendumtoMediaReleasesigned.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/SENORES_29102026140515_Reg_30_mediarelease.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/SENORES_14052026165446_Intimation.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/SENORES_29102026144722_InvestorPresentation.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
@@ -5447,8 +6293,7 @@
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         },
         {
           "url": "https://nsearchives.nseindia.in/corporate/SENORES_27072026155228_Intimationofinvestorpresentationsigned.pdf",
@@ -5460,17 +6305,16 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/SENORES_29102026140515_Reg_30_mediarelease.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/SENORES_14052026170636_IntimationofCorrigendumtoMediaReleasesigned.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/SENORES_29102026144722_InvestorPresentation.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/SENORES_14052026165446_Intimation.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
@@ -5480,28 +6324,41 @@
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "Senores Pharmaceuticals Limited",
+      "file_name_examples": [
+        "SENORES_29102026140515_Reg_30_mediarelease.pdf",
+        "SENORES_27072026154417_Reg_30_mediarelease_signed.pdf",
+        "SENORES_14052026170636_IntimationofCorrigendumtoMediaReleasesigned.pdf"
+      ],
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [
+          "execution"
+        ],
+        "missing": [
+          "earnings",
+          "economics",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "SHILPAMED": {
       "symbol": "SHILPAMED",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
         {
-          "url": "https://nsearchives.nseindia.in/corporate/SHILPAMED_03062026092155_g2bpressrelease.pdf",
-          "period_end": "2026-03-31",
-          "factors": [
-            "execution"
-          ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
-        },
-        {
-          "url": "https://nsearchives.nseindia.in/corporate/SHILPAMED_22052026152241_Investor_presentation.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/SHILPAMED_05112026131837_Disclosure.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
@@ -5527,8 +6384,17 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/SHILPAMED_05112026131837_Disclosure.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/SHILPAMED_03062026092155_g2bpressrelease.pdf",
+          "period_end": "2026-03-31",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27",
+          "source": "nse_company_presentation"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/SHILPAMED_22052026152241_Investor_presentation.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
@@ -5538,7 +6404,21 @@
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "Shilpa Medicare Limited",
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [],
+        "missing": [
+          "earnings",
+          "economics",
+          "execution",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "SHREECEM": {
       "symbol": "SHREECEM",
@@ -5768,15 +6648,17 @@
     },
     "SMLMAH": {
       "symbol": "SMLMAH",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
         {
-          "url": "https://nsearchives.nseindia.in/corporate/SMLISUZU_29072026140511_SEInvestorMeetIntimationandPresentation29072026.pdf",
-          "period_end": "2026-06-30",
+          "url": "https://nsearchives.nseindia.in/corporate/SML_16112026202203_073OUTCOME16112026.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
@@ -5784,8 +6666,8 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/SML_16112026202203_073OUTCOME16112026.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/SMLISUZU_29072026140511_SEInvestorMeetIntimationandPresentation29072026.pdf",
+          "period_end": "2026-06-30",
           "factors": [
             "execution"
           ],
@@ -5795,7 +6677,21 @@
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "SML Mahindra Limited",
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [],
+        "missing": [
+          "earnings",
+          "economics",
+          "execution",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "SPARC": {
       "symbol": "SPARC",
@@ -5833,29 +6729,37 @@
     },
     "SPORTKING": {
       "symbol": "SPORTKING",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
         {
-          "url": "https://nsearchives.nseindia.in/corporate/SPORTKING_18052026120835_Letter_to_Stock_Exchange.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/SPORTKING_30102026150208_Letter.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/SPORTKING_19052026141628_Letter_to_Stock_Exchange.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/SPORTKING_30102026163108_Letter.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/SPORTKING_03082026144750_Letter_to_Stock_Exchange.pdf",
+          "period_end": "2026-06-30",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27"
         },
         {
           "url": "https://nsearchives.nseindia.in/corporate/SPORTKING_01082026210306_Press_release.pdf",
@@ -5867,54 +6771,58 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/SPORTKING_03082026144750_Letter_to_Stock_Exchange.pdf",
-          "period_end": "2026-06-30",
+          "url": "https://nsearchives.nseindia.in/corporate/SPORTKING_18052026120835_Letter_to_Stock_Exchange.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/SPORTKING_30102026150208_Letter.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/SPORTKING_19052026141628_Letter_to_Stock_Exchange.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
-        },
-        {
-          "url": "https://nsearchives.nseindia.in/corporate/SPORTKING_30102026163108_Letter.pdf",
-          "period_end": "2026-09-30",
-          "factors": [
-            "execution"
-          ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         }
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "Sportking India Limited",
+      "file_name_examples": [
+        "SPORTKING_30102026150208_Letter.pdf",
+        "SPORTKING_30102026163108_Letter.pdf",
+        "SPORTKING_03082026144750_Letter_to_Stock_Exchange.pdf",
+        "SPORTKING_18052026120835_Letter_to_Stock_Exchange.pdf",
+        "SPORTKING_19052026141628_Letter_to_Stock_Exchange.pdf"
+      ],
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [
+          "execution"
+        ],
+        "missing": [
+          "earnings",
+          "economics",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "SSWL": {
       "symbol": "SSWL",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
-        {
-          "url": "https://nsearchives.nseindia.in/corporate/SSWL_15072026175048_InvestorPresentation_SIGNED.pdf",
-          "period_end": "2026-06-30",
-          "factors": [
-            "execution"
-          ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
-        },
         {
           "url": "https://nsearchives.nseindia.in/corporate/SSWL_23102026172911_Intimation_Presentation_Signed.pdf",
           "period_end": "2026-09-30",
@@ -5923,28 +6831,52 @@
           ],
           "seen_on": "2026-11-27",
           "source": "nse_company_presentation"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/SSWL_15072026175048_InvestorPresentation_SIGNED.pdf",
+          "period_end": "2026-06-30",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27",
+          "source": "nse_company_presentation"
         }
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "Steel Strips Wheels Limited",
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [],
+        "missing": [
+          "earnings",
+          "economics",
+          "execution",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "SUBEXLTD": {
       "symbol": "SUBEXLTD",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
         {
-          "url": "https://nsearchives.nseindia.in/corporate/SUBEXLTD_12052026194804_InvestorPresentation12052026.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/SUBEXLTD_03112026213446_Investor_Presentation_Q2.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         },
         {
           "url": "https://nsearchives.nseindia.in/corporate/SUBEXLTD_18082026212514_Investor_Presentation_cover_letter.pdf",
@@ -5956,8 +6888,8 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/SUBEXLTD_03112026213446_Investor_Presentation_Q2.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/SUBEXLTD_12052026194804_InvestorPresentation12052026.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
@@ -5967,7 +6899,24 @@
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "Subex Limited",
+      "file_name_examples": [
+        "SUBEXLTD_03112026213446_Investor_Presentation_Q2.pdf"
+      ],
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [],
+        "missing": [
+          "earnings",
+          "economics",
+          "execution",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "SUNFLAG": {
       "symbol": "SUNFLAG",
@@ -6046,12 +6995,40 @@
     },
     "SYRMA": {
       "symbol": "SYRMA",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/SYRMASGS_30102026174253_1pressrelease.pdf",
+          "period_end": "2026-09-30",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27",
+          "source": "nse_company_presentation"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/SYRMASGS_29072026161300_InvestorPresentationQ1FY27SyrmaSigned.pdf",
+          "period_end": "2026-06-30",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/SYRMASGS_02092026141525_SEDisclElemaster.pdf",
+          "period_end": "2026-06-30",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27",
+          "source": "nse_company_presentation"
+        },
         {
           "url": "https://nsearchives.nseindia.in/corporate/SYRMASGS_11052026183350_PressRel11052025.pdf",
           "period_end": "2026-03-31",
@@ -6069,37 +7046,27 @@
           ],
           "seen_on": "2026-11-27",
           "source": "nse_company_presentation"
-        },
-        {
-          "url": "https://nsearchives.nseindia.in/corporate/SYRMASGS_02092026141525_SEDisclElemaster.pdf",
-          "period_end": "2026-06-30",
-          "factors": [
-            "execution"
-          ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
-        },
-        {
-          "url": "https://nsearchives.nseindia.in/corporate/SYRMASGS_29072026161300_InvestorPresentationQ1FY27SyrmaSigned.pdf",
-          "period_end": "2026-06-30",
-          "factors": [
-            "execution"
-          ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
-        },
-        {
-          "url": "https://nsearchives.nseindia.in/corporate/SYRMASGS_30102026174253_1pressrelease.pdf",
-          "period_end": "2026-09-30",
-          "factors": [
-            "execution"
-          ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
         }
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
+      ],
+      "company_name": "Syrma SGS Technology Limited",
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [],
+        "missing": [
+          "earnings",
+          "economics",
+          "execution",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned",
+      "file_name_examples": [
+        "SYRMASGS_29072026161300_InvestorPresentationQ1FY27SyrmaSigned.pdf"
       ]
     },
     "TBOTEK": {
@@ -6218,11 +7185,38 @@
     "TEJASNET": {
       "symbol": "TEJASNET",
       "domains": [
+        "nsearchives.nseindia.in",
         "tejasnetworks.com"
       ],
       "source": "learned",
       "company_name": "Tejas Networks Ltd.",
       "known_documents": [
+        {
+          "url": "https://www.tejasnetworks.com/wp-content/uploads/2026/10/Q2FY27-Earnings-Call-Presentation.pdf",
+          "period_end": "2026-09-30",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/TEJASNET_16102026185522_Press_Release_-_Financials.pdf",
+          "period_end": "2026-09-30",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27",
+          "source": "nse_company_presentation"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/TEJASNET_16102026191355_Investors_Presentation_-_Intimation.pdf",
+          "period_end": "2026-09-30",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27",
+          "source": "nse_company_presentation"
+        },
         {
           "url": "https://www.tejasnetworks.com/wp-content/uploads/2026/10/Consolidated-Published-Statement-Sep-26-Signed.pdf",
           "period_end": "2026-09-30",
@@ -6242,18 +7236,46 @@
           "seen_on": "2026-11-27"
         },
         {
-          "url": "https://www.tejasnetworks.com/wp-content/uploads/2026/10/Q2FY27-Earnings-Call-Presentation.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/TEJASNET_27072026213927_Investors_Presentation_Q1_FY_27.pdf",
+          "period_end": "2026-06-30",
           "factors": [
             "execution"
           ],
           "seen_on": "2026-11-27"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/TEJASNET_27072026203155_Press_Release_Financials_Q1FY27.pdf",
+          "period_end": "2026-06-30",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27",
+          "source": "nse_company_presentation"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/TEJASNET_15042026201650_Investors_Presentationsd.pdf",
+          "period_end": "2026-03-31",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/TEJASNET_21052026134122_Press_Release.pdf",
+          "period_end": "2026-03-31",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27",
+          "source": "nse_company_presentation"
         }
       ],
       "file_name_examples": [
         "Consolidated-Published-Statement-Sep-26-Signed.pdf",
         "Tejas-PR-Q2FY27-Final.pdf",
-        "Q2FY27-Earnings-Call-Presentation.pdf"
+        "Q2FY27-Earnings-Call-Presentation.pdf",
+        "TEJASNET_27072026213927_Investors_Presentation_Q1_FY_27.pdf",
+        "TEJASNET_15042026201650_Investors_Presentationsd.pdf"
       ],
       "results_pages": [
         "https://www.tejasnetworks.com/investor-relations/",
@@ -6266,14 +7288,22 @@
       "last_run": {
         "date": "2026-11-27",
         "factors": [
-          "balance_sheet",
-          "earnings",
-          "economics",
           "execution"
         ],
-        "missing": []
+        "missing": [
+          "earnings",
+          "economics",
+          "balance_sheet"
+        ]
       },
-      "updated_on": "2026-11-27"
+      "updated_on": "2026-11-27",
+      "document_hosts": [
+        "nsearchives.nseindia.in",
+        "nsearchives.nseindia.com"
+      ],
+      "notes": [
+        "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
+      ]
     },
     "THANGAMAYL": {
       "symbol": "THANGAMAYL",
@@ -6404,15 +7434,17 @@
     },
     "UNIVCABLES": {
       "symbol": "UNIVCABLES",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
         {
-          "url": "https://nsearchives.nseindia.in/corporate/UNIVCABLES_24052026003217_Outcome_BM.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/UNIVCABLES_04112026224534_Outcome_BM_04112026.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
@@ -6429,8 +7461,8 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/UNIVCABLES_04112026224534_Outcome_BM_04112026.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/UNIVCABLES_24052026003217_Outcome_BM.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
@@ -6440,16 +7472,56 @@
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "Universal Cables Limited",
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [],
+        "missing": [
+          "earnings",
+          "economics",
+          "execution",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "VALIANTORG": {
       "symbol": "VALIANTORG",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/VALIANTORG_19112026153316_BSENSE.pdf",
+          "period_end": "2026-09-30",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/VALIANTORG_21082026145906_Intimation_IP_June_2026.pdf",
+          "period_end": "2026-06-30",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/VALIANTORG_27052026131647_BSENSE.pdf",
+          "period_end": "2026-03-31",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27"
+        },
         {
           "url": "https://nsearchives.nseindia.in/corporate/VALIANTORG_16052026175108_Press_Release.pdf",
           "period_end": "2026-03-31",
@@ -6458,38 +7530,31 @@
           ],
           "seen_on": "2026-11-27",
           "source": "nse_company_presentation"
-        },
-        {
-          "url": "https://nsearchives.nseindia.in/corporate/VALIANTORG_27052026131647_BSENSE.pdf",
-          "period_end": "2026-03-31",
-          "factors": [
-            "execution"
-          ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
-        },
-        {
-          "url": "https://nsearchives.nseindia.in/corporate/VALIANTORG_21082026145906_Intimation_IP_June_2026.pdf",
-          "period_end": "2026-06-30",
-          "factors": [
-            "execution"
-          ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
-        },
-        {
-          "url": "https://nsearchives.nseindia.in/corporate/VALIANTORG_19112026153316_BSENSE.pdf",
-          "period_end": "2026-09-30",
-          "factors": [
-            "execution"
-          ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
         }
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "Valiant Organics Limited",
+      "file_name_examples": [
+        "VALIANTORG_19112026153316_BSENSE.pdf",
+        "VALIANTORG_21082026145906_Intimation_IP_June_2026.pdf",
+        "VALIANTORG_27052026131647_BSENSE.pdf"
+      ],
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [
+          "execution"
+        ],
+        "missing": [
+          "earnings",
+          "economics",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "VBL": {
       "symbol": "VBL",
@@ -6591,29 +7656,29 @@
     },
     "VIJAYA": {
       "symbol": "VIJAYA",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
         {
-          "url": "https://nsearchives.nseindia.in/corporate/VIJAYA_07052026200424_VDCL_PR_07052026_Signed.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/VIJAYA_03112026202818_VDCL_PR_03112026.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/VIJAYA_07052026200925_VDCL_Inv_Pres_07052026_Signed.pdf",
-          "period_end": "2026-03-31",
+          "url": "https://nsearchives.nseindia.in/corporate/VIJAYA_03112026203436_VDCL_Investor_Pres_03112026.pdf",
+          "period_end": "2026-09-30",
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         },
         {
           "url": "https://nsearchives.nseindia.in/corporate/VIJAYA_11092026204548_Stx_VDCL_PR_Signed.pdf",
@@ -6634,17 +7699,16 @@
           "source": "nse_company_presentation"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/VIJAYA_03112026202818_VDCL_PR_03112026.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/VIJAYA_07052026200424_VDCL_PR_07052026_Signed.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
+          "seen_on": "2026-11-27"
         },
         {
-          "url": "https://nsearchives.nseindia.in/corporate/VIJAYA_03112026203436_VDCL_Investor_Pres_03112026.pdf",
-          "period_end": "2026-09-30",
+          "url": "https://nsearchives.nseindia.in/corporate/VIJAYA_07052026200925_VDCL_Inv_Pres_07052026_Signed.pdf",
+          "period_end": "2026-03-31",
           "factors": [
             "execution"
           ],
@@ -6654,16 +7718,55 @@
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "Vijaya Diagnostic Centre Limited",
+      "file_name_examples": [
+        "VIJAYA_03112026202818_VDCL_PR_03112026.pdf",
+        "VIJAYA_03112026203436_VDCL_Investor_Pres_03112026.pdf",
+        "VIJAYA_07052026200424_VDCL_PR_07052026_Signed.pdf"
+      ],
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [
+          "execution"
+        ],
+        "missing": [
+          "earnings",
+          "economics",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     },
     "WOCKPHARMA": {
       "symbol": "WOCKPHARMA",
-      "domains": [],
+      "domains": [
+        "nsearchives.nseindia.in"
+      ],
       "document_hosts": [
         "nsearchives.nseindia.in",
         "nsearchives.nseindia.com"
       ],
       "known_documents": [
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/WOCKPHARMA_02112026165707_PressReleasesigned.pdf",
+          "period_end": "2026-09-30",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27"
+        },
+        {
+          "url": "https://nsearchives.nseindia.in/corporate/WOCKPHARMA_10082026181027_WockhardtAntibioticAcademy10082026.pdf",
+          "period_end": "2026-06-30",
+          "factors": [
+            "execution"
+          ],
+          "seen_on": "2026-11-27",
+          "source": "nse_company_presentation"
+        },
         {
           "url": "https://nsearchives.nseindia.in/corporate/WOCKPHARMA_30052026181113_Wockhardt_Zaynich_FDA_Approval_Press_Release.pdf",
           "period_end": "2026-03-31",
@@ -6681,29 +7784,28 @@
           ],
           "seen_on": "2026-11-27",
           "source": "nse_company_presentation"
-        },
-        {
-          "url": "https://nsearchives.nseindia.in/corporate/WOCKPHARMA_10082026181027_WockhardtAntibioticAcademy10082026.pdf",
-          "period_end": "2026-06-30",
-          "factors": [
-            "execution"
-          ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
-        },
-        {
-          "url": "https://nsearchives.nseindia.in/corporate/WOCKPHARMA_02112026165707_PressReleasesigned.pdf",
-          "period_end": "2026-09-30",
-          "factors": [
-            "execution"
-          ],
-          "seen_on": "2026-11-27",
-          "source": "nse_company_presentation"
         }
       ],
       "notes": [
         "27 Nov 2026: Execution read from the company's presentation filed on NSE (owner decision)."
-      ]
+      ],
+      "company_name": "Wockhardt Limited",
+      "file_name_examples": [
+        "WOCKPHARMA_02112026165707_PressReleasesigned.pdf"
+      ],
+      "link_hiding": "unknown",
+      "last_run": {
+        "date": "2026-11-27",
+        "factors": [],
+        "missing": [
+          "earnings",
+          "economics",
+          "execution",
+          "balance_sheet"
+        ]
+      },
+      "updated_on": "2026-11-27",
+      "source": "learned"
     }
   }
 }
