@@ -584,3 +584,49 @@ which look like IT-services measures, not ITC's.
   Spot check: MTAR order book 5,143.3→5,976.5 cr matches independent reports exactly. Batch now public/data/fcs-research-batch-20261127.json:
   252 FCS / 188 lifecycles (55 watch-list names, 31 with lifecycle); label "Company presentation (NSE filing)". Tests + build pass.
   Fixed: Phase A summary crash on custom samples. Next deploy tag: fcsbatch1127 (owner runs).
+- 27 Nov (late): fcsbatch1127 LIVE (100% + expectation-pilot), checked 252/188 on the live URL. Rollback: --to-revisions=alphasynth-equity-fcsbatch1126=100 --update-tags=expectation-pilot=alphasynth-equity-fcsbatch1126.
+- 27 Nov (late), owner: "run all the way up to 477" + "start the study of the financial sector". Owner approved docs/FCS_FINANCIALS_METHOD_DRAFT_20261127.md
+  as drafted (lender measures for 14 banks + 27 NBFC/HFC; standard method for 13 fee-based; 10 holdcos parked; separate Financials lane).
+  Lists: data/fcs-financials-universe-20261127.json; data/fcs-477-execution-needed-20261127.json (196 incomplete in the 477). APARINDS was wrongly
+  filtered as financial: XBRL 4/4 on its own.
+  * Code: src/fcs-xbrl-local.ts lender branch (banks: InterestEarned/Expended, OperatingExpenses, PercentageOfGrossNpa/Npa, CET1Ratio, Advances —
+    standalone only, consolidated prints ratios as 0; NBFC: InterestEarned - FinanceCosts, opex/net total income, Loans; NPA/CRAR from presentations).
+    Only approved lenders (isApprovedLender). June/Dec quarters: loan book from presentation. derivedQuarter now back-calculates lender flows and
+    refuses a "half-year" file whose figure is not >= 1.5x Q1 (IDFC First Sep 2025 is dated six months but holds a quarter figure).
+    scripts/fcs-lifecycle-score.ts: lender Balance Sheet only gnpa/nnpa/capital_adequacy (borrowings dropped). fetch-nse-xbrl.mjs --basis.
+    Policy metrics reused (net_interest_income, opex_to_net_total_income, loan_assets, gnpa, nnpa, capital_adequacy) — no new metrics; RoA and
+    credit cost left out because the approved impact policy has no such metrics.
+  * Data: XBRL six quarters for 54 financials (banks standalone; 355 NSE requests, all 200). No XBRL listing: HDBFS, MCX, ICICIAMC; PIRAMALFIN/TATACAP partial.
+    Presentations found: 184/199 non-financials, 52/55 financials (Q2 FY27).
+  * Latest quarter from XBRL: 12/14 banks complete (IDFCFIRSTB Q2 FY26 inconsistent), 6 fee-based complete (CDSL, UTIAMC, NUVAMA, 360ONE, POLICYBZR + BSE etc. need Execution).
+  * Running: output/run-chain-q0.sh (finbs-q0 NBFC asset quality, finex-q0 fee Execution, 477q0 Execution for 165) then output/run-chain-lifecycle.sh
+    (XBRL Mar/Jun for found companies -> output/fcs-xbrl-477; stages finex-q1, finbs-q1, finbs-q2, finex-q2, 477q1, 477q2). Local service on 3105,
+    token local-477q0-20261127. Logs: output/run-chain-lifecycle.log, output/fcs-nse-pres-*/run.log.
+  * NEXT: score q0 (output/fcs-xbrl-fin/q0 + finbs-q0 / finex-q0; output/fcs-xbrl-widened + 477q0), lifecycles with --fill, spot-check a few banks/NBFCs,
+    add a Financials lane to the batch/app, rebuild, owner deploys.
+
+## 27 Nov 2026, 19:30 IST — paused for the night
+- Financials latest-quarter reads done: 13 banks, 14 NBFC/HFC, 7 fee-based scored (scratch dirs output/tmp-fin-a, tmp-fin-b); ANANDRATHI and ANGELONE execution now found (expect 9 fee-based).
+- 477q0 Execution run (165 non-financials): 55 read, 35 found, at pause; continues in background, then output/run-chain-lifecycle.sh (log output/run-chain-lifecycle.log).
+- If chains stopped (PC sleep / app closed): resume only unread symbols, same NSE conditions.
+- Next: score q0 (scratch dir; keep output/fcs-xbrl-widened/scores.json = deployed), lifecycles, bank/NBFC spot check, Financials lane in batch builder + UI (with APARINDS), rebuild, tests, owner deploys. Nothing committed/pushed/deployed.
+- 27 Nov 19:45 IST: owner shut down for the night. All background runs stopped cleanly (service, q0 chain, lifecycle chain never started).
+  Saved: output/fcs-nse-pres-477q0 (reads so far, run.log + raw/state.json). Unread companies: data/fcs-nse-pres-477q0r-targets.json.
+  Resume: start the reader service again, run stage 477q0r (execution) into output/fcs-nse-pres-477q0r, then run output/run-chain-lifecycle.sh (adjust it to treat 477q0 + 477q0r together as the q0 execution set).
+
+## 28 Nov 2026 — resumed
+- Feed: 3 Substack posts, none about Indian listed companies (not on allow-list); state saved.
+- 477q0r: first start read only 1 company (no state.json, runner fell back to its 40-company sample; lifecycle chain then fired and fetched XBRL for 3 symbols before being stopped). Fixed state.json (107 sample) and restarted; lifecycle chain re-queued on the new run (task output bcjba0gk6).
+- Financials q0 scored: output/tmp-fin-q0 with combined web fill output/fcs-web-fin-q0 (finbs-q0 + finex-q0 + nse-pres-q0): 36 = 13 banks, 14 NBFC/HFC, 9 fee-based.
+- Spot check vs published Q2 FY27 reports: RBL (NII 2,131/1,551, PAT 481.8/178.5, advances +40%), Canara (PAT 5,175/4,774, GNPA 1.33/2.35, NNPA 0.30/0.54, NII 11,005), Bajaj Finance (PAT 6,367, NII 13,335, GNPA 1.06/1.24, NNPA 0.42/0.60), Poonawalla (PAT 374.85/74.2, GNPA 1.20) all match. RBL CET1 13.2 -> 29.0 is real (Emirates NBD ~Rs 26,000 cr infusion closed 18 Jun 2026).
+- Financials lane built: batch builder (lane/financialKind, lender labels, fin set falls back to q0 scores until output/fcs-lifecycle-fin-summary.json exists), src/data/fcsFinancialsLane.ts (lane by symbol for every source), library tabs Companies / Financials, report note, Featured excludes financials. Batch now 288 (36 financials). tsc, vite build, verify:fundamental-review / sector-lens / fcs-preflight pass. Local check: Financials tab 42 (36 new + 6 older-method records: HOMEFIRST, MUTHOOTFIN, ICICIAMC, SHRIRAMFIN, FIVESTAR, MANAPPURAM — owner to decide).
+- 28 Nov: owner said hide the 5 earlier-method lenders (HOMEFIRST, MUTHOOTFIN, SHRIRAMFIN, FIVESTAR, MANAPPURAM): hidden on screen only (withoutEarlierMethodLenders in library view + radar badges); exported library kept whole so the large-cap preflight test (34 report-ready) still passes; batch/live records replace them once lender-scored. Financials tab now 37 (36 + ICICIAMC).
+- 28 Nov 12:00: the 10:56 TaskStop of the first lifecycle chain did NOT kill bash PID 21796 (Windows); it ran alongside 477q0r ~10:57-12:00 (179 XBRL fetches, all 200, + finex-q1 42 presentation reads; no 403/429). Killed by PID at 12:00. Lesson: after TaskStop on Windows, check with Get-CimInstance and Stop-Process by PID. finex-q1 results are kept (valid data).
+- 28 Nov 12:20: helper agent gap list (output/gap-analysis-20261128/gaps.json + GAPS.md, re-runnable build-gaps.cjs): 316/750 covered at 12:12; 206 micro/other with no XBRL on disk; 50 financials never classified (incl. HDFCBANK, ICICIBANK, SBIN, AXISBANK, KOTAKBANK, ~11 insurers) — owner decision pending on extending the approved method; ~10 'same-basis' cases (e.g. COFORGE has Q2 FY26 + Q2 FY27 XBRL on disk but was never built) = local rebuild, no download. Estimate +120-150 total → ~440-465 of 750.
+- 28 Nov: owner approved classifying the 50 (20 banks, 5 lenders, 10 fee-based; 11 insurers + 4 holdcos parked). Chain output/run-chain-fin2.sh queued after 477q0r (XBRL banks standalone, others, NSE presentation listings, build output/fcs-xbrl-fin2/q0, stages finbs2-q0, finex2-q0); lifecycle chain now waits for 'CHAIN fin2 finished'. TaskStop again left a bash chain alive (PID 27408) - killed by PID.
+- 28 Nov: gap-list 'same basis' cases are six-month-only Sep-2026 files; need Jun-2026 Q1 file (agent's 'no download' claim was wrong). Queue now: 477q0r -> run-chain-fin2.sh -> run-chain-gapq1.sh -> run-chain-lifecycle.sh (each waits for the previous 'CHAIN ... finished').
+- 28 Nov ~13:25: 477q0r done (106 read, 62 Execution found). Scored output/tmp-477-q0 (262 publishable, +87 vs widened). Batch rebuilt: 371 companies (36 Financials lane), 188 lifecycles; none of the 252 live scores changed. tsc, vite build, 3 verify suites pass. Next deploy tag fcsbatch1128 (owner runs). Rollback to fcsbatch1127.
+- 28 Nov ~14:05: added 29 new financials (output/tmp-fin2-q0 + fcs-web-fin2-q0; spot check HDFC/ICICI/SBI Q2 FY26 figures exact, ICICI advances 18.32 lakh cr +30% confirmed) and 3 gap companies (output/fcs-xbrl-gap10: DEEPAKFERT, PATANJALI, JAINREC). Batch renamed to public/data/fcs-research-batch-20261128.json (cache: force-cache would serve the old same-name file). 403 companies, 65 Financials lane, 188 lifecycles; library shows Companies 344 / Financials 66 (incl. older records). Live 252 unchanged. Lifecycle chain running (one stream).
+
+## 28 Nov 2026 — fcsbatch1128 LIVE
+Owner deployed and moved traffic: alphasynth-equity-fcsbatch1128 = 100% + expectation-pilot tag. Checked: main URL and expectation-pilot serve fcs-research-batch-20261128.json byte-identical to local (403 companies, 65 financials, 188 lifecycles); live JS points to 20261128; library shows Companies 347 / Financials 66; 5 earlier-method lenders hidden. Rollback: --to-revisions=alphasynth-equity-fcsbatch1127=100 --update-tags=expectation-pilot=alphasynth-equity-fcsbatch1127. Not committed yet.

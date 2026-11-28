@@ -9,6 +9,7 @@ import { scoreFundamentalChangeReview as scorer } from "../../alphasynth-bms-v2/
 import { guidanceBasisKey, guidanceCroresPerUnit, guidanceUnitKey } from "../src/fcs-guidance-grade.ts";
 import { alignExecutionAcrossQuarters, type QuarterEvidence } from "../src/fcs-segment-alignment.ts";
 import { balanceSheetPeriodAllowed } from "../src/fundamental-review-history.ts";
+import { isApprovedLender } from "../src/fcs-xbrl-local.ts";
 import { assessLifecycle, checkpointFromScore, historyMetricDefinitions, mergeCheckpoint, type FcsCheckpoint } from "../src/fundamental-review-history.ts";
 
 const score = scorer as unknown as (input: Record<string, unknown>) => Record<string, any>;
@@ -30,6 +31,7 @@ export function fiscalLabel(end: string): string {
   const fy = (m === 3 ? y : y + 1) % 100;
   return `Q${m === 3 ? 4 : m / 3 - 1} FY${String(fy).padStart(2, "0")}`;
 }
+const LENDER_BALANCE = new Set(["gnpa", "nnpa", "capital_adequacy"]);
 export function normalisePayload(payload: any) {
   const candidates = (payload?.candidates || []).map((c: any) => {
     const next = { ...c, previous_period: { ...c.previous_period }, current_period: { ...c.current_period } };
@@ -50,6 +52,11 @@ export function normalisePayload(payload: any) {
     for (const key of ["previous_consolidation_basis", "current_consolidation_basis"]) if (next[key]) next[key] = guidanceBasisKey(next[key]);
     return next;
   });
+  // Financials method (owner, 27 Nov 2026): for approved banks/NBFCs, Balance Sheet is asset quality and capital only;
+  // borrowings and debt ratios are a lender's raw material, not a risk measure, so they are left out.
+  const lender = isApprovedLender(String(candidates[0]?.company_symbol || payload?.symbol || ""));
+  const usable = lender ? candidates.filter((c: any) => c.factor_id !== "balance_sheet" || LENDER_BALANCE.has(c.canonical_metric_id)) : candidates;
+  candidates.splice(0, candidates.length, ...usable);
   const kept = candidates.filter((c: any) => Number(c.previous_canonical_value) !== 0
     || !candidates.some((other: any) => other !== c && other.factor_id === c.factor_id && Number(other.previous_canonical_value) !== 0));
   return { payload: { ...payload, candidates: kept } };
@@ -111,6 +118,7 @@ export function mergedPayload(xbrlDir: string, webDir: string, symbol: string): 
       // is not a segment; runs made before that guard may still hold such rows.
       const totalLabel = /^(?:segment revenue[:\s-]*)?(?:total|revenue from operations|income from operations|total (?:revenue|income)|net sales)/i;
       const rows = (run.candidates || []).filter((x: any) => x.factor_id === factor
+        && !(factor === "balance_sheet" && isApprovedLender(symbol) && !LENDER_BALANCE.has(x.canonical_metric_id))
         && !(x.canonical_metric_id === "segment_revenue" && totalLabel.test(String(x.current_source_locator?.quoted_label || "").trim()))
         && (factor === "balance_sheet" ? balanceSheetPeriodAllowed(target, String(x.current_period?.end_date || "")) : x.current_period?.end_date === target));
       if (!rows.length) continue;

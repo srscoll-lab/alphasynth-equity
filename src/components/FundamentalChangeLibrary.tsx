@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, BookOpen, BookOpenCheck, Calculator, FileCheck2, Library, Search, ShieldCheck } from "lucide-react";
-import { fundamentalChangeLibrary, onDemandLibraryRecord, researchBatchLibraryRecord, type FundamentalChangeRecord } from "../data/fundamentalChangeLibrary";
+import { fundamentalChangeLibrary, onDemandLibraryRecord, researchBatchLibraryRecord, withoutEarlierMethodLenders, type FundamentalChangeRecord } from "../data/fundamentalChangeLibrary";
 import scoreDetails from "../data/fundamentalChangeScoreDetails.json";
 import FundamentalReviewLauncher from "./FundamentalReviewLauncher";
 import LatestPublishedFcs from "./LatestPublishedFcs";
@@ -8,6 +8,7 @@ import {mergeFcsPublications,type FcsPublicationSummary} from '../fcs-publicatio
 import {mergeResearchBatch,useResearchBatch} from '../fcs-research-batch';
 import ResearchBatchReport from './ResearchBatchReport';
 import { lifecycleDisplay } from "../lifecycle-copy";
+import { financialKindLabel } from "../data/fcsFinancialsLane";
 
 type SortKey = "fcsScore" | "momentumScore" | "companyName" | "fcsAsOf";
 type SortDirection = "asc" | "desc";
@@ -17,6 +18,7 @@ const librarySessionState: {
   momentumState: string;
   capSegment: string;
   readiness: "ALL" | "LIFECYCLE_READY" | "FCS_ONLY";
+  lane: "standard" | "financials";
   sortKey: SortKey;
   sortDirection: SortDirection;
 } = {
@@ -24,6 +26,7 @@ const librarySessionState: {
   momentumState: "ALL",
   capSegment: "ALL",
   readiness: "ALL",
+  lane: "standard",
   sortKey: "fcsScore",
   sortDirection: "desc",
 };
@@ -116,11 +119,12 @@ export default function FundamentalChangeLibrary({ initialSymbol = null, onBack,
     return ()=>controller.abort();
   },[]);
   const researchBatch=useResearchBatch();
-  const currentLibrary=useMemo(()=>mergeResearchBatch(mergeFcsPublications(fundamentalChangeLibrary,publications,onDemandLibraryRecord),researchBatch,researchBatchLibraryRecord),[publications,researchBatch]);
+  const currentLibrary=useMemo(()=>withoutEarlierMethodLenders(mergeResearchBatch(mergeFcsPublications(fundamentalChangeLibrary,publications,onDemandLibraryRecord),researchBatch,researchBatchLibraryRecord)),[publications,researchBatch]);
   const [query, setQuery] = useState(librarySessionState.query);
   const [momentumState, setMomentumState] = useState(librarySessionState.momentumState);
   const [capSegment, setCapSegment] = useState(librarySessionState.capSegment);
   const [readiness, setReadiness] = useState<"ALL" | "LIFECYCLE_READY" | "FCS_ONLY">(librarySessionState.readiness);
+  const [lane, setLane] = useState<"standard" | "financials">(librarySessionState.lane);
   const [sortKey, setSortKey] = useState<SortKey>(librarySessionState.sortKey);
   const [sortDirection, setSortDirection] = useState<SortDirection>(librarySessionState.sortDirection);
   const [selectedSymbol, setSelectedSymbol] = useState<string | null>(
@@ -132,14 +136,17 @@ export default function FundamentalChangeLibrary({ initialSymbol = null, onBack,
   }, [initialSymbol]);
 
   useEffect(() => {
-    Object.assign(librarySessionState, { query, momentumState, capSegment, readiness, sortKey, sortDirection });
-  }, [capSegment, momentumState, query, readiness, sortDirection, sortKey]);
+    Object.assign(librarySessionState, { query, momentumState, capSegment, readiness, lane, sortKey, sortDirection });
+  }, [capSegment, momentumState, query, readiness, lane, sortDirection, sortKey]);
+  // Financials are never ranked against other companies: each lane is listed and sorted on its own.
+  const laneLibrary = useMemo(() => currentLibrary.filter((record) => (record.lane === "financials") === (lane === "financials")), [currentLibrary, lane]);
+  const financialsCount = useMemo(() => currentLibrary.filter((record) => record.lane === "financials").length, [currentLibrary]);
 
-  const momentumStates = useMemo(() => unique(currentLibrary.map((record) => record.momentumState)), [currentLibrary]);
-  const capSegments = useMemo(() => unique(currentLibrary.map((record) => record.capSegment)), [currentLibrary]);
+  const momentumStates = useMemo(() => unique(laneLibrary.map((record) => record.momentumState)), [laneLibrary]);
+  const capSegments = useMemo(() => unique(laneLibrary.map((record) => record.capSegment)), [laneLibrary]);
   const records = useMemo(() => {
     const normalized = query.trim().toLowerCase();
-    return currentLibrary
+    return laneLibrary
       .filter((record) => (!normalized || record.symbol.toLowerCase().includes(normalized) || record.companyName.toLowerCase().includes(normalized)))
       .filter((record) => momentumState === "ALL" || record.momentumState === momentumState)
       .filter((record) => capSegment === "ALL" || record.capSegment === capSegment)
@@ -154,9 +161,9 @@ export default function FundamentalChangeLibrary({ initialSymbol = null, onBack,
           ? leftValue - (rightValue as number)
           : String(leftValue).localeCompare(String(rightValue))) * direction;
       });
-  }, [capSegment, momentumState, query, readiness, sortDirection, sortKey,currentLibrary]);
+  }, [capSegment, momentumState, query, readiness, sortDirection, sortKey,laneLibrary]);
 
-  const lifecycleReadyCount = currentLibrary.filter((record) => record.lifecycleReady).length;
+  const lifecycleReadyCount = laneLibrary.filter((record) => record.lifecycleReady).length;
   const setSort = (key: SortKey) => {
     if (key === sortKey) setSortDirection((current) => current === "asc" ? "desc" : "asc");
     else {
@@ -212,9 +219,9 @@ export default function FundamentalChangeLibrary({ initialSymbol = null, onBack,
           </div>
           <div className="mt-7 grid gap-3 sm:grid-cols-3">
             {[
-              ["Four-factor FCS records", currentLibrary.length, "Previously qualified and newly published on-demand reports"],
+              [lane === "financials" ? "Financials FCS records" : "Four-factor FCS records", laneLibrary.length, lane === "financials" ? "Banks, NBFCs and fee-based financials" : "Previously qualified and newly published on-demand reports"],
               ["Lifecycle ready", lifecycleReadyCount, "All 3 comparable reporting-period FCS scores are available"],
-              ["Current FCS only", currentLibrary.length - lifecycleReadyCount, "Current score ready; more history is needed for a lifecycle"],
+              ["Current FCS only", laneLibrary.length - lifecycleReadyCount, "Current score ready; more history is needed for a lifecycle"],
             ].map(([title, value, copy]) => <div key={title} className="rounded-2xl border border-white/10 bg-white/[0.035] p-4"><div className="text-[9px] font-black uppercase tracking-[0.15em] text-zinc-500">{title}</div><div className="mt-2 font-mono text-2xl font-bold text-white">{value}</div><div className="mt-1 text-xs text-zinc-500">{copy}</div></div>)}
           </div>
         </header>
@@ -225,13 +232,18 @@ export default function FundamentalChangeLibrary({ initialSymbol = null, onBack,
         />
 
         <div className="border-b border-white/10 px-5 py-5 md:px-8">
+          <div role="tablist" aria-label="Library lane" className="mb-4 flex flex-wrap gap-2">
+            {([["standard", "Companies", currentLibrary.length - financialsCount], ["financials", "Financials", financialsCount]] as const).map(([id, title, count]) =>
+              <button key={id} type="button" role="tab" aria-selected={lane === id} onClick={() => setLane(id)} className={`rounded-xl border px-4 py-2 text-xs font-bold ${lane === id ? "border-emerald-300/50 bg-emerald-300/15 text-emerald-100" : "border-white/10 bg-black/20 text-zinc-300 hover:text-white"}`}>{title} <span className="font-mono text-zinc-400">{count}</span></button>)}
+          </div>
+          {lane === "financials" && <p className="mb-4 max-w-4xl text-xs leading-relaxed text-amber-100">Banks and NBFCs are scored on lender measures (net interest income, cost-to-income, loan book, gross and net NPA %, capital ratio); exchanges, depositories, asset managers and brokers on the standard measures. Financials are listed on their own and are not ranked against other companies.</p>}
           <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-5">
             <label className="relative xl:col-span-2"><Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-600" /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search company or symbol" className="w-full rounded-xl border border-white/10 bg-black/20 py-2.5 pl-10 pr-3 text-sm text-white outline-none focus:border-emerald-300/40" /></label>
             <select value={momentumState} onChange={(event) => setMomentumState(event.target.value)} aria-label="Filter by momentum state" className="rounded-xl border border-white/10 bg-[#101827] px-3 py-2.5 text-xs text-zinc-200 outline-none"><option value="ALL">All momentum states</option>{momentumStates.map((state) => <option key={state} value={state}>{momentumLabel[state] ?? label(state)}</option>)}</select>
             <select value={capSegment} onChange={(event) => setCapSegment(event.target.value)} aria-label="Filter by market-cap segment" className="rounded-xl border border-white/10 bg-[#101827] px-3 py-2.5 text-xs text-zinc-200 outline-none"><option value="ALL">All cap segments</option>{capSegments.map((segment) => <option key={segment} value={segment}>{capLabel(segment)}</option>)}</select>
             <select value={readiness} onChange={(event) => setReadiness(event.target.value as typeof readiness)} aria-label="Filter by lifecycle readiness" className="rounded-xl border border-white/10 bg-[#101827] px-3 py-2.5 text-xs text-zinc-200 outline-none"><option value="ALL">All readiness</option><option value="LIFECYCLE_READY">FCS + lifecycle ready</option><option value="FCS_ONLY">FCS ready · lifecycle pending</option></select>
           </div>
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-[10px] text-zinc-500"><span>{records.length} of {currentLibrary.length} records shown</span><span>Sorted by {sortKey === "fcsScore" ? "FCS" : sortKey === "momentumScore" ? "Momentum Radar score" : sortKey === "companyName" ? "company" : "FCS date"} · {sortDirection === "asc" ? "ascending" : "descending"}</span></div>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-[10px] text-zinc-500"><span>{records.length} of {laneLibrary.length} records shown</span><span>Sorted by {sortKey === "fcsScore" ? "FCS" : sortKey === "momentumScore" ? "Momentum Radar score" : sortKey === "companyName" ? "company" : "FCS date"} · {sortDirection === "asc" ? "ascending" : "descending"}</span></div>
         </div>
 
         <div className="overflow-x-auto p-5 md:p-8">
@@ -250,7 +262,7 @@ function RecordRow({ record, onOpen, onDeepDive }: { record: FundamentalChangeRe
   return <tr className="hover:bg-white/[0.025]">
     <td className="px-3 py-4"><div className="font-semibold text-white">{record.symbol}</div><div className="mt-1 max-w-[220px] truncate text-xs text-zinc-500">{record.companyName}</div></td>
     <td className="px-3 py-4"><span className="rounded-full border border-violet-400/25 bg-violet-400/[0.08] px-2 py-1 text-[9px] font-black text-violet-200">{capLabel(record.capSegment)}</span></td>
-    <td className="px-3 py-4 max-w-[170px] text-xs text-zinc-400">{record.sector}</td>
+    <td className="px-3 py-4 max-w-[170px] text-xs text-zinc-400">{record.lane === "financials" ? financialKindLabel(record.financialKind) : record.sector}</td>
     <td className="px-3 py-4"><div className="font-mono text-xl font-bold text-emerald-200">{record.fcsScore}</div><div className="mt-1 text-[9px] text-zinc-600">BMS V2 method</div></td>
     <td className="px-3 py-4"><div className="text-xs text-zinc-300">{record.fcsPeriod}</div><div className="mt-1 text-[10px] text-zinc-600">{record.fcsAsOf.slice(0, 10)}</div></td>
     <td className="px-3 py-4"><span className="inline-flex items-center gap-1.5 text-[9px] font-black uppercase text-emerald-300"><ShieldCheck className="h-3.5 w-3.5" /> Four-factor ready</span></td>

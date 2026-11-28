@@ -4,6 +4,7 @@ import signalTrackerV2Comparison from "./signalTrackerV2Comparison.json";
 import finalBuildFcsScores from "./finalBuildFcsScores.json";
 import type {FcsPublicationSummary} from '../fcs-publications';
 import type {ResearchBatchCompany} from '../fcs-research-batch';
+import {FINANCIAL_KIND, type FinancialKind} from './fcsFinancialsLane';
 
 export type FundamentalChangeRecord = {
   symbol: string;
@@ -21,6 +22,9 @@ export type FundamentalChangeRecord = {
   /** From the owner's 26 Nov 2026 research batch (NSE XBRL); opens the batch report view. */
   researchBatch?: boolean;
   checkpoints: number;
+  /** "financials": banks, NBFCs and fee-based financials, shown in their own lane (owner, 27 Nov 2026). */
+  lane?: "financials";
+  financialKind?: FinancialKind;
   momentumState: string;
   momentumScore: number | null;
   momentumAsOf: string;
@@ -28,6 +32,10 @@ export type FundamentalChangeRecord = {
   sectorRelativeStrength: number | null;
   sourceCohort: "controlled_50" | "momentum_expansion" | "final_build" | "on_demand" | "research_batch";
 };
+
+/** Lane by symbol, so a financial from any source (older cohorts included) is listed only in the Financials lane. */
+export const withLane = (symbol: string): Pick<FundamentalChangeRecord, "lane" | "financialKind"> =>
+  FINANCIAL_KIND[symbol] ? { lane: "financials", financialKind: FINANCIAL_KIND[symbol] } : {};
 
 const radarBySymbol = new Map(expandedRadarData.companies.map((company) => [company.symbol, company]));
 
@@ -39,7 +47,7 @@ export function researchBatchLibraryRecord(company:ResearchBatchCompany,informat
   lifecycle:ready?company.lifecycle:null,lifecycleReady:ready,lifecycleAsOf:ready?company.periodEnd:null,checkpoints:company.checkpoints.length,
   momentumState:radar?.radar_state||'UNAVAILABLE',momentumScore:radar?.experimental_rank_score??null,momentumAsOf:radar?.as_of_date||'',
   universeRelativeStrength:radar?.relative_strength_to_universe??null,sectorRelativeStrength:radar?.relative_strength_to_sector??null,
-  sourceCohort:'research_batch',researchBatch:true};
+  sourceCohort:'research_batch',researchBatch:true,...withLane(company.symbol)};
 }
 
 export function onDemandLibraryRecord(publication:FcsPublicationSummary):FundamentalChangeRecord {
@@ -49,7 +57,7 @@ export function onDemandLibraryRecord(publication:FcsPublicationSummary):Fundame
   lifecycle:publication.lifecycleReady?publication.lifecycle:null,lifecycleReady:publication.lifecycleReady,lifecycleAsOf:publication.historyThrough,checkpoints:publication.checkpoints,
   momentumState:radar?.radar_state||'UNAVAILABLE',momentumScore:radar?.experimental_rank_score??null,momentumAsOf:radar?.as_of_date||'',
   universeRelativeStrength:radar?.relative_strength_to_universe??null,sectorRelativeStrength:radar?.relative_strength_to_sector??null,
-  sourceCohort:'on_demand',livePublication:true};
+  sourceCohort:'on_demand',livePublication:true,...withLane(publication.symbol)};
 }
 
 const controlledRecords: FundamentalChangeRecord[] = signalTrackerV2Comparison.companies.map((company) => {
@@ -72,6 +80,7 @@ const controlledRecords: FundamentalChangeRecord[] = signalTrackerV2Comparison.c
     universeRelativeStrength: radar?.relative_strength_to_universe ?? null,
     sectorRelativeStrength: radar?.relative_strength_to_sector ?? null,
     sourceCohort: "controlled_50",
+    ...withLane(company.symbol),
   };
 });
 
@@ -98,6 +107,7 @@ const expansionRecords: FundamentalChangeRecord[] = momentumExpansionStudies.com
       universeRelativeStrength: radar?.relative_strength_to_universe ?? null,
       sectorRelativeStrength: radar?.relative_strength_to_sector ?? null,
       sourceCohort: "momentum_expansion",
+      ...withLane(company.symbol),
     };
   });
 
@@ -122,8 +132,16 @@ const finalBuildRecords: FundamentalChangeRecord[] = finalBuildFcsScores.records
     universeRelativeStrength: radar.relative_strength_to_universe ?? null,
     sectorRelativeStrength: radar.relative_strength_to_sector ?? null,
     sourceCohort: "final_build",
+    ...withLane(company.symbol),
   };
 });
+
+// Owner, 28 Nov 2026: banks and NBFCs scored by the earlier standard method are hidden on screen until they have
+// lender-measure scores (a research-batch or live record replaces them). Fee-based financials keep their records.
+// The exported library stays whole: the evidence preflight still counts these as earlier reports.
+export const isEarlierMethodLender = (record: FundamentalChangeRecord) =>
+  (record.financialKind === "bank" || record.financialKind === "lender") && !record.researchBatch && !record.livePublication;
+export const withoutEarlierMethodLenders = <T extends FundamentalChangeRecord>(records: T[]) => records.filter((record) => !isEarlierMethodLender(record));
 
 export const fundamentalChangeLibrary: FundamentalChangeRecord[] = [
   ...controlledRecords,

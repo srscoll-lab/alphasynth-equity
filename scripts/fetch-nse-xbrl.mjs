@@ -98,7 +98,8 @@ try {
     if (ends.some((end) => !rows.some((r) => r.end === end))) rows = rows.concat(await olderListing(symbol));
     // One basis for the whole company: consolidated if it covers every needed quarter, else standalone.
     const covers = (basis) => ends.every((end) => rows.some((r) => r.end === end && r.basis === basis));
-    const basis = covers("consolidated") ? "consolidated" : covers("standalone") ? "standalone" : "consolidated";
+    // --basis standalone (27 Nov 2026): banks print NPA %, return on assets and capital ratios only in standalone results.
+    const basis = value("basis", "") || (covers("consolidated") ? "consolidated" : covers("standalone") ? "standalone" : "consolidated");
     const picked = [], gaps = [];
     for (const end of ends) {
       // Latest broadcast for that quarter and basis (a revised filing replaces the original).

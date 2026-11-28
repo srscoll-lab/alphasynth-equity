@@ -1,0 +1,266 @@
+{
+ "RBLBANK": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "IDFCFIRSTB": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "FEDERALBNK": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "CUB": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "INDUSINDBK": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "AUBANK": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "PNB": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "UNIONBANK": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "YESBANK": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "BANDHANBNK": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "INDIANB": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "BANKINDIA": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "CANBK": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "BANKBARODA": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "SOUTHBANK": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "KARURVYSYA": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "KTKBANK": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "KOTAKBANK": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "ICICIBANK": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "MAHABANK": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "TMB": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "DCBBANK": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "SBIN": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "AXISBANK": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "J&KBANK": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "CENTRALBK": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "HDFCBANK": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "IOB": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "UCOBANK": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "IDBI": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "UJJIVANSFB": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "EQUITASBNK": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "CSBBANK": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "JSFB": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "IIFL": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "PNBHOUSING": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "CGCL": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "MANAPPURAM": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "M&MFIN": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "FIVESTAR": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "SHRIRAMFIN": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "BAJFINANCE": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "CHOLAFIN": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "LTF": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "POONAWALLA": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "LICHSGFIN": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "HOMEFIRST": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "APTUS": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "SBFC": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "SUNDARMFIN": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "HDBFS": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "BAJAJHFL": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "HUDCO": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "MUTHOOTFIN": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "SAMMAANCAP": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "RECLTD": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "AADHARHFC": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "IRFC": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "TATACAP": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "IREDA": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "SBICARD": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "FEDFINA": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "INDIASHLTR": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "ANANDRATHI": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "ANGELONE": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "HDFCAMC": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ }
+}

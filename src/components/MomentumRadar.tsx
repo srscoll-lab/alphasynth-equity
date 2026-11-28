@@ -4,7 +4,7 @@ import radarData from "../data/bmsMomentumRadar.json";
 import expandedRadarData from "../data/bmsMomentumRadarExpanded.json";
 import lifecycleV21 from "../data/momentumExpansionLifecycleV21.json";
 import expansionStudies from "../data/momentumExpansionStudies.json";
-import { fundamentalChangeLibrary } from "../data/fundamentalChangeLibrary";
+import { fundamentalChangeLibrary, withoutEarlierMethodLenders } from "../data/fundamentalChangeLibrary";
 import { useReviewJobs } from "../use-fundamental-review-activity";
 import { setReviewJobs, reviewActivityLabel } from "../fundamental-review-activity";
 import type { FcsEvidencePreflightRecord } from "../fcs-evidence-preflight";
@@ -152,7 +152,7 @@ const momentumPriorityStatus = (company: Company) => {
 };
 const lifecycleBySymbol = new Map(lifecycleV21.companies.map((company) => [company.symbol, company]));
 const studyBySymbol = new Map(expansionStudies.companies.filter((company) => company.checkpoints.at(-1)?.factors.length === 4).map((company) => [company.symbol, company]));
-const fcsRecordBySymbol = new Map(fundamentalChangeLibrary.map((company) => [company.symbol, company]));
+const fcsRecordBySymbol = new Map(withoutEarlierMethodLenders(fundamentalChangeLibrary).map((company) => [company.symbol, company]));
 type MomentumDirection = "rising" | "neutral" | "falling" | "unavailable";
 
 const momentumDirection = (state: RadarState): MomentumDirection => {

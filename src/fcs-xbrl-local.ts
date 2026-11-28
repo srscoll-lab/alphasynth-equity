@@ -18,6 +18,12 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 export type XbrlSegment = { name: string; revenue: number };
+export type LenderFigures = {
+  kind: "bank" | "nbfc";
+  interestIncome: number | null; interestExpense: number | null; netTotalIncome: number | null; operatingExpenses: number | null;
+  pat: number | null; gnpaPct: number | null; nnpaPct: number | null; capitalPct: number | null; capitalLabel: string | null;
+  loans: number | null; loansLabel: string | null;
+};
 export type XbrlFiling = {
   file: string; path: string; sha256: string;
   symbol: string; companyName: string;
@@ -30,6 +36,8 @@ export type XbrlFiling = {
   balanceSheetDate: string | null;
   balanceSheet: { equityOwners: number | null; equityTotal: number | null; borrowingsCurrent: number | null; borrowingsNoncurrent: number | null };
   segments: XbrlSegment[];
+  /** Lender figures (owner-approved financials method, 27 Nov 2026); null for other companies. Money in INR crore, ratios in percent. */
+  lender: LenderFigures | null;
   /** NSE archive address and filing time, rebuilt from NSE's own file name; null when renamed. */
   sourceUrl: string | null; filedAt: string | null;
   /** Set when the quarter was back-calculated from two printed filings. */
@@ -106,8 +114,53 @@ export function parseXbrlFiling(xml: string, path: string): XbrlFiling {
       borrowingsNoncurrent: crore(firstFact(xml, ["BorrowingsNoncurrent"], "OneI")),
     },
     segments,
+    lender: lenderFigures(xml),
     ...nseSourceFromFileName(file),
   };
+}
+
+/** Ratios are tagged as fractions (0.0102 = 1.02%). */
+const percent = (text: string | null) => (text === null || text === "" || !Number.isFinite(Number(text)) ? null : Number(text) * 100);
+/**
+ * Banks file the banking schedule (InterestEarned, InterestExpended, PercentageOfGrossNpa ...). Ratios are printed only in
+ * standalone results, so banks are fetched standalone. NBFCs: see nbfcFigures.
+ */
+function lenderFigures(xml: string): LenderFigures | null {
+  const sum = (...values: Array<number | null>) => (values.some((v) => v === null) ? null : values.reduce((a, b) => a! + b!, 0));
+  const money = (local: string, context = "OneD") => crore(fact(xml, local, context));
+  if (fact(xml, "InterestExpended", "OneD") !== null) {
+    const gnpa = percent(firstFact(xml, ["PercentageOfGrossNpa"], "OneD")), nnpa = percent(firstFact(xml, ["PercentageOfNpa"], "OneD"));
+    const cet1 = percent(firstFact(xml, ["CET1Ratio"], "OneD"));
+    const earned = money("InterestEarned"), expended = money("InterestExpended");
+    return { kind: "bank", interestIncome: earned, interestExpense: expended,
+      netTotalIncome: sum(earned, expended === null ? null : -expended, money("OtherIncome")), operatingExpenses: money("OperatingExpenses"),
+      pat: crore(firstFact(xml, ["ProfitLossForThePeriod", "ProfitLossForPeriod"], "OneD")),
+      // A consolidated bank filing prints the ratios as 0; treat 0 as not printed.
+      gnpaPct: gnpa || null, nnpaPct: nnpa === 0 && !gnpa ? null : nnpa, capitalPct: cet1 || null, capitalLabel: cet1 ? "XBRL CET1Ratio" : null,
+      loans: money("Advances", "OneI"), loansLabel: "XBRL Advances" };
+  }
+  // NBFC / housing finance (Ind AS NBFC schedule): no NPA or capital ratios in the filing; those come from the company's presentation.
+  if (fact(xml, "InterestEarned", "OneD") !== null && fact(xml, "FinanceCosts", "OneD") !== null) {
+    const finance = money("FinanceCosts");
+    return { kind: "nbfc", interestIncome: money("InterestEarned"), interestExpense: finance,
+      netTotalIncome: sum(money("RevenueFromOperations"), money("OtherIncome"), finance === null ? null : -finance),
+      operatingExpenses: sum(money("EmployeeBenefitExpense"), money("OtherExpenses"), money("DepreciationDepletionAndAmortisationExpense")),
+      pat: crore(firstFact(xml, ["ProfitLossForPeriod"], "OneD")),
+      gnpaPct: null, nnpaPct: null, capitalPct: null, capitalLabel: null,
+      loans: money("Loans", "OneI"), loansLabel: "XBRL Loans" };
+  }
+  return null;
+}
+
+/** Owner-approved lender list (27 Nov 2026): only these companies are scored with lender measures. */
+let lenderSymbols: Set<string> | null = null;
+export function isApprovedLender(symbol: string): boolean {
+  if (!lenderSymbols) {
+    const path = "data/fcs-financials-universe-20261127.json";
+    const list = existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : {};
+    lenderSymbols = new Set([...(list.banks || []), ...(list.lenders || [])]);
+  }
+  return lenderSymbols.has(symbol.toUpperCase());
 }
 
 export function manualXbrlFolder(root = "data/nse-xbrl-manual"): string { return root; }
@@ -162,12 +215,21 @@ function derivedQuarter(filings: XbrlFiling[], end: string, basis: string): Xbrl
   if (!first) return null;
   const minus = (a: number | null, b: number | null) => (a === null || b === null ? null : a - b);
   const q = half.quarter, p = first.quarter;
+  // Sanity (27 Nov 2026): a six-month figure must be well above the first quarter's. IDFC First's Sep 2025 file is dated
+  // six months but holds a quarter-sized figure; such a file is not back-calculated.
+  const sixMonth = half.lender?.interestIncome ?? q.revenue, firstQuarter = first.lender?.interestIncome ?? p.revenue;
+  if (sixMonth === null || firstQuarter === null || sixMonth < firstQuarter * 1.5) return null;
+  const hl = half.lender, fl = first.lender;
+  const lender = hl && fl ? { ...hl, interestIncome: minus(hl.interestIncome, fl.interestIncome), interestExpense: minus(hl.interestExpense, fl.interestExpense),
+    netTotalIncome: minus(hl.netTotalIncome, fl.netTotalIncome), operatingExpenses: minus(hl.operatingExpenses, fl.operatingExpenses), pat: minus(hl.pat, fl.pat) } : null;
   return { ...half, periodType: "Quarterly (computed: half-year minus first quarter)",
     periodStart: new Date(Date.UTC(Number(end.slice(0, 4)), Number(end.slice(5, 7)) - 3, 1)).toISOString().slice(0, 10),
     quarter: { revenue: minus(q.revenue, p.revenue), pat: minus(q.pat, p.pat), expenses: minus(q.expenses, p.expenses),
       financeCosts: minus(q.financeCosts, p.financeCosts), depreciation: minus(q.depreciation, p.depreciation) },
     segments: half.segments.flatMap((s) => { const f = first.segments.find((x) => x.name.toLowerCase() === s.name.toLowerCase());
       return f ? [{ name: s.name, revenue: s.revenue - f.revenue }] : []; }),
+    // Lender flows back-calculated the same way; ratios and the loan book are as at the half-year date (= the quarter end).
+    lender,
     derivedFrom: [half.file, first.file] } as XbrlFiling;
 }
 function quarterFiling(filings: XbrlFiling[], end: string, basis: string): XbrlFiling | null {
@@ -209,8 +271,51 @@ export function xbrlEvidenceRows(symbol: string, quarterEnd: string, filings: Xb
       previous_period_end_date: previous.periodEnd, current_period_end_date: current.periodEnd,
       previous_value: Number(prevValue.toFixed(4)), current_value: Number(curValue.toFixed(4)), unit, quoted_label: label });
   };
+  if (current.lender && previous.lender && isApprovedLender(symbol)) {
+    lenderRows(current.lender, previous.lender);
+    return { rows, missing, basis };
+  }
   quarterRow("earnings", "revenue", "XBRL RevenueFromOperations", previous.quarter.revenue, current.quarter.revenue);
   quarterRow("earnings", "pat", "XBRL ProfitLossForPeriod", previous.quarter.pat, current.quarter.pat);
+  // Financials method (owner-approved 27 Nov 2026, docs/FCS_FINANCIALS_METHOD_DRAFT_20261127.md): same four factors, lender measures.
+  function lenderRows(cur: LenderFigures, prev: LenderFigures) {
+    const nii = (l: LenderFigures) => (l.interestIncome === null || l.interestExpense === null ? null : l.interestIncome - l.interestExpense);
+    const income = cur.kind === "bank" ? "InterestEarned - InterestExpended" : "InterestEarned - FinanceCosts";
+    quarterRow("earnings", "net_interest_income", `Computed from printed figures: XBRL ${income}`, nii(prev), nii(cur));
+    quarterRow("earnings", "pat", "XBRL profit for the period", prev.pat, cur.pat);
+    const costRatio = (l: LenderFigures) => (l.netTotalIncome && l.operatingExpenses !== null ? (l.operatingExpenses / l.netTotalIncome) * 100 : null);
+    quarterRow("economics", "opex_to_net_total_income", cur.kind === "bank"
+      ? "Computed from printed figures: XBRL OperatingExpenses / (InterestEarned - InterestExpended + OtherIncome)"
+      : "Computed from printed figures: XBRL (EmployeeBenefitExpense + OtherExpenses + Depreciation) / (RevenueFromOperations + OtherIncome - FinanceCosts)",
+      costRatio(prev), costRatio(cur), "percent");
+    // Point-in-time measures, compared with the same date a year earlier.
+    const asAt = (factor: string, metric: string, label: string, p: number | null, c: number | null, unit: string, prevFile = previous, curFile = current) => {
+      if (p === null || c === null) { missing.push(`${metric} not tagged`); return; }
+      pair(prevFile, curFile, { factor, metric_name: metric, comparison_basis: "point_in_time_prior_period",
+        previous_period: `As at ${prevFile.balanceSheetDate || prevFile.periodEnd}`, current_period: `As at ${curFile.balanceSheetDate || curFile.periodEnd}`,
+        previous_period_end_date: prevFile.balanceSheetDate || prevFile.periodEnd, current_period_end_date: curFile.balanceSheetDate || curFile.periodEnd,
+        previous_value: Number(p.toFixed(4)), current_value: Number(c.toFixed(4)), unit, quoted_label: label });
+    };
+    // Execution: the loan book at the half-year balance sheet (June / December results print none).
+    const bsEnd = halfYearBalanceSheetEnd(quarterEnd);
+    const loanFile = (end: string) => filings.find((f) => f.basis === basis && f.balanceSheetDate === end && f.lender?.loans != null) || null;
+    const lc = loanFile(bsEnd), lp = loanFile(yearBefore(bsEnd));
+    // The checkpoint quarter must match Execution's date, so June / December quarters take the loan book from the presentation.
+    if (bsEnd !== quarterEnd) missing.push("execution: loan book for this quarter comes from the company's presentation");
+    else if (lc && lp) asAt("execution", "loan_assets", lc.lender!.loansLabel || "XBRL loans", lp.lender!.loans, lc.lender!.loans, "INR crore", lp, lc);
+    else missing.push(`execution: loan book at ${bsEnd} and ${yearBefore(bsEnd)}`);
+    const quarterAsAt = (metric: string, label: string, p: number | null, c: number | null) => {
+      if (p === null || c === null) { missing.push(`${metric} not tagged`); return; }
+      pair(previous, current, { factor: "balance_sheet", metric_name: metric, comparison_basis: "point_in_time_prior_period",
+        previous_period: `As at ${previous.periodEnd}`, current_period: `As at ${current.periodEnd}`,
+        previous_period_end_date: previous.periodEnd, current_period_end_date: current.periodEnd,
+        previous_value: Number(p.toFixed(4)), current_value: Number(c.toFixed(4)), unit: "percent", quoted_label: label });
+    };
+    if (cur.kind === "nbfc") { missing.push("balance_sheet: NBFC asset quality comes from the company's presentation"); return; }
+    quarterAsAt("gnpa", "XBRL gross NPA %", prev.gnpaPct, cur.gnpaPct);
+    quarterAsAt("nnpa", "XBRL net NPA %", prev.nnpaPct, cur.nnpaPct);
+    if (cur.capitalLabel) quarterAsAt("capital_adequacy", cur.capitalLabel, prev.capitalPct, cur.capitalPct);
+  }
   // Back-calculated from printed figures (owner, 19 Nov 2026): EBITDA = revenue - (expenses - finance costs - depreciation).
   const margin = (f: XbrlFiling) => {
     const q = f.quarter;

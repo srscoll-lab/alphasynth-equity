@@ -26,7 +26,7 @@ export default function ResearchBatchReport({ symbol }: { symbol: string }) {
   const life = lifecycleDisplay(company.lifecycle);
   const groups = ["earnings", "economics", "execution", "balance_sheet"].map((factor) => ({ factor, rows: company.factors.filter((f) => f.factor === factor) }));
   return <section className="rounded-[24px] border border-emerald-400/20 bg-[#101a2b] p-5 md:p-7">
-    <div className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-300">Research batch · {company.fcsPeriod} · evidence as of {batch.informationCutoff}</div>
+    <div className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-300">Research batch{company.lane === "financials" ? " · Financials lane" : ""} · {company.fcsPeriod} · evidence as of {batch.informationCutoff}</div>
     <h1 className="mt-2 text-2xl font-semibold text-white md:text-3xl">{company.companyName} <span className="font-mono text-base text-zinc-400">{company.symbol}</span></h1>
     <div className="mt-5 grid gap-3 md:grid-cols-3">
       <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
@@ -44,6 +44,9 @@ export default function ResearchBatchReport({ symbol }: { symbol: string }) {
         {company.alignment && <div className="mt-2 text-[11px] text-zinc-400">Quarters compared like for like: {company.alignment.replace(/^aligned \(/, "").replace(/\)$/, "")}.</div>}
       </div>
     </div>
+    {company.lane === "financials" && <p className="mt-4 text-xs leading-relaxed text-amber-100">{company.financialKind === "fee_based"
+      ? "Fee-based financial, scored on the standard measures. Shown in the Financials lane and not ranked against other companies."
+      : "Scored on lender measures: net interest income and cost-to-income are computed from printed figures; asset quality is gross and net NPA %; the capital ratio is CET1 for banks. Lower NPA % and cost-to-income count as improvement. Shown in the Financials lane and not ranked against other companies."}</p>}
     <div className="mt-6 space-y-5">
       {groups.map(({ factor, rows }) => <div key={factor}>
         <h2 className="text-sm font-bold uppercase tracking-[0.14em] text-cyan-100">{FACTOR_NAMES[factor]}</h2>

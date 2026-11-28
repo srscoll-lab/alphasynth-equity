@@ -82,7 +82,7 @@ export default function FeaturedFcs({ companies, radarAsOf, onBrowseLibrary, onD
   const library = useMemo(() => mergeResearchBatch(mergeFcsPublications(fundamentalChangeLibrary, publications, onDemandLibraryRecord), researchBatch, researchBatchLibraryRecord), [publications, researchBatch]);
   const libraryBySymbol = useMemo(() => new Map(library.map((record) => [record.symbol, record])), [library]);
   const lifecycleSymbols = useMemo(() => new Set(library
-    .filter((record) => record.lifecycleReady && record.checkpoints >= 3 && record.lifecycle)
+    .filter((record) => record.lifecycleReady && record.checkpoints >= 3 && record.lifecycle && record.lane !== "financials")
     .map((record) => record.symbol)), [library]);
   const featured = useMemo(() => selectFeaturedFcs(companies, lifecycleSymbols), [companies, lifecycleSymbols]);
 
