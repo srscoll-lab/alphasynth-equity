@@ -751,3 +751,4 @@ fcs-research-batch-20261130.json byte-identical to local (sha256 fee7af40..., 75
 Rollback: --to-revisions=alphasynth-equity-fcsbatch1128=100 --update-tags=expectation-pilot=alphasynth-equity-fcsbatch1128.
 NOT committed: ~48 files alphasynth-equity, ~44 alphasynth-bms-v2; 3 local commits unpushed (5431960, a466dba, 6053871). Commit only on owner's word.
 Next (proposed to owner): commit; cross-company screener (732 FCS now); shortlist dashboard; marketing/blog posts; last 18 gaps later.
+- 1 Dec: committed on owner's word — alphasynth-equity 2ea3be4 (branch claude/fcs-mixed-source; working tree clean), alphasynth-bms-v2 20659fe (two registry configs only; other earlier uncommitted work there left untouched). Not pushed.
