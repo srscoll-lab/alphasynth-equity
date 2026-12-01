@@ -57,6 +57,12 @@
     "nnpa": { "factor_id": "balance_sheet", "allowed_units": ["%", "percent", "basis points"], "aliases": ["net_npa"] },
     "capital_adequacy": { "factor_id": "balance_sheet", "allowed_units": ["percent", "basis points"], "aliases": ["crar", "capital_adequacy_ratio"] },
     "net_worth": { "factor_id": "balance_sheet", "allowed_units": ["INR crore", "INR million", "INR billion", "USD million", "USD billion"], "aliases": ["total_equity"] },
-    "net_assets": { "factor_id": "balance_sheet", "allowed_units": ["INR crore", "INR million", "INR billion", "USD million", "USD billion"], "aliases": ["assets_less_liabilities"] }
+    "net_assets": { "factor_id": "balance_sheet", "allowed_units": ["INR crore", "INR million", "INR billion", "USD million", "USD billion"], "aliases": ["assets_less_liabilities"] },
+    "gross_written_premium": { "factor_id": "earnings", "allowed_units": ["Rs.Cr", "Rs.Bn", "INR crore", "INR million", "INR billion"], "aliases": ["gwp", "gdpi", "gross_direct_premium_income", "gross_premium_income", "total_premium"] },
+    "vnb_margin": { "factor_id": "economics", "allowed_units": ["%", "percent", "basis points"], "aliases": ["value_of_new_business_margin", "new_business_margin"] },
+    "combined_ratio": { "factor_id": "economics", "allowed_units": ["%", "percent", "basis points"], "aliases": ["cor"] },
+    "ape": { "factor_id": "execution", "allowed_units": ["Rs.Cr", "Rs.Bn", "INR crore", "INR million", "INR billion"], "aliases": ["annualised_premium_equivalent", "annualized_premium_equivalent"] },
+    "share_of_associate_profit": { "factor_id": "execution", "allowed_units": ["Rs.Cr", "Rs.Bn", "INR crore", "INR million", "INR billion"], "aliases": ["share_of_profit_of_associates", "share_of_profit_of_associates_and_joint_ventures"] },
+    "solvency_ratio": { "factor_id": "balance_sheet", "allowed_units": ["times", "x", "ratio"], "aliases": ["solvency", "solvency_margin_ratio"] }
   }
 }

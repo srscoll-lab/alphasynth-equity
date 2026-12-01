@@ -1,0 +1,138 @@
+{
+ "HDFCLIFE": {
+  "target": "2026-09-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "economics",
+    "metric": "vnb_margin",
+    "unit": "%",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "vnb_margin",
+    "unit": "%",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "year_to_date_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "vnb_margin",
+    "unit": "%",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "vnb_margin",
+    "unit": "%",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "year_to_date_prior_year"
+   }
+  ]
+ },
+ "CANHLIFE": {
+  "target": "2026-09-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "economics",
+    "metric": "vnb_margin",
+    "unit": "%",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "vnb_margin",
+    "unit": "%",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "year_to_date_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "vnb_margin",
+    "unit": "%",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "vnb_margin",
+    "unit": "%",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "year_to_date_prior_year"
+   }
+  ]
+ },
+ "STARHEALTH": {
+  "target": "2026-09-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "economics",
+    "metric": "combined_ratio",
+    "unit": "%",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "combined_ratio",
+    "unit": "%",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "year_to_date_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "combined_ratio",
+    "unit": "%",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "combined_ratio",
+    "unit": "%",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "year_to_date_prior_year"
+   }
+  ]
+ },
+ "NIVABUPA": {
+  "target": "2026-09-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "economics",
+    "metric": "combined_ratio",
+    "unit": "%",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "combined_ratio",
+    "unit": "%",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "year_to_date_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "combined_ratio",
+    "unit": "%",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "economics",
+    "metric": "combined_ratio",
+    "unit": "%",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "year_to_date_prior_year"
+   }
+  ]
+ }
+}

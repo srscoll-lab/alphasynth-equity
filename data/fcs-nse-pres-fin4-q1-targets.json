@@ -1,0 +1,54 @@
+{
+ "SBILIFE": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "HDFCLIFE": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "CANHLIFE": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "MFSL": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "ICICIGI": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "NIACL": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "GICRE": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "STARHEALTH": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "NIVABUPA": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "GODIGIT": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "JIOFIN": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "MOTILALOFS": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ },
+ "RELIGARE": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27"
+ }
+}

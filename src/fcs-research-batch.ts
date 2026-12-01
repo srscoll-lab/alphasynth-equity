@@ -6,7 +6,7 @@
  */
 import { useEffect, useState } from "react";
 
-export const RESEARCH_BATCH_URL = "/data/fcs-research-batch-20261128.json";
+export const RESEARCH_BATCH_URL = "/data/fcs-research-batch-20261130.json";
 
 export type ResearchBatchFactor = {
   factor: "earnings" | "economics" | "execution" | "balance_sheet"; metric: string; label: string; printed: string;
@@ -18,7 +18,9 @@ export type ResearchBatchCompany = {
   lifecycle: string | null; lifecycleReason: string | null; checkpoints: Array<{ period: string; fcs: number }>;
   alignment: string | null; websiteFilled: string[]; factors: ResearchBatchFactor[];
   /** Financials lane (owner, 27 Nov 2026): shown apart and never ranked against other companies. */
-  lane?: "financials"; financialKind?: "bank" | "lender" | "fee_based";
+  /** Provisional three-factor FCS (Execution missing), single-segment companies (owner, 30 Nov 2026). */
+  provisional?: boolean;
+  lane?: "financials"; financialKind?: "bank" | "lender" | "fee_based" | "holdco" | "insurer";
 };
 export type ResearchBatch = { batch: string; generatedAt: string; informationCutoff: string; method: string; disclaimer: string; companies: ResearchBatchCompany[] };
 

@@ -9,10 +9,45 @@ import { scoreFundamentalChangeReview as scorer } from "../../alphasynth-bms-v2/
 import { guidanceBasisKey, guidanceCroresPerUnit, guidanceUnitKey } from "../src/fcs-guidance-grade.ts";
 import { alignExecutionAcrossQuarters, type QuarterEvidence } from "../src/fcs-segment-alignment.ts";
 import { balanceSheetPeriodAllowed } from "../src/fundamental-review-history.ts";
-import { isApprovedLender } from "../src/fcs-xbrl-local.ts";
+import { financialGroup, isApprovedLender, type FinancialGroup } from "../src/fcs-xbrl-local.ts";
 import { assessLifecycle, checkpointFromScore, historyMetricDefinitions, mergeCheckpoint, type FcsCheckpoint } from "../src/fundamental-review-history.ts";
 
 const score = scorer as unknown as (input: Record<string, unknown>) => Record<string, any>;
+// @ts-ignore Same authoritative building blocks, used unchanged for the provisional score below.
+import { calculateCandidateChangeStrength } from "../../alphasynth-bms-v2/src/change-strength-v2.mjs";
+// @ts-ignore
+import { buildQualifiedMetricImpact, calculateQualifiedFactorScore } from "../../alphasynth-bms-v2/src/factor-scoring.mjs";
+// @ts-ignore
+import { methodology } from "../../alphasynth-bms-v2/src/frozen-methodology.mjs";
+// @ts-ignore
+import { displayScoreV2 } from "../../alphasynth-bms-v2/src/v2-display.mjs";
+
+/**
+ * Provisional three-factor FCS (owner, 30 Nov 2026: micro caps; extended at 19:26 "Yes, extend it" to every size) for a
+ * company whose only missing factor is Execution (single-segment company, no operating measure found). The authoritative scorer runs first and must refuse for that
+ * reason alone; its accepted candidates are then scored with the scorer's own change-strength and factor functions, and
+ * the three remaining factor weights are rescaled to sum to one. Never forms a lifecycle; always labelled provisional.
+ */
+export function provisionalScore(symbol: string, payload: any, result: Record<string, any>): number | null {
+  if (result.score_publishable || JSON.stringify(result.reasons) !== JSON.stringify(["four_factor_gate_failed"])
+    || JSON.stringify(result.missing_factors) !== JSON.stringify(["execution"])) return null;
+  const rejected = new Set((result.rejected_candidates || []).map((r: any) => r.candidate_id));
+  const confidence = new Map((payload.validations || []).map((v: any) => [v.candidate_id, v.confidence]));
+  const accepted = payload.candidates.filter((c: any) => c.company_symbol === symbol && !rejected.has(c.candidate_id));
+  const weights = methodology.factor_weights as Record<string, number>;
+  let raw = 0, weight = 0;
+  for (const factor of ["earnings", "economics", "balance_sheet"]) {
+    const impacts = accepted.filter((c: any) => c.factor_id === factor).map((c: any) => {
+      const strength = calculateCandidateChangeStrength({ metricId: c.canonical_metric_id, previousValue: c.previous_canonical_value, currentValue: c.current_canonical_value });
+      return buildQualifiedMetricImpact({ impact_id: `impact-${c.candidate_id}`, direction: strength.direction, css_score: strength.css_score,
+        evidence_confidence: Number(confidence.get(c.candidate_id) ?? 1) });
+    });
+    if (!impacts.length) return null;
+    raw += calculateQualifiedFactorScore(impacts).score * weights[factor];
+    weight += weights[factor];
+  }
+  return displayScoreV2(Number((raw / weight).toFixed(4)));
+}
 
 /**
  * Presentation-only normalising before scoring (19 Nov 2026), applied the same way to every quarter:
@@ -32,6 +67,18 @@ export function fiscalLabel(end: string): string {
   return `Q${m === 3 ? 4 : m / 3 - 1} FY${String(fy).padStart(2, "0")}`;
 }
 const LENDER_BALANCE = new Set(["gnpa", "nnpa", "capital_adequacy"]);
+// Owner-approved 30 Nov 2026 (docs/FCS_INSURANCE_HOLDCO_METHOD_DRAFT_20261130.md): the measures each group may use, by factor.
+const GROUP_MEASURES: Record<FinancialGroup, Record<string, Set<string>>> = {
+  // Owner 30 Nov 2026 ("use the XBRL for the insurance companies"): product-line net premium from XBRL may stand in for APE.
+  life: { earnings: new Set(["gross_written_premium", "pat"]), economics: new Set(["vnb_margin"]), execution: new Set(["ape", "segment_revenue"]), balance_sheet: new Set(["solvency_ratio", "net_worth"]) },
+  general: { earnings: new Set(["gross_written_premium", "pat"]), economics: new Set(["combined_ratio"]), execution: new Set(["segment_revenue", "market_share"]), balance_sheet: new Set(["solvency_ratio", "net_worth"]) },
+  holdco: { earnings: new Set(["revenue", "pat"]), economics: new Set(["pat_margin"]), execution: new Set(["share_of_associate_profit"]), balance_sheet: new Set(["net_worth"]) },
+  conglomerate: { earnings: new Set(["revenue", "pat"]), economics: new Set(["pat_margin"]), execution: new Set(["segment_revenue", "assets_under_management", "loan_assets"]), balance_sheet: new Set(["net_worth"]) },
+};
+export function groupAllows(symbol: string, row: any): boolean {
+  const group = financialGroup(symbol);
+  return !group || GROUP_MEASURES[group][row.factor_id]?.has(row.canonical_metric_id) === true;
+}
 export function normalisePayload(payload: any) {
   const candidates = (payload?.candidates || []).map((c: any) => {
     const next = { ...c, previous_period: { ...c.previous_period }, current_period: { ...c.current_period } };
@@ -50,15 +97,26 @@ export function normalisePayload(payload: any) {
       next.conversion_rule_id = "identity-v1";
     }
     for (const key of ["previous_consolidation_basis", "current_consolidation_basis"]) if (next[key]) next[key] = guidanceBasisKey(next[key]);
+    // Solvency is scored in times (1.96x); a presentation printing "196%" is converted (30 Nov 2026).
+    if (c.canonical_metric_id === "solvency_ratio" && /%|percent/i.test(String(c.canonical_unit || ""))) {
+      for (const key of ["previous_canonical_value", "current_canonical_value", "previous_raw_value", "current_raw_value"])
+        if (Number.isFinite(Number(next[key]))) next[key] = Number((Number(next[key]) / 100).toFixed(4));
+      for (const key of ["canonical_unit", "previous_raw_unit", "current_raw_unit"]) if (next[key]) next[key] = "times";
+      next.conversion_rule_id = "percent-to-times-v1";
+    }
     return next;
   });
   // Financials method (owner, 27 Nov 2026): for approved banks/NBFCs, Balance Sheet is asset quality and capital only;
   // borrowings and debt ratios are a lender's raw material, not a risk measure, so they are left out.
   const lender = isApprovedLender(String(candidates[0]?.company_symbol || payload?.symbol || ""));
-  const usable = lender ? candidates.filter((c: any) => c.factor_id !== "balance_sheet" || LENDER_BALANCE.has(c.canonical_metric_id)) : candidates;
+  const symbol = String(candidates[0]?.company_symbol || payload?.symbol || "");
+  const usable = (lender ? candidates.filter((c: any) => c.factor_id !== "balance_sheet" || LENDER_BALANCE.has(c.canonical_metric_id)) : candidates)
+    .filter((c: any) => groupAllows(symbol, c));
   candidates.splice(0, candidates.length, ...usable);
-  const kept = candidates.filter((c: any) => Number(c.previous_canonical_value) !== 0
-    || !candidates.some((other: any) => other !== c && other.factor_id === c.factor_id && Number(other.previous_canonical_value) !== 0));
+  // A zero earlier value has no % change (the scorer stops). 1 Dec 2026: such a row is always left out; when it was a factor's
+  // only row the factor is simply missing (e.g. Ather's new-store count 0 -> n), which can then give a provisional score.
+  // No published score changes: a lone zero row always made the scorer stop before.
+  const kept = candidates.filter((c: any) => Number(c.previous_canonical_value) !== 0);
   return { payload: { ...payload, candidates: kept } };
 }
 const LATEST = "output/fcs-phase-a-guidance-40";
@@ -119,6 +177,7 @@ export function mergedPayload(xbrlDir: string, webDir: string, symbol: string): 
       const totalLabel = /^(?:segment revenue[:\s-]*)?(?:total|revenue from operations|income from operations|total (?:revenue|income)|net sales)/i;
       const rows = (run.candidates || []).filter((x: any) => x.factor_id === factor
         && !(factor === "balance_sheet" && isApprovedLender(symbol) && !LENDER_BALANCE.has(x.canonical_metric_id))
+        && groupAllows(symbol, x)
         && !(x.canonical_metric_id === "segment_revenue" && totalLabel.test(String(x.current_source_locator?.quoted_label || "").trim()))
         && (factor === "balance_sheet" ? balanceSheetPeriodAllowed(target, String(x.current_period?.end_date || "")) : x.current_period?.end_date === target));
       if (!rows.length) continue;
@@ -156,8 +215,11 @@ if (mode === "definitions") {
     const factors = [...new Set(payload.candidates.map((x: any) => x.factor_id))].sort();
     let result: Record<string, any>;
     try { result = score({ symbol, ...payload }); } catch (error) { result = { score_publishable: false, reasons: [String(error)] }; }
-    out.push({ symbol, factors, filled: merged.filled, fcs: result.fcs_score ?? null, publishable: result.score_publishable === true });
-    console.log(`${symbol.padEnd(11)} ${factors.length}/4 ${result.score_publishable ? `FCS ${result.fcs_score}` : `not scored (${JSON.stringify(result.reasons ?? "").slice(0, 120)})`}${merged.filled.length ? `  [website: ${merged.filled.join("+")}]` : "  [XBRL]"}`);
+    let provisional: number | null = null;
+    try { provisional = provisionalScore(symbol, payload, result); } catch { provisional = null; }
+    out.push({ symbol, factors, filled: merged.filled, fcs: result.fcs_score ?? null, publishable: result.score_publishable === true,
+      ...(provisional !== null ? { provisional_fcs: provisional, provisional: true } : {}) });
+    console.log(`${symbol.padEnd(11)} ${factors.length}/4 ${result.score_publishable ? `FCS ${result.fcs_score}` : provisional !== null ? `PROVISIONAL FCS ${provisional} (3 of 4, Execution missing)` : `not scored (${JSON.stringify(result.reasons ?? "").slice(0, 120)})`}${merged.filled.length ? `  [website: ${merged.filled.join("+")}]` : "  [XBRL]"}`);
   }
   writeFileSync(`${a}/scores.json`, JSON.stringify(out, null, 2));
 } else if (mode === "lifecycle") {

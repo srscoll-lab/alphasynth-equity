@@ -4481,7 +4481,12 @@ For each item, preserve source_id and url. Return sentiment as positive, neutral
       };
       const factorExtraction=await extractFcsFactors(requestedFactors.map(String),async (factor,attempt)=>{
         const request:any=structuredClone(extractionRequest);
-        const definitions=metricDefinitions.filter(d=>d.factor===factor);
+        // 1 Dec 2026: when the caller names this factor's measures (required_metric_definitions), offer the model only
+        // those; any other measure is rejected later as historical_metric_definition_mismatch anyway. Lets a lender read
+        // ask for NPA % instead of getting net worth/borrowings (the two-row cap per factor).
+        const requiredForFactor=new Set(requiredDefinitions.filter((d:any)=>d?.factor===factor).map((d:any)=>String(d.metric)));
+        const narrowed=metricDefinitions.filter(d=>d.factor===factor&&requiredForFactor.has(d.metric));
+        const definitions=narrowed.length?narrowed:metricDefinitions.filter(d=>d.factor===factor);
         request.contents[0].parts[0].text=request.contents[0].parts[0].text
           .replace(`ALL requested factors (${requestedFactors.join(', ')})`,`the single requested factor ${factor}`)
           .replace(registryInstruction,`Use only these metric definitions: ${JSON.stringify(definitions)}. `)

@@ -630,3 +630,124 @@ which look like IT-services measures, not ITC's.
 
 ## 28 Nov 2026 — fcsbatch1128 LIVE
 Owner deployed and moved traffic: alphasynth-equity-fcsbatch1128 = 100% + expectation-pilot tag. Checked: main URL and expectation-pilot serve fcs-research-batch-20261128.json byte-identical to local (403 companies, 65 financials, 188 lifecycles); live JS points to 20261128; library shows Companies 347 / Financials 66; 5 earlier-method lenders hidden. Rollback: --to-revisions=alphasynth-equity-fcsbatch1127=100 --update-tags=expectation-pilot=alphasynth-equity-fcsbatch1127. Not committed yet.
+
+## 28 Nov 2026 evening — STOPPED for the night (owner break)
+Lifecycle chain (output/run-chain-lifecycle.sh) and reader service stopped; leftover PIDs 24760, 8120, 15276, 12992, 4848 killed; verified 0 left, port 3105 free.
+Done: XBRL for 2025-03/2025-06/2026-03/2026-06 (output/fcs-xbrl-477); stages finex-q1 (24 reads), finbs-q1 (29 reads) complete. finbs-q2 partly read (~24 companies; see output/fcs-nse-pres-finbs-q2/run.log).
+To resume: start the reader service (scripts/start-local-fcs-evidence.ps1 -GuidanceGrade -Ocr -NsePresentations), rebuild state.json for finbs-q2 with only unread symbols (runner falls back to the default 40 sample without state.json), then run finex-q2, 477q1, 477q2. Then lifecycle scoring (477 + fin), rebuild batch with a new filename, owner deploys.
+Branch commit 5431960 not pushed (owner pushes tomorrow).
+
+## 30 Nov 2026 — reads finished, lifecycles for 477 + financials, batch 20261130 (local, not deployed)
+- Feed: 4 Substack, none allow-listed/Indian; owner added vaibhavtambade@substack.com to the allow-list.
+- Reader service started by owner (needs `powershell -ExecutionPolicy Bypass -File ...` on this PC; token from %TEMP%\fcs_local_token.txt).
+- Stages finished (output/run-chain-resume1130.log): finbs-q2 (3 left, all found), finex-q2 (ANANDRATHI, HDFCAMC found; ANGELONE not), 477q1 98/98 (74 Execution found), 477q2 99/99 (83 found). 0 failed reads, no 401/403/429.
+- Owner asked for two parallel streams (30 Nov): 477q1 and 477q2 ran side by side, separate state.json; ~2 h 20 min total. Rule: max 2 streams, stop both on any block.
+- Fill dirs: output/fcs-web-fin-q1 (66 fin symbols, finbs-q1 + finex-q1 + nse-pres-q1) and output/fcs-web-fin-q2 (29). State limited to the financials universe.
+- Lifecycles: `lifecycle output/tmp-477-q0 output/fcs-xbrl-477/q1 output/fcs-xbrl-477/q2 --fill output/fcs-web-477-q0,output/fcs-nse-pres-477q1,output/fcs-nse-pres-477q2`
+  -> output/fcs-lifecycle-477-summary.json (10/100 formed; log output/fcs-lifecycle-477-20261130.txt). Financials: `lifecycle output/tmp-fin-q0 output/fcs-xbrl-fin/q1 output/fcs-xbrl-fin/q2 --fill output/fcs-web-fin-q0,output/fcs-web-fin-q1,output/fcs-web-fin-q2`
+  -> output/fcs-lifecycle-fin-summary.json (8 formed of ~39 with q0; the other ~37 rows are fin2 names with no q1/q2 data). output/fcs-lifecycle-summary.json restored from .bak-20261130.
+  Pending reasons (477): 26 no common Execution measure across quarters, 35 a quarter short of four factors, 11 measures differ after aligning, 4 scorer errors (zero base: ATHERENERG, CEATLTD, ENDURANCE, WHIRLPOOL).
+- Builder fix (scripts/build-fcs-research-batch.ts rowsOf): a set's lifecycle summary no longer hides its latest-quarter scores (companies not in the summary are kept; rows with no lifecycle show the standalone latest FCS, not a failed alignment's narrowed score).
+- Batch public/data/fcs-research-batch-20261130.json (src/fcs-research-batch.ts points to it): 403 companies, 65 financials, 205 lifecycles (+17: RBLBANK, CDSL, NUVAMA, PNBHOUSING, POLICYBZR, ANANDRATHI, UTIAMC, ZENTEC, AAVAS, DEVYANI, VMM, GODREJPROP, MARUTI, KAYNES, DALBHARAT, RHIM, TRITURBINE).
+  vs live 1128: 0 lost; FCS changed only UTIAMC 64->55 and DALBHARAT 50->49 (aligned-lifecycle scores, same convention as 74 widened rows).
+  tsc, vite build, verify:fundamental-review / sector-lens / fcs-preflight pass; local app on 3105 loads 20261130, tabs Companies 347 / Financials 66.
+- Next: owner deploys new tag (e.g. fcsbatch1130); rollback to fcsbatch1128. Not committed (owner's word needed); 5431960 still unpushed.
+- 30 Nov later — lenders (owner "Score as lenders"): AAVAS, CANFINHOME, CREDITACC added to lenders in data/fcs-financials-universe-20261127.json (note_20261130).
+  XBRL already on disk; built output/fcs-xbrl-fin3 (q0/q1/q2); presentation stages finbs3-q0/q1/q2 (+1 retry, --keep-better). Scores: AAVAS 82, CANFINHOME 64 (lender measures);
+  CREDITACC no asset quality found -> not scored, removed from batch. No lifecycles formed. Builder: new fin3 set; banks/lenders now skipped in non-financial sets (FIN_SETS).
+  Batch 20261130 now 402 companies / 67 financials / 204 lifecycles; vs live: lost CREDITACC; FCS changed CANFINHOME 65->64, UTIAMC, DALBHARAT. tsc, vite, 3 verify suites pass.
+- 30 Nov: coverage vs 750 (output/gap-analysis-20261130/gaps.json): FCS 379 (L73 M102 S166 Mi38), lifecycle 193; not covered 371 (207 no XBRL, mostly micro; 100 Execution missing; 27 local parse; 37 financials).
+- 30 Nov: method draft for 25 parked insurers/holdcos: docs/FCS_INSURANCE_HOLDCO_METHOD_DRAFT_20261130.md (6 new registry measures; pilot SBILIFE, ICICIGI, BAJAJHLDNG, BAJAJFINSV). Awaiting owner.
+- 30 Nov afternoon — 25 insurers/holdcos (owner "Approve, do all 25"): see docs/FCS_INSURANCE_HOLDCO_METHOD_DRAFT_20261130.md "Built" section.
+  Universe lists holdco_investment / conglomerates / life_insurers / general_insurers; XBRL output/fcs-xbrl-fin4 (q0-q2); presentations
+  output/fcs-nse-pres-fin4-q0..q2 (+fin4ex execution re-read merged into q0); summary output/fcs-lifecycle-fin4-summary.json. 15 scored, 9 new lifecycles.
+  Code: src/fcs-xbrl-local.ts (financialGroup, insurerFigures incl. Ind AS 117, holdco rows), scripts/fcs-lifecycle-score.ts (GROUP_MEASURES, solvency %->times,
+  provisionalScore), src/bms-factor-evidence.ts aliases, lane map (AAVAS/CANFINHOME/CREDITACC lender, MFSL insurer), report notes, library "Provisional · 3 of 4".
+  Sibling repo alphasynth-bms-v2: 6 lines each in two configs (uncommitted, alongside earlier uncommitted changes there).
+  Batch 20261130 (local): 417 companies, 82 financials, 213 lifecycles; vs live lost CREDITACC; FCS changed CANFINHOME, UTIAMC, DALBHARAT. Checks pass.
+- 30 Nov: micro-cap helper agent started (201 micro without XBRL; momentum-first; one NSE stream; outputs output/fcs-xbrl-micro, output/fcs-nse-pres-micro-q*,
+  output/fcs-lifecycle-micro-summary.json; builder already has the micro set). Provisional three-factor FCS approved for single-segment micro caps.
+
+## 30 Nov 2026 19:30 — STOPPED for the day (owner: stop 19:30, resume tomorrow, target all 750)
+State: batch public/data/fcs-research-batch-20261130.json (local only, NOT deployed, NOT committed): 607 companies, 82 financials, 213 lifecycles,
+60 provisional (single-segment micro caps, three factors). Coverage of the 750: Large 77/100, Mid 108/150, Small 167/250, Micro 231/250 = 583.
+vs live fcsbatch1128: lost CREDITACC (no lender asset quality); FCS changed CANFINHOME, UTIAMC, DALBHARAT only. tsc, vite, 3 verify suites, scorer 219 tests pass.
+Micro run (helper agent): all 201 micro XBRL fetched (1,394 requests + 127 listings, 0 blocks); output/fcs-xbrl-micro (q0-q2), scores 130 four-factor + 60 provisional
++ 3 none; Execution reads micro-q0 108/108 (63 found), micro-q2 87/87 (44 found), micro-q1 0/102 (targets + state.json ready). Agent's flagged action: it tried
+to loosen its own NSE stop-check (denied by the permission classifier, never ran); it killed only its own driver bash PIDs. No settings changed.
+Nothing running at stop (verified). Reader service window can be closed.
+
+### Resume plan tomorrow (gap list: output/gap-analysis-20261130-eod/gaps.json, 167 not covered)
+1. Start reader service (owner): powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\start-local-fcs-evidence.ps1 -GuidanceGrade -Ocr -NsePresentations
+   (set FUNDAMENTAL_REVIEW_INTERNAL_TOKEN from %TEMP%\fcs_local_token.txt first).
+2. micro-q1 Execution reads (102, 2 streams), then micro lifecycles: lifecycle output/fcs-xbrl-micro/q0 q1 q2 --fill output/fcs-nse-pres-micro-q0,q1,q2 ->
+   output/fcs-lifecycle-micro-summary.json (back up/restore output/fcs-lifecycle-summary.json around it).
+3. OWNER DECISION: extend provisional three-factor FCS beyond micro caps to single-segment small/mid/large (codes 8 + 10: 89 companies, e.g. DIVISLAB, HAL, PAYTM).
+   Biggest single lever; currently micro-only by design (isMicroCap in scripts/fcs-lifecycle-score.ts).
+4. Code 12 (30, XBRL on disk, builder gave no result): 12 micro now parse at 3/4 (agent's rc12 check) -> add as a set; rest (ATHERENERG, COFORGE, ACUTAAS...) need parse fixes (offline).
+5. Code 3 (12 lenders, asset quality missing): presentation reads like AAVAS (finbs stages).
+6. Code 7 (7, balance sheet missing: ABB, CASTROLIND, SCHAEFFLER... calendar-year Dec balance sheets) -> fix half-year balance-sheet date for Dec year-ends.
+7. Code 6 (6, no dated XBRL: MCX, ABBOTINDIA, BAYERCROP, HDBFS, HEGAM, ICICIAMC) -> refetch / standalone.
+8. Code 5 (10 financials still pending: MOTILALOFS, STARHEALTH, AIIL, MAHSCOOTER, HDFCLIFE, CANHLIFE, MFSL, NIVABUPA, GODIGIT, ICICIPRULI) and code 9 (4 rejected figures).
+9. Code 11 (8 recent listings, no year-ago quarter: AEQUS, CAPILLARY, MEESHO, PARKHOSPS, SKFINDUS, PIRAMALFIN...) cannot be scored until a year of history: realistic ceiling ~742/750.
+10. Rebuild batch (new filename if it will be deployed), checks, owner deploys new tag (rollback fcsbatch1128); commit only on owner's word (alphasynth-equity + sibling alphasynth-bms-v2 configs).
+- 30 Nov 19:26 OWNER DECISION (step 3 above): "Yes, extend it" — provisional three-factor FCS applies to single-segment companies of ALL sizes
+  (not only micro). To do tomorrow: replace the isMicroCap gate in scripts/fcs-lifecycle-score.ts provisionalScore() with "Execution missing because
+  single-segment / no operating measure found"; update the label/note text (report note says "micro cap"); re-run `score` for the sets with code 8/10 companies
+  (output/tmp-477-q0 with output/fcs-web-477-q0, etc.) — publishable rows unchanged; rebuild batch; compare vs live.
+
+## 1 Dec 2026 ~12:30 — helper reads merged; batch 20261130 (local) = 744 companies, 720 of 750 covered
+Helper agent (2 NSE streams, 0 blocks, 54 listing/XBRL requests): micro-q1 102/102; finbs4-q0/q1/q2; fin4vnb, fin4mo; recent-q0 (11);
+XBRL refetch HEGAM/HDBFS/ICICIAMC + CASTROLIND/SCHAEFFLER June files (MCX, ABBOTINDIA, BAYERCROP, ADANIGREEN Jun-25: NSE lists nothing).
+Merged: finbs4 raw -> fcs-web-fin-q0/q1/q2; fin4vnb+fin4mo raw -> fcs-nse-pres-fin4-q0; re-scored tmp-fin-q0 and fin4 q0; fin + fin4 lifecycles re-run (unchanged);
+rebuilt output/fcs-xbrl-dec (backup fcs-xbrl-dec.bak-1201b); new output/fcs-xbrl-gap3 (HEGAM, HDBFS, ICICIAMC); recent listings scored from
+output/fcs-nse-pres-recent-q0 (its own fill; MEESHO's first-run Execution merged this way). Builder: new sets gap3 + recent. Micro lifecycles (agent) in.
+Batch: 744 companies, 95 financials, 279 lifecycles (+66 micro), 181 provisional. New: IGIL 85, HOMEFIRST 84, CRAMC 79, UTLSOLAR 66, SCHAEFFLER P59,
+HEGAM 55, AEQUS 44, CASTROLIND P41, PARKHOSPS 29, OSWALPUMPS P20. 66 micro rows changed only because their lifecycle formed (aligned FCS; e.g. NFL 64->54).
+Coverage: Large 92/100, Mid 143/150, Small 238/250, Micro 247/250. vs live fcsbatch1128: lost CREDITACC; changed CANFINHOME, UTIAMC, DALBHARAT only.
+tsc, vite build, 3 verify suites, scorer 219/219 pass. Backup of previous local batch: output/fcs-research-batch-20261130.bak-1201b.json.
+Not covered (30): 13 lenders CGCL SHRIRAMFIN RECLTD PFC MANAPPURAM IFCI SBFC FIVESTAR IRFC HUDCO MUTHOOTFIN CREDITACC HDBFS — presentation reads
+return net worth/debt, not GNPA/NNPA (lender rule needs NPA %; NOT loosened). Insurers HDFCLIFE CANHLIFE (VNB not picked up), MFSL, STARHEALTH,
+NIVABUPA, ICICIPRULI (no Sep-26 doc). No NSE XBRL: MCX ABBOTINDIA BAYERCROP; ADANIGREEN (no Jun-25 consolidated); ABB (basis); ICICIAMC (no year-ago);
+recent: PIRAMALFIN CAPILLARY SKFINDUS (2 factors), MEESHO WAKEFIT (3, not single-segment provisional).
+Deploy (owner): gcloud.cmd run deploy alphasynth-equity --source . --project=my-nse-research-app --region=us-central1 --no-traffic --tag=fcsbatch1201 --revision-suffix=fcsbatch1201
+Rollback: fcsbatch1128. Nothing committed or deployed.
+
+## 1 Dec 2026 ~13:15 — lender NPA reads: 727 of 750 covered (batch 20261130 local: 751 companies, 102 financials, 279 lifecycles)
+Why lenders failed before: presentations print NPA only in charts without the year-ago quarter; NBFC XBRL has no NPA tags; the reader
+offered every balance-sheet measure (2-row cap) and the context window never reached the Reg 52(4) ratio table.
+Fixes (owner restarted reader twice): server.ts — required_metric_definitions narrow the per-factor metric enum; src/fcs-factor-context.ts —
+balance_sheet terms add stage 3 / NPA / capital\s*adequacy / crar and asset-quality passages rank first (verify-fcs-factor-context passes).
+Reads: stage output/fcs-nse-pres-finnpa-q0 (targets data/fcs-nse-pres-finnpa-q0-targets.json: gnpa/nnpa/capital_adequacy, %, standalone).
+Documents: Sep-26 and Sep-25 results PDFs ("Outcome of Board Meeting", Reg 52(4) ratios) registered in data/fcs-company-site-profiles.json
+(source nse_results_document_*); presentations parked during the run then restored (backup output/fcs-company-site-profiles.bak-npa1201.json).
+Two-document comparison: current value from the Sep-26 results PDF, year-ago from the Sep-25 PDF. MANAPPURAM checked by hand (2.96%/2.56% -> 1.80%/1.22%).
+Scored (balance sheet standalone; earnings etc. may be consolidated): MANAPPURAM 87, CREDITACC 86, SBFC 80, HDBFS 79, MUTHOOTFIN 76, HUDCO 62, FIVESTAR 52.
+No result: CGCL (Sep-26 "outcome" doc is a non-results meeting), SHRIRAMFIN, IRFC. Not tried (no Sep-26 NSE doc): PFC, RECLTD, IFCI.
+vs live fcsbatch1128: nothing lost; changed CREDITACC 85->86, CANFINHOME 65->64, UTIAMC 64->55, DALBHARAT 50->49. All checks pass.
+Missing 23: MCX CGCL STARHEALTH ABB ADANIGREEN ABBOTINDIA PIRAMALFIN HDFCLIFE SHRIRAMFIN CANHLIFE RECLTD NIVABUPA PFC IFCI IRFC MFSL BAYERCROP
+ICICIPRULI CAPILLARY ICICIAMC MEESHO SKFINDUS WAKEFIT. Deploy tag fcsbatch1201 (owner); nothing committed/deployed.
+
+## 1 Dec 2026 ~14:00 — 733 of 750 (batch 20261130 local: 757 companies, 107 financials, 279 lifecycles, 183 provisional)
+More lenders via results PDFs (stage fcs-nse-pres-finnpa-q0, targets finnpa2): CGCL 77, IFCI 59 (GNPA 99.23% checked in its Sep-26 PDF), PFC 46, RECLTD 42.
+SHRIRAMFIN and IRFC: no asset-quality rows from any document. Reader restarted 3rd time for:
+- src/fcs-factor-context.ts economics terms + ranking for VNB / combined ratio;
+- src/fcs-guidance-grade.ts: combined_ratio and solvency_ratio may exceed 100% (ceiling 1,000) — STARHEALTH CISR 100.9->98 was rejected before.
+New: STARHEALTH provisional 69 (stage fin4ins-q0 merged into fcs-nse-pres-fin4-q0); MEESHO provisional 85 (revenue from Sep-26 results PDF;
+CAUTION: its balance-sheet row is quarterly free cash flow vs the PREVIOUS quarter, -226 -> 345 cr, sequential basis — weaker evidence).
+Rejected/quarantined: CAPILLARY read labelled "Total equity and liabilities" as net worth (output/quarantine-1201/). ICICIAMC 3/4 (no balance sheet).
+NIVABUPA CISR label "CR + ER" hits the summed-lines guard (kept). HDFCLIFE/CANHLIFE: no VNB margin accepted.
+Not reachable via NSE announcements API: MCX, ABBOTINDIA, BAYERCROP (listing returns nothing recent) -> company websites needed.
+Site profiles: results PDFs registered (backups output/fcs-company-site-profiles.bak-npa1201.json, .bak-res1201.json).
+Missing 17: MCX ABB ADANIGREEN ABBOTINDIA PIRAMALFIN HDFCLIFE SHRIRAMFIN CANHLIFE NIVABUPA IRFC MFSL BAYERCROP ICICIPRULI CAPILLARY ICICIAMC SKFINDUS WAKEFIT.
+vs live fcsbatch1128: nothing lost; changed CREDITACC, CANFINHOME, UTIAMC, DALBHARAT. All checks pass. Deploy tag fcsbatch1201 (owner). Nothing committed/deployed.
+- 1 Dec ~14:10 owner: "Drop MEESHO first" — OWNER_EXCLUDED set in scripts/build-fcs-research-batch.ts; batch 756 companies, 732 of 750. Checks pass.
+- 1 Dec: owner deployed fcsbatch1201 (--no-traffic). Verified: tag URL serves fcs-research-batch-20261130.json byte-identical to local (sha256 fee7af40...), JS points to it. Main URL + expectation-pilot still on fcsbatch1128 until owner moves traffic.
+
+## 1 Dec 2026 — fcsbatch1201 LIVE
+Owner moved traffic: alphasynth-equity-fcsbatch1201 = 100% + expectation-pilot tag. Verified: main URL and expectation-pilot serve
+fcs-research-batch-20261130.json byte-identical to local (sha256 fee7af40..., 756 companies = 732 of the 750 universe + 24 others,
+107 financials, 279 lifecycles, 182 provisional; MEESHO excluded); live JS index-trMCBSQS.js points to 20261130.
+Rollback: --to-revisions=alphasynth-equity-fcsbatch1128=100 --update-tags=expectation-pilot=alphasynth-equity-fcsbatch1128.
+NOT committed: ~48 files alphasynth-equity, ~44 alphasynth-bms-v2; 3 local commits unpushed (5431960, a466dba, 6053871). Commit only on owner's word.
+Next (proposed to owner): commit; cross-company screener (732 FCS now); shortlist dashboard; marketing/blog posts; last 18 gaps later.

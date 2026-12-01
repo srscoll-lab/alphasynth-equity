@@ -232,7 +232,11 @@ export function assessGuidanceRow(input: {
   const no = (reason: string, currentFound = false, previousFound = false) => ({ accept: false, reason, currentFound, previousFound });
   if (!Number.isFinite(input.previousValue) || !Number.isFinite(input.currentValue)) return no("guidance_invalid_values");
   if (!guidancePeriodsSensible(input.comparisonBasis, input.previousPeriodEndDate, input.currentPeriodEndDate)) return no("guidance_periods_not_sensible");
-  if (isPercent && (Math.abs(input.previousValue) > 100 || Math.abs(input.currentValue) > 100)) return no("guidance_margin_out_of_range");
+  // Ratios that legitimately exceed 100% (1 Dec 2026): an insurer's combined ratio (>100 = underwriting loss) and
+  // solvency ratio (e.g. 190%) are not margins. They still must be below 1,000 and printed beside their label.
+  const over100 = ["combined_ratio", "solvency_ratio"].includes(String(input.metric || ""));
+  const ceiling = over100 ? 1000 : 100;
+  if (isPercent && (Math.abs(input.previousValue) > ceiling || Math.abs(input.currentValue) > ceiling)) return no("guidance_margin_out_of_range");
   // Wrong column (preceding quarter taken as last year): correct it, then check as normal.
   let correctedPreviousValue: number | undefined;
   if (input.comparisonBasis === "same_quarter_prior_year" && !input.previousText) {

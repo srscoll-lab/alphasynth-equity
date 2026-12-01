@@ -1,0 +1,46 @@
+{
+ "PIRAMALFIN": {
+  "target": "2026-09-30",
+  "cutoff": "2026-11-27"
+ },
+ "AEQUS": {
+  "target": "2026-09-30",
+  "cutoff": "2026-11-27"
+ },
+ "CAPILLARY": {
+  "target": "2026-09-30",
+  "cutoff": "2026-11-27"
+ },
+ "MEESHO": {
+  "target": "2026-09-30",
+  "cutoff": "2026-11-27"
+ },
+ "PARKHOSPS": {
+  "target": "2026-09-30",
+  "cutoff": "2026-11-27"
+ },
+ "SKFINDUS": {
+  "target": "2026-09-30",
+  "cutoff": "2026-11-27"
+ },
+ "UTLSOLAR": {
+  "target": "2026-09-30",
+  "cutoff": "2026-11-27"
+ },
+ "WAKEFIT": {
+  "target": "2026-09-30",
+  "cutoff": "2026-11-27"
+ },
+ "CRAMC": {
+  "target": "2026-09-30",
+  "cutoff": "2026-11-27"
+ },
+ "OSWALPUMPS": {
+  "target": "2026-09-30",
+  "cutoff": "2026-11-27"
+ },
+ "IGIL": {
+  "target": "2026-09-30",
+  "cutoff": "2026-11-27"
+ }
+}

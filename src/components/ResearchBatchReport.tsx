@@ -44,8 +44,13 @@ export default function ResearchBatchReport({ symbol }: { symbol: string }) {
         {company.alignment && <div className="mt-2 text-[11px] text-zinc-400">Quarters compared like for like: {company.alignment.replace(/^aligned \(/, "").replace(/\)$/, "")}.</div>}
       </div>
     </div>
+    {company.provisional && <p className="mt-4 text-xs leading-relaxed text-amber-100">Provisional score: this single-segment company prints no comparable operating measure, so Execution is not scored. The FCS uses Earnings, Economics and Balance Sheet with their weights rescaled; it forms no lifecycle and should be read with more caution than a four-factor score.</p>}
     {company.lane === "financials" && <p className="mt-4 text-xs leading-relaxed text-amber-100">{company.financialKind === "fee_based"
       ? "Fee-based financial, scored on the standard measures. Shown in the Financials lane and not ranked against other companies."
+      : company.financialKind === "insurer"
+      ? "Scored on insurance measures: gross premium and profit; VNB margin and APE (new business) for life insurers, combined ratio (lower is better) and premium by line for general insurers; solvency ratio and net worth. Where a company moved to Ind AS 117 accounting, profit and net worth are compared only on the same basis. Shown in the Financials lane and not ranked against other companies."
+      : company.financialKind === "holdco"
+      ? "Holding company or financial conglomerate, scored on reported (look-through) results: total income and profit, profit margin, the share of associates' profit (holding companies) or business-segment revenue (conglomerates), and net worth. Market value of the holdings is not used. Shown in the Financials lane and not ranked against other companies."
       : "Scored on lender measures: net interest income and cost-to-income are computed from printed figures; asset quality is gross and net NPA %; the capital ratio is CET1 for banks. Lower NPA % and cost-to-income count as improvement. Shown in the Financials lane and not ranked against other companies."}</p>}
     <div className="mt-6 space-y-5">
       {groups.map(({ factor, rows }) => <div key={factor}>

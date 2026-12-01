@@ -57,6 +57,13 @@ export function mapBmsFactorMetric(rawMetric: unknown): { metric: string; factor
   const registered=(metricRegistry.metrics as Record<string,{factor_id:RepairFactorId}>)[metric];
   if(registered)return {metric,factor:registered.factor_id};
   const aliases: Array<[RegExp, string]> = [
+    // Insurer and holding-company measures (owner-approved 30 Nov 2026).
+    [/^(?:value_of_new_business_|vnb_)margin$/, "vnb_margin"],
+    [/^combined_ratio$|^cor$/, "combined_ratio"],
+    [/^solvency(?:_margin)?(?:_ratio)?$/, "solvency_ratio"],
+    [/^annuali[sz]ed_premium_equivalent$|^ape$/, "ape"],
+    [/^gross_(?:written|direct)_premium(?:_income)?$|^gwp$|^gdpi$/, "gross_written_premium"],
+    [/^share_of_(?:net_)?profit_(?:loss_)?of_associates/, "share_of_associate_profit"],
     [/^gross_npa(?:_assets?)?$/, "gnpa"],
     [/^net_npa(?:_assets?)?$/, "nnpa"],
     [/gross_(?:non_?performing|npa)_assets?/, "gnpa"],

@@ -1,0 +1,242 @@
+{
+ "CGCL": {
+  "target": "2026-09-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "balance_sheet",
+    "metric": "gnpa",
+    "unit": "%",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "point_in_time_prior_period"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "gnpa",
+    "unit": "%",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "nnpa",
+    "unit": "%",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "point_in_time_prior_period"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "nnpa",
+    "unit": "%",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "capital_adequacy",
+    "unit": "%",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "point_in_time_prior_period"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "capital_adequacy",
+    "unit": "%",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   }
+  ]
+ },
+ "SHRIRAMFIN": {
+  "target": "2026-09-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "balance_sheet",
+    "metric": "gnpa",
+    "unit": "%",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "point_in_time_prior_period"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "gnpa",
+    "unit": "%",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "nnpa",
+    "unit": "%",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "point_in_time_prior_period"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "nnpa",
+    "unit": "%",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "capital_adequacy",
+    "unit": "%",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "point_in_time_prior_period"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "capital_adequacy",
+    "unit": "%",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   }
+  ]
+ },
+ "PFC": {
+  "target": "2026-09-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "balance_sheet",
+    "metric": "gnpa",
+    "unit": "%",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "point_in_time_prior_period"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "gnpa",
+    "unit": "%",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "nnpa",
+    "unit": "%",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "point_in_time_prior_period"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "nnpa",
+    "unit": "%",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "capital_adequacy",
+    "unit": "%",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "point_in_time_prior_period"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "capital_adequacy",
+    "unit": "%",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   }
+  ]
+ },
+ "RECLTD": {
+  "target": "2026-09-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "balance_sheet",
+    "metric": "gnpa",
+    "unit": "%",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "point_in_time_prior_period"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "gnpa",
+    "unit": "%",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "nnpa",
+    "unit": "%",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "point_in_time_prior_period"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "nnpa",
+    "unit": "%",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "capital_adequacy",
+    "unit": "%",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "point_in_time_prior_period"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "capital_adequacy",
+    "unit": "%",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   }
+  ]
+ },
+ "IFCI": {
+  "target": "2026-09-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "balance_sheet",
+    "metric": "gnpa",
+    "unit": "%",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "point_in_time_prior_period"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "gnpa",
+    "unit": "%",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "nnpa",
+    "unit": "%",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "point_in_time_prior_period"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "nnpa",
+    "unit": "%",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "capital_adequacy",
+    "unit": "%",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "point_in_time_prior_period"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "capital_adequacy",
+    "unit": "%",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "same_quarter_prior_year"
+   }
+  ]
+ }
+}

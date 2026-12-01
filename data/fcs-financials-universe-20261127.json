@@ -69,7 +69,10 @@
   "IFCI",
   "SBICARD",
   "FEDFINA",
-  "INDIASHLTR"
+  "INDIASHLTR",
+  "AAVAS",
+  "CANFINHOME",
+  "CREDITACC"
  ],
  "fee_based": [
   "MCX",
@@ -96,37 +99,45 @@
   "CCAVENUE",
   "STYL"
  ],
- "parked_holdcos": [
-  "BAJAJHLDNG",
-  "BAJAJFINSV",
-  "TATAINVEST",
-  "CHOLAHLDNG",
-  "AIIL",
-  "ABCAPITAL",
-  "MFSL",
-  "JIOFIN",
-  "MOTILALOFS",
-  "JMFINANCIL",
-  "TSFINV",
-  "EDELWEISS",
-  "RELIGARE",
-  "MAHSCOOTER"
- ],
+ "parked_holdcos": [],
  "not_financial": [
   "APARINDS"
  ],
- "parked_insurers": [
-  "STARHEALTH",
+ "parked_insurers": [],
+ "note_20261128": "Owner 28 Nov 2026: 50 more financials found by the gap list; banks/lenders/fee-based scored by the approved method, insurers parked (need insurance measures), 4 holdcos parked.",
+ "note_20261130": "Owner 30 Nov 2026 (\"Score as lenders\"): AAVAS, CANFINHOME (housing finance) and CREDITACC (microfinance) had been scored as non-financials; moved to lenders, approved lender method.",
+ "holdco_investment": [
+  "BAJAJHLDNG",
+  "TATAINVEST",
+  "AIIL",
+  "TSFINV",
+  "MAHSCOOTER"
+ ],
+ "conglomerates": [
+  "BAJAJFINSV",
+  "ABCAPITAL",
+  "CHOLAHLDNG",
+  "JIOFIN",
+  "MOTILALOFS",
+  "JMFINANCIL",
+  "EDELWEISS",
+  "RELIGARE"
+ ],
+ "life_insurers": [
   "LICI",
   "SBILIFE",
-  "ICICIGI",
-  "GICRE",
   "HDFCLIFE",
+  "ICICIPRULI",
   "CANHLIFE",
-  "NIACL",
-  "NIVABUPA",
-  "GODIGIT",
-  "ICICIPRULI"
+  "MFSL"
  ],
- "note_20261128": "Owner 28 Nov 2026: 50 more financials found by the gap list; banks/lenders/fee-based scored by the approved method, insurers parked (need insurance measures), 4 holdcos parked."
+ "general_insurers": [
+  "ICICIGI",
+  "NIACL",
+  "GICRE",
+  "STARHEALTH",
+  "NIVABUPA",
+  "GODIGIT"
+ ],
+ "note_20261130b": "Owner 30 Nov 2026 \"Approve, do all 25\": docs/FCS_INSURANCE_HOLDCO_METHOD_DRAFT_20261130.md; parked holdcos/insurers moved to holdco_investment, conglomerates, life_insurers, general_insurers."
 }

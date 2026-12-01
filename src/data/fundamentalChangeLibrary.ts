@@ -14,7 +14,8 @@ export type FundamentalChangeRecord = {
   fcsScore: number;
   fcsPeriod: string;
   fcsAsOf: string;
-  evidenceReadiness: "FOUR_FACTOR_READY";
+  /** PROVISIONAL_THREE_FACTOR (owner, 30 Nov 2026): single-segment companies scored on three factors, Execution missing. */
+  evidenceReadiness: "FOUR_FACTOR_READY" | "PROVISIONAL_THREE_FACTOR";
   lifecycle: string | null;
   lifecycleReady: boolean;
   lifecycleAsOf?: string | null;
@@ -43,7 +44,7 @@ export function researchBatchLibraryRecord(company:ResearchBatchCompany,informat
  const radar=radarBySymbol.get(company.symbol);
  const ready=!!company.lifecycle&&company.checkpoints.length===3;
  return {symbol:company.symbol,companyName:company.companyName,sector:radar?.market_cap_segment.industry||'Unclassified',capSegment:radar?.market_cap_segment.label||'Unclassified',
-  fcsScore:company.fcsScore,fcsPeriod:company.fcsPeriod,fcsAsOf:informationCutoff,evidenceReadiness:'FOUR_FACTOR_READY',
+  fcsScore:company.fcsScore,fcsPeriod:company.fcsPeriod,fcsAsOf:informationCutoff,evidenceReadiness:company.provisional?'PROVISIONAL_THREE_FACTOR':'FOUR_FACTOR_READY',
   lifecycle:ready?company.lifecycle:null,lifecycleReady:ready,lifecycleAsOf:ready?company.periodEnd:null,checkpoints:company.checkpoints.length,
   momentumState:radar?.radar_state||'UNAVAILABLE',momentumScore:radar?.experimental_rank_score??null,momentumAsOf:radar?.as_of_date||'',
   universeRelativeStrength:radar?.relative_strength_to_universe??null,sectorRelativeStrength:radar?.relative_strength_to_sector??null,

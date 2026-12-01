@@ -1,0 +1,733 @@
+Symbol,Company,Size,Lane,FCS,Score type,Lifecycle,Quarter
+HINDZINC,"Hindustan Zinc Ltd.",Large cap,Main,88,Four-factor,ESTABLISHED,Q2 FY27
+TMCV,"Tata Motors Ltd.",Large cap,Main,88,Four-factor,Not formed,Q2 FY27
+ADANIPOWER,"Adani Power Ltd.",Large cap,Main,87,Four-factor,ESTABLISHED,Q2 FY27
+DIVISLAB,"Divi's Laboratories Ltd.",Large cap,Main,87,Provisional (3 of 4),Not formed,Q2 FY27
+SOLARINDS,"Solar Industries India Ltd.",Large cap,Main,87,Four-factor,Not formed,Q2 FY27
+GAIL,"GAIL (India) Ltd.",Large cap,Main,86,Four-factor,BUILDING,Q2 FY27
+IOC,"Indian Oil Corporation Ltd.",Large cap,Main,86,Four-factor,Not formed,Q2 FY27
+JSWSTEEL,"JSW Steel Ltd.",Large cap,Main,86,Provisional (3 of 4),Not formed,Q2 FY27
+TATACAP,"Tata Capital Ltd.",Large cap,Financials (lender),86,Four-factor,Not formed,Q2 FY27
+TITAN,"Titan Company Ltd.",Large cap,Main,86,Four-factor,ESTABLISHED,Q2 FY27
+BANKBARODA,"Bank of Baroda",Large cap,Financials (bank),85,Four-factor,Not formed,Q2 FY27
+ICICIBANK,"ICICI Bank Limited",Large cap,Financials (bank),85,Four-factor,Not formed,Q2 FY27
+LODHA,"Lodha Developers Ltd.",Large cap,Main,85,Provisional (3 of 4),Not formed,Q2 FY27
+NESTLEIND,"Nestle India Ltd.",Large cap,Main,85,Provisional (3 of 4),Not formed,Q2 FY27
+UNIONBANK,"Union Bank of India",Large cap,Financials (bank),85,Four-factor,Not formed,Q2 FY27
+APOLLOHOSP,"Apollo Hospitals Enterprise Ltd.",Large cap,Main,84,Four-factor,REBOUNDING,Q2 FY27
+ETERNAL,"Eternal Ltd.",Large cap,Main,84,Four-factor,ESTABLISHED,Q2 FY27
+HINDALCO,"Hindalco Industries Ltd.",Large cap,Main,84,Four-factor,Not formed,Q2 FY27
+KOTAKBANK,"Kotak Mahindra Bank Limited",Large cap,Financials (bank),84,Four-factor,Not formed,Q2 FY27
+NTPC,"NTPC Ltd.",Large cap,Main,84,Four-factor,WATCH,Q2 FY27
+TECHM,"Tech Mahindra Ltd.",Large cap,Main,84,Four-factor,ESTABLISHED,Q2 FY27
+TRENT,"Trent Ltd.",Large cap,Main,84,Four-factor,Not formed,Q2 FY27
+BAJAJFINSV,"Bajaj Finserv Ltd.",Large cap,Financials (holdco),83,Four-factor,REBOUNDING,Q2 FY27
+BHARTIARTL,"Bharti Airtel Ltd.",Large cap,Main,83,Four-factor,ESTABLISHED,Q2 FY27
+CHOLAFIN,"Cholamandalam Investment and Finance Company Ltd.",Large cap,Financials (lender),83,Four-factor,Not formed,Q2 FY27
+MOTHERSON,"Samvardhana Motherson International Ltd.",Large cap,Main,83,Four-factor,WATCH,Q2 FY27
+HDFCAMC,"HDFC Asset Management Company Ltd.",Large cap,Financials (fee_based),82,Four-factor,Not formed,Q2 FY27
+PNB,"Punjab National Bank",Large cap,Financials (bank),82,Four-factor,Not formed,Q2 FY27
+ULTRACEMCO,"UltraTech Cement Ltd.",Large cap,Main,82,Four-factor,Not formed,Q2 FY27
+TATACONSUM,"Tata Consumer Products Ltd.",Large cap,Main,81,Four-factor,RECOVERING,Q2 FY27
+CGPOWER,"CG Power and Industrial Solutions Ltd.",Large cap,Main,80,Four-factor,Not formed,Q2 FY27
+ENRIN,"Siemens Energy India Ltd.",Large cap,Main,79,Four-factor,FADING,Q2 FY27
+HCLTECH,"HCL Technologies Ltd.",Large cap,Main,77,Four-factor,ESTABLISHED,Q2 FY27
+HDFCBANK,"HDFC Bank Limited",Large cap,Financials (bank),77,Four-factor,Not formed,Q2 FY27
+BAJAJHLDNG,"Bajaj Holdings & Investment Ltd.",Large cap,Financials (holdco),76,Four-factor,RECOVERING,Q2 FY27
+MUTHOOTFIN,"Muthoot Finance Ltd.",Large cap,Financials (lender),76,Four-factor,Not formed,Q2 FY27
+TATASTEEL,"Tata Steel Ltd.",Large cap,Main,76,Four-factor,FADING,Q2 FY27
+INDHOTEL,"Indian Hotels Co. Ltd.",Large cap,Main,74,Four-factor,FADING,Q2 FY27
+BOSCHLTD,"Bosch Ltd.",Large cap,Main,73,Four-factor,Not formed,Q2 FY27
+GRASIM,"Grasim Industries Ltd.",Large cap,Main,73,Four-factor,FADING,Q2 FY27
+INFY,"Infosys Ltd.",Large cap,Main,71,Four-factor,ESTABLISHED,Q2 FY27
+POWERGRID,"Power Grid Corporation of India Ltd.",Large cap,Main,70,Four-factor,BUILDING,Q2 FY27
+MAXHEALTH,"Max Healthcare Institute Ltd.",Large cap,Main,69,Four-factor,Not formed,Q2 FY27
+TORNTPHARM,"Torrent Pharmaceuticals Ltd.",Large cap,Main,69,Four-factor,Not formed,Q2 FY27
+SBILIFE,"SBI Life Insurance Company Limited",Large cap,Financials (insurer),68,Four-factor,Not formed,Q2 FY27
+ADANIPORTS,"Adani Ports and Special Economic Zone Ltd.",Large cap,Main,67,Four-factor,FADING,Q2 FY27
+AXISBANK,"Axis Bank Limited",Large cap,Financials (bank),67,Four-factor,Not formed,Q2 FY27
+BAJFINANCE,"Bajaj Finance Ltd.",Large cap,Financials (lender),67,Four-factor,Not formed,Q2 FY27
+BEL,"Bharat Electronics Ltd.",Large cap,Main,67,Four-factor,Not formed,Q2 FY27
+ONGC,"Oil & Natural Gas Corporation Ltd.",Large cap,Main,67,Four-factor,Not formed,Q2 FY27
+CANBK,"Canara Bank",Large cap,Financials (bank),66,Four-factor,Not formed,Q2 FY27
+DMART,"Avenue Supermarts Ltd.",Large cap,Main,66,Four-factor,Not formed,Q2 FY27
+TMPV,"Tata Motors Passenger Vehicles Ltd.",Large cap,Main,66,Four-factor,EMERGING,Q2 FY27
+VBL,"Varun Beverages Ltd.",Large cap,Main,66,Four-factor,Not formed,Q2 FY27
+ADANIENSOL,"Adani Energy Solutions Ltd.",Large cap,Main,65,Four-factor,ESTABLISHED,Q2 FY27
+BAJAJ-AUTO,"Bajaj Auto Ltd.",Large cap,Main,65,Four-factor,FADING,Q2 FY27
+GODREJCP,"Godrej Consumer Products Ltd.",Large cap,Main,65,Four-factor,WATCH,Q2 FY27
+JINDALSTEL,"Jindal Steel Ltd.",Large cap,Main,65,Four-factor,Not formed,Q2 FY27
+ASIANPAINT,"Asian Paints Ltd.",Large cap,Main,64,Four-factor,Not formed,Q2 FY27
+PIDILITIND,"Pidilite Industries Ltd.",Large cap,Main,64,Four-factor,FADING,Q2 FY27
+SBIN,"State Bank of India",Large cap,Financials (bank),64,Four-factor,Not formed,Q2 FY27
+SIEMENS,"Siemens Ltd.",Large cap,Main,64,Four-factor,WATCH,Q2 FY27
+TCS,"Tata Consultancy Services Ltd.",Large cap,Main,64,Four-factor,WATCH,Q2 FY27
+TATAPOWER,"Tata Power Co. Ltd.",Large cap,Main,63,Four-factor,BUILDING,Q2 FY27
+RELIANCE,"Reliance Industries Ltd.",Large cap,Main,62,Four-factor,BUILDING,Q2 FY27
+M&M,"Mahindra & Mahindra Ltd.",Large cap,Main,61,Four-factor,FADING,Q2 FY27
+HINDUNILVR,"Hindustan Unilever Ltd.",Large cap,Main,60,Four-factor,RECOVERING,Q2 FY27
+TVSMOTOR,"TVS Motor Company Ltd.",Large cap,Main,60,Provisional (3 of 4),Not formed,Q2 FY27
+EICHERMOT,"Eicher Motors Ltd.",Large cap,Main,59,Provisional (3 of 4),Not formed,Q2 FY27
+HAL,"Hindustan Aeronautics Ltd.",Large cap,Main,59,Provisional (3 of 4),Not formed,Q2 FY27
+WIPRO,"Wipro Ltd.",Large cap,Main,59,Four-factor,WATCH,Q2 FY27
+BRITANNIA,"Britannia Industries Ltd.",Large cap,Main,58,Provisional (3 of 4),Not formed,Q2 FY27
+COALINDIA,"Coal India Ltd.",Large cap,Main,58,Provisional (3 of 4),Not formed,Q2 FY27
+LTM,"LTM Ltd.",Large cap,Main,57,Four-factor,Not formed,Q2 FY27
+INDIGO,"InterGlobe Aviation Ltd.",Large cap,Main,56,Four-factor,Not formed,Q2 FY27
+LT,"Larsen & Toubro Ltd.",Large cap,Main,56,Four-factor,Not formed,Q2 FY27
+BPCL,"Bharat Petroleum Corporation Ltd.",Large cap,Main,54,Four-factor,WATCH,Q2 FY27
+MARUTI,"Maruti Suzuki India Ltd.",Large cap,Main,54,Four-factor,WATCH,Q2 FY27
+SHREECEM,"Shree Cement Ltd.",Large cap,Main,54,Four-factor,Not formed,Q2 FY27
+ZYDUSLIFE,"Zydus Lifesciences Ltd.",Large cap,Main,54,Four-factor,WATCH,Q2 FY27
+HYUNDAI,"Hyundai Motor India Ltd.",Large cap,Main,53,Four-factor,REBOUNDING,Q2 FY27
+ITC,"ITC Ltd.",Large cap,Main,53,Four-factor,WATCH,Q2 FY27
+CUMMINSIND,"Cummins India Ltd.",Large cap,Main,52,Four-factor,FADING,Q2 FY27
+ADANIENT,"Adani Enterprises Ltd.",Large cap,Main,50,Four-factor,FADING,Q2 FY27
+VEDL,"Vedanta Ltd.",Large cap,Main,49,Four-factor,FADING,Q2 FY27
+PFC,"Power Finance Corporation Ltd.",Large cap,Financials (lender),46,Four-factor,Not formed,Q2 FY27
+UNITDSPR,"United Spirits Ltd.",Large cap,Main,46,Four-factor,FADING,Q2 FY27
+JIOFIN,"Jio Financial Services Ltd.",Large cap,Financials (holdco),45,Four-factor,Not formed,Q2 FY27
+SUNPHARMA,"Sun Pharmaceutical Industries Ltd.",Large cap,Main,44,Provisional (3 of 4),Not formed,Q2 FY27
+AMBUJACEM,"Ambuja Cements Ltd.",Large cap,Main,43,Four-factor,RECOVERING,Q2 FY27
+RECLTD,"REC Ltd.",Large cap,Financials (lender),42,Four-factor,Not formed,Q2 FY27
+DLF,"DLF Ltd.",Large cap,Main,41,Provisional (3 of 4),Not formed,Q2 FY27
+DRREDDY,"Dr. Reddy's Laboratories Ltd.",Large cap,Main,34,Four-factor,Not formed,Q2 FY27
+CIPLA,"Cipla Ltd.",Large cap,Main,29,Provisional (3 of 4),Not formed,Q2 FY27
+MAZDOCK,"Mazagoan Dock Shipbuilders Ltd.",Large cap,Main,28,Provisional (3 of 4),Not formed,Q2 FY27
+GROWW,"Billionbrains Garage Ventures Ltd.",Mid cap,Financials (fee_based),88,Provisional (3 of 4),Not formed,Q2 FY27
+AJANTPHARM,"Ajanta Pharmaceuticals Ltd.",Mid cap,Main,87,Provisional (3 of 4),Not formed,Q2 FY27
+APARINDS,"Apar Industries Ltd.",Mid cap,Main,87,Four-factor,ESTABLISHED,Q2 FY27
+LAURUSLABS,"Laurus Labs Ltd.",Mid cap,Main,87,Four-factor,Not formed,Q2 FY27
+LENSKART,"Lenskart Solutions Ltd.",Mid cap,Main,87,Four-factor,Not formed,Q2 FY27
+MOTILALOFS,"Motilal Oswal Financial Services Ltd.",Mid cap,Financials (holdco),87,Four-factor,Not formed,Q2 FY27
+SWIGGY,"Swiggy Ltd.",Mid cap,Main,87,Four-factor,WATCH,Q2 FY27
+BANKINDIA,"Bank of India",Mid cap,Financials (bank),86,Four-factor,Not formed,Q2 FY27
+COFORGE,"Coforge Ltd.",Mid cap,Main,86,Provisional (3 of 4),Not formed,Q2 FY27
+IDFCFIRSTB,"IDFC First Bank Ltd.",Mid cap,Financials (bank),86,Four-factor,Not formed,Q2 FY27
+KPRMILL,"K.P.R. Mill Ltd.",Mid cap,Main,86,Four-factor,ESTABLISHED,Q2 FY27
+MAHABANK,"Bank of Maharashtra",Mid cap,Financials (bank),86,Four-factor,Not formed,Q2 FY27
+MEDANTA,"Global Health Ltd.",Mid cap,Main,86,Four-factor,Not formed,Q2 FY27
+NHPC,"NHPC Ltd.",Mid cap,Main,86,Provisional (3 of 4),Not formed,Q2 FY27
+PAYTM,"One 97 Communications Ltd.",Mid cap,Financials (fee_based),86,Provisional (3 of 4),Not formed,Q2 FY27
+ABCAPITAL,"Aditya Birla Capital Ltd.",Mid cap,Financials (holdco),85,Four-factor,ESTABLISHED,Q2 FY27
+BHEL,"Bharat Heavy Electricals Ltd.",Mid cap,Main,85,Four-factor,ESTABLISHED,Q2 FY27
+FEDERALBNK,"Federal Bank Ltd.",Mid cap,Financials (bank),85,Four-factor,Not formed,Q2 FY27
+MANKIND,"Mankind Pharma Ltd.",Mid cap,Main,85,Four-factor,Not formed,Q2 FY27
+NYKAA,"FSN E-Commerce Ventures Ltd.",Mid cap,Main,85,Four-factor,ESTABLISHED,Q2 FY27
+RADICO,"Radico Khaitan Ltd",Mid cap,Main,85,Provisional (3 of 4),Not formed,Q2 FY27
+UBL,"United Breweries Ltd.",Mid cap,Main,85,Provisional (3 of 4),Not formed,Q2 FY27
+YESBANK,"Yes Bank Ltd.",Mid cap,Financials (bank),85,Four-factor,Not formed,Q2 FY27
+ANTHEM,"Anthem Biosciences Ltd.",Mid cap,Main,84,Four-factor,Not formed,Q2 FY27
+AUROPHARMA,"Aurobindo Pharma Ltd.",Mid cap,Main,84,Four-factor,Not formed,Q2 FY27
+GVT&D,"GE Vernova T&D India Ltd.",Mid cap,Main,84,Four-factor,Not formed,Q2 FY27
+INDIANB,"Indian Bank",Mid cap,Financials (bank),84,Four-factor,Not formed,Q2 FY27
+IPCALAB,"Ipca Laboratories Ltd.",Mid cap,Main,84,Provisional (3 of 4),Not formed,Q2 FY27
+ITCHOTELS,"ITC Hotels Ltd.",Mid cap,Main,84,Four-factor,ESTABLISHED,Q2 FY27
+MARICO,"Marico Ltd.",Mid cap,Main,84,Four-factor,ESTABLISHED,Q2 FY27
+NTPCGREEN,"NTPC Green Energy Ltd.",Mid cap,Main,84,Provisional (3 of 4),Not formed,Q2 FY27
+OFSS,"Oracle Financial Services Software Ltd.",Mid cap,Main,84,Four-factor,ESTABLISHED,Q2 FY27
+SUPREMEIND,"Supreme Industries Ltd.",Mid cap,Main,84,Four-factor,ESTABLISHED,Q2 FY27
+BHARTIHEXA,"Bharti Hexacom Ltd.",Mid cap,Main,83,Four-factor,ESTABLISHED,Q2 FY27
+GODREJIND,"Godrej Industries Ltd.",Mid cap,Main,83,Four-factor,REBOUNDING,Q2 FY27
+HONAUT,"Honeywell Automation India Ltd.",Mid cap,Main,83,Provisional (3 of 4),Not formed,Q2 FY27
+KEI,"KEI Industries Ltd.",Mid cap,Main,83,Four-factor,WATCH,Q2 FY27
+LGEINDIA,"LG Electronics India Ltd.",Mid cap,Main,83,Four-factor,Not formed,Q2 FY27
+LTF,"L&T Finance Ltd.",Mid cap,Financials (lender),83,Four-factor,Not formed,Q2 FY27
+SAIL,"Steel Authority of India Ltd.",Mid cap,Main,83,Four-factor,ESTABLISHED,Q2 FY27
+TIINDIA,"Tube Investments of India Ltd.",Mid cap,Main,83,Four-factor,RECOVERING,Q2 FY27
+INDUSINDBK,"IndusInd Bank Ltd.",Mid cap,Financials (bank),82,Four-factor,Not formed,Q2 FY27
+TATAELXSI,"Tata Elxsi Ltd.",Mid cap,Main,82,Four-factor,ESTABLISHED,Q2 FY27
+OIL,"Oil India Ltd.",Mid cap,Main,81,Four-factor,FADING,Q2 FY27
+GICRE,"General Insurance Corporation of India",Mid cap,Financials (insurer),80,Four-factor,REBOUNDING,Q2 FY27
+BSE,"BSE Ltd.",Mid cap,Financials (fee_based),79,Four-factor,Not formed,Q2 FY27
+HDBFS,"HDB Financial Services Ltd.",Mid cap,Financials (lender),79,Four-factor,Not formed,Q2 FY27
+VOLTAS,"Voltas Ltd.",Mid cap,Main,78,Four-factor,Not formed,Q2 FY27
+LTTS,"L&T Technology Services Ltd.",Mid cap,Main,77,Four-factor,Not formed,Q2 FY27
+LICI,"Life Insurance Corporation Of India",Mid cap,Financials (insurer),75,Four-factor,Not formed,Q2 FY27
+NAUKRI,"Info Edge (India) Ltd.",Mid cap,Main,75,Four-factor,FADING,Q2 FY27
+POLICYBZR,"PB Fintech Ltd.",Mid cap,Financials (fee_based),75,Four-factor,FADING,Q2 FY27
+EXIDEIND,"Exide Industries Ltd.",Mid cap,Main,74,Four-factor,Not formed,Q2 FY27
+M&MFIN,"Mahindra & Mahindra Financial Services Ltd.",Mid cap,Financials (lender),74,Four-factor,Not formed,Q2 FY27
+NAM-INDIA,"Nippon Life India Asset Management Ltd.",Mid cap,Financials (fee_based),74,Four-factor,Not formed,Q2 FY27
+TATACOMM,"Tata Communications Ltd.",Mid cap,Main,74,Four-factor,REBOUNDING,Q2 FY27
+BAJAJHFL,"Bajaj Housing Finance Ltd.",Mid cap,Financials (lender),73,Four-factor,Not formed,Q2 FY27
+PETRONET,"Petronet LNG Ltd.",Mid cap,Main,73,Provisional (3 of 4),Not formed,Q2 FY27
+IREDA,"Indian Renewable Energy Development Agency Ltd.",Mid cap,Financials (lender),72,Four-factor,Not formed,Q2 FY27
+THERMAX,"Thermax Ltd.",Mid cap,Main,72,Four-factor,RECOVERING,Q2 FY27
+RVNL,"Rail Vikas Nigam Ltd.",Mid cap,Main,70,Provisional (3 of 4),Not formed,Q2 FY27
+LLOYDSME,"Lloyds Metals And Energy Ltd.",Mid cap,Main,69,Four-factor,FADING,Q2 FY27
+AUBANK,"AU Small Finance Bank Ltd.",Mid cap,Financials (bank),68,Four-factor,Not formed,Q2 FY27
+UNOMINDA,"UNO Minda Ltd.",Mid cap,Main,68,Four-factor,Not formed,Q2 FY27
+APLAPOLLO,"APL Apollo Tubes Ltd.",Mid cap,Main,67,Four-factor,Not formed,Q2 FY27
+BLUESTARCO,"Blue Star Ltd.",Mid cap,Main,67,Four-factor,RECOVERING,Q2 FY27
+JSWENERGY,"JSW Energy Ltd.",Mid cap,Main,66,Four-factor,RECOVERING,Q2 FY27
+POWERINDIA,"Hitachi Energy India Ltd.",Mid cap,Main,66,Four-factor,Not formed,Q2 FY27
+PREMIERENE,"Premier Energies Ltd.",Mid cap,Main,66,Four-factor,Not formed,Q2 FY27
+SRF,"SRF Ltd.",Mid cap,Main,66,Four-factor,FADING,Q2 FY27
+TORNTPOWER,"Torrent Power Ltd.",Mid cap,Main,66,Four-factor,ESTABLISHED,Q2 FY27
+CRISIL,"CRISIL Ltd.",Mid cap,Financials (fee_based),65,Four-factor,Not formed,Q2 FY27
+FLUOROCHEM,"Gujarat Fluorochemicals Ltd.",Mid cap,Main,65,Four-factor,Not formed,Q2 FY27
+HEROMOTOCO,"Hero MotoCorp Ltd.",Mid cap,Main,65,Four-factor,Not formed,Q2 FY27
+OBEROIRLTY,"Oberoi Realty Ltd.",Mid cap,Main,65,Four-factor,FADING,Q2 FY27
+ASHOKLEY,"Ashok Leyland Ltd.",Mid cap,Main,64,Four-factor,ESTABLISHED,Q2 FY27
+BALKRISIND,"Balkrishna Industries Ltd.",Mid cap,Main,64,Four-factor,Not formed,Q2 FY27
+DABUR,"Dabur India Ltd.",Mid cap,Main,64,Four-factor,FADING,Q2 FY27
+GLAXO,"Glaxosmithkline Pharmaceuticals Ltd.",Mid cap,Main,64,Four-factor,Not formed,Q2 FY27
+GMRAIRPORT,"GMR Airports Ltd.",Mid cap,Main,64,Four-factor,Not formed,Q2 FY27
+LICHSGFIN,"LIC Housing Finance Ltd.",Mid cap,Financials (lender),64,Four-factor,Not formed,Q2 FY27
+VMM,"Vishal Mega Mart Ltd.",Mid cap,Main,64,Four-factor,WATCH,Q2 FY27
+HAVELLS,"Havells India Ltd.",Mid cap,Main,63,Four-factor,REBOUNDING,Q2 FY27
+JSL,"Jindal Stainless Ltd.",Mid cap,Main,63,Four-factor,Not formed,Q2 FY27
+NLCINDIA,"NLC India Ltd.",Mid cap,Main,63,Four-factor,FADING,Q2 FY27
+HUDCO,"Housing & Urban Development Corporation Ltd.",Mid cap,Financials (lender),62,Four-factor,Not formed,Q2 FY27
+MPHASIS,"MphasiS Ltd.",Mid cap,Main,62,Four-factor,WATCH,Q2 FY27
+PHOENIXLTD,"Phoenix Mills Ltd.",Mid cap,Main,62,Four-factor,FADING,Q2 FY27
+HEXT,"Hexaware Technologies Ltd.",Mid cap,Main,61,Four-factor,Not formed,Q2 FY27
+KALYANKJIL,"Kalyan Jewellers India Ltd.",Mid cap,Main,61,Provisional (3 of 4),Not formed,Q2 FY27
+ICICIGI,"ICICI Lombard General Insurance Company Limited",Mid cap,Financials (insurer),60,Four-factor,RECOVERING,Q2 FY27
+POLYCAB,"Polycab India Ltd.",Mid cap,Main,60,Provisional (3 of 4),Not formed,Q2 FY27
+APOLLOTYRE,"Apollo Tyres Ltd.",Mid cap,Main,59,Four-factor,FADING,Q1 FY27
+ENDURANCE,"Endurance Technologies Ltd.",Mid cap,Main,59,Provisional (3 of 4),Not formed,Q2 FY27
+NATIONALUM,"National Aluminium Co. Ltd.",Mid cap,Main,59,Four-factor,Not formed,Q2 FY27
+SCHAEFFLER,"Schaeffler India Ltd.",Mid cap,Main,59,Provisional (3 of 4),Not formed,Q2 FY27
+BERGEPAINT,"Berger Paints India Ltd.",Mid cap,Main,58,Provisional (3 of 4),Not formed,Q2 FY27
+JKCEMENT,"J.K. Cement Ltd.",Mid cap,Main,58,Provisional (3 of 4),Not formed,Q2 FY27
+PRESTIGE,"Prestige Estates Projects Ltd.",Mid cap,Main,58,Provisional (3 of 4),Not formed,Q2 FY27
+AWL,"AWL Agri Business Ltd.",Mid cap,Main,57,Four-factor,FADING,Q2 FY27
+GODREJPROP,"Godrej Properties Ltd.",Mid cap,Main,57,Four-factor,RECOVERING,Q2 FY27
+IDEA,"Vodafone Idea Ltd.",Mid cap,Main,57,Four-factor,Not formed,Q2 FY27
+PAGEIND,"Page Industries Ltd.",Mid cap,Main,57,Provisional (3 of 4),Not formed,Q2 FY27
+ATGL,"Adani Total Gas Ltd.",Mid cap,Main,56,Provisional (3 of 4),Not formed,Q2 FY27
+FORTIS,"Fortis Healthcare Ltd.",Mid cap,Main,56,Four-factor,FADING,Q2 FY27
+UPL,"UPL Ltd.",Mid cap,Main,56,Four-factor,FADING,Q2 FY27
+ASTRAL,"Astral Ltd.",Mid cap,Main,55,Four-factor,FADING,Q2 FY27
+JSWINFRA,"JSW Infrastructure Ltd.",Mid cap,Main,55,Four-factor,WATCH,Q2 FY27
+NMDC,"NMDC Ltd.",Mid cap,Main,55,Four-factor,Not formed,Q2 FY27
+PERSISTENT,"Persistent Systems Ltd.",Mid cap,Main,55,Four-factor,FADING,Q2 FY27
+SJVN,"SJVN Ltd.",Mid cap,Main,55,Provisional (3 of 4),Not formed,Q2 FY27
+SUNDARMFIN,"Sundaram Finance Ltd.",Mid cap,Financials (lender),55,Four-factor,Not formed,Q2 FY27
+BHARATFORG,"Bharat Forge Ltd.",Mid cap,Main,54,Four-factor,WATCH,Q1 FY27
+COLPAL,"Colgate Palmolive (India) Ltd.",Mid cap,Main,54,Provisional (3 of 4),Not formed,Q2 FY27
+ESCORTS,"Escorts Kubota Ltd.",Mid cap,Main,54,Four-factor,WATCH,Q2 FY27
+GODFRYPHLP,"Godfrey Phillips India Ltd.",Mid cap,Main,54,Four-factor,WATCH,Q2 FY27
+HINDPETRO,"Hindustan Petroleum Corporation Ltd.",Mid cap,Main,54,Four-factor,WATCH,Q2 FY27
+INDUSTOWER,"Indus Towers Ltd.",Mid cap,Main,54,Four-factor,Not formed,Q2 FY27
+360ONE,"360 ONE WAM Ltd.",Mid cap,Financials (fee_based),53,Four-factor,Not formed,Q2 FY27
+BIOCON,"Biocon Ltd.",Mid cap,Main,53,Four-factor,FADING,Q2 FY27
+COCHINSHIP,"Cochin Shipyard Ltd.",Mid cap,Main,53,Four-factor,RECOVERING,Q2 FY27
+COROMANDEL,"Coromandel International Ltd.",Mid cap,Main,53,Four-factor,Not formed,Q2 FY27
+IRCTC,"Indian Railway Catering And Tourism Corporation Ltd.",Mid cap,Main,53,Four-factor,WATCH,Q2 FY27
+LUPIN,"Lupin Ltd.",Mid cap,Main,53,Four-factor,Not formed,Q2 FY27
+CONCOR,"Container Corporation of India Ltd.",Mid cap,Main,52,Four-factor,FADING,Q2 FY27
+SBICARD,"SBI Cards and Payment Services Ltd.",Mid cap,Financials (lender),51,Four-factor,Not formed,Q2 FY27
+DALBHARAT,"Dalmia Bharat Ltd.",Mid cap,Main,49,Four-factor,WATCH,Q2 FY27
+PATANJALI,"Patanjali Foods Ltd.",Mid cap,Main,49,Four-factor,Not formed,Q2 FY27
+KPITTECH,"KPIT Technologies Ltd.",Mid cap,Main,47,Four-factor,WATCH,Q2 FY27
+ALKEM,"Alkem Laboratories Ltd.",Mid cap,Main,46,Provisional (3 of 4),Not formed,Q2 FY27
+SUZLON,"Suzlon Energy Ltd.",Mid cap,Main,46,Four-factor,WATCH,Q2 FY27
+DIXON,"Dixon Technologies (India) Ltd.",Mid cap,Main,45,Provisional (3 of 4),Not formed,Q2 FY27
+JUBLFOOD,"Jubilant Foodworks Ltd.",Mid cap,Main,45,Provisional (3 of 4),Not formed,Q2 FY27
+WAAREEENER,"Waaree Energies Ltd.",Mid cap,Main,45,Four-factor,Not formed,Q2 FY27
+ACC,"ACC Ltd.",Mid cap,Main,44,Four-factor,WATCH,Q2 FY27
+AIAENG,"AIA Engineering Ltd.",Mid cap,Main,43,Provisional (3 of 4),Not formed,Q2 FY27
+AIIL,"Authum Investment & Infrastructure Ltd.",Mid cap,Financials (holdco),42,Provisional (3 of 4),Not formed,Q2 FY27
+BDL,"Bharat Dynamics Ltd.",Mid cap,Main,42,Provisional (3 of 4),Not formed,Q2 FY27
+MRF,"MRF Ltd.",Mid cap,Main,42,Provisional (3 of 4),Not formed,Q2 FY27
+NIACL,"The New India Assurance Company Limited",Mid cap,Financials (insurer),42,Four-factor,WATCH,Q2 FY27
+3MINDIA,"3M India Ltd.",Mid cap,Main,40,Four-factor,FADING,Q2 FY27
+LINDEINDIA,"Linde India Ltd.",Mid cap,Main,36,Four-factor,WATCH,Q2 FY27
+PIIND,"PI Industries Ltd.",Mid cap,Main,34,Four-factor,RECOVERING,Q2 FY27
+TATAINVEST,"Tata Investment Corporation Ltd.",Mid cap,Financials (holdco),34,Four-factor,Not formed,Q2 FY27
+GLENMARK,"Glenmark Pharmaceuticals Ltd.",Mid cap,Main,28,Provisional (3 of 4),Not formed,Q2 FY27
+ACUTAAS,"Acutaas Chemicals Ltd.",Small cap,Main,88,Provisional (3 of 4),Not formed,Q2 FY27
+ATHERENERG,"Ather Energy Ltd.",Small cap,Main,88,Provisional (3 of 4),Not formed,Q2 FY27
+CPPLUS,"Aditya Infotech Ltd.",Small cap,Main,88,Provisional (3 of 4),Not formed,Q2 FY27
+HINDCOPPER,"Hindustan Copper Ltd.",Small cap,Main,88,Provisional (3 of 4),Not formed,Q2 FY27
+ASAHIINDIA,"Asahi India Glass Ltd.",Small cap,Main,87,Four-factor,ESTABLISHED,Q2 FY27
+ASTERDM,"Aster DM Quality Care Ltd.",Small cap,Main,87,Four-factor,REBOUNDING,Q2 FY27
+CHENNPETRO,"Chennai Petroleum Corporation Ltd.",Small cap,Main,87,Provisional (3 of 4),Not formed,Q2 FY27
+DEEPAKNTR,"Deepak Nitrite Ltd.",Small cap,Main,87,Four-factor,Not formed,Q2 FY27
+GESHIP,"Great Eastern Shipping Co. Ltd.",Small cap,Main,87,Four-factor,ESTABLISHED,Q2 FY27
+HONASA,"Honasa Consumer Ltd.",Small cap,Main,87,Provisional (3 of 4),Not formed,Q2 FY27
+MANAPPURAM,"Manappuram Finance Ltd.",Small cap,Financials (lender),87,Four-factor,Not formed,Q2 FY27
+MRPL,"Mangalore Refinery & Petrochemicals Ltd.",Small cap,Main,87,Provisional (3 of 4),Not formed,Q2 FY27
+PINELABS,"Pine Labs Ltd.",Small cap,Main,87,Four-factor,Not formed,Q2 FY27
+POONAWALLA,"Poonawalla Fincorp Ltd.",Small cap,Financials (lender),87,Four-factor,Not formed,Q2 FY27
+PTCIL,"PTC Industries Ltd.",Small cap,Main,87,Provisional (3 of 4),Not formed,Q2 FY27
+RBLBANK,"RBL Bank Ltd.",Small cap,Financials (bank),87,Four-factor,ESTABLISHED,Q2 FY27
+RKFORGE,"Ramkrishna Forgings Ltd.",Small cap,Main,87,Provisional (3 of 4),Not formed,Q2 FY27
+SCI,"Shipping Corporation of India Ltd.",Small cap,Main,87,Four-factor,ESTABLISHED,Q2 FY27
+TARIL,"Transformers And Rectifiers (India) Ltd.",Small cap,Main,87,Four-factor,Not formed,Q2 FY27
+CREDITACC,"CreditAccess Grameen Ltd.",Small cap,Financials (lender),86,Four-factor,Not formed,Q2 FY27
+GLAND,"Gland Pharma Ltd.",Small cap,Main,86,Four-factor,Not formed,Q2 FY27
+IIFL,"IIFL Finance Ltd.",Small cap,Financials (lender),86,Four-factor,Not formed,Q2 FY27
+IOB,"Indian Overseas Bank",Small cap,Financials (bank),86,Four-factor,Not formed,Q2 FY27
+JUBLINGREA,"Jubilant Ingrevia Ltd.",Small cap,Main,86,Four-factor,ESTABLISHED,Q2 FY27
+NAVINFLUOR,"Navin Fluorine International Ltd.",Small cap,Main,86,Four-factor,Not formed,Q2 FY27
+PFOCUS,"Prime Focus Ltd.",Small cap,Main,86,Provisional (3 of 4),Not formed,Q2 FY27
+PPLPHARMA,"Piramal Pharma Ltd.",Small cap,Main,86,Four-factor,Not formed,Q2 FY27
+TECHNOE,"Techno Electric & Engineering Company Ltd.",Small cap,Main,86,Provisional (3 of 4),Not formed,Q2 FY27
+VIJAYA,"Vijaya Diagnostic Centre Ltd.",Small cap,Main,86,Four-factor,Not formed,Q2 FY27
+CDSL,"Central Depository Services (India) Ltd.",Small cap,Financials (fee_based),85,Four-factor,BUILDING,Q2 FY27
+CENTRALBK,"Central Bank of India",Small cap,Financials (bank),85,Four-factor,Not formed,Q2 FY27
+CHOICEIN,"Choice International Ltd.",Small cap,Main,85,Four-factor,ESTABLISHED,Q2 FY27
+DELHIVERY,"Delhivery Ltd.",Small cap,Main,85,Provisional (3 of 4),Not formed,Q2 FY27
+IGIL,"International Gemological Institute Ltd.",Small cap,Main,85,Four-factor,Not formed,Q2 FY27
+J&KBANK,"The Jammu & Kashmir Bank Limited",Small cap,Financials (bank),85,Four-factor,Not formed,Q2 FY27
+KARURVYSYA,"Karur Vysya Bank Limited",Small cap,Financials (bank),85,Four-factor,Not formed,Q2 FY27
+MINDACORP,"Minda Corporation Ltd.",Small cap,Main,85,Four-factor,Not formed,Q2 FY27
+NBCC,"NBCC (India) Ltd.",Small cap,Main,85,Four-factor,ESTABLISHED,Q2 FY27
+NSLNISP,"NMDC Steel Ltd.",Small cap,Main,85,Provisional (3 of 4),Not formed,Q2 FY27
+ONESOURCE,"Onesource Specialty Pharma Ltd.",Small cap,Main,85,Provisional (3 of 4),Not formed,Q2 FY27
+PWL,"Physicswallah Ltd.",Small cap,Main,85,Four-factor,Not formed,Q2 FY27
+RRKABEL,"R R Kabel Ltd.",Small cap,Main,85,Four-factor,ESTABLISHED,Q2 FY27
+UCOBANK,"UCO Bank",Small cap,Financials (bank),85,Four-factor,Not formed,Q2 FY27
+VTL,"Vardhman Textiles Ltd.",Small cap,Main,85,Four-factor,ESTABLISHED,Q2 FY27
+WELSPUNLIV,"Welspun Living Ltd.",Small cap,Main,85,Four-factor,BUILDING,Q2 FY27
+EMMVEE,"Emmvee Photovoltaic Power Ltd.",Small cap,Main,84,Four-factor,Not formed,Q2 FY27
+GRANULES,"Granules India Ltd.",Small cap,Main,84,Provisional (3 of 4),Not formed,Q2 FY27
+HOMEFIRST,"Home First Finance Company India Ltd.",Small cap,Financials (lender),84,Four-factor,Not formed,Q2 FY27
+INDIACEM,"India Cements Ltd.",Small cap,Main,84,Provisional (3 of 4),Not formed,Q2 FY27
+LALPATHLAB,"Dr. Lal Path Labs Ltd.",Small cap,Main,84,Provisional (3 of 4),Not formed,Q2 FY27
+LEMONTREE,"Lemon Tree Hotels Ltd.",Small cap,Main,84,Four-factor,Not formed,Q2 FY27
+SAILIFE,"Sai Life Sciences Ltd.",Small cap,Main,84,Provisional (3 of 4),Not formed,Q2 FY27
+SHYAMMETL,"Shyam Metalics and Energy Ltd.",Small cap,Main,84,Provisional (3 of 4),Not formed,Q2 FY27
+SPLPETRO,"Supreme Petrochem Ltd.",Small cap,Main,84,Four-factor,Not formed,Q2 FY27
+THELEELA,"Leela Palaces Hotels & Resorts Ltd.",Small cap,Main,84,Four-factor,Not formed,Q2 FY27
+TTML,"Tata Teleservices (Maharashtra) Ltd.",Small cap,Main,84,Provisional (3 of 4),Not formed,Q2 FY27
+WELCORP,"Welspun Corp Ltd.",Small cap,Main,84,Provisional (3 of 4),Not formed,Q2 FY27
+ZENTEC,"Zen Technologies Ltd.",Small cap,Main,84,Four-factor,REBOUNDING,Q2 FY27
+AFFLE,"Affle 3i Ltd.",Small cap,Main,83,Provisional (3 of 4),Not formed,Q2 FY27
+BANDHANBNK,"Bandhan Bank Ltd.",Small cap,Financials (bank),83,Four-factor,Not formed,Q2 FY27
+CAPLIPOINT,"Caplin Point Laboratories Ltd.",Small cap,Main,83,Four-factor,ESTABLISHED,Q2 FY27
+CARTRADE,"Cartrade Tech Ltd.",Small cap,Main,83,Four-factor,FADING,Q2 FY27
+CEMPRO,"Cemindia Projects Ltd.",Small cap,Main,83,Provisional (3 of 4),Not formed,Q2 FY27
+EIHOTEL,"EIH Ltd.",Small cap,Main,83,Four-factor,Not formed,Q2 FY27
+ELGIEQUIP,"Elgi Equipments Ltd.",Small cap,Main,83,Four-factor,Not formed,Q2 FY27
+FSL,"Firstsource Solutions Ltd.",Small cap,Main,83,Four-factor,REBOUNDING,Q2 FY27
+GRSE,"Garden Reach Shipbuilders & Engineers Ltd.",Small cap,Main,83,Provisional (3 of 4),Not formed,Q2 FY27
+INDIAMART,"Indiamart Intermesh Ltd.",Small cap,Main,83,Four-factor,BUILDING,Q2 FY27
+IRB,"IRB Infrastructure Developers Ltd.",Small cap,Main,83,Four-factor,ESTABLISHED,Q2 FY27
+KAJARIACER,"Kajaria Ceramics Ltd.",Small cap,Main,83,Four-factor,WATCH,Q2 FY27
+SAGILITY,"Sagility Ltd.",Small cap,Main,83,Four-factor,Not formed,Q2 FY27
+TBOTEK,"TBO Tek Ltd.",Small cap,Main,83,Four-factor,ESTABLISHED,Q2 FY27
+ZYDUSWELL,"Zydus Wellness Ltd.",Small cap,Main,83,Four-factor,Not formed,Q2 FY27
+AAVAS,"Aavas Financiers Ltd.",Small cap,Financials (lender),82,Four-factor,Not formed,Q2 FY27
+ABLBL,"Aditya Birla Lifestyle Brands Ltd.",Small cap,Main,82,Four-factor,Not formed,Q2 FY27
+CAMS,"Computer Age Management Services Ltd.",Small cap,Main,82,Four-factor,Not formed,Q2 FY27
+CCL,"CCL Products (I) Ltd.",Small cap,Main,82,Provisional (3 of 4),Not formed,Q2 FY27
+CHOLAHLDNG,"Cholamandalam Financial Holdings Ltd.",Small cap,Financials (holdco),82,Four-factor,FADING,Q2 FY27
+CUB,"City Union Bank Ltd.",Small cap,Financials (bank),82,Four-factor,Not formed,Q2 FY27
+ELECON,"Elecon Engineering Co. Ltd.",Small cap,Main,82,Four-factor,BUILDING,Q2 FY27
+PFIZER,"Pfizer Ltd.",Small cap,Main,82,Provisional (3 of 4),Not formed,Q2 FY27
+TATATECH,"Tata Technologies Ltd.",Small cap,Main,82,Four-factor,ESTABLISHED,Q2 FY27
+TIMKEN,"Timken India Ltd.",Small cap,Main,82,Provisional (3 of 4),Not formed,Q2 FY27
+AADHARHFC,"Aadhar Housing Finance Ltd.",Small cap,Financials (lender),81,Four-factor,Not formed,Q2 FY27
+ABDL,"Allied Blenders and Distillers Ltd.",Small cap,Main,81,Four-factor,Not formed,Q2 FY27
+ACE,"Action Construction Equipment Ltd.",Small cap,Main,81,Four-factor,ESTABLISHED,Q2 FY27
+FINCABLES,"Finolex Cables Ltd.",Small cap,Main,81,Four-factor,Not formed,Q2 FY27
+FIRSTCRY,"Brainbees Solutions Ltd.",Small cap,Main,81,Four-factor,RECOVERING,Q2 FY27
+SAPPHIRE,"Sapphire Foods India Ltd.",Small cap,Main,81,Four-factor,Not formed,Q2 FY27
+SAREGAMA,"Saregama India Ltd",Small cap,Main,81,Four-factor,ESTABLISHED,Q2 FY27
+ZENSARTECH,"Zensar Technolgies Ltd.",Small cap,Main,81,Four-factor,REBOUNDING,Q2 FY27
+MAPMYINDIA,"C.E. Info Systems Ltd.",Small cap,Main,80,Four-factor,Not formed,Q2 FY27
+NAVA,"Nava Ltd.",Small cap,Main,80,Four-factor,REBOUNDING,Q2 FY27
+SBFC,"SBFC Finance Ltd.",Small cap,Financials (lender),80,Four-factor,Not formed,Q2 FY27
+BALRAMCHIN,"Balrampur Chini Mills Ltd.",Small cap,Main,78,Four-factor,BUILDING,Q2 FY27
+HFCL,"HFCL Ltd.",Small cap,Main,78,Four-factor,Not formed,Q2 FY27
+AEGISVOPAK,"Aegis Vopak Terminals Ltd.",Small cap,Main,77,Four-factor,FADING,Q2 FY27
+CGCL,"Capri Global Capital Ltd.",Small cap,Financials (lender),77,Four-factor,Not formed,Q2 FY27
+GRAPHITE,"Graphite India Ltd.",Small cap,Main,77,Four-factor,WATCH,Q2 FY27
+JBMA,"JBM Auto Ltd.",Small cap,Main,77,Four-factor,Not formed,Q2 FY27
+NUVAMA,"Nuvama Wealth Management Ltd.",Small cap,Financials (fee_based),77,Four-factor,BUILDING,Q2 FY27
+PVRINOX,"PVR INOX Ltd.",Small cap,Main,77,Four-factor,EMERGING,Q2 FY27
+DEEPAKFERT,"Deepak Fertilisers & Petrochemicals Corp. Ltd.",Small cap,Main,76,Four-factor,Not formed,Q2 FY27
+GMDCLTD,"Gujarat Mineral Development Corporation Ltd.",Small cap,Main,76,Four-factor,BUILDING,Q2 FY27
+TEJASNET,"Tejas Networks Ltd.",Small cap,Main,76,Four-factor,Not formed,Q2 FY27
+ANANTRAJ,"Anant Raj Ltd.",Small cap,Main,75,Four-factor,Not formed,Q2 FY27
+MMTC,"MMTC Ltd.",Small cap,Main,75,Four-factor,Not formed,Q2 FY27
+SIGNATURE,"Signatureglobal (India) Ltd.",Small cap,Main,75,Four-factor,REBOUNDING,Q2 FY27
+DEVYANI,"Devyani International Ltd.",Small cap,Main,73,Four-factor,FADING,Q2 FY27
+NCC,"NCC Ltd.",Small cap,Main,73,Four-factor,FADING,Q2 FY27
+CROMPTON,"Crompton Greaves Consumer Electricals Ltd.",Small cap,Main,72,Four-factor,BUILDING,Q2 FY27
+ITI,"ITI Ltd.",Small cap,Main,72,Provisional (3 of 4),Not formed,Q2 FY27
+NEWGEN,"Newgen Software Technologies Ltd.",Small cap,Main,72,Four-factor,FADING,Q2 FY27
+TRIDENT,"Trident Ltd.",Small cap,Main,72,Four-factor,BUILDING,Q2 FY27
+CARBORUNIV,"Carborundum Universal Ltd.",Small cap,Main,71,Four-factor,ESTABLISHED,Q2 FY27
+GILLETTE,"Gillette India Ltd.",Small cap,Main,71,Four-factor,Not formed,Q2 FY27
+JPPOWER,"Jaiprakash Power Ventures Ltd.",Small cap,Main,70,Provisional (3 of 4),Not formed,Q2 FY27
+ANGELONE,"Angel One Ltd.",Small cap,Financials (fee_based),69,Four-factor,Not formed,Q2 FY27
+STARHEALTH,"Star Health and Allied Insurance Company Limited",Small cap,Financials (insurer),69,Provisional (3 of 4),Not formed,Q2 FY27
+ACMESOLAR,"ACME Solar Holdings Ltd.",Small cap,Main,68,Four-factor,Not formed,Q2 FY27
+AEGISLOG,"Aegis Logistics Ltd.",Small cap,Main,68,Four-factor,FADING,Q2 FY27
+ANURAS,"Anupam Rasayan India Ltd.",Small cap,Main,68,Four-factor,Not formed,Q2 FY27
+CRAFTSMAN,"Craftsman Automation Ltd.",Small cap,Main,68,Four-factor,FADING,Q2 FY27
+GABRIEL,"Gabriel India Ltd.",Small cap,Main,68,Four-factor,Not formed,Q2 FY27
+REDINGTON,"Redington Ltd.",Small cap,Main,68,Four-factor,FADING,Q2 FY27
+ABREL,"Aditya Birla Real Estate Ltd.",Small cap,Main,67,Four-factor,Not formed,Q2 FY27
+BELRISE,"Belrise Industries Ltd.",Small cap,Main,67,Four-factor,Not formed,Q2 FY27
+EMCURE,"Emcure Pharmaceuticals Ltd.",Small cap,Main,67,Four-factor,Not formed,Q2 FY27
+ENGINERSIN,"Engineers India Ltd.",Small cap,Main,67,Four-factor,WATCH,Q2 FY27
+INDGN,"Indegene Ltd.",Small cap,Main,67,Four-factor,BUILDING,Q2 FY27
+TITAGARH,"Titagarh Rail Systems Ltd.",Small cap,Main,67,Four-factor,Not formed,Q2 FY27
+TRAVELFOOD,"Travel Food Services Ltd.",Small cap,Main,67,Four-factor,Not formed,Q2 FY27
+ERIS,"Eris Lifesciences Ltd.",Small cap,Main,66,Four-factor,Not formed,Q2 FY27
+HSCL,"Himadri Speciality Chemical Ltd.",Small cap,Main,66,Four-factor,ESTABLISHED,Q2 FY27
+NUVOCO,"Nuvoco Vistas Corporation Ltd.",Small cap,Main,66,Four-factor,FADING,Q2 FY27
+PGEL,"PG Electroplast Ltd.",Small cap,Main,66,Four-factor,Not formed,Q1 FY27
+RAILTEL,"Railtel Corporation Of India Ltd.",Small cap,Main,66,Four-factor,RECOVERING,Q2 FY27
+BLS,"BLS International Services Ltd.",Small cap,Main,65,Four-factor,FADING,Q2 FY27
+CHALET,"Chalet Hotels Ltd.",Small cap,Main,65,Four-factor,FADING,Q1 FY27
+NH,"Narayana Hrudayalaya Ltd.",Small cap,Main,65,Four-factor,ESTABLISHED,Q2 FY27
+PNBHOUSING,"PNB Housing Finance Ltd.",Small cap,Financials (lender),65,Four-factor,ESTABLISHED,Q2 FY27
+TENNIND,"Tenneco Clean Air India Ltd.",Small cap,Main,65,Four-factor,Not formed,Q2 FY27
+CANFINHOME,"Can Fin Homes Ltd.",Small cap,Financials (lender),64,Four-factor,Not formed,Q2 FY27
+CONCORDBIO,"Concord Biotech Ltd.",Small cap,Main,64,Four-factor,Not formed,Q2 FY27
+CYIENT,"Cyient Ltd.",Small cap,Main,64,Four-factor,BUILDING,Q2 FY27
+DATAPATTNS,"Data Patterns (India) Ltd.",Small cap,Main,64,Four-factor,Not formed,Q2 FY27
+GRAVITA,"Gravita India Ltd.",Small cap,Main,64,Four-factor,WATCH,Q2 FY27
+IRCON,"IRCON International Ltd.",Small cap,Main,64,Four-factor,EMERGING,Q2 FY27
+JSWCEMENT,"JSW Cement Ltd.",Small cap,Main,64,Four-factor,Not formed,Q2 FY27
+SONACOMS,"Sona BLW Precision Forgings Ltd.",Small cap,Main,64,Four-factor,Not formed,Q2 FY27
+USHAMART,"Usha Martin Ltd.",Small cap,Main,64,Four-factor,FADING,Q2 FY27
+BRIGADE,"Brigade Enterprises Ltd.",Small cap,Main,63,Four-factor,FADING,Q2 FY27
+KFINTECH,"Kfin Technologies Ltd.",Small cap,Main,63,Four-factor,Not formed,Q2 FY27
+NETWEB,"Netweb Technologies India Ltd.",Small cap,Main,62,Provisional (3 of 4),Not formed,Q2 FY27
+BLUEDART,"Blue Dart Express Ltd.",Small cap,Main,60,Provisional (3 of 4),Not formed,Q2 FY27
+BLUEJET,"Blue Jet Healthcare Ltd.",Small cap,Main,60,Provisional (3 of 4),Not formed,Q2 FY27
+MSUMI,"Motherson Sumi Wiring India Ltd.",Small cap,Main,60,Provisional (3 of 4),Not formed,Q2 FY27
+SYRMA,"Syrma SGS Technology Ltd.",Small cap,Main,60,Provisional (3 of 4),Not formed,Q2 FY27
+IFCI,"IFCI Ltd.",Small cap,Financials (lender),59,Four-factor,Not formed,Q2 FY27
+KIMS,"Krishna Institute of Medical Sciences Ltd.",Small cap,Main,59,Provisional (3 of 4),Not formed,Q2 FY27
+KPIL,"Kalpataru Projects International Ltd.",Small cap,Main,59,Four-factor,FADING,Q2 FY27
+PCBL,"PCBL Chemical Ltd.",Small cap,Main,59,Four-factor,FADING,Q2 FY27
+ZFCVINDIA,"ZF Commercial Vehicle Control Systems India Ltd.",Small cap,Main,59,Provisional (3 of 4),Not formed,Q2 FY27
+AARTIIND,"Aarti Industries Ltd.",Small cap,Main,58,Provisional (3 of 4),Not formed,Q2 FY27
+INTELLECT,"Intellect Design Arena Ltd.",Small cap,Main,58,Provisional (3 of 4),Not formed,Q2 FY27
+LTFOODS,"LT Foods Ltd.",Small cap,Main,58,Provisional (3 of 4),Not formed,Q2 FY27
+OLECTRA,"Olectra Greentech Ltd.",Small cap,Main,58,Provisional (3 of 4),Not formed,Q2 FY27
+BSOFT,"Birlasoft Ltd.",Small cap,Main,57,Four-factor,FADING,Q2 FY27
+CIEINDIA,"CIE Automotive India Ltd.",Small cap,Main,57,Four-factor,Not formed,Q2 FY27
+LATENTVIEW,"Latent View Analytics Ltd.",Small cap,Main,57,Provisional (3 of 4),Not formed,Q2 FY27
+AMBER,"Amber Enterprises India Ltd.",Small cap,Main,56,Four-factor,FADING,Q2 FY27
+BBTC,"Bombay Burmah Trading Corporation Ltd.",Small cap,Main,56,Four-factor,FADING,Q2 FY27
+IEX,"Indian Energy Exchange Ltd.",Small cap,Financials (fee_based),56,Provisional (3 of 4),Not formed,Q2 FY27
+IKS,"Inventurus Knowledge Solutions Ltd.",Small cap,Main,56,Four-factor,Not formed,Q2 FY27
+JAINREC,"Jain Resource Recycling Ltd.",Small cap,Main,56,Four-factor,Not formed,Q2 FY27
+POLYMED,"Poly Medicure Ltd.",Small cap,Main,56,Provisional (3 of 4),Not formed,Q2 FY27
+SONATSOFTW,"Sonata Software Ltd.",Small cap,Main,56,Four-factor,RECOVERING,Q2 FY27
+ANANDRATHI,"Anand Rathi Wealth Ltd.",Small cap,Financials (fee_based),55,Four-factor,FADING,Q2 FY27
+APTUS,"Aptus Value Housing Finance India Ltd.",Small cap,Financials (lender),55,Four-factor,Not formed,Q2 FY27
+BATAINDIA,"Bata India Ltd.",Small cap,Main,55,Four-factor,Not formed,Q2 FY27
+CLEAN,"Clean Science and Technology Ltd.",Small cap,Main,55,Provisional (3 of 4),Not formed,Q2 FY27
+HEGAM,"HEG Advanced Materials Limited",Small cap,Main,55,Four-factor,Not formed,Q2 FY27
+UTIAMC,"UTI Asset Management Company Ltd.",Small cap,Financials (fee_based),55,Four-factor,FADING,Q2 FY27
+WOCKPHARMA,"Wockhardt Ltd.",Small cap,Main,55,Four-factor,Not formed,Q2 FY27
+ARE&M,"Amara Raja Energy & Mobility Ltd.",Small cap,Main,54,Four-factor,FADING,Q2 FY27
+BIKAJI,"Bikaji Foods International Ltd.",Small cap,Main,54,Four-factor,Not formed,Q2 FY27
+CEATLTD,"Ceat Ltd.",Small cap,Main,54,Four-factor,Not formed,Q2 FY27
+SCHNEIDER,"Schneider Electric Infrastructure Ltd.",Small cap,Main,54,Four-factor,Not formed,Q2 FY27
+DOMS,"DOMS Industries Ltd.",Small cap,Main,53,Four-factor,WATCH,Q2 FY27
+KAYNES,"Kaynes Technology India Ltd.",Small cap,Main,53,Four-factor,FADING,Q2 FY27
+RAMCOCEM,"The Ramco Cements Ltd.",Small cap,Main,53,Four-factor,Not formed,Q2 FY27
+FIVESTAR,"Five-Star Business Finance Ltd.",Small cap,Financials (lender),52,Four-factor,Not formed,Q2 FY27
+GALLANTT,"Gallantt Ispat Ltd.",Small cap,Main,52,Four-factor,Not formed,Q2 FY27
+SOBHA,"Sobha Ltd.",Small cap,Main,51,Four-factor,FADING,Q2 FY27
+DCMSHRIRAM,"DCM Shriram Ltd.",Small cap,Main,50,Four-factor,Not formed,Q2 FY27
+JUBLPHARMA,"Jubilant Pharmova Ltd.",Small cap,Main,49,Four-factor,FADING,Q2 FY27
+JYOTICNC,"Jyoti CNC Automation Ltd.",Small cap,Main,49,Four-factor,Not formed,Q2 FY27
+CHAMBLFERT,"Chambal Fertilizers & Chemicals Ltd.",Small cap,Main,48,Four-factor,WATCH,Q2 FY27
+FACT,"Fertilisers and Chemicals Travancore Ltd.",Small cap,Main,48,Four-factor,WATCH,Q2 FY27
+KIRLOSENG,"Kirloskar Oil Eng Ltd.",Small cap,Main,48,Four-factor,FADING,Q2 FY27
+SARDAEN,"Sarda Energy and Minerals Ltd.",Small cap,Main,48,Four-factor,FADING,Q2 FY27
+RHIM,"RHI MAGNESITA INDIA LTD.",Small cap,Main,47,Four-factor,FADING,Q2 FY27
+ATUL,"Atul Ltd.",Small cap,Main,46,Four-factor,FADING,Q2 FY27
+RAINBOW,"Rainbow Childrens Medicare Ltd.",Small cap,Main,46,Four-factor,Not formed,Q2 FY27
+SWANCORP,"Swan Corp Ltd.",Small cap,Main,46,Provisional (3 of 4),Not formed,Q2 FY27
+FORCEMOT,"Force Motors Ltd.",Small cap,Main,45,Provisional (3 of 4),Not formed,Q2 FY27
+JKTYRE,"JK Tyre & Industries Ltd.",Small cap,Main,44,Four-factor,RECOVERING,Q2 FY27
+RITES,"RITES Ltd.",Small cap,Main,44,Four-factor,FADING,Q2 FY27
+TRITURBINE,"Triveni Turbine Ltd.",Small cap,Main,44,Four-factor,FADING,Q2 FY27
+URBANCO,"Urban Company Ltd.",Small cap,Main,44,Four-factor,Not formed,Q2 FY27
+IDBI,"IDBI Bank Limited",Small cap,Financials (bank),43,Four-factor,Not formed,Q2 FY27
+JMFINANCIL,"JM Financial Ltd.",Small cap,Financials (holdco),43,Four-factor,Not formed,Q2 FY27
+JSWDULUX,"JSW Dulux Ltd.",Small cap,Main,43,Provisional (3 of 4),Not formed,Q2 FY27
+SAMMAANCAP,"Sammaan Capital Ltd.",Small cap,Financials (lender),43,Four-factor,Not formed,Q2 FY27
+WHIRLPOOL,"Whirlpool of India Ltd.",Small cap,Main,43,Provisional (3 of 4),Not formed,Q2 FY27
+BEML,"BEML Ltd.",Small cap,Main,42,Provisional (3 of 4),Not formed,Q2 FY27
+GPIL,"Godawari Power & Ispat Ltd.",Small cap,Main,42,Provisional (3 of 4),Not formed,Q2 FY27
+MGL,"Mahanagar Gas Ltd.",Small cap,Main,42,Provisional (3 of 4),Not formed,Q2 FY27
+ABSLAMC,"Aditya Birla Sun Life AMC Ltd.",Small cap,Financials (fee_based),41,Provisional (3 of 4),Not formed,Q2 FY27
+CASTROLIND,"Castrol India Ltd.",Small cap,Main,41,Provisional (3 of 4),Not formed,Q2 FY27
+IGL,"Indraprastha Gas Ltd.",Small cap,Main,41,Provisional (3 of 4),Not formed,Q2 FY27
+PARADEEP,"Paradeep Phosphates Ltd.",Small cap,Main,41,Provisional (3 of 4),Not formed,Q2 FY27
+ZEEL,"Zee Entertainment Enterprises Ltd.",Small cap,Main,41,Provisional (3 of 4),Not formed,Q2 FY27
+INOXWIND,"Inox Wind Ltd.",Small cap,Main,40,Provisional (3 of 4),Not formed,Q2 FY27
+JINDALSAW,"Jindal Saw Ltd.",Small cap,Main,40,Provisional (3 of 4),Not formed,Q2 FY27
+SUNTV,"Sun TV Network Ltd.",Small cap,Main,40,Provisional (3 of 4),Not formed,Q2 FY27
+EIDPARRY,"E.I.D. Parry (India) Ltd.",Small cap,Main,39,Four-factor,Not formed,Q2 FY27
+ECLERX,"eClerx Services Ltd.",Small cap,Main,38,Four-factor,Not formed,Q2 FY27
+TATACHEM,"Tata Chemicals Ltd.",Small cap,Main,38,Four-factor,Not formed,Q2 FY27
+JWL,"Jupiter Wagons Ltd.",Small cap,Main,37,Four-factor,Not formed,Q2 FY27
+SUMICHEM,"Sumitomo Chemical India Ltd.",Small cap,Main,36,Four-factor,Not formed,Q2 FY27
+TEGA,"Tega Industries Ltd.",Small cap,Main,36,Four-factor,Not formed,Q2 FY27
+KEC,"Kec International Ltd.",Small cap,Main,35,Four-factor,FADING,Q2 FY27
+ABFRL,"Aditya Birla Fashion and Retail Ltd.",Small cap,Main,34,Four-factor,FADING,Q2 FY27
+NATCOPHARM,"NATCO Pharma Ltd.",Small cap,Main,34,Four-factor,WATCH,Q2 FY27
+EMAMILTD,"Emami Ltd.",Small cap,Main,33,Provisional (3 of 4),Not formed,Q2 FY27
+HBLENGINE,"HBL Engineering Ltd.",Small cap,Main,33,Four-factor,FADING,Q2 FY27
+CESC,"CESC Ltd.",Small cap,Main,32,Provisional (3 of 4),Not formed,Q2 FY27
+GODIGIT,"Go Digit General Insurance Limited",Small cap,Financials (insurer),32,Provisional (3 of 4),Not formed,Q2 FY27
+NEULANDLAB,"Neuland Laboratories Ltd.",Small cap,Main,29,Provisional (3 of 4),Not formed,Q2 FY27
+SYNGENE,"Syngene International Ltd.",Small cap,Main,28,Provisional (3 of 4),Not formed,Q2 FY27
+AFCONS,"Afcons Infrastructure Ltd.",Small cap,Main,27,Provisional (3 of 4),Not formed,Q2 FY27
+COHANCE,"Cohance Lifesciences Ltd.",Small cap,Main,27,Provisional (3 of 4),Not formed,Q2 FY27
+OLAELEC,"Ola Electric Mobility Ltd.",Small cap,Main,23,Four-factor,FADING,Q2 FY27
+RPOWER,"Reliance Power Ltd.",Small cap,Main,16,Provisional (3 of 4),Not formed,Q2 FY27
+SPARC,"Sun Pharma Advanced Research Company Limited",Micro cap,Main,88,Provisional (3 of 4),Not formed,Q2 FY27
+STLTECH,"Sterlite Technologies Limited",Micro cap,Main,88,Four-factor,ESTABLISHED,Q2 FY27
+VIYASH,"Viyash Scientific Limited",Micro cap,Main,88,Provisional (3 of 4),Not formed,Q2 FY27
+AARTIPHARM,"Aarti Pharmalabs Limited",Micro cap,Main,87,Provisional (3 of 4),Not formed,Q2 FY27
+APLLTD,"Alembic Pharmaceuticals Limited",Micro cap,Main,87,Four-factor,Not formed,Q2 FY27
+ASTRAMICRO,"Astra Microwave Products Limited",Micro cap,Main,87,Four-factor,REBOUNDING,Q2 FY27
+BLUESTONE,"BlueStone Jewellery and Lifestyle Limited",Micro cap,Main,87,Provisional (3 of 4),Not formed,Q2 FY27
+ICIL,"Indo Count Industries Limited",Micro cap,Main,87,Four-factor,Not formed,Q2 FY27
+LOTUSDEV,"Sri Lotus Developers and Realty Limited",Micro cap,Main,87,Four-factor,Not formed,Q2 FY27
+MSTCLTD,"Mstc Limited",Micro cap,Main,87,Provisional (3 of 4),Not formed,Q2 FY27
+MTARTECH,"Mtar Technologies Limited",Micro cap,Main,87,Four-factor,WATCH,Q2 FY27
+PCJEWELLER,"PC Jeweller Limited",Micro cap,Main,87,Provisional (3 of 4),Not formed,Q2 FY27
+RUBICON,"Rubicon Research Limited",Micro cap,Main,87,Provisional (3 of 4),Not formed,Q2 FY27
+TDPOWERSYS,"TD Power Systems Limited",Micro cap,Main,87,Four-factor,Not formed,Q2 FY27
+AARTIDRUGS,"Aarti Drugs Limited",Micro cap,Main,86,Four-factor,Not formed,Q2 FY27
+ALIVUS,"Alivus Life Sciences Limited",Micro cap,Main,86,Four-factor,Not formed,Q2 FY27
+AVALON,"Avalon Technologies Limited",Micro cap,Main,86,Provisional (3 of 4),Not formed,Q2 FY27
+BANCOINDIA,"Banco Products (I) Limited",Micro cap,Main,86,Provisional (3 of 4),Not formed,Q2 FY27
+FEDFINA,"Fedbank Financial Services Limited",Micro cap,Financials (lender),86,Four-factor,Not formed,Q2 FY27
+GRWRHITECH,"Garware Hi-Tech Films Limited",Micro cap,Main,86,Provisional (3 of 4),Not formed,Q2 FY27
+IIFLCAPS,"IIFL Capital Services Limited",Micro cap,Financials (fee_based),86,Four-factor,Not formed,Q2 FY27
+KSCL,"Kaveri Seed Company Limited",Micro cap,Main,86,Four-factor,Not formed,Q2 FY27
+LXCHEM,"Laxmi Organic Industries Limited",Micro cap,Main,86,Four-factor,Not formed,Q2 FY27
+MARKSANS,"Marksans Pharma Limited",Micro cap,Main,86,Provisional (3 of 4),Not formed,Q2 FY27
+SANSERA,"Sansera Engineering Limited",Micro cap,Main,86,Four-factor,Not formed,Q2 FY27
+SKYGOLD,"SKY GOLD AND DIAMONDS LIMITED",Micro cap,Main,86,Four-factor,Not formed,Q2 FY27
+SOUTHBANK,"The South Indian Bank Limited",Micro cap,Financials (bank),86,Four-factor,Not formed,Q2 FY27
+TARC,"TARC Limited",Micro cap,Main,86,Provisional (3 of 4),Not formed,Q2 FY27
+TMB,"Tamilnad Mercantile Bank Limited",Micro cap,Financials (bank),86,Four-factor,Not formed,Q2 FY27
+TSFINV,"TSF INVESTMENTS LIMITED",Micro cap,Financials (holdco),86,Four-factor,REBOUNDING,Q2 FY27
+AWFIS,"Awfis Space Solutions Limited",Micro cap,Main,85,Four-factor,Not formed,Q2 FY27
+INOXGREEN,"Inox Green Energy Services Limited",Micro cap,Main,85,Provisional (3 of 4),Not formed,Q2 FY27
+JAIBALAJI,"Jai Balaji Industries Limited",Micro cap,Main,85,Provisional (3 of 4),Not formed,Q2 FY27
+JAYNECOIND,"Jayaswal Neco Industries Limited",Micro cap,Main,85,Four-factor,ESTABLISHED,Q2 FY27
+KRBL,"KRBL Limited",Micro cap,Main,85,Four-factor,ESTABLISHED,Q2 FY27
+NEOGEN,"Neogen Chemicals Limited",Micro cap,Main,85,Four-factor,Not formed,Q2 FY27
+PARAS,"Paras Defence and Space Technologies Limited",Micro cap,Main,85,Four-factor,ESTABLISHED,Q2 FY27
+PRUDENT,"Prudent Corporate Advisory Services Limited",Micro cap,Financials (fee_based),85,Four-factor,Not formed,Q2 FY27
+QPOWER,"Quality Power Electrical Equipments Limited",Micro cap,Main,85,Four-factor,Not formed,Q2 FY27
+RBA,"Restaurant Brands Asia Limited",Micro cap,Main,85,Four-factor,ESTABLISHED,Q2 FY27
+RTNPOWER,"RattanIndia Power Limited",Micro cap,Main,85,Provisional (3 of 4),Not formed,Q2 FY27
+SANOFICONR,"Sanofi Consumer Healthcare India Limited",Micro cap,Main,85,Provisional (3 of 4),Not formed,Q2 FY27
+SUNTECK,"Sunteck Realty Limited",Micro cap,Main,85,Provisional (3 of 4),Not formed,Q2 FY27
+V2RETAIL,"V2 Retail Limited",Micro cap,Main,85,Four-factor,Not formed,Q2 FY27
+VGUARD,"V-Guard Industries Limited",Micro cap,Main,85,Four-factor,ESTABLISHED,Q2 FY27
+ADVENZYMES,"Advanced Enzyme Technologies Limited",Micro cap,Main,84,Four-factor,RECOVERING,Q2 FY27
+ALKYLAMINE,"Alkyl Amines Chemicals Limited",Micro cap,Main,84,Provisional (3 of 4),Not formed,Q2 FY27
+BALUFORGE,"Balu Forge Industries Limited",Micro cap,Main,84,Provisional (3 of 4),Not formed,Q2 FY27
+CENTURYPLY,"Century Plyboards (India) Limited",Micro cap,Main,84,Four-factor,WATCH,Q2 FY27
+DATAMATICS,"Datamatics Global Services Limited",Micro cap,Main,84,Four-factor,ESTABLISHED,Q2 FY27
+DCBBANK,"DCB Bank Limited",Micro cap,Financials (bank),84,Four-factor,Not formed,Q2 FY27
+DIACABS,"Diamond Power Infrastructure Limited",Micro cap,Main,84,Four-factor,Not formed,Q2 FY27
+EMIL,"Electronics Mart India Limited",Micro cap,Main,84,Four-factor,Not formed,Q2 FY27
+GOKEX,"Gokaldas Exports Limited",Micro cap,Main,84,Provisional (3 of 4),Not formed,Q2 FY27
+GOKULAGRO,"Gokul Agro Resources Limited",Micro cap,Main,84,Provisional (3 of 4),Not formed,Q2 FY27
+JAMNAAUTO,"Jamna Auto Industries Limited",Micro cap,Main,84,Provisional (3 of 4),Not formed,Q2 FY27
+LUMAXTECH,"Lumax Auto Technologies Limited",Micro cap,Main,84,Four-factor,Not formed,Q2 FY27
+METROPOLIS,"Metropolis Healthcare Limited",Micro cap,Main,84,Four-factor,Not formed,Q2 FY27
+MIDHANI,"Mishra Dhatu Nigam Limited",Micro cap,Main,84,Provisional (3 of 4),Not formed,Q2 FY27
+PGIL,"Pearl Global Industries Limited",Micro cap,Main,84,Four-factor,WATCH,Q2 FY27
+RAIN,"Rain Industries Limited",Micro cap,Main,84,Four-factor,Not formed,Q2 FY27
+RATEGAIN,"Rategain Travel Technologies Limited",Micro cap,Main,84,Four-factor,Not formed,Q2 FY27
+SHARDACROP,"Sharda Cropchem Limited",Micro cap,Main,84,Four-factor,RECOVERING,Q2 FY27
+SMARTWORKS,"Smartworks Coworking Spaces Limited",Micro cap,Main,84,Four-factor,Not formed,Q2 FY27
+ARVIND,"Arvind Limited",Micro cap,Main,83,Four-factor,ESTABLISHED,Q2 FY27
+CMSINFO,"CMS Info Systems Limited",Micro cap,Main,83,Four-factor,BUILDING,Q2 FY27
+DYNAMATECH,"Dynamatic Technologies Limited",Micro cap,Main,83,Four-factor,WATCH,Q2 FY27
+ENTERO,"Entero Healthcare Solutions Limited",Micro cap,Main,83,Four-factor,ESTABLISHED,Q2 FY27
+EQUITASBNK,"Equitas Small Finance Bank Limited",Micro cap,Financials (bank),83,Four-factor,Not formed,Q2 FY27
+FIEMIND,"Fiem Industries Limited",Micro cap,Main,83,Four-factor,REBOUNDING,Q2 FY27
+HAPPSTMNDS,"Happiest Minds Technologies Limited",Micro cap,Main,83,Four-factor,ESTABLISHED,Q2 FY27
+JKPAPER,"JK Paper Limited",Micro cap,Main,83,Four-factor,ESTABLISHED,Q2 FY27
+KTKBANK,"The Karnataka Bank Limited",Micro cap,Financials (bank),83,Four-factor,Not formed,Q2 FY27
+TVSSCS,"TVS Supply Chain Solutions Limited",Micro cap,Main,83,Four-factor,REBOUNDING,Q2 FY27
+UJJIVANSFB,"Ujjivan Small Finance Bank Limited",Micro cap,Financials (bank),83,Four-factor,Not formed,Q2 FY27
+WABAG,"VA Tech Wabag Limited",Micro cap,Main,83,Four-factor,ESTABLISHED,Q2 FY27
+YATHARTH,"Yatharth Hospital & Trauma Care Services Limited",Micro cap,Main,83,Four-factor,Not formed,Q2 FY27
+AVL,"Aditya Vision Limited",Micro cap,Main,82,Four-factor,Not formed,Q2 FY27
+BECTORFOOD,"Mrs. Bectors Food Specialities Limited",Micro cap,Main,82,Four-factor,ESTABLISHED,Q2 FY27
+CORONA,"CORONA Remedies Limited",Micro cap,Main,82,Provisional (3 of 4),Not formed,Q2 FY27
+GHCL,"GHCL Limited",Micro cap,Main,82,Provisional (3 of 4),Not formed,Q2 FY27
+SANDUMA,"Sandur Manganese & Iron Ores Limited",Micro cap,Main,82,Four-factor,REBOUNDING,Q2 FY27
+PRSMJOHNSN,"Prism Johnson Limited",Micro cap,Main,81,Four-factor,BUILDING,Q2 FY27
+EUREKAFORB,"Eureka Forbes Limited",Micro cap,Main,80,Provisional (3 of 4),Not formed,Q2 FY27
+PNGJL,"P N Gadgil Jewellers Limited",Micro cap,Main,80,Four-factor,Not formed,Q2 FY27
+WELENT,"Welspun Enterprises Limited",Micro cap,Main,80,Four-factor,REBOUNDING,Q2 FY27
+AKUMS,"Akums Drugs and Pharmaceuticals Limited",Micro cap,Main,79,Four-factor,ESTABLISHED,Q2 FY27
+CRAMC,"Canara Robeco Asset Management Company Limited",Micro cap,Financials (fee_based),79,Four-factor,Not formed,Q2 FY27
+JSFB,"Jana Small Finance Bank Limited",Micro cap,Financials (bank),79,Four-factor,Not formed,Q2 FY27
+BBOX,"Black Box Limited",Micro cap,Main,78,Four-factor,FADING,Q2 FY27
+IXIGO,"Le Travenues Technology Limited",Micro cap,Main,78,Four-factor,EMERGING,Q2 FY27
+TRIVENI,"Triveni Engineering & Industries Limited",Micro cap,Main,78,Four-factor,BUILDING,Q2 FY27
+NAZARA,"Nazara Technologies Limited",Micro cap,Main,77,Four-factor,Not formed,Q2 FY27
+APOLLO,"Apollo Micro Systems Limited",Micro cap,Main,76,Four-factor,Not formed,Q2 FY27
+GRINDWELL,"Grindwell Norton Limited",Micro cap,Main,76,Four-factor,FADING,Q2 FY27
+HGINFRA,"H.G. Infra Engineering Limited",Micro cap,Main,75,Four-factor,BUILDING,Q2 FY27
+SHAREINDIA,"Share India Securities Limited",Micro cap,Financials (fee_based),75,Four-factor,Not formed,Q2 FY27
+SUDARSCHEM,"Sudarshan Chemical Industries Limited",Micro cap,Main,75,Four-factor,Not formed,Q2 FY27
+AZAD,"Azad Engineering Limited",Micro cap,Main,74,Four-factor,Not formed,Q2 FY27
+IMFA,"Indian Metals & Ferro Alloys Limited",Micro cap,Main,74,Four-factor,FADING,Q2 FY27
+KITEX,"Kitex Garments Limited",Micro cap,Main,74,Provisional (3 of 4),Not formed,Q2 FY27
+LLOYDSENT,"Lloyds Enterprises Limited",Micro cap,Main,72,Provisional (3 of 4),Not formed,Q2 FY27
+VMART,"V-Mart Retail Limited",Micro cap,Main,72,Four-factor,FADING,Q2 FY27
+GPPL,"Gujarat Pipavav Port Limited",Micro cap,Main,71,Provisional (3 of 4),Not formed,Q2 FY27
+REDTAPE,"Redtape Limited",Micro cap,Main,71,Provisional (3 of 4),Not formed,Q2 FY27
+SWSOLAR,"Sterling and Wilson Renewable Energy Limited",Micro cap,Main,71,Four-factor,EMERGING,Q2 FY27
+VIPIND,"VIP Industries Limited",Micro cap,Main,71,Provisional (3 of 4),Not formed,Q2 FY27
+BALAMINES,"Balaji Amines Limited",Micro cap,Main,69,Four-factor,REBOUNDING,Q2 FY27
+GAEL,"Gujarat Ambuja Exports Limited",Micro cap,Main,69,Four-factor,FADING,Q2 FY27
+ARVINDFASN,"Arvind Fashions Limited",Micro cap,Main,68,Provisional (3 of 4),Not formed,Q2 FY27
+RCF,"Rashtriya Chemicals and Fertilizers Limited",Micro cap,Main,68,Four-factor,FADING,Q2 FY27
+AGARWALEYE,"Dr. Agarwal's Health Care Limited",Micro cap,Main,67,Four-factor,Not formed,Q2 FY27
+MAHSCOOTER,"Maharashtra Scooters Limited",Micro cap,Financials (holdco),67,Provisional (3 of 4),Not formed,Q2 FY27
+RTNINDIA,"RattanIndia Enterprises Limited",Micro cap,Main,67,Four-factor,RECOVERING,Q2 FY27
+TIMETECHNO,"Time Technoplast Limited",Micro cap,Main,67,Four-factor,ESTABLISHED,Q2 FY27
+AETHER,"Aether Industries Limited",Micro cap,Main,66,Four-factor,Not formed,Q2 FY27
+BLACKBUCK,"BLACKBUCK LIMITED",Micro cap,Main,66,Four-factor,Not formed,Q2 FY27
+INOXINDIA,"INOX India Limited",Micro cap,Main,66,Four-factor,REBOUNDING,Q2 FY27
+KRN,"KRN Heat Exchanger and Refrigeration Limited",Micro cap,Main,66,Four-factor,FADING,Q2 FY27
+MOIL,"MOIL Limited",Micro cap,Main,66,Four-factor,FADING,Q2 FY27
+OPTIEMUS,"Optiemus Infracom Limited",Micro cap,Main,66,Four-factor,ESTABLISHED,Q2 FY27
+PURVA,"Puravankara Limited",Micro cap,Main,66,Four-factor,Not formed,Q2 FY27
+QUESS,"Quess Corp Limited",Micro cap,Main,66,Four-factor,Not formed,Q2 FY27
+REFEX,"Refex Industries Limited",Micro cap,Main,66,Four-factor,Not formed,Q2 FY27
+SUDEEPPHRM,"Sudeep Pharma Limited",Micro cap,Main,66,Four-factor,Not formed,Q2 FY27
+TANLA,"Tanla Platforms Limited",Micro cap,Main,66,Four-factor,Not formed,Q2 FY27
+UTLSOLAR,"Fujiyama Power Systems Limited",Micro cap,Main,66,Four-factor,Not formed,Q2 FY27
+WEWORK,"WeWork India Management Limited",Micro cap,Main,66,Four-factor,Not formed,Q2 FY27
+CAMPUS,"Campus Activewear Limited",Micro cap,Main,65,Four-factor,Not formed,Q2 FY27
+LLOYDSENGG,"LLOYDS ENGINEERING WORKS LIMITED",Micro cap,Main,65,Four-factor,FADING,Q2 FY27
+NETWORK18,"Network18 Media & Investments Limited",Micro cap,Main,65,Four-factor,Not formed,Q2 FY27
+SFL,"Sheela Foam Limited",Micro cap,Main,65,Four-factor,Not formed,Q2 FY27
+SHRIPISTON,"SPR Auto Technologies Limited",Micro cap,Main,65,Four-factor,Not formed,Q2 FY27
+STAR,"Strides Pharma Science Limited",Micro cap,Main,65,Four-factor,Not formed,Q2 FY27
+SURYAROSNI,"Surya Roshni Limited",Micro cap,Main,65,Four-factor,Not formed,Q2 FY27
+WESTLIFE,"WESTLIFE FOODWORLD LIMITED",Micro cap,Main,65,Four-factor,Not formed,Q2 FY27
+ATLANTAELE,"Atlanta Electricals Limited",Micro cap,Main,64,Four-factor,Not formed,Q2 FY27
+EPL,"EPL Limited",Micro cap,Main,64,Four-factor,EMERGING,Q2 FY27
+GODREJAGRO,"Godrej Agrovet Limited",Micro cap,Main,64,Four-factor,REBOUNDING,Q2 FY27
+SKIPPER,"Skipper Limited",Micro cap,Main,64,Four-factor,FADING,Q2 FY27
+BAJAJELEC,"Bajaj Electricals Limited",Micro cap,Main,63,Four-factor,FADING,Q2 FY27
+CSBBANK,"CSB Bank Limited",Micro cap,Financials (bank),63,Four-factor,Not formed,Q2 FY27
+ASKAUTOLTD,"ASK Automotive Limited",Micro cap,Main,62,Four-factor,Not formed,Q2 FY27
+GNFC,"Gujarat Narmada Valley Fertilizers and Chemicals Limited",Micro cap,Main,62,Four-factor,FADING,Q2 FY27
+POWERMECH,"Power Mech Projects Limited",Micro cap,Main,62,Four-factor,Not formed,Q2 FY27
+EDELWEISS,"Edelweiss Financial Services Limited",Micro cap,Financials (holdco),61,Four-factor,FADING,Q2 FY27
+PRICOLLTD,"Pricol Limited",Micro cap,Main,61,Provisional (3 of 4),Not formed,Q2 FY27
+SHAILY,"Shaily Engineering Plastics Limited",Micro cap,Main,61,Four-factor,Not formed,Q2 FY27
+MANORAMA,"Manorama Industries Limited",Micro cap,Main,60,Provisional (3 of 4),Not formed,Q2 FY27
+PRIVISCL,"Privi Speciality Chemicals Limited",Micro cap,Main,60,Provisional (3 of 4),Not formed,Q2 FY27
+STYL,"Seshaasai Technologies Limited",Micro cap,Financials (fee_based),60,Four-factor,Not formed,Q2 FY27
+THYROCARE,"Thyrocare Technologies Limited",Micro cap,Main,60,Four-factor,FADING,Q2 FY27
+TRANSRAILL,"Transrail Lighting Limited",Micro cap,Main,60,Provisional (3 of 4),Not formed,Q2 FY27
+ORKLAINDIA,"Orkla India Limited",Micro cap,Main,59,Four-factor,Not formed,Q2 FY27
+SENCO,"Senco Gold Limited",Micro cap,Main,59,Provisional (3 of 4),Not formed,Q2 FY27
+SUBROS,"Subros Limited",Micro cap,Main,59,Provisional (3 of 4),Not formed,Q2 FY27
+ALOKINDS,"Alok Industries Limited",Micro cap,Main,58,Provisional (3 of 4),Not formed,Q2 FY27
+CUPID,"Cupid Limited",Micro cap,Main,58,Provisional (3 of 4),Not formed,Q2 FY27
+KIRLOSBROS,"Kirloskar Brothers Limited",Micro cap,Main,58,Provisional (3 of 4),Not formed,Q2 FY27
+MASTEK,"Mastek Limited",Micro cap,Main,58,Four-factor,FADING,Q2 FY27
+SHILPAMED,"Shilpa Medicare Limited",Micro cap,Main,58,Provisional (3 of 4),Not formed,Q2 FY27
+THANGAMAYL,"Thangamayil Jewellery Limited",Micro cap,Main,58,Provisional (3 of 4),Not formed,Q2 FY27
+WEBELSOLAR,"Websol Energy System Limited",Micro cap,Main,58,Provisional (3 of 4),Not formed,Q2 FY27
+INDIASHLTR,"India Shelter Finance Corporation Limited",Micro cap,Financials (lender),57,Four-factor,Not formed,Q2 FY27
+KANSAINER,"Kansai Nerolac Paints Limited",Micro cap,Main,57,Provisional (3 of 4),Not formed,Q2 FY27
+RELAXO,"Relaxo Footwears Limited",Micro cap,Main,57,Provisional (3 of 4),Not formed,Q2 FY27
+BORORENEW,"BOROSIL RENEWABLES LIMITED",Micro cap,Main,56,Provisional (3 of 4),Not formed,Q2 FY27
+CCAVENUE,"AvenuesAI Limited",Micro cap,Financials (fee_based),56,Four-factor,Not formed,Q2 FY27
+ETHOSLTD,"Ethos Limited",Micro cap,Main,56,Four-factor,Not formed,Q2 FY27
+FINPIPE,"Finolex Industries Limited",Micro cap,Main,56,Four-factor,WATCH,Q2 FY27
+HCG,"Healthcare Global Enterprises Limited",Micro cap,Main,56,Four-factor,Not formed,Q2 FY27
+IFBIND,"IFB Industries Limited",Micro cap,Main,56,Four-factor,FADING,Q2 FY27
+MEDPLUS,"Medplus Health Services Limited",Micro cap,Main,56,Four-factor,Not formed,Q2 FY27
+ROUTE,"ROUTE MOBILE LIMITED",Micro cap,Main,56,Four-factor,FADING,Q2 FY27
+SAMHI,"Samhi Hotels Limited",Micro cap,Main,56,Four-factor,Not formed,Q2 FY27
+VARROC,"Varroc Engineering Limited",Micro cap,Main,56,Four-factor,Not formed,Q2 FY27
+VOLTAMP,"Voltamp Transformers Limited",Micro cap,Main,56,Provisional (3 of 4),Not formed,Q2 FY27
+ACI,"Archean Chemical Industries Limited",Micro cap,Main,55,Provisional (3 of 4),Not formed,Q2 FY27
+ELLEN,"Ellenbarrie Industrial Gases Limited",Micro cap,Main,55,Four-factor,Not formed,Q2 FY27
+GMRP&UI,"GMR Power and Urban Infra Limited",Micro cap,Main,55,Four-factor,FADING,Q2 FY27
+HERITGFOOD,"Heritage Foods Limited",Micro cap,Main,55,Four-factor,WATCH,Q2 FY27
+TIPSMUSIC,"Tips Music Limited",Micro cap,Main,55,Four-factor,Not formed,Q2 FY27
+VAIBHAVGBL,"Vaibhav Global Limited",Micro cap,Main,55,Four-factor,FADING,Q2 FY27
+WAAREERTL,"Waaree Renewable Technologies Limited",Micro cap,Main,55,Four-factor,EMERGING,Q2 FY27
+AURIONPRO,"Aurionpro Solutions Limited",Micro cap,Main,54,Four-factor,RECOVERING,Q2 FY27
+AXISCADES,"AXISCADES Technologies Limited",Micro cap,Main,54,Four-factor,Not formed,Q2 FY27
+DBL,"Dilip Buildcon Limited",Micro cap,Main,54,Four-factor,Not formed,Q2 FY27
+KPIGREEN,"KPI Green Energy Limited",Micro cap,Main,54,Four-factor,Not formed,Q2 FY27
+MAHSEAMLES,"Maharashtra Seamless Limited",Micro cap,Main,54,Four-factor,Not formed,Q2 FY27
+MANYAVAR,"Vedant Fashions Limited",Micro cap,Main,54,Provisional (3 of 4),Not formed,Q2 FY27
+NFL,"National Fertilizers Limited",Micro cap,Main,54,Four-factor,FADING,Q2 FY27
+RAYMONDLSL,"Raymond Lifestyle Limited",Micro cap,Main,54,Four-factor,FADING,Q2 FY27
+ZAGGLE,"Zaggle Prepaid Ocean Services Limited",Micro cap,Main,54,Four-factor,Not formed,Q2 FY27
+GMMPFAUDLR,"GMM Pfaudler Limited",Micro cap,Main,53,Four-factor,FADING,Q2 FY27
+GSFC,"Gujarat State Fertilizers & Chemicals Limited",Micro cap,Main,53,Four-factor,FADING,Q2 FY27
+RATNAMANI,"Ratnamani Metals & Tubes Limited",Micro cap,Main,53,Four-factor,FADING,Q2 FY27
+SHAKTIPUMP,"Shakti Pumps (India) Limited",Micro cap,Main,53,Four-factor,WATCH,Q2 FY27
+BIRLACORPN,"Birla Corporation Limited",Micro cap,Main,52,Four-factor,REBOUNDING,Q2 FY27
+JYOTHYLAB,"Jyothy Labs Limited",Micro cap,Main,52,Four-factor,Not formed,Q2 FY27
+RELIGARE,"Religare Enterprises Limited",Micro cap,Financials (holdco),52,Four-factor,Not formed,Q2 FY27
+STYRENIX,"Styrenix Performance Materials Limited",Micro cap,Main,52,Four-factor,Not formed,Q2 FY27
+RENUKA,"Shree Renuka Sugars Limited",Micro cap,Main,49,Four-factor,FADING,Q2 FY27
+GREAVESCOT,"Greaves Cotton Limited",Micro cap,Main,48,Four-factor,Not formed,Q2 FY27
+PNCINFRA,"PNC Infratech Limited",Micro cap,Main,48,Four-factor,FADING,Q2 FY27
+KSB,"Ksb Limited",Micro cap,Main,47,Four-factor,Not formed,Q2 FY27
+HCC,"Hindustan Construction Company Limited",Micro cap,Main,46,Four-factor,Not formed,Q2 FY27
+TI,"Tilaknagar Industries Limited",Micro cap,Main,46,Provisional (3 of 4),Not formed,Q2 FY27
+KNRCON,"KNR Constructions Limited",Micro cap,Main,45,Four-factor,Not formed,Q2 FY27
+PRAJIND,"Praj Industries Limited",Micro cap,Main,45,Four-factor,Not formed,Q2 FY27
+AEQUS,"Aequs Limited",Micro cap,Main,44,Four-factor,Not formed,Q2 FY27
+JUSTDIAL,"Just Dial Limited",Micro cap,Main,44,Provisional (3 of 4),Not formed,Q2 FY27
+ORIENTCEM,"Orient Cement Limited",Micro cap,Main,44,Four-factor,Not formed,Q2 FY27
+AHLUCONT,"Ahluwalia Contracts (India) Limited",Micro cap,Main,43,Provisional (3 of 4),Not formed,Q2 FY27
+ELECTCAST,"Electrosteel Castings Limited",Micro cap,Main,43,Provisional (3 of 4),Not formed,Q2 FY27
+JSLL,"Jeena Sikho Lifecare Limited",Micro cap,Main,43,Provisional (3 of 4),Not formed,Q2 FY27
+SMLMAH,"SML Mahindra Limited",Micro cap,Main,43,Provisional (3 of 4),Not formed,Q2 FY27
+EIEL,"Enviro Infra Engineers Limited",Micro cap,Main,42,Provisional (3 of 4),Not formed,Q2 FY27
+SAFARI,"Safari Industries (India) Limited",Micro cap,Main,42,Provisional (3 of 4),Not formed,Q2 FY27
+CELLO,"Cello World Limited",Micro cap,Main,41,Four-factor,Not formed,Q2 FY27
+DBREALTY,"Valor Estate Limited",Micro cap,Main,41,Provisional (3 of 4),Not formed,Q2 FY27
+INDIGOPNTS,"Indigo Paints Limited",Micro cap,Main,41,Provisional (3 of 4),Not formed,Q2 FY27
+JLHL,"Jupiter Life Line Hospitals Limited",Micro cap,Main,41,Four-factor,Not formed,Q2 FY27
+THOMASCOOK,"Thomas Cook  (India)  Limited",Micro cap,Main,41,Four-factor,Not formed,Q2 FY27
+SAATVIKGL,"Saatvik Green Energy Limited",Micro cap,Main,40,Four-factor,Not formed,Q2 FY27
+STARCEMENT,"Star Cement Limited",Micro cap,Main,40,Provisional (3 of 4),Not formed,Q2 FY27
+SUPRIYA,"Supriya Lifescience Limited",Micro cap,Main,40,Provisional (3 of 4),Not formed,Q2 FY27
+INDIAGLYCO,"India Glycols Limited",Micro cap,Main,39,Four-factor,FADING,Q2 FY27
+ASHAPURMIN,"Ashapura Minechem Limited",Micro cap,Main,38,Four-factor,Not formed,Q2 FY27
+NESCO,"Nesco Limited",Micro cap,Main,38,Four-factor,FADING,Q2 FY27
+CERA,"Cera Sanitaryware Limited",Micro cap,Main,37,Four-factor,Not formed,Q2 FY27
+ASHOKA,"Ashoka Buildcon Limited",Micro cap,Main,36,Four-factor,WATCH,Q2 FY27
+PICCADIL,"Piccadily Agro Industries Limited",Micro cap,Main,36,Four-factor,Not formed,Q2 FY27
+TEXRAIL,"Texmaco Rail & Engineering Limited",Micro cap,Main,35,Four-factor,WATCH,Q2 FY27
+AVANTIFEED,"Avanti Feeds Limited",Micro cap,Main,34,Four-factor,WATCH,Q2 FY27
+IONEXCHANG,"ION Exchange (India) Limited",Micro cap,Main,34,Four-factor,FADING,Q2 FY27
+JKLAKSHMI,"JK Lakshmi Cement Limited",Micro cap,Main,34,Four-factor,Not formed,Q2 FY27
+PTC,"PTC India Limited",Micro cap,Main,34,Four-factor,FADING,Q2 FY27
+RALLIS,"Rallis India Limited",Micro cap,Main,30,Provisional (3 of 4),Not formed,Q2 FY27
+PARKHOSPS,"Park Medi World Limited",Micro cap,Main,29,Four-factor,Not formed,Q2 FY27
+CRIZAC,"Crizac Limited",Micro cap,Main,28,Provisional (3 of 4),Not formed,Q2 FY27
+ANUP,"The Anup Engineering Limited",Micro cap,Main,27,Provisional (3 of 4),Not formed,Q2 FY27
+HEMIPROP,"Hemisphere Properties India Limited",Micro cap,Main,27,Provisional (3 of 4),Not formed,Q2 FY27
+KIRLPNU,"Kirloskar Pneumatic Company Limited",Micro cap,Main,27,Four-factor,FADING,Q2 FY27
+VIKRAMSOLR,"Vikram Solar Limited",Micro cap,Main,25,Four-factor,Not formed,Q2 FY27
+OSWALPUMPS,"Oswal Pumps Limited",Micro cap,Main,20,Provisional (3 of 4),Not formed,Q2 FY27
+EMBDL,"Embassy Developments Limited",Micro cap,Main,13,Provisional (3 of 4),Not formed,Q2 FY27
+SKFINDIA,"SKF India Limited",Micro cap,Main,12,Provisional (3 of 4),Not formed,Q2 FY27

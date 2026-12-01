@@ -4,11 +4,14 @@ type SourceText = { sourceUrl: string; sourceDate: string | null; text: string }
 
 const TERMS: Record<FcsFactor, RegExp> = {
   earnings: /\b(?:revenue|income|sales|profit|earnings|ebitda|eps|turnover)\b/gi,
-  economics: /\b(?:margin|realization|realisation|yield|spread|pricing|unit economics|ebitda|nim)\b/gi,
+  // Insurer terms added 1 Dec 2026 (VNB margin and combined ratio never reached the reader for HDFC Life / Star Health).
+  economics: /\b(?:margin|realization|realisation|yield|spread|pricing|unit economics|ebitda|nim|vnb|value of new business|combined\s*ratio|claims?\s*ratio|loss\s*ratio|expense\s*ratio)\b/gi,
   // Segment tables, tonnage, despatches, occupancy and bookings added 19 Nov 2026: segment
   // tables and cement/steel volumes were never shown to the reader (Phase A, 20 of 28 missing Execution).
   execution: /\b(?:order book|order inflow|order backlog|orders? received|volumes?|capacity|utili[sz]ation|commissioning|delivery|deliveries|deal wins|contract value|market share|production|offtake|attrition|client additions|segments?|segmental|segment[- ]wise|despatch(?:es)?|dispatch(?:es)?|tonnes|tonnage|MT|MMT|LMT|KT|occupancy|RevPAR|ARR|bookings|pre-?sales|units sold|sold|subscribers|customers|ARPU|footfalls?|stores|cases)\b/gi,
-  balance_sheet: /\b(?:debt|equity|net worth|cash flow|cash and cash|liquidity|working capital|receivables|inventory|coverage|capital adequacy|asset quality|gnpa|nnpa)\b/gi,
+  // Lender asset-quality terms added 1 Dec 2026: NBFC Reg 52(4) ratio tables print "Stage 3 Loan Assets to Gross
+  // Loan Assets", "Gross/Net NPA" and OCR text often loses the space in "CapitalAdequacy"; none reached the reader before.
+  balance_sheet: /\b(?:debt|equity|net worth|cash flow|cash and cash|liquidity|working capital|receivables|inventory|coverage|capital\s*adequacy|crar|asset quality|gnpa|nnpa|(?:gross|net)\s*npa|npas?|stage\s*(?:3|iii))\b/gi,
 };
 
 /** Statement headings whose whole table is kept (labels and numbers may be printed in separate blocks). */
@@ -44,7 +47,12 @@ export function selectFcsFactorContext(documents: readonly SourceText[], factor:
       // narrative mentions, then retain source order in the final prompt.
       const numbers = [...passage.matchAll(/(?<![\w])\d[\d,]*(?:\.\d+)?%?/g)].length;
       const dates = [...passage.matchAll(/\b(?:20\d{2}|\d{1,2}[-./]\d{1,2}[-./]20\d{2})\b/g)].length;
-      candidates.push({ start, end, score: Math.min(numbers, 30) + Math.min(dates, 5) * 2 });
+      // Lender asset quality (1 Dec 2026): ratio tables ranked behind number-dense debt/coverage passages and were
+      // cut by the window limit (Manappuram Reg 52(4) table ranked 26th). Rank passages naming it first.
+      const assetQuality = (factor === 'balance_sheet' && /stage\s*(?:3|iii)\b|\bg?n?npa\b|(?:gross|net)\s*npa|capital\s*adequacy|\bcrar\b/i.test(passage))
+        // Same for insurer economics: VNB margin / combined ratio tables ranked behind other margin passages.
+        || (factor === 'economics' && /\bvnb\b|value of new business|combined\s*ratio/i.test(passage)) ? 40 : 0;
+      candidates.push({ start, end, score: Math.min(numbers, 30) + Math.min(dates, 5) * 2 + assetQuality });
     }
     candidates.sort((a, b) => b.score - a.score || a.start - b.start);
     ranges.push(...candidates.slice(0, factor === 'execution' ? 16 : 12).map(({ start, end }): [number, number] => [start, end]));
