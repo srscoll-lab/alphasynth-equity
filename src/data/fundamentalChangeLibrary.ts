@@ -23,6 +23,10 @@ export type FundamentalChangeRecord = {
   /** From the owner's 26 Nov 2026 research batch (NSE XBRL); opens the batch report view. */
   researchBatch?: boolean;
   checkpoints: number;
+  /** Screener (1 Dec 2026): FCS change against the immediately preceding quarter, only when both checkpoints are on the
+   * same like-for-like basis as the published FCS; null otherwise. */
+  fcsChange?: number | null;
+  previousPeriod?: string | null;
   /** "financials": banks, NBFCs and fee-based financials, shown in their own lane (owner, 27 Nov 2026). */
   lane?: "financials";
   financialKind?: FinancialKind;
@@ -40,12 +44,31 @@ export const withLane = (symbol: string): Pick<FundamentalChangeRecord, "lane" |
 
 const radarBySymbol = new Map(expandedRadarData.companies.map((company) => [company.symbol, company]));
 
+/** "Q2 FY27" -> "Q1 FY27"; "Q1 FY27" -> "Q4 FY26". */
+export function priorQuarterLabel(period:string):string|null{
+ const m=/^Q([1-4]) FY(\d{2})$/.exec(period.trim());if(!m)return null;
+ const q=Number(m[1]),fy=Number(m[2]);return q===1?`Q4 FY${String(fy-1).padStart(2,'0')}`:`Q${q-1} FY${m[2]}`;
+}
+/** Change against the immediately preceding quarter, only when the current checkpoint equals the published FCS. */
+export function quarterChange(company:Pick<ResearchBatchCompany,'fcsScore'|'fcsPeriod'|'checkpoints'>):{fcsChange:number|null;previousPeriod:string|null}{
+ const prior=priorQuarterLabel(company.fcsPeriod);
+ // A quarter with no score is stored as fcs: null; null - n would read as 0 - n, so require numbers on both sides.
+ const scored=company.checkpoints.filter(c=>Number.isFinite(c.fcs));
+ const current=scored.find(c=>c.period===company.fcsPeriod);
+ const previous=prior?scored.find(c=>c.period===prior):undefined;
+ return current&&previous&&current.fcs===company.fcsScore?{fcsChange:current.fcs-previous.fcs,previousPeriod:prior}:{fcsChange:null,previousPeriod:null};
+}
+
 export function researchBatchLibraryRecord(company:ResearchBatchCompany,informationCutoff:string):FundamentalChangeRecord {
  const radar=radarBySymbol.get(company.symbol);
- const ready=!!company.lifecycle&&company.checkpoints.length===3;
+ // Count only quarters that have a score (unscored quarters are stored as fcs: null).
+ const scoredCheckpoints=company.checkpoints.filter(c=>Number.isFinite(c.fcs)).length;
+ const ready=!!company.lifecycle&&scoredCheckpoints===3;
+ const change=quarterChange(company);
  return {symbol:company.symbol,companyName:company.companyName,sector:radar?.market_cap_segment.industry||'Unclassified',capSegment:radar?.market_cap_segment.label||'Unclassified',
   fcsScore:company.fcsScore,fcsPeriod:company.fcsPeriod,fcsAsOf:informationCutoff,evidenceReadiness:company.provisional?'PROVISIONAL_THREE_FACTOR':'FOUR_FACTOR_READY',
-  lifecycle:ready?company.lifecycle:null,lifecycleReady:ready,lifecycleAsOf:ready?company.periodEnd:null,checkpoints:company.checkpoints.length,
+  lifecycle:ready?company.lifecycle:null,lifecycleReady:ready,lifecycleAsOf:ready?company.periodEnd:null,checkpoints:scoredCheckpoints,
+  fcsChange:change.fcsChange,previousPeriod:change.previousPeriod,
   momentumState:radar?.radar_state||'UNAVAILABLE',momentumScore:radar?.experimental_rank_score??null,momentumAsOf:radar?.as_of_date||'',
   universeRelativeStrength:radar?.relative_strength_to_universe??null,sectorRelativeStrength:radar?.relative_strength_to_sector??null,
   sourceCohort:'research_batch',researchBatch:true,...withLane(company.symbol)};

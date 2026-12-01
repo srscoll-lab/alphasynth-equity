@@ -752,3 +752,16 @@ Rollback: --to-revisions=alphasynth-equity-fcsbatch1128=100 --update-tags=expect
 NOT committed: ~48 files alphasynth-equity, ~44 alphasynth-bms-v2; 3 local commits unpushed (5431960, a466dba, 6053871). Commit only on owner's word.
 Next (proposed to owner): commit; cross-company screener (732 FCS now); shortlist dashboard; marketing/blog posts; last 18 gaps later.
 - 1 Dec: committed on owner's word — alphasynth-equity 2ea3be4 (branch claude/fcs-mixed-source; working tree clean), alphasynth-bms-v2 20659fe (two registry configs only; other earlier uncommitted work there left untouched). Not pushed.
+
+## 1 Dec 2026 — cross-company FCS screener (local, not deployed, not committed)
+Owner: "Start the screener". Built into the Fundamental Change Library (src/components/FundamentalChangeLibrary.tsx):
+FCS range, lifecycle-stage chips (incl. "Not formed yet"), sector, score type (four-factor / provisional), change vs previous quarter
+(up/down 5 or 10), four presets (Early improvers; Consistently strong; Rising this quarter; Losing strength), new sortable
+"Vs prev. quarter" column, "most represented sectors in this view" line, CSV export of the filtered list. Each lane separate as before.
+src/data/fundamentalChangeLibrary.ts: quarterChange()/priorQuarterLabel() — change only when the previous checkpoint is the immediately
+preceding quarter and the current checkpoint equals the published FCS; null checkpoints (unscored quarters) ignored. Also fixed the
+"N of 3 comparable periods" count, which used to count unscored (null) quarters.
+Data: 430 companies have a like-for-like quarter change; 94 rose 10+ (ZENTEC +58 top), RALLIS -53 bottom.
+Checked in local preview (5174): presets, sort, sector line, mobile 375px (no horizontal scroll). tsc, vite build, 3 verify suites pass.
+Next: owner commit + deploy (suggested tag fcsscreen1201; rollback fcsbatch1201).
+- 1 Dec (owner: screener too small): restyled as a prominent "FCS Screener" card (large bold heading, NEW badge, bigger preset cards/text, glowing border), moved above the other filters, plus an "Open the FCS Screener" button in the library header that scrolls to it. Checked in preview; build + verify pass.

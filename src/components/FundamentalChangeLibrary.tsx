@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, BookOpen, BookOpenCheck, Calculator, FileCheck2, Library, Search, ShieldCheck } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, BookOpen, BookOpenCheck, Calculator, Download, FileCheck2, Library, RotateCcw, Search, ShieldCheck, SlidersHorizontal } from "lucide-react";
 import { fundamentalChangeLibrary, onDemandLibraryRecord, researchBatchLibraryRecord, withoutEarlierMethodLenders, type FundamentalChangeRecord } from "../data/fundamentalChangeLibrary";
 import scoreDetails from "../data/fundamentalChangeScoreDetails.json";
 import FundamentalReviewLauncher from "./FundamentalReviewLauncher";
@@ -10,8 +10,13 @@ import ResearchBatchReport from './ResearchBatchReport';
 import { lifecycleDisplay } from "../lifecycle-copy";
 import { financialKindLabel } from "../data/fcsFinancialsLane";
 
-type SortKey = "fcsScore" | "momentumScore" | "companyName" | "fcsAsOf";
+type SortKey = "fcsScore" | "momentumScore" | "companyName" | "fcsAsOf" | "fcsChange";
 type SortDirection = "asc" | "desc";
+type ScoreType = "ALL" | "FOUR_FACTOR_READY" | "PROVISIONAL_THREE_FACTOR";
+type ChangeFilter = "ANY" | "UP10" | "UP5" | "DOWN5" | "DOWN10";
+
+/** Screener (1 Dec 2026): filters added to the library. Research filters only — not a recommendation or ranking. */
+const screenerDefaults = { fcsMin: 0, fcsMax: 100, stages: [] as string[], sector: "ALL", scoreType: "ALL" as ScoreType, change: "ANY" as ChangeFilter };
 
 const librarySessionState: {
   query: string;
@@ -21,7 +26,7 @@ const librarySessionState: {
   lane: "standard" | "financials";
   sortKey: SortKey;
   sortDirection: SortDirection;
-} = {
+} & typeof screenerDefaults = {
   query: "",
   momentumState: "ALL",
   capSegment: "ALL",
@@ -29,7 +34,22 @@ const librarySessionState: {
   lane: "standard",
   sortKey: "fcsScore",
   sortDirection: "desc",
+  ...screenerDefaults,
 };
+
+const NOT_FORMED = "NOT_FORMED";
+const changeFilters: Array<[ChangeFilter, string]> = [["ANY", "Any change"], ["UP10", "Up 10+ points"], ["UP5", "Up 5+ points"], ["DOWN5", "Down 5+ points"], ["DOWN10", "Down 10+ points"]];
+const changeMatches = (filter: ChangeFilter, value: number | null | undefined) => filter === "ANY" ? true
+  : value === null || value === undefined ? false
+  : filter === "UP10" ? value >= 10 : filter === "UP5" ? value >= 5 : filter === "DOWN5" ? value <= -5 : value <= -10;
+/** One-click screens. Each only sets filters; the user can adjust any of them afterwards. */
+const screenerPresets: Array<{ id: string; title: string; copy: string; apply: Partial<typeof screenerDefaults> & { readiness?: "ALL" | "LIFECYCLE_READY" | "FCS_ONLY" } }> = [
+  { id: "early", title: "Early improvers", copy: "Recent improvement, Building improvement, Rebounding or Recovering · FCS 70+", apply: { stages: ["EMERGING", "BUILDING", "REBOUNDING", "RECOVERING"], fcsMin: 70 } },
+  { id: "established", title: "Consistently strong", copy: "Consistently strong lifecycle · FCS 80+", apply: { stages: ["ESTABLISHED"], fcsMin: 80 } },
+  { id: "rising", title: "Rising this quarter", copy: "FCS up 10+ points on the previous quarter", apply: { change: "UP10" } },
+  { id: "fading", title: "Losing strength", copy: "Recent weakening or No clear trend lifecycle", apply: { stages: ["FADING", "WATCH"] } },
+];
+const csvCell = (value: unknown) => `"${String(value ?? "").replace(/"/g, '""')}"`;
 
 type ScoreImpact = {
   metric_id: string;
@@ -127,6 +147,12 @@ export default function FundamentalChangeLibrary({ initialSymbol = null, onBack,
   const [lane, setLane] = useState<"standard" | "financials">(librarySessionState.lane);
   const [sortKey, setSortKey] = useState<SortKey>(librarySessionState.sortKey);
   const [sortDirection, setSortDirection] = useState<SortDirection>(librarySessionState.sortDirection);
+  const [fcsMin, setFcsMin] = useState(librarySessionState.fcsMin);
+  const [fcsMax, setFcsMax] = useState(librarySessionState.fcsMax);
+  const [stages, setStages] = useState<string[]>(librarySessionState.stages);
+  const [sector, setSector] = useState(librarySessionState.sector);
+  const [scoreType, setScoreType] = useState<ScoreType>(librarySessionState.scoreType);
+  const [change, setChange] = useState<ChangeFilter>(librarySessionState.change);
   const [selectedSymbol, setSelectedSymbol] = useState<string | null>(
     initialSymbol || null,
   );
@@ -136,14 +162,16 @@ export default function FundamentalChangeLibrary({ initialSymbol = null, onBack,
   }, [initialSymbol]);
 
   useEffect(() => {
-    Object.assign(librarySessionState, { query, momentumState, capSegment, readiness, lane, sortKey, sortDirection });
-  }, [capSegment, momentumState, query, readiness, lane, sortDirection, sortKey]);
+    Object.assign(librarySessionState, { query, momentumState, capSegment, readiness, lane, sortKey, sortDirection, fcsMin, fcsMax, stages, sector, scoreType, change });
+  }, [capSegment, momentumState, query, readiness, lane, sortDirection, sortKey, fcsMin, fcsMax, stages, sector, scoreType, change]);
   // Financials are never ranked against other companies: each lane is listed and sorted on its own.
   const laneLibrary = useMemo(() => currentLibrary.filter((record) => (record.lane === "financials") === (lane === "financials")), [currentLibrary, lane]);
   const financialsCount = useMemo(() => currentLibrary.filter((record) => record.lane === "financials").length, [currentLibrary]);
 
   const momentumStates = useMemo(() => unique(laneLibrary.map((record) => record.momentumState)), [laneLibrary]);
   const capSegments = useMemo(() => unique(laneLibrary.map((record) => record.capSegment)), [laneLibrary]);
+  const sectors = useMemo(() => unique(laneLibrary.map((record) => record.sector)), [laneLibrary]);
+  const lifecycleStages = useMemo(() => unique(laneLibrary.filter((record) => record.lifecycleReady && record.lifecycle).map((record) => String(record.lifecycle))), [laneLibrary]);
   const records = useMemo(() => {
     const normalized = query.trim().toLowerCase();
     return laneLibrary
@@ -151,19 +179,54 @@ export default function FundamentalChangeLibrary({ initialSymbol = null, onBack,
       .filter((record) => momentumState === "ALL" || record.momentumState === momentumState)
       .filter((record) => capSegment === "ALL" || record.capSegment === capSegment)
       .filter((record) => readiness === "ALL" || (readiness === "LIFECYCLE_READY" ? record.lifecycleReady : !record.lifecycleReady))
+      .filter((record) => record.fcsScore >= fcsMin && record.fcsScore <= fcsMax)
+      .filter((record) => !stages.length || stages.includes(record.lifecycleReady && record.lifecycle ? String(record.lifecycle) : NOT_FORMED))
+      .filter((record) => sector === "ALL" || record.sector === sector)
+      .filter((record) => scoreType === "ALL" || record.evidenceReadiness === scoreType)
+      .filter((record) => changeMatches(change, record.fcsChange))
       .sort((left, right) => {
         const direction = sortDirection === "asc" ? 1 : -1;
-        const leftValue = left[sortKey];
-        const rightValue = right[sortKey];
+        const leftValue = left[sortKey] ?? null;
+        const rightValue = right[sortKey] ?? null;
+        if (leftValue === null && rightValue === null) return 0;
         if (leftValue === null) return 1;
         if (rightValue === null) return -1;
         return (typeof leftValue === "number"
           ? leftValue - (rightValue as number)
           : String(leftValue).localeCompare(String(rightValue))) * direction;
       });
-  }, [capSegment, momentumState, query, readiness, sortDirection, sortKey,laneLibrary]);
+  }, [capSegment, momentumState, query, readiness, sortDirection, sortKey,laneLibrary, fcsMin, fcsMax, stages, sector, scoreType, change]);
 
   const lifecycleReadyCount = laneLibrary.filter((record) => record.lifecycleReady).length;
+  const screenerActive = fcsMin !== 0 || fcsMax !== 100 || stages.length > 0 || sector !== "ALL" || scoreType !== "ALL" || change !== "ANY";
+  // Sectors most represented in the current view (counts only; no sector score).
+  const topSectors = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const record of records) counts.set(record.sector, (counts.get(record.sector) ?? 0) + 1);
+    return [...counts.entries()].filter(([name]) => name !== "Unclassified").sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 5);
+  }, [records]);
+  const resetScreener = () => { setFcsMin(0); setFcsMax(100); setStages([]); setSector("ALL"); setScoreType("ALL"); setChange("ANY"); };
+  const applyPreset = (preset: typeof screenerPresets[number]) => {
+    resetScreener();
+    const p = preset.apply;
+    if (p.fcsMin !== undefined) setFcsMin(p.fcsMin);
+    if (p.fcsMax !== undefined) setFcsMax(p.fcsMax);
+    if (p.stages) setStages(p.stages);
+    if (p.change) setChange(p.change);
+    if (p.change && p.change !== "ANY") { setSortKey("fcsChange"); setSortDirection("desc"); } else { setSortKey("fcsScore"); setSortDirection("desc"); }
+  };
+  const toggleStage = (stage: string) => setStages((current) => current.includes(stage) ? current.filter((s) => s !== stage) : [...current, stage]);
+  const exportCsv = () => {
+    const header = ["Symbol", "Company", "Segment", "Sector", "FCS", "Change vs previous quarter", "Previous quarter", "FCS period", "Score type", "Lifecycle", "Momentum state"];
+    const lines = records.map((r) => [r.symbol, r.companyName, capLabel(r.capSegment), r.lane === "financials" ? financialKindLabel(r.financialKind) : r.sector, r.fcsScore,
+      r.fcsChange ?? "", r.previousPeriod ?? "", r.fcsPeriod, r.evidenceReadiness === "PROVISIONAL_THREE_FACTOR" ? "Provisional (3 of 4)" : "Four-factor",
+      r.lifecycleReady ? lifecycleDisplay(r.lifecycle).label : "Not formed", momentumLabel[r.momentumState] ?? label(r.momentumState)].map(csvCell).join(","));
+    const blob = new Blob([[header.map(csvCell).join(","), ...lines].join("\n")], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url; link.download = `fcs-screen-${lane}-${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(link); link.click(); link.remove(); URL.revokeObjectURL(url);
+  };
   const setSort = (key: SortKey) => {
     if (key === sortKey) setSortDirection((current) => current === "asc" ? "desc" : "asc");
     else {
@@ -214,6 +277,7 @@ export default function FundamentalChangeLibrary({ initialSymbol = null, onBack,
               <p className="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400 md:text-base">Compare every currently available four-factor Fundamental Change Score at a glance, alongside each company’s separate Momentum Radar classification.</p>
               <p className="mt-2 max-w-3xl text-xs leading-relaxed text-zinc-500">Fundamental Change Score uses the BMS V2 methodology. It measures reported business change; the Momentum Radar score measures market behaviour. The two scores are not interchangeable.</p>
               {researchBatch && <p className="mt-2 max-w-3xl text-xs leading-relaxed text-amber-100">Includes a research batch of {researchBatch.companies.length} companies (evidence as of {researchBatch.informationCutoff}) read from NSE results XBRL filings. Personal research output, not investment advice; each report links its source filings.</p>}
+              <button type="button" onClick={() => document.getElementById("fcs-screener")?.scrollIntoView({ behavior: "smooth", block: "start" })} className="mt-5 inline-flex items-center gap-2.5 rounded-xl bg-cyan-300 px-5 py-3 text-sm font-bold text-[#06121f] shadow-[0_0_30px_-8px_rgba(34,211,238,0.8)] hover:bg-cyan-200"><SlidersHorizontal className="h-5 w-5" /> Open the FCS Screener</button>
             </div>
             <div className="max-w-md rounded-2xl border border-amber-400/25 bg-amber-400/[0.07] px-4 py-3 text-xs leading-relaxed text-amber-100"><strong className="mb-1 block">Research comparison—not a recommendation</strong>Sorting does not create an investment ranking. Dates, lifecycle readiness and market state remain visible so unlike records are not mistaken for equivalent signals.</div>
           </div>
@@ -237,18 +301,53 @@ export default function FundamentalChangeLibrary({ initialSymbol = null, onBack,
               <button key={id} type="button" role="tab" aria-selected={lane === id} onClick={() => setLane(id)} className={`rounded-xl border px-4 py-2 text-xs font-bold ${lane === id ? "border-emerald-300/50 bg-emerald-300/15 text-emerald-100" : "border-white/10 bg-black/20 text-zinc-300 hover:text-white"}`}>{title} <span className="font-mono text-zinc-400">{count}</span></button>)}
           </div>
           {lane === "financials" && <p className="mb-4 max-w-4xl text-xs leading-relaxed text-amber-100">Banks and NBFCs are scored on lender measures (net interest income, cost-to-income, loan book, gross and net NPA %, capital ratio); exchanges, depositories, asset managers and brokers on the standard measures. Financials are listed on their own and are not ranked against other companies.</p>}
+          <section id="fcs-screener" aria-label="FCS screener" className="mb-5 scroll-mt-28 rounded-3xl border-2 border-cyan-300/45 bg-gradient-to-br from-cyan-400/[0.12] via-cyan-300/[0.05] to-emerald-300/[0.07] p-5 shadow-[0_0_40px_-12px_rgba(34,211,238,0.45)] md:p-6">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <div className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-300/20 text-cyan-100"><SlidersHorizontal className="h-5 w-5" /></span><h2 className="text-2xl font-bold tracking-tight text-white md:text-3xl">FCS Screener</h2><span className="rounded-full bg-cyan-300/20 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-cyan-100">New</span></div>
+                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-200 md:text-base">Find companies by Fundamental Change Score, lifecycle stage, sector and change since last quarter. Start with a ready-made screen or set your own filters.</p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {screenerActive && <button type="button" onClick={resetScreener} className="inline-flex items-center gap-2 rounded-xl border border-white/20 px-4 py-2.5 text-sm font-bold text-zinc-100 hover:bg-white/[0.06]"><RotateCcw className="h-4 w-4" /> Clear screen</button>}
+                <button type="button" onClick={exportCsv} disabled={!records.length} className="inline-flex items-center gap-2 rounded-xl border border-emerald-300/40 bg-emerald-300/[0.14] px-4 py-2.5 text-sm font-bold text-emerald-50 hover:bg-emerald-300/[0.22] disabled:opacity-40"><Download className="h-4 w-4" /> Export {records.length} to CSV</button>
+              </div>
+            </div>
+            <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+              {screenerPresets.map((preset) => <button key={preset.id} type="button" onClick={() => applyPreset(preset)} className="rounded-2xl border border-cyan-300/30 bg-black/25 px-4 py-4 text-left transition hover:-translate-y-0.5 hover:border-cyan-200/70 hover:bg-cyan-300/[0.12]"><div className="text-base font-bold text-white">{preset.title}</div><div className="mt-1 text-sm leading-snug text-zinc-300">{preset.copy}</div></button>)}
+            </div>
+            <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+              <div className="flex items-center gap-2 rounded-xl border border-white/15 bg-black/25 px-3 py-2 text-sm text-zinc-200">
+                <span className="whitespace-nowrap font-semibold">FCS</span>
+                <input type="number" min={0} max={100} value={fcsMin} onChange={(event) => setFcsMin(Math.max(0, Math.min(100, Number(event.target.value) || 0)))} aria-label="Minimum FCS" className="w-20 rounded-lg border border-white/15 bg-[#101827] px-2 py-1.5 font-mono text-base text-white outline-none focus:border-cyan-300/60" />
+                <span className="text-zinc-400">to</span>
+                <input type="number" min={0} max={100} value={fcsMax} onChange={(event) => setFcsMax(Math.max(0, Math.min(100, Number(event.target.value) || 0)))} aria-label="Maximum FCS" className="w-20 rounded-lg border border-white/15 bg-[#101827] px-2 py-1.5 font-mono text-base text-white outline-none focus:border-cyan-300/60" />
+              </div>
+              <select value={change} onChange={(event) => setChange(event.target.value as ChangeFilter)} aria-label="Filter by change since previous quarter" className="rounded-xl border border-white/15 bg-[#101827] px-3 py-3 text-sm font-medium text-zinc-100 outline-none focus:border-cyan-300/60">{changeFilters.map(([id, text]) => <option key={id} value={id}>{id === "ANY" ? "Any change vs previous quarter" : `${text} vs previous quarter`}</option>)}</select>
+              <select value={sector} onChange={(event) => setSector(event.target.value)} aria-label="Filter by sector" className="rounded-xl border border-white/15 bg-[#101827] px-3 py-3 text-sm font-medium text-zinc-100 outline-none focus:border-cyan-300/60"><option value="ALL">All sectors</option>{sectors.map((name) => <option key={name} value={name}>{name}</option>)}</select>
+              <select value={scoreType} onChange={(event) => setScoreType(event.target.value as ScoreType)} aria-label="Filter by score type" className="rounded-xl border border-white/15 bg-[#101827] px-3 py-3 text-sm font-medium text-zinc-100 outline-none focus:border-cyan-300/60"><option value="ALL">Four-factor and provisional</option><option value="FOUR_FACTOR_READY">Four-factor only</option><option value="PROVISIONAL_THREE_FACTOR">Provisional (3 of 4) only</option></select>
+            </div>
+            <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Filter by lifecycle stage">
+              <span className="mr-1 text-sm font-semibold text-zinc-200">Lifecycle:</span>
+              {[...lifecycleStages, NOT_FORMED].map((stage) => <button key={stage} type="button" aria-pressed={stages.includes(stage)} onClick={() => toggleStage(stage)} className={`rounded-full border px-3.5 py-1.5 text-sm font-semibold ${stages.includes(stage) ? "border-cyan-200/70 bg-cyan-300/25 text-white" : "border-white/20 text-zinc-200 hover:border-white/40 hover:text-white"}`}>{stage === NOT_FORMED ? "Not formed yet" : lifecycleDisplay(stage).label}</button>)}
+            </div>
+            <div className="mt-5 flex flex-wrap items-baseline gap-x-4 gap-y-1 border-t border-white/10 pt-4">
+              <div className="text-lg font-bold text-white"><span className="font-mono text-2xl text-cyan-100">{records.length}</span> of {laneLibrary.length} companies match</div>
+              {topSectors.length > 0 && <div className="text-sm text-zinc-300">Most represented: {topSectors.map(([name, count]) => `${name} (${count})`).join(" · ")}</div>}
+            </div>
+            <p className="mt-2 text-xs leading-relaxed text-zinc-400">Change vs previous quarter is shown only where both quarters were scored like for like. Screens filter research records; they are not a ranking or a recommendation.</p>
+          </section>
           <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-5">
             <label className="relative xl:col-span-2"><Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-600" /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search company or symbol" className="w-full rounded-xl border border-white/10 bg-black/20 py-2.5 pl-10 pr-3 text-sm text-white outline-none focus:border-emerald-300/40" /></label>
             <select value={momentumState} onChange={(event) => setMomentumState(event.target.value)} aria-label="Filter by momentum state" className="rounded-xl border border-white/10 bg-[#101827] px-3 py-2.5 text-xs text-zinc-200 outline-none"><option value="ALL">All momentum states</option>{momentumStates.map((state) => <option key={state} value={state}>{momentumLabel[state] ?? label(state)}</option>)}</select>
             <select value={capSegment} onChange={(event) => setCapSegment(event.target.value)} aria-label="Filter by market-cap segment" className="rounded-xl border border-white/10 bg-[#101827] px-3 py-2.5 text-xs text-zinc-200 outline-none"><option value="ALL">All cap segments</option>{capSegments.map((segment) => <option key={segment} value={segment}>{capLabel(segment)}</option>)}</select>
             <select value={readiness} onChange={(event) => setReadiness(event.target.value as typeof readiness)} aria-label="Filter by lifecycle readiness" className="rounded-xl border border-white/10 bg-[#101827] px-3 py-2.5 text-xs text-zinc-200 outline-none"><option value="ALL">All readiness</option><option value="LIFECYCLE_READY">FCS + lifecycle ready</option><option value="FCS_ONLY">FCS ready · lifecycle pending</option></select>
           </div>
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-[10px] text-zinc-500"><span>{records.length} of {laneLibrary.length} records shown</span><span>Sorted by {sortKey === "fcsScore" ? "FCS" : sortKey === "momentumScore" ? "Momentum Radar score" : sortKey === "companyName" ? "company" : "FCS date"} · {sortDirection === "asc" ? "ascending" : "descending"}</span></div>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-[10px] text-zinc-500"><span>{records.length} of {laneLibrary.length} records shown</span><span>Sorted by {sortKey === "fcsScore" ? "FCS" : sortKey === "momentumScore" ? "Momentum Radar score" : sortKey === "companyName" ? "company" : sortKey === "fcsChange" ? "change vs previous quarter" : "FCS date"} · {sortDirection === "asc" ? "ascending" : "descending"}</span></div>
         </div>
 
         <div className="overflow-x-auto p-5 md:p-8">
           <table className="w-full min-w-[1500px] text-left">
-            <thead className="text-[9px] uppercase tracking-[0.13em] text-zinc-500"><tr className="border-b border-white/10"><th className="px-3 py-3">{sortButton("companyName", "Company")}</th><th className="px-3 py-3">Segment</th><th className="px-3 py-3">Sector</th><th className="px-3 py-3">{sortButton("fcsScore", "FCS")}</th><th className="px-3 py-3">FCS period / as of</th><th className="px-3 py-3">Evidence</th><th className="px-3 py-3">Lifecycle</th><th className="px-3 py-3">Momentum state</th><th className="px-3 py-3">{sortButton("momentumScore", "Momentum score")}</th><th className="px-3 py-3">Vs universe</th><th className="px-3 py-3">Vs sector</th><th className="px-3 py-3">Momentum as of</th><th className="px-3 py-3">Report</th></tr></thead>
+            <thead className="text-[9px] uppercase tracking-[0.13em] text-zinc-500"><tr className="border-b border-white/10"><th className="px-3 py-3">{sortButton("companyName", "Company")}</th><th className="px-3 py-3">Segment</th><th className="px-3 py-3">Sector</th><th className="px-3 py-3">{sortButton("fcsScore", "FCS")}</th><th className="px-3 py-3">{sortButton("fcsChange", "Vs prev. quarter")}</th><th className="px-3 py-3">FCS period / as of</th><th className="px-3 py-3">Evidence</th><th className="px-3 py-3">Lifecycle</th><th className="px-3 py-3">Momentum state</th><th className="px-3 py-3">{sortButton("momentumScore", "Momentum score")}</th><th className="px-3 py-3">Vs universe</th><th className="px-3 py-3">Vs sector</th><th className="px-3 py-3">Momentum as of</th><th className="px-3 py-3">Report</th></tr></thead>
             <tbody className="divide-y divide-white/[0.07]">{records.map((record) => <RecordRow key={record.symbol} record={record} onOpen={() => setSelectedSymbol(record.symbol)} onDeepDive={() => onDeepDive({ symbol: record.symbol, company_name: record.companyName, bms_status: record.lifecycleReady ? "ready" : "fcs_ready" })} />)}</tbody>
           </table>
           {!records.length && <div className="py-14 text-center text-sm text-zinc-500">No Fundamental Change records match these filters.</div>}
@@ -264,6 +363,9 @@ function RecordRow({ record, onOpen, onDeepDive }: { record: FundamentalChangeRe
     <td className="px-3 py-4"><span className="rounded-full border border-violet-400/25 bg-violet-400/[0.08] px-2 py-1 text-[9px] font-black text-violet-200">{capLabel(record.capSegment)}</span></td>
     <td className="px-3 py-4 max-w-[170px] text-xs text-zinc-400">{record.lane === "financials" ? financialKindLabel(record.financialKind) : record.sector}</td>
     <td className="px-3 py-4"><div className="font-mono text-xl font-bold text-emerald-200">{record.fcsScore}</div><div className="mt-1 text-[9px] text-zinc-600">BMS V2 method</div></td>
+    <td className="px-3 py-4">{record.fcsChange === null || record.fcsChange === undefined
+      ? <span className="text-xs text-zinc-500">—</span>
+      : <><div className={`font-mono text-sm font-bold ${record.fcsChange > 0 ? "text-emerald-300" : record.fcsChange < 0 ? "text-rose-300" : "text-zinc-300"}`}>{record.fcsChange > 0 ? "+" : ""}{record.fcsChange}</div><div className="mt-1 text-[9px] text-zinc-500">vs {record.previousPeriod}</div></>}</td>
     <td className="px-3 py-4"><div className="text-xs text-zinc-300">{record.fcsPeriod}</div><div className="mt-1 text-[10px] text-zinc-600">{record.fcsAsOf.slice(0, 10)}</div></td>
     <td className="px-3 py-4">{record.evidenceReadiness === "PROVISIONAL_THREE_FACTOR"
       ? <span className="inline-flex items-center gap-1.5 text-[9px] font-black uppercase text-amber-300" title="Single-segment company: Execution not measurable, scored on the other three factors"><ShieldCheck className="h-3.5 w-3.5" /> Provisional · 3 of 4</span>
