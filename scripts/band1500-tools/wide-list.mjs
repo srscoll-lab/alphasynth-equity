@@ -1,0 +1,17 @@
+// Figures from the 376-company run that are worth a page check, and the PDFs they come from (sizes from the run's own records).
+import fs from 'node:fs';
+const L=new Map(JSON.parse(fs.readFileSync('output/spotcheck-1215/provisional.json')).map(x=>[x.s,x.l]));
+const dirs=[...'ABC'].map(k=>'output/fcs-web-wide376-'+k).concat(['output/fcs-web-wide-test4-A','output/fcs-web-wide-test4-B']);
+const local=new Map();for(const l of ['wide','rest'])if(fs.existsSync(`output/spotcheck-1215/${l}.list`))for(const r of fs.readFileSync(`output/spotcheck-1215/${l}.list`,'utf8').trim().split('\n')){const [n,u]=r.split(' ');local.set(u.split('/').pop(),`output/spotcheck-1215/${l}/${n}`)}
+const why=(m,q,a,b,u,end)=>/^(share_of_associate_profit|product_launch_count|market_share)$/.test(m)?'not Execution':a===b?'same value twice':a===0||b===0?'zero on one side':m==='capacity_utilization'&&/still under|availability|clinker/i.test(q)?'not utilisation':/same store|retail space added/i.test(q)?'not a volume':/revenue from operations$|^sales\/income/i.test(q)&&m==='segment_revenue'&&!/business|segment|sugar|distillery/i.test(q)?'whole-company revenue':/top 10 customers/i.test(q)?'not a segment':/opportunity funnel|total gdv/i.test(q)?'not an order book':m==='volume_growth'?'growth rate, not an amount':null;
+const manual={HONASA:'units misread / same value',BERGEPAINT:'rounded "2,000+" claim',SIGMAADV:'rounded "10,000 Cr+" claim',INTERARCH:'zero last year'};
+const keep=[],drop=[];
+for(const d of dirs)for(const f of fs.readdirSync(d+'/raw')){const s=f.replace(/-20\d\d-.*/,'');if(!L.has(s))continue;const p=JSON.parse(fs.readFileSync(`${d}/raw/${f}`)).payload||{};const size=new Map((p.diagnostics||[]).filter(x=>x.outcome==='PDF_downloaded').map(x=>[x.sourceUrl.split('/').pop(),+x.detail]));const doc=new Map((p.documents||[]).map(x=>[x.document_id,x.source_url]));
+for(const c of p.candidates||[]){const r={list:L.get(s),s,dir:d,m:c.canonical_metric_id,q:c.current_source_locator?.quoted_label||'',a:+c.previous_canonical_value,b:+c.current_canonical_value,u:c.canonical_unit,end:c.previous_period?.end_date,url:doc.get(c.current_document_id),purl:doc.get(c.previous_document_id)};r.bytes=size.get(r.url?.split('/').pop());const w=manual[s]||why(r.m,r.q,r.a,r.b);if(w)drop.push({...r,w});else keep.push(r)}}
+const ks=new Set(keep.map(r=>r.s)),ds=[...new Set(drop.map(r=>r.s))].filter(s=>!ks.has(s));
+const docs=new Map();for(const r of keep)for(const u of new Set([r.url,r.purl]))if(u){const b=u.split('/').pop();if(!docs.has(b))docs.set(b,{u,s:r.s,bytes:u===r.url?r.bytes:undefined,local:local.get(b)})}
+const need=[...docs.values()].filter(x=>!x.local);
+console.log('companies kept',ks.size,'live',[...ks].filter(s=>L.get(s)==='live').length,'| figures',keep.length,'| dropped companies',ds.length,ds.map(s=>s+' ('+drop.find(r=>r.s===s).w+')').join(', '));
+console.log('docs',docs.size,'already local',docs.size-need.length,'| to download',need.length,(need.reduce((a,x)=>a+(x.bytes||0),0)/1e6).toFixed(1)+' MB','size unknown',need.filter(x=>!x.bytes).map(x=>x.u).join(' '));
+console.log('not PDF/NSE:',need.filter(x=>!/nseindia.*\.pdf$/i.test(x.u)).map(x=>x.s+' '+x.u).join(' '));
+fs.writeFileSync('output/spotcheck-1215/wide376.figures.json',JSON.stringify({keep,drop},null,1));const n={};fs.writeFileSync('output/spotcheck-1215/wide376.list',need.map(x=>{n[x.s]=(n[x.s]||0)+1;return `${x.s}__${n[x.s]}.pdf ${x.u} ${x.bytes||0}`}).join('\n')+'\n');

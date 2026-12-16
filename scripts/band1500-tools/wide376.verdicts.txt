@@ -1,0 +1,36 @@
+# SYMBOL|metric|label start|action|value|reason   (anything not listed on a read sheet = confirmed). Sheets read: 1-12
+5PAISA|sales_volume|Total Orders|fixa|21.1|used Q1 FY26 bar
+ABSLAMC|customer_franchise|Investor Folios|drop||10.85 is a SIP contribution figure
+ABSLAMC|new_loans_booked|New SIP|drop||SIP registrations are not loans
+DDEVPLSTIK|capacity_utilization|Total Installed|drop||FY25 against H1 FY27, and 63 is not the printed total
+DIVGIITTS|segment_revenue|ALH|fixa|1.0|used Q2 FY25 bar
+DIVGIITTS|segment_revenue|Synchro|fixa|5.1|used Q2 FY25 bar
+DIVGIITTS|segment_revenue|Domestic Components|fixa|10.8|used Q2 FY25 bar
+DODLA|segment_revenue|VAP Sales|fixa|243.0|year-ago value excluded OSAM, latest included it
+ENDURANCE|sales_volume|Total 2W|drop||industry sales, not the company
+GALLANTT|production_volume|Power Plant|drop||printed total does not match its two plants
+GANDHAR|sales_volume|Manufacturing Sales|drop||values are EBITDA
+# sheets 13-18 read
+IKIO|segment_revenue|Home Lighting|fixboth|490>462|labels swapped against the legend
+IKIO|segment_revenue|Other Business|fixboth|1152>1625|labels swapped against the legend
+INDIGOPNTS|store_count|Active Dealer|fixa|18914|used Q3 FY26 bar
+JSLL|store_count|No. of Operational beds|drop||bed capacity is not a store count
+KAPSTON|customer_franchise|clients|drop||"more than 700/900" boilerplate, not a count
+# sheets 19-24 read (GODIGIT 76M>94M confirmed in text)
+LEMONTREE|sales_volume|Owned/Leased Rooms|drop||room capacity, not volume
+MAMATA|segment_revenue|Co-extrusion|restore||7.02 > 0 is printed (100% decline); the list filter had left it out
+NAVKARCORP|sales_volume|Cargo Handled|drop||document is JSW Infrastructure's (parent)
+NAVKARCORP|store_count|The rail rake|drop||document is JSW Infrastructure's (parent)
+NAVKARCORP|segment_revenue|Logistics business|drop||document is JSW Infrastructure's (parent)
+ORIENTCEM|sales_volume|Sales Volume|drop||Ambuja group volume (parent)
+ORIENTCEM|premium_product_mix|Premium Cement|drop||Ambuja group (parent)
+RALLIS|segment_revenue|Financial Snapshot - Q2 and H1 FY27 Seeds|fixboth|101>70|used FY25 and FY26 bars
+RANEHOLDIN|segment_revenue|ZF|drop||joint venture, not in company revenue
+# sheets 25-30 read (RALLIS crop care 760>788 confirmed in text, p19)
+SHILPAMED|segment_revenue|Europe|fixa|40|36 is the RoW/licensing figure
+SKFINDIA|production_volume|Automotive Production|drop||industry production, not the company
+# sheets 31-36 read: all confirmed (VIDHIING Q2 FY26 split is in the PDF text layer and ties to printed Q2 total 75.0 and H1 146.3/16.6)
+# RVNL 93,492 is the June 2026 book (printed p6): a comparison with June, though the page also says about +6% on the year
+ROSSTECH|order_inflow|fresh order|drop||the 100 crore year-ago value is not in the document
+STANLEY|store_count|Store count|drop||67 stores is an undated "2025" milestone, not September 2025
+SHILPAMED|segment_revenue|Biologicals|drop||the 24 crore year-ago figure is not printed

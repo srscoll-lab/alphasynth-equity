@@ -83,6 +83,8 @@ export function learnFromPayload(store, { symbol, companyName = undefined, paylo
     const url = docUrl.get(c.current_document_id); const end = c.current_period?.end_date;
     if (!url || !end || EXCHANGE.test(hostOf(url))) continue;
     const row = byUrl.get(url) || { url, period_end: end, factors: [], seen_on: today };
+    const before = (p.known_documents || []).find((d) => d.url === url);
+    if (before?.source && !row.source) row.source = before.source; // keep the proof that it came from the company's own NSE list
     if (!row.factors.includes(c.factor_id)) row.factors.push(c.factor_id);
     byUrl.set(url, row);
   }

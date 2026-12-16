@@ -35,7 +35,13 @@
   "UJJIVANSFB",
   "EQUITASBNK",
   "CSBBANK",
-  "JSFB"
+  "JSFB",
+  "PSB",
+  "UTKARSHBNK",
+  "SURYODAY",
+  "ESAFSFB",
+  "CAPITALSFB",
+  "DHANBANK"
  ],
  "lenders": [
   "IIFL",
@@ -72,7 +78,27 @@
   "INDIASHLTR",
   "AAVAS",
   "CANFINHOME",
-  "CREDITACC"
+  "CREDITACC",
+  "MASFIN",
+  "NORTHARC",
+  "PAISALO",
+  "INDOSTAR",
+  "TFCILTD",
+  "FUSION",
+  "SGFIN",
+  "MUTHOOTMF",
+  "AYE",
+  "KISSHT",
+  "REPCOHOME",
+  "GICHSGFIN",
+  "MUFIN",
+  "PFS",
+  "SATIN",
+  "SPANDANA",
+  "ARMANFIN",
+  "UGROCAP",
+  "CIFL",
+  "FINKURVE"
  ],
  "fee_based": [
   "MCX",
@@ -97,7 +123,23 @@
   "NAM-INDIA",
   "CRAMC",
   "CCAVENUE",
-  "STYL"
+  "STYL",
+  "INDOTHAI",
+  "FINOPB",
+  "MONARCH",
+  "GEOJITFSL",
+  "SMCGLOBAL",
+  "5PAISA",
+  "BIRLAMONEY",
+  "ARIHANTCAP",
+  "MASTERTR",
+  "SYSTMTXC",
+  "PRIMESECU",
+  "DAMCAPITAL",
+  "ALGOQUANT",
+  "DOLATALGO",
+  "WEALTH",
+  "MOBIKWIK"
  ],
  "parked_holdcos": [],
  "not_financial": [
@@ -111,7 +153,21 @@
   "TATAINVEST",
   "AIIL",
   "TSFINV",
-  "MAHSCOOTER"
+  "MAHSCOOTER",
+  "JSWHL",
+  "PILANIINVS",
+  "NSIL",
+  "KICL",
+  "BFINVEST",
+  "SUMMITSEC",
+  "JPOLYINVST",
+  "JINDALPHOT",
+  "VHL",
+  "CREST",
+  "VLSFINANCE",
+  "PNBGILTS",
+  "STEL",
+  "HEXATRADEX"
  ],
  "conglomerates": [
   "BAJAJFINSV",
@@ -121,7 +177,12 @@
   "MOTILALOFS",
   "JMFINANCIL",
   "EDELWEISS",
-  "RELIGARE"
+  "RELIGARE",
+  "TVSHLTD",
+  "KIRLOSIND",
+  "CENTRUM",
+  "RANEHOLDIN",
+  "AFSL"
  ],
  "life_insurers": [
   "LICI",
@@ -139,5 +200,8 @@
   "NIVABUPA",
   "GODIGIT"
  ],
- "note_20261130b": "Owner 30 Nov 2026 \"Approve, do all 25\": docs/FCS_INSURANCE_HOLDCO_METHOD_DRAFT_20261130.md; parked holdcos/insurers moved to holdco_investment, conglomerates, life_insurers, general_insurers."
+ "note_20261130b": "Owner 30 Nov 2026 \"Approve, do all 25\": docs/FCS_INSURANCE_HOLDCO_METHOD_DRAFT_20261130.md; parked holdcos/insurers moved to holdco_investment, conglomerates, life_insurers, general_insurers.",
+ "note_20261203": "Owner 3 Dec 2026 (\"Add the 16 financials to the lender lane\"), ranks 751-1,000: PSB to banks; MASFIN, NORTHARC, PAISALO, INDOSTAR, TFCILTD, FUSION, SGFIN, MUTHOOTMF to lenders (interest income is most of revenue in NSE XBRL). The other 7 of the 16 (TVSHLTD, KIRLOSIND, JSWHL, PILANIINVS, NSIL, IBULLSLTD, INDOTHAI) held pending owner reply: interest income is a small share of revenue.",
+ "note_20261203b": "Owner 3 Dec 2026 (answers): JSWHL, PILANIINVS, NSIL to holdco_investment; TVSHLTD, KIRLOSIND to conglomerates; INDOTHAI to fee_based; IBULLSLTD stays on the standard method; AYE and KISSHT (lending NBFCs) to lenders.",
+ "note_20261214": "Owner 14 Dec 2026 (store the band 1,001-1,500 financials in the existing lane): 44 added. Sub-lanes assigned by Claude from Sep-26 NSE XBRL (interest / fee share of revenue, segments), following how the earlier 1,000 were sorted; not reviewed name by name by the owner. FINKURVE has no NSE XBRL: classed as a lender by name only. CIFL is mixed (interest 50%). FINOPB is a payments bank with almost no loans: fee_based like PAYTM. PNBGILTS is a bond dealer. Standard method kept: HEALTHX, SCILAL, BLAL, TEXINFRA, ELDEHSG, GKWLIMITED (half warehousing)."
 }

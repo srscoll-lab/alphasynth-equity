@@ -439,3 +439,42 @@ export function guidanceBasisKey(basis: string): string {
 export function guidanceCroresPerUnit(unit: string): number | null {
   return ({ "INR crore": 1, "INR lakh": 0.01, "INR million": 0.1, "INR billion": 100 } as Record<string, number>)[guidanceUnitKey(unit)] ?? null;
 }
+
+/**
+ * PDF-page reads (test, 15 Dec 2026). The ±2% presence check let through values that were never printed
+ * (EBGNG 5,500 beside 5,542; Electronics Mart 678.9). Here both values must be printed exactly (any scale),
+ * or the earlier one must follow from a growth rate printed beside the latest value (Page Industries:
+ * "59.7 million pieces growing by 5.5%"), which the owner allows when it is labelled as computed.
+ */
+export function printedValueStatus(input: { currentText: string; previousText?: string | null; previousValue: number; currentValue: number; isPercent: boolean; isRupees: boolean }):
+  "printed" | "computed_from_growth" | "not_printed" {
+  // Only rupee amounts are restated by 10 or 100 (crore, million, lakh); for a count that would let "55" stand for 5,500.
+  const scales = input.isPercent ? [1] : [1, 1000, 0.001, 1e5, 1e-5, 1e6, 1e-6, 1e7, 1e-7, ...(input.isRupees ? [10, 0.1, 100, 0.01] : [])];
+  const same = (printed: number, value: number) => scales.some(s => Math.abs(Math.abs(printed) * s - Math.abs(value)) <= Math.max(1e-9, Math.abs(value) * 1e-6));
+  const current = orderedNumberPositions(input.currentText);
+  const hits = current.filter(p => same(p.value, input.currentValue));
+  if (!hits.length) return "not_printed";
+  if ([...current, ...orderedNumberPositions(input.previousText || "")].some(p => same(p.value, input.previousValue))) return "printed";
+  if (input.isPercent) return "not_printed";
+  for (const hit of hits) {
+    const after = input.currentText.slice(hit.index, hit.index + 140);
+    for (const match of after.matchAll(/(-|\()?\s*(\d{1,3}(?:\.\d+)?)\s*%/g)) {
+      const down = Boolean(match[1]) || /\b(?:down|declin\w*|decreas\w*|fell|lower|de-?grew)\b/i.test(after.slice(0, match.index));
+      const implied = input.currentValue / (1 + (down ? -1 : 1) * Number(match[2]) / 100);
+      if (Number.isFinite(implied) && Math.abs(implied - input.previousValue) <= Math.abs(implied) * 0.0005) return "computed_from_growth";
+    }
+  }
+  return "not_printed";
+}
+
+/** PDF-page reads: rows that are printed correctly but are not a fair Execution comparison. Null means fine. */
+export function pdfPageRowProblem(input: { metric: string; comparisonBasis: string; previousPeriod: string; currentPeriod: string; quotedLabel: string; previousValue: number; currentValue: number }): string | null {
+  const balance = ["order_book", "store_count", "customer_franchise", "loan_assets", "assets_under_management"].includes(input.metric);
+  if (!balance && [input.previousPeriod, input.currentPeriod].some(p => /\b(?:[HS]1|[HS]2|9M)|half|six months|nine months/i.test(p))) return "pdf_pages_part_year_flow";
+  if (!balance && input.comparisonBasis === "sequential_quarter") return "pdf_pages_flow_against_previous_quarter";
+  if (input.metric === "segment_revenue" && /^(?:total\s+)?(?:net\s+)?(?:(?:revenue|income|sales)\s*\/?\s*)+(?:from operations?\b.*)?(?:\([^)]*\)\s*)*$/i.test(input.quotedLabel.trim())) return "pdf_pages_whole_company_revenue";
+  // A capacity is not a quantity sold (Jupiter Hospitals "Bed Capacity").
+  if (["sales_volume", "production_volume"].includes(input.metric) && /\bcapacity\b/i.test(input.quotedLabel)) return "pdf_pages_capacity_is_not_volume";
+  if (["order_book", "segment_revenue"].includes(input.metric) && input.previousValue === input.currentValue) return "pdf_pages_same_value_twice";
+  return null;
+}

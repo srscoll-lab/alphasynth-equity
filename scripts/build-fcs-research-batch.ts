@@ -7,6 +7,10 @@ import { mergedPayload, normalisePayload } from "./fcs-lifecycle-score.ts";
 const names = new Map<string, string>();
 for (const file of ["src/data/bmsMomentumRadarExpanded.json", "src/data/bmsMomentumRadar.json"])
   for (const c of JSON.parse(readFileSync(file, "utf8")).companies) names.set(c.symbol, c.company_name);
+// 3 Dec 2026: names for the companies ranked 751–1,000 (AMFI list), which are not in the radar files.
+for (const c of JSON.parse(readFileSync("data/pilot-1000/next250-20261203.json", "utf8")).companies) if (!names.has(c.symbol)) names.set(c.symbol, c.company_name);
+// 16 Dec 2026: ranks 1,001-1,500.
+for (const c of JSON.parse(readFileSync("data/pilot-1000/band1001-1500-20261214.json", "utf8")).companies) if (!names.has(c.symbol)) names.set(c.symbol, c.company_name || c.companyName);
 const back1 = JSON.parse(readFileSync("data/fcs-lifecycle-targets-back1.json", "utf8"));
 const nextQuarter = (end: string) => { const d = new Date(`${end}T00:00:00Z`); return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 4, 0)).toISOString().slice(0, 10); };
 const label = (end: string) => { const y = Number(end.slice(0, 4)), m = Number(end.slice(5, 7)); return `Q${m === 3 ? 4 : m / 3 - 1} FY${String((m === 3 ? y : y + 1) % 100).padStart(2, "0")}`; };
@@ -43,9 +47,23 @@ const sets = [
   // 1 Dec 2026: recent listings with no year-ago XBRL: all four factors read from the company's own Sep 2026 results
   // documents on NSE (the documents print the year-ago quarter); latest quarter only.
   { summary: "output/fcs-lifecycle-recent-summary.json", scores: "output/fcs-nse-pres-recent-q0/scores.json", q0: "output/fcs-nse-pres-recent-q0", fill0: "output/fcs-nse-pres-recent-q0", latest: () => "2026-09-30" },
+  // 2 Dec 2026: MCX, ABBOTINDIA, BAYERCROP (NSE lists nothing recent): Sep 2026 results PDFs from the company's own investor
+  // site; latest quarter only. BAYERCROP year-ago revenue/PAT corrected on manual check (original in output/quarantine-1202).
+  { summary: "output/fcs-lifecycle-site-summary.json", scores: "output/fcs-web-site-q0/scores.json", q0: "output/fcs-web-site-q0", fill0: "output/fcs-web-site-q0", latest: () => "2026-09-30" },
+  // 3 Dec 2026 (owner "Yes, guard then 200", "Yes, add to batch"): companies ranked 751–1,000 by AMFI average market cap
+  // (docs/FCS_PILOT_1000_20261203.md s6). NSE XBRL first; Execution and gaps from the company's own results documents and
+  // presentations on NSE; wrong-column guard on every document read. Financials first, in the lanes the owner set on 3 Dec.
+  { summary: "output/fcs-lifecycle-fin250-summary.json", scores: "output/fcs-xbrl-fin250/q0/scores-rest.json", q0: "output/fcs-xbrl-fin250/q0", fill0: "output/fcs-web-rest200-q0", latest: () => "2026-09-30" },
+  { summary: "output/fcs-lifecycle-fin250p-summary.json", scores: "output/fcs-xbrl-fin250/q0/scores-pilot.json", q0: "output/fcs-xbrl-fin250/q0", fill0: "output/fcs-web-pilot1000-q0", latest: () => "2026-09-30" },
+  { summary: "output/fcs-lifecycle-rest200-summary.json", scores: "output/fcs-xbrl-rest200/q0/scores.json", q0: "output/fcs-xbrl-rest200/q0", fill0: "output/fcs-web-rest200-q0", latest: () => "2026-09-30" },
+  { summary: "output/fcs-lifecycle-pilot1000-summary.json", scores: "output/fcs-xbrl-pilot1000/q0/scores.json", q0: "output/fcs-xbrl-pilot1000/q0", fill0: "output/fcs-web-pilot1000-q0", latest: () => "2026-09-30" },
+  // Document-only (no usable XBRL for the quarter), each spot-checked against its PDF (BHARATCOAL removed, SHILCTECH corrected, AYE row dropped).
+  { summary: "output/fcs-lifecycle-web250-none.json", scores: "output/fcs-web-rest200-q0/scores.json", q0: "output/fcs-web-rest200-q0", fill0: "output/fcs-web-rest200-q0", latest: () => "2026-09-30" },
+  { summary: "output/fcs-lifecycle-web50-none.json", scores: "output/fcs-web-pilot1000-q0/scores.json", q0: "output/fcs-web-pilot1000-q0", fill0: "output/fcs-web-pilot1000-q0", latest: () => "2026-09-30" },
 ];
 // Sets scored with the Financials-lane method; banks and lenders found in any other set are skipped there (30 Nov 2026).
-const FIN_SETS = new Set(["output/fcs-lifecycle-fin-summary.json", "output/fcs-lifecycle-fin2-summary.json", "output/fcs-lifecycle-fin3-summary.json", "output/fcs-lifecycle-fin4-summary.json", "output/fcs-lifecycle-bk-summary.json", "output/fcs-lifecycle-gap3-summary.json"]);
+const FIN_SETS = new Set(["output/fcs-lifecycle-fin-summary.json", "output/fcs-lifecycle-fin2-summary.json", "output/fcs-lifecycle-fin3-summary.json", "output/fcs-lifecycle-fin4-summary.json", "output/fcs-lifecycle-bk-summary.json", "output/fcs-lifecycle-gap3-summary.json",
+  "output/fcs-lifecycle-fin250-summary.json", "output/fcs-lifecycle-fin250p-summary.json", "output/fcs-lifecycle-web250-none.json", "output/fcs-lifecycle-web50-none.json"]);
 // Latest-quarter-only rows (no lifecycle run yet) in the summary shape.
 // 30 Nov 2026: a lifecycle summary covers only the companies with earlier-quarter reads, so the set's latest-quarter
 // scores still supply (a) companies not in the summary and (b) the latest FCS for summary rows whose lifecycle did not form.
@@ -85,10 +103,36 @@ for (const file of ["output/fcs-xbrl-widened/scores.json", "output/fcs-xbrl-phas
 // Owner exclusions. 1 Dec 2026: MEESHO left out — its only balance-sheet row compared free cash flow with the
 // previous quarter, not the year-ago quarter (owner: "Drop MEESHO first"). Re-admit once a year-ago figure is read.
 const OWNER_EXCLUDED = new Set(["MEESHO"]);
+// 3 Dec 2026: document-only reads that could not be checked against the PDF stay out until checked (KSHINTL: unreadable scan).
+const UNCHECKED = new Set(["KSHINTL"]); // SEDEMAC checked against its results PDF and presentation 3 Dec 2026: all 8 rows match
+// 15 Dec 2026: corrected evidence (scripts/build-livefix-1215.mjs) for 9 companies whose Execution came from another company's NSE
+// filing, NEPHROPLUS/AEQUS margins, and LUMAXTECH/QPOWER earlier quarters. Read first, so it wins over the older sets.
+const LIVEFIX = { summary: "output/fcs-lifecycle-livefix-summary.json", scores: "output/fcs-livefix-1215/x0/scores.json", q0: "output/fcs-livefix-1215/x0", fill0: "output/fcs-livefix-1215/w0", latest: () => "2026-09-30" };
+FIN_SETS.add(LIVEFIX.summary); // BSE (fee-based) is the only financial in it
+// 16 Dec 2026: provisional companies whose Execution was read from product/region/channel splits, volumes and counts in their own
+// Sep 2026 documents (owner 15-16 Dec), every figure checked on its PDF page (scripts/build-wide376-1216.ts); lifecycles where earlier quarters compare.
+const WIDE376 = { summary: "output/fcs-lifecycle-wide376-summary.json", scores: "output/fcs-wide376-1216/x0/scores.json", q0: "output/fcs-wide376-1216/x0", fill0: "output/fcs-wide376-1216/w0", latest: () => "2026-09-30" };
+FIN_SETS.add(WIDE376.summary);
+// 16 Dec 2026 (owner "Yes, add the 487"): companies ranked 1,001-1,500 by AMFI average market cap. Read last, so the 13 that were
+// already in the batch keep their rows. Same method and order as above: checked wider Execution reads, XBRL first, then document-only.
+const BAND = [
+  { summary: "output/fcs-lifecycle-wide376-band-summary.json", scores: "output/fcs-wide376-1216/bx0/scores.json", q0: "output/fcs-wide376-1216/bx0", fill0: "output/fcs-wide376-1216/bw0", latest: () => "2026-09-30" },
+  { summary: "output/fcs-lifecycle-band1500-summary.json", scores: "output/fcs-xbrl-band1500/q0/scores.json", q0: "output/fcs-xbrl-band1500/q0", fill0: "output/fcs-web-band1500-q0", latest: () => "2026-09-30" },
+  { summary: "output/fcs-lifecycle-band1500web-none.json", scores: "output/fcs-web-band1500-q0/scores.json", q0: "output/fcs-web-band1500-q0", fill0: "output/fcs-web-band1500-q0", latest: () => "2026-09-30" },
+];
+for (const set of BAND) FIN_SETS.add(set.summary);
+// 16 Dec 2026 (owner "Yes, run the 343"): lifecycles for companies already in the batch, from re-reading their Mar and Jun 2026 documents for the
+// September measures; every figure checked on its PDF page or NSE results filing (Trading-Strategy/reports/PDF_check_lifecycle_343.csv). Applies only where no lifecycle exists yet.
+const LIFE373 = new Map<string, any>(JSON.parse(readFileSync("output/fcs-lifecycle-life373-summary.json", "utf8")).map((r: any) => [r.symbol, r]));
+// 16 Dec 2026: these compared Execution balances over different spans (year-ago in one quarter, previous quarter in another); pending until re-read. Their September score is unchanged.
+const UNEQUAL_SPAN = new Set(["ASTRAMICRO", "CENTUM", "DIFFNKG", "JNKINDIA", "TRANSRAILL"]);
 const companies: any[] = [];
-for (const set of sets) {
-  for (const row of rowsOf(set)) {
-    if (OWNER_EXCLUDED.has(row.symbol)) continue;
+for (const set of [WIDE376, LIVEFIX, ...sets, ...BAND] as any[]) {
+  for (const found of rowsOf(set)) {
+    const life = !found.lifecycle && !found.provisional && LIFE373.get(found.symbol);
+    const row = life ? { ...found, quarters: life.quarters, lifecycle: life.lifecycle, reason: life.reason, method: life.method }
+      : UNEQUAL_SPAN.has(found.symbol) ? { ...found, quarters: (found.quarters || []).filter((q: any) => q.period_end === "2026-09-30"), lifecycle: null, reason: null, method: "pending" } : found;
+    if (OWNER_EXCLUDED.has(row.symbol) || UNCHECKED.has(row.symbol)) continue;
     if (companies.some((c) => c.symbol === row.symbol)) continue; // the 28-company run comes first and wins
     if (set === sets[1] && back1[row.symbol]) continue;
     if (!FIN_SETS.has(set.summary) && ["bank", "lender", "holdco", "insurer"].includes(financialKind(row.symbol) || "")) continue;
@@ -99,12 +143,14 @@ for (const set of sets) {
     const merged = mergedPayload(set.q0, set.fill0, row.symbol);
     if (!merged) continue;
     const { payload } = normalisePayload(merged.payload);
+    // 16 Dec 2026: a set that holds only part of a company's evidence gives way to the next one (NAVINFLUOR, TEJASNET and JSL showed Execution only).
+    if (new Set(payload.candidates.map((c: any) => c.factor_id)).size < (row.provisional ? 3 : 4)) continue;
     const docs = new Map((payload.documents || []).map((d: any) => [d.document_id, d]));
     const factors = payload.candidates.map((c: any) => {
       const doc: any = docs.get(c.current_document_id) || {};
       const fromXbrl = String(doc.source_type || "").includes("xbrl");
       return { factor: c.factor_id, metric: c.canonical_metric_id,
-        label: c.canonical_metric_id === "segment_revenue" ? `Segment revenue: ${c.source_metric_label}` : (LABEL[c.canonical_metric_id] || c.canonical_metric_id.replace(/_/g, " ")),
+        label: c.canonical_metric_id === "segment_revenue" ? `Segment revenue: ${(c.source_metric_label === "segment_revenue" && c.current_source_locator?.quoted_label?.trim().slice(0, 120)) || c.source_metric_label}` : (LABEL[c.canonical_metric_id] || c.canonical_metric_id.replace(/_/g, " ")),
         printed: String(c.current_source_locator?.quoted_label || "").slice(0, 160),
         previousPeriod: c.previous_period?.label, currentPeriod: c.current_period?.label,
         previous: Number(c.previous_canonical_value), current: Number(c.current_canonical_value), unit: c.canonical_unit,

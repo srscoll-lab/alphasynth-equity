@@ -1,0 +1,314 @@
+{
+ "ALLDIGI": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "APEX": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "ARKADE": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "ARROWGREEN": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "BAJAJHCARE": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "BAJEL": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "BCLIND": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "BHARATWIRE": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "BLSE": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "BLUSPRING": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "BODALCHEM": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "CAMLINFINE": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "CAPACITE": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "CENTENKA": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "CNL": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "DAMCAPITAL": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "DIFFNKG": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "DOLLAR": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "DPABHUSHAN": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "ECOSMOBLTY": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "EIHAHOTELS": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "ELDEHSG": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "EPACK": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "EVEREADY": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "EXPLEOSOL": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "FILATEX": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "GANECOS": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "GEOJITFSL": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "GPTHEALTH": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "HINDOILEXP": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "HITECH": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "HLEGLAS": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "IDEAFORGE": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "IRMENERGY": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "KIRIINDUS": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "KRSNAA": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "LANDMARK": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "MANALIPETC": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "MOLDTKPAC": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "MONTECARLO": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "NIBE": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "NIITLTD": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "NITINSPIN": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "OMAXE": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "PROTEAN": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "PUNJABCHEM": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "RACLGEAR": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "RIIL": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "RML": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "ROHLTD": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "SAGCEM": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "SALZERELEC": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "SANGAMIND": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "SASKEN": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "SDBL": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "SEPC": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "SHREEPUSHK": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "SICALLOG": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "SPAL": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "SRM": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "STEELCAS": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "STOVEKRAFT": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "STYLEBAAZA": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "SULA": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "SURAKSHA": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "SUYOG": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "TALBROAUTO": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "TIL": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "TINNARUBR": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "TNPETRO": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "UNIECOM": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "VENUSPIPES": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "VERANDA": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "VIMTALABS": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "VSSL": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "WEALTH": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "WINDLAS": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ },
+ "YASHO": {
+  "target": "2026-03-31",
+  "cutoff": "2026-11-27"
+ }
+}

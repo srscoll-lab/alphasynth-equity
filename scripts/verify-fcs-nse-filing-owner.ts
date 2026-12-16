@@ -1,0 +1,16 @@
+import assert from "node:assert/strict";
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { nseFilingBelongsTo } from "../src/fcs-site-profiles";
+const dir = mkdtempSync(join(tmpdir(), "nse-owner-"));
+const base = "https://nsearchives.nseindia.in/corporate/";
+writeFileSync(join(dir, "ETHOSLTD.json"), JSON.stringify([{ url: "https://nsearchives.nseindia.com/corporate/ETHOS_01112026_Pres.pdf" }]));
+assert.equal(nseFilingBelongsTo("ETHOSLTD", base + "ETHOS_01112026_Pres.pdf", null, dir), true, "own filing, .com/.in host");
+assert.equal(nseFilingBelongsTo("ETHOSLTD", base + "CLEANMAX_03112026213525_Outcome031126.pdf", null, dir), false, "another company's filing");
+assert.equal(nseFilingBelongsTo("BLSE", base + "BLSPOLYMERS_18112026181634_Outcome.pdf", null, dir), false, "no list, no document");
+const profile: any = { domains: [], known_documents: [{ url: base + "A_1.pdf", period_end: "", factors: [], seen_on: "", source: "nse_company_presentation" }, { url: base + "B_1.pdf", period_end: "", factors: [], seen_on: "" }] };
+assert.equal(nseFilingBelongsTo("X", base + "A_1.pdf", profile, dir), true, "recorded from the company's list");
+assert.equal(nseFilingBelongsTo("X", base + "B_1.pdf", profile, dir), false, "learned address without a list is not proof");
+assert.equal(nseFilingBelongsTo("X", "https://www.example.com/q2.pdf", null, dir), true, "company website unaffected");
+console.log("NSE filing owner check passed (6 cases).");

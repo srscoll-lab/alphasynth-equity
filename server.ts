@@ -22,6 +22,7 @@ import { coforgeReviewedQuarterRows } from "./src/coforge-reviewed-quarter-ledge
 import { tcsReviewedQuarterRows } from "./src/tcs-reviewed-quarter-ledger";
 import { containsReportedNumber, containsReportingPeriod, sourceLabelVariants } from "./src/fundamental-review-source-match";
 import { officialDocumentFetch } from "./src/official-document-cache";
+import { sameBasis, sameUnitFamily } from "./src/fcs-history-match";
 import { retrieveGroundedFcsDocuments } from "./src/fcs-grounded-document-retrieval";
 import { publicationDateSupported } from "./src/fcs-publication-date";
 import { exchangeIssuerDomainHints } from "./src/fcs-exchange-issuer-domain";
@@ -30,7 +31,7 @@ import { metadataSourceCandidates } from "./src/fcs-metadata-source-candidates";
 import { verifyDirectIssuerIdentity } from "./src/fcs-direct-issuer-identity";
 import { cachedIssuerIdentity } from "./src/fcs-cached-issuer-identity";
 import { discoverIssuerIndexLinks } from "./src/fcs-issuer-index-discovery";
-import { executionHintText, profileCandidateUrls, profileExcludes, profileSeedPages, profileTrustedDomains, siteProfileFor } from "./src/fcs-site-profiles";
+import { executionHintText, nseFilingBelongsTo, profileCandidateUrls, profileExcludes, profileSeedPages, profileTrustedDomains, siteProfileFor } from "./src/fcs-site-profiles";
 import { discoverFirecrawlFcsSources, latestResultsQuarterEnd, rankCompanyCandidates, isNonResultsDocument } from "./src/fcs-firecrawl-discovery";
 import { createFirecrawlDocumentFetch } from "./src/fcs-firecrawl-document-fetch";
 import { extractFcsFactors, fcsExtractionGenerationConfig } from "./src/fcs-factor-extraction";
@@ -39,7 +40,7 @@ import { nseStructuredFilingMatchesSymbol } from "./src/fcs-structured-issuer";
 import { nseStructuredFilingContextLine } from "./src/fcs-nse-structured-filings";
 import { withRateLimitRetry } from "./src/vertex-retry";
 import { normalizeFcsComparisonValues, normalizeFcsPeriodLabel, sourceSupportsFcsUnit } from "./src/fcs-evidence-normalization";
-import { computedMargin, guidanceBalancePeriodsSensible, guidanceUnitAlias, guidanceUnitKey, guidanceBasisKey, guidanceCroresPerUnit, nsePresentationsAllowed, assessGuidanceRow, estimatedPublicationDate, fcsGuidanceGradeEnabled, GUIDANCE_GRADE_LABEL, guidanceVolumeValues, isExchangeHostUrl, latestHalfYearEnd, pickCompanyDomains, previousQuarterEnd, quarterMentioned } from "./src/fcs-guidance-grade";
+import { computedMargin, guidanceBalancePeriodsSensible, guidanceUnitAlias, guidanceUnitKey, guidanceBasisKey, guidanceCroresPerUnit, nsePresentationsAllowed, assessGuidanceRow, pdfPageRowProblem, printedValueStatus, estimatedPublicationDate, fcsGuidanceGradeEnabled, GUIDANCE_GRADE_LABEL, guidanceVolumeValues, isExchangeHostUrl, latestHalfYearEnd, pickCompanyDomains, previousQuarterEnd, quarterMentioned } from "./src/fcs-guidance-grade";
 import { ACCOUNTING_BASES, balanceSheetPeriodEnd } from "./src/fundamental-review-history";
 import { rankSourcesForTargetPeriod } from "./src/fcs-target-source-ranking";
 import { normalizeComparisonBasis } from "./src/fcs-comparison-basis";
@@ -4327,7 +4328,7 @@ For each item, preserve source_id and url. Return sentiment as positive, neutral
         const fromProfile=profileCandidateUrls(siteProfile,profileQuarter).map(source=>({url:source.uri,uri:source.uri,title:source.title,published_at:null}));
         if(fromProfile.length)issuerMetadataDiagnostics.push({outcome:'site_profile_candidates',count:fromProfile.length});
         const skip=profileExcludes(siteProfile);
-        groundedSources.splice(0, groundedSources.length, ...[...fromProfile,...ranked].filter((source:any,index:number,all:any[])=>all.findIndex(item=>item.url===source.url)===index&&!skip(String(source.url))));
+        groundedSources.splice(0, groundedSources.length, ...[...fromProfile,...ranked].filter((source:any,index:number,all:any[])=>all.findIndex(item=>item.url===source.url)===index&&!skip(String(source.url))&&nseFilingBelongsTo(ticker,String(source.url),siteProfile)));
       }
       else groundedSources.splice(0, groundedSources.length, ...rankSourcesForTargetPeriod(groundedSources, targetPeriodEnd, cutoff));
       // Grounding often finds a filing but does not read its tables. Fetch a
@@ -4365,6 +4366,9 @@ For each item, preserve source_id and url. Return sentiment as positive, neutral
           const document=retrieval.documents[index];
           if (guidanceGrade && isExchangeHostUrl(document.sourceUrl)) {
             retrieval.diagnostics.push({stage:'extraction',code:'exchange_host_excluded',url:document.sourceUrl});
+            retrieval.documents.splice(index,1);
+          } else if (guidanceGrade && !nseFilingBelongsTo(ticker,document.sourceUrl,siteProfile)) {
+            retrieval.diagnostics.push({stage:'extraction',code:'nse_filing_of_another_company',url:document.sourceUrl});
             retrieval.documents.splice(index,1);
           } else if (!nseStructuredFilingMatchesSymbol(document.sourceUrl,document.text,ticker)) {
             retrieval.diagnostics.push({stage:'extraction',code:'structured_filing_issuer_mismatch',url:document.sourceUrl});
@@ -4465,6 +4469,9 @@ For each item, preserve source_id and url. Return sentiment as positive, neutral
           + (guidanceGrade && targetPeriodEnd && latestHalfYearEnd(targetPeriodEnd) !== targetPeriodEnd ? `Exception: Balance Sheet items come from the latest half-year balance sheet, as at ${latestHalfYearEnd(targetPeriodEnd)}, compared with the balance sheet a year or half-year earlier. ` : "")
           + (guidanceGrade ? `COLUMNS: results tables print the current quarter next to BOTH the preceding quarter and the same quarter last year, in an order that differs by company (e.g. Sep 2026 | Jun 2026 | Sep 2025, or Sep 2026 | Sep 2025 | Jun 2026). Read the column-header dates and take previousValue from the column dated the same quarter one year earlier, never from the preceding quarter. LAYOUT: PDF text often prints a table's row labels first and then its numbers as a separate block in the same row order, one line per row with the current column first (e.g. labels 'Equity share capital, Other equity, Total equity' followed later by the lines 'a1 b1', 'a2 b2', 'a3 b3', where a3 is current Total equity and b3 its comparison); match numbers to labels by their order, and use the statement's column headings for the dates. ` : "")
           + (guidanceGrade ? `COMPANY FILINGS: a company's results PDF or press release prints the quarter together with the same quarter a year earlier (and the previous year-end beside the half-year balance sheet). Take BOTH values from that one table: set previousSourceUrl to the same URL as sourceUrl and comparisonBasis to same_quarter_prior_year (point_in_time_prior_period for balance-sheet items). If the document gives no publication date, leave sourceDate as an empty string rather than guessing. For Balance Sheet, prefer net_worth (the printed Total equity line) or the printed debt_to_equity ratio; a printed total borrowings line may be reported as total_debt (this replaces the Total Debt rule above). Never add lines up yourself. For Earnings return revenue (Revenue from operations) and pat (Profit after tax / Profit for the period) as the two rows; use net_total_income only when no revenue line is printed. For Execution prefer order book, volumes or named segment revenue from the investor presentation, press release or segment table. Volumes (sales_volume, production_volume) may use the unit exactly as printed (for example units, vehicles, MMT, million cases, KL, tonnes) even if it is not in the unit list, as long as both periods use the same unit. If the document gives only a growth rate, use volume_growth in percent. ` : "")
+          // Owner, 15 Dec 2026: single-segment companies may use a narrower revenue split or operating count as Execution.
+          // Off unless FCS_WIDE_EXECUTION=true, so the released reader is unchanged until the owner approves it.
+          + (guidanceGrade && process.env.FCS_WIDE_EXECUTION === "true" ? `SINGLE-SEGMENT COMPANIES: many companies report one business segment and print no segment table. For them, look in the presentation or press release, in this order, for (1) order book, volumes, capacity utilisation, store, branch, hotel-room, hospital-bed or customer counts; (2) revenue split by product line, brand or category; (3) revenue split by region (for example domestic and exports); (4) revenue split by sales channel or end-use industry. Return each named line of ONE split as segment_revenue, with quotedLabel = that line's printed name. Use printed amounts only, never a percentage share. STILL NOT EXECUTION, omit them: company-wide revenue or income, a single segment that equals the whole company, revenue from the top customers, EBITDA or profit tables, half-year or full-year amounts, and targets or installed capacity. Both values must be PRINTED for the same quarter in the two years (a balance such as an order book or store count may be compared with an earlier date); never reuse one figure for both periods, never take a growth percentage as an amount, and check that the label, not a neighbouring chart, belongs to the figure. ` : "")
           + (guidanceGrade ? executionHintText(siteProfile) : "")
           + definitionInstruction
           + registryInstruction
@@ -4496,6 +4503,20 @@ For each item, preserve source_id and url. Return sentiment as positive, neutral
         if(attempt) request.contents[0].parts[0].text+=' Return at most one complete evidence row. If evidence is insufficient, return {"rows":[]}. Do not return an incomplete object.';
         request.config.responseSchema.properties.rows.items.properties.factor.enum=[factor];
         request.config.responseSchema.properties.rows.items.properties.metricName.enum=definitions.map(d=>d.metric);
+        // 15 Dec 2026 (test only, FCS_PDF_PAGES=true): also show the model the company's own PDF pages for Execution, because the
+        // text layer scrambles charts. Every returned value is still checked against the original by the code below.
+        if(factor==='execution'&&process.env.FCS_PDF_PAGES==='true'){
+          const wanted=new Set((siteProfile?.known_documents||[]).filter(d=>d.period_end===targetPeriodEnd).map(d=>d.url.split('/').pop()));
+          let budget=14_000_000;const attached:string[]=[];
+          for(const doc of [...retrieval.documents].filter(d=>d.mediaType==='application/pdf'&&wanted.has(d.sourceUrl.split('/').pop()))
+            .sort((a,b)=>Number(/present|ppt|investor/i.test(b.sourceUrl))-Number(/present|ppt|investor/i.test(a.sourceUrl)))){
+            if(attached.length>=2||doc.byteLength>budget)continue;
+            budget-=doc.byteLength;attached.push(doc.sourceUrl);
+            request.contents[0].parts.push({text:`\nPDF PAGES of ${doc.sourceUrl}: read charts and tables from these pages; match each figure to its own bar, label and period. In a stacked bar, match each number to its legend COLOUR; the legend order is often not the stacking order. Use the quarter chart, not the half-year chart. Where a chart shows three quarters (for example Q2FY26, Q1FY27, Q2FY27), compare the SAME quarter of both years: the first and last bars, never the middle one.`},
+              {inlineData:{mimeType:'application/pdf',data:Buffer.from(doc.bytes).toString('base64')}});
+          }
+          if(!attempt)issuerMetadataDiagnostics.push({outcome:'pdf_pages_attached',count:attached.length,urls:attached});
+        }
         const response:any=await ai.models.generateContent(request);
         const text=String(response?.text||'').trim();
         if(!text){
@@ -4826,14 +4847,21 @@ For each item, preserve source_id and url. Return sentiment as positive, neutral
           definition.factor === mapping.factor && definition.metric === mapping.metric
           && (definition.unit === resolvedUnit || (guidanceGrade && (guidanceUnitKey(definition.unit) === guidanceUnitKey(resolvedUnit)
             // Rupee amounts in another scale (crore / million / lakh / billion) are the same measure (26 Nov 2026).
-            || (guidanceCroresPerUnit(definition.unit) !== null && guidanceCroresPerUnit(resolvedUnit) !== null))))
-          && (definition.consolidation_basis === consolidationBasis || (guidanceGrade && guidanceBasisKey(definition.consolidation_basis) === guidanceBasisKey(consolidationBasis)))
+            || (guidanceCroresPerUnit(definition.unit) !== null && guidanceCroresPerUnit(resolvedUnit) !== null)
+            || (process.env.FCS_LOCAL_PDF_DIR && sameUnitFamily(definition.unit, resolvedUnit)))))
+          && (definition.consolidation_basis === consolidationBasis || (guidanceGrade && (guidanceBasisKey(definition.consolidation_basis) === guidanceBasisKey(consolidationBasis)
+            || (process.env.FCS_LOCAL_PDF_DIR && sameBasis(definition.consolidation_basis, consolidationBasis)))))
           // Named segments are not filtered here: segments common to every
           // quarter are chosen afterwards (fcs-segment-alignment.ts).
           && definition.comparison_basis === comparisonBasis)) rejection = "historical_metric_definition_mismatch";
         else if (!quotedLabel) rejection = "missing_quoted_label";
         // Guidance grade: a label naming two lines joined by "+" means the model added them (Asian Energy net worth, 19 Nov 2026).
-        else if (guidanceGrade && /\s\+\s/.test(quotedLabel)) rejection = "guidance_summed_lines";
+        // PDF-page reads: "API + (INR Mn)" is Cohance's own printed heading, so a label found in the filing is not a sum.
+        else if (guidanceGrade && /\s\+\s/.test(quotedLabel) && !(process.env.FCS_PDF_PAGES === "true" && mapping.factor === "execution"
+          && retrieval.documents.some(doc => doc.text.replace(/\s+/g, "").toLowerCase().includes(quotedLabel.replace(/\s+/g, "").toLowerCase())))) rejection = "guidance_summed_lines";
+        else if (guidanceGrade && process.env.FCS_PDF_PAGES === "true" && mapping.factor === "execution") rejection = pdfPageRowProblem({ metric: mapping.metric, comparisonBasis,
+          previousPeriod: String(candidate?.previousPeriod || ""), currentPeriod: String(candidate?.currentPeriod || ""), quotedLabel, previousValue, currentValue });
+        if (rejection) { /* keep the first reason */ }
         // Owner decision: total debt is the issuer's own printed "Total Debt" line, never a model-made sum.
         // Guidance grade also accepts a printed total borrowings line (owner D2, 18 Nov 2026).
         else if (mapping.metric === "total_debt" && !isPrintedTotalDebtLabel(quotedLabel)
@@ -4905,6 +4933,14 @@ For each item, preserve source_id and url. Return sentiment as positive, neutral
               previousPeriodEndDate: previousPeriodEndDate!, currentPeriodEndDate: currentPeriodEndDate! });
             if (!guidanceAssessment.accept) {
               diagnostics.push({ metric: mapping.metric, sourceUrl: verifiedUrl, outcome: guidanceAssessment.reason, candidate: candidateSnapshot }); continue;
+            }
+            if (process.env.FCS_PDF_PAGES === "true" && mapping.factor === "execution") {
+              const printed = printedValueStatus({ currentText: documentText, previousText: priorText, currentValue,
+                previousValue: guidanceAssessment.correctedPreviousValue ?? previousValue, isPercent: /%|percent/i.test(resolvedUnit), isRupees: guidanceCroresPerUnit(resolvedUnit) !== null });
+              if (printed === "not_printed") {
+                diagnostics.push({ metric: mapping.metric, sourceUrl: verifiedUrl, outcome: "pdf_pages_value_not_printed", candidate: candidateSnapshot }); continue;
+              }
+              if (printed === "computed_from_growth") diagnostics.push({ metric: mapping.metric, sourceUrl: verifiedUrl, outcome: "earlier_value_computed_from_printed_growth", candidate: candidateSnapshot });
             }
             // The AI read the preceding-quarter column: use the same quarter last year instead.
             if (guidanceAssessment.correctedPreviousValue !== undefined) {

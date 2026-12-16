@@ -26,7 +26,7 @@ export type ResearchBatch = { batch: string; generatedAt: string; informationCut
 
 let cached: Promise<ResearchBatch | null> | null = null;
 export function loadResearchBatch(): Promise<ResearchBatch | null> {
-  cached ??= fetch(RESEARCH_BATCH_URL, { cache: "force-cache" })
+  cached ??= fetch(RESEARCH_BATCH_URL, { cache: "no-cache" }) // revalidate: the file keeps its name when its content changes (16 Dec 2026)
     .then((response) => (response.ok ? response.json() : null))
     .then((data) => (data && Array.isArray(data.companies) ? (data as ResearchBatch) : null))
     .catch(() => null);

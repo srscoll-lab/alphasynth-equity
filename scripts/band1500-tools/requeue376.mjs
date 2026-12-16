@@ -1,0 +1,4 @@
+// Put failed reads (HTTP error, or AI step failed with no figures) back in the queue; their files move to raw-failed.
+import fs from 'node:fs';for(const k of 'ABC'){const d='output/fcs-web-wide376-'+k,s=JSON.parse(fs.readFileSync(d+'/state.json'));fs.mkdirSync(d+'/raw-failed',{recursive:true});const back=[];
+for(const f of fs.readdirSync(d+'/raw')){const j=JSON.parse(fs.readFileSync(d+'/raw/'+f)),p=j.payload||{},sym=f.replace(/-20\d\d-.*/,'');if(j.status!==200||((p.diagnostics||[]).some(x=>x.outcome==='factor_extraction_failed')&&!(p.candidates||[]).length)){fs.renameSync(d+'/raw/'+f,d+'/raw-failed/'+f);delete s.results[sym];back.push(sym)}}
+fs.writeFileSync(d+'/state.json',JSON.stringify(s,null,2));console.log(k,'to read',s.sample.companies.length-Object.keys(s.results).length,back.join(' '))}

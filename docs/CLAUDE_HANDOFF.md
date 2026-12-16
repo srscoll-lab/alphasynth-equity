@@ -765,3 +765,239 @@ Data: 430 companies have a like-for-like quarter change; 94 rose 10+ (ZENTEC +58
 Checked in local preview (5174): presets, sort, sector line, mobile 375px (no horizontal scroll). tsc, vite build, 3 verify suites pass.
 Next: owner commit + deploy (suggested tag fcsscreen1201; rollback fcsbatch1201).
 - 1 Dec (owner: screener too small): restyled as a prominent "FCS Screener" card (large bold heading, NEW badge, bigger preset cards/text, glowing border), moved above the other filters, plus an "Open the FCS Screener" button in the library header that scrolls to it. Checked in preview; build + verify pass.
+- 1 Dec: owner deployed fcsscreen1201 (--no-traffic). Verified tag URL: JS index-DunUTCde.js contains the screener, same batch file (sha fee7af40). Main + expectation-pilot still on fcsbatch1201 until traffic is moved.
+
+## 1 Dec 2026 — fcsscreen1201 LIVE (FCS Screener)
+Owner moved traffic: alphasynth-equity-fcsscreen1201 = 100% + expectation-pilot tag. Verified: main + expectation-pilot serve JS
+index-DunUTCde.js (contains the screener) and the same batch file (sha fee7af40); live page renders "FCS Screener" card + header
+button; after batch load "649 of 649 companies match", tabs Companies 649 / Financials 108. Commit 33907f6 (not pushed).
+Rollback: --to-revisions=alphasynth-equity-fcsbatch1201=100 --update-tags=expectation-pilot=alphasynth-equity-fcsbatch1201.
+
+## 2 Dec 2026 ~19:00 — 3 more from company websites; batch (local) 759 companies, 735 of 750
+Reader restart needs the saved token first: $env:FUNDAMENTAL_REVIEW_INTERNAL_TOKEN = (Get-Content "$env:TEMP\fcs_local_token.txt" -Raw).Trim()
+(without it the service makes a new GUID and every runner call gets 401).
+MCX, ABBOTINDIA, BAYERCROP: Sep-26 results PDFs from the companies' own investor sites registered as known_documents
+(source company_results_document; profile backup output/fcs-company-site-profiles.bak-site1202.json). Stage output/fcs-web-site-q0
+(state seeded by hand with the 3 companies; targets data/fcs-site-res-1202-targets.json, MCX retry -mcx-targets --only-factors balance_sheet,execution).
+Manual check: BAYERCROP reader took the 30.06.2026 column as year-ago; corrected to the printed 30.09.2025 column (revenue 15,534, PAT 1,527,
+margin 9.83%) and dropped a "net_cash" row that was cash only; original in output/quarantine-1202/. ABBOTINDIA/MCX PDFs are scans
+(no local text); year-ago PAT 415 / 197 cr match reported Sep-25 figures.
+Scores (provisional 3-factor, Execution missing): MCX 86 (Financials lane), BAYERCROP 71, ABBOTINDIA 44. Builder set "site" added.
+Batch backup output/fcs-research-batch-20261130.bak-1202.json. tsc, vite, 3 verify suites pass. NOT deployed, NOT committed.
+Left (15): PIRAMALFIN CAPILLARY SKFINDUS WAKEFIT ICICIAMC (no year-ago); SHRIRAMFIN IRFC (no NPA %; IRFC "Nil" = owner call);
+HDFCLIFE CANHLIFE NIVABUPA MFSL ICICIPRULI (insurers); ABB ADANIGREEN (XBRL). MEESHO excluded by owner.
+Deploy (owner): gcloud.cmd run deploy alphasynth-equity --source . --project=my-nse-research-app --region=us-central1 --no-traffic --tag=fcssite1202 --revision-suffix=fcssite1202
+Rollback: fcsscreen1201.
+- 2 Dec evening: fcssite1202 LIVE (100% traffic + expectation-pilot), verified: live batch byte-identical to local, 759 companies, MCX 86 / ABBOTINDIA 44 / BAYERCROP 71.
+  Rollback fcsscreen1201. Not committed (build script, site profiles, targets, batch, handoff).
+
+## 3 Dec 2026 ~10:00 — gap pass: batch (local) 762 companies, 738 of 750
+Balance-sheet-only reads (Sep-26 results PDFs, Sep-26 vs Mar-26 net worth; all three checked against the PDF text):
+WAKEFIT 11,318.20 -> 11,735.36 mn (now 4/4, FCS 75); ICICIAMC 40,803.2 -> 53,403.3 mn (4/4, FCS 79, Financials lane);
+SKFINDUS 14,768.5 -> 14,938.7 mn (provisional 81, Execution missing). Profiles backup output/fcs-company-site-profiles.bak-gap1203(.b).json;
+scores backups scores.bak-1203.json in fcs-nse-pres-recent-q0 and fcs-xbrl-gap3/q0; batch backup output/fcs-research-batch-20261130.bak-1203.json.
+Tried, no result: CAPILLARY, ABB (Q2 CY26 results registered for balance sheet; reader returned nothing). ADANIGREEN: Sep-26 results PDF read
+(earnings/economics/execution kept in output/fcs-web-site-q0) but the reader took the STANDALONE balance sheet (14,912 cr vs consolidated
+attributable 31,537 cr): removed as not like-for-like (original output/quarantine-1203); consolidated retry returned nothing -> still out.
+SHRIRAMFIN: Reg 52(4) ratio table is a scan whose columns come out scrambled -> not readable, still out.
+IRFC: results pack prints "zero non-performing assets" for the quarter ("unblemished track record") -> OWNER DECISION: accept GNPA 0% -> 0%?
+tsc, vite, 3 verify suites pass. NOT deployed, NOT committed (rollback fcssite1202).
+Left (12): PIRAMALFIN CAPILLARY (2 factors), ADANIGREEN ABB (no balance sheet), SHRIRAMFIN IRFC (lenders), HDFCLIFE CANHLIFE NIVABUPA MFSL ICICIPRULI (insurers);
+MEESHO excluded by owner.
+- 3 Dec, owner: "Yes, count it" (IRFC zero NPA). Sep-25 pack also says "zero NPA track record" (two-document). Row written:
+  output/fcs-web-fin-q0/raw/IRFC-2026-12-03T040546000Z.json (gnpa 0% -> 0%, extraction_method manual_owner_approved_printed_statement).
+  BLOCKED: scripts/fcs-lifecycle-score.ts drops rows with a zero earlier value, and the core scorer (alphasynth-bms-v2
+  src/change-strength-v2.mjs percentageChange) throws on 0. IRFC stays 3/4 (tmp-fin-q0 rescored: no score changed; backup scores.bak-1203.json).
+  Needs an owner decision on a scorer rule (e.g. 0 -> 0 = no change, neutral) — a change to the frozen method. Batch still 762 / 738.
+- 3 Dec, owner "Add the rule": 0 -> 0 = no change (neutral, magnitude 10) for gnpa/nnpa ONLY.
+  alphasynth-bms-v2 src/change-strength-v2.mjs (ZERO_TO_ZERO_NO_CHANGE_METRICS) + 2 tests (221/221 pass);
+  scripts/fcs-lifecycle-score.ts keeps gnpa/nnpa rows that are 0 -> 0. Narrowed on purpose: 41 other 0 -> 0 rows exist
+  (mostly dormant segment_revenue in XBRL; also VBL/SIEMENS debt_to_equity, SARDAEN net_debt in old trial dirs) and stay left out.
+  IRFC still NOT scored: my hand-written row had no independent source-admission record; writing that record myself was
+  blocked by the permission classifier (correctly: it would be self-validation). Row moved to output/quarantine-1203/IRFC-manual-row-not-validated.json.
+  Targeted reader run (fcs-nse-pres-finnpa-q0, gnpa/nnpa definitions) returned 0 candidates: the zero is only a sentence in the
+  press release, not a table figure. Fin scores identical to this morning. Batch 762 / 738. Checks pass. Not deployed/committed.
+
+## 3 Dec 2026 ~12:00 — 1,000-company pilot (owner: "Yes, run the pilot"); report docs/FCS_PILOT_1000_20261203.md
+AMFI average market-cap list (Jan–Jun 2026) downloaded with owner OK -> data/amfi/; next 250 (NSE, not in 750, trusts out) and sample of 50
+in data/pilot-1000/. XBRL fetch 309 requests, 0 blocks (log output/nse-xbrl-fetch-pilot1000-20261203.log); 36 listings; reader 35 companies.
+Result: 48/50 scored (27 four-factor, 21 provisional); 9 lifecycles. CLEANMAX document read used the Jun-26 column as year-ago (score invalid).
+Recommendation: add an XBRL column guard, then run the other 200. Nothing in the batch; site profiles backup output/fcs-company-site-profiles.bak-pilot1203.json.
+
+## 3 Dec 2026 ~16:30 — ranks 751–1,000 full run (owner "Yes, guard then 200"); report docs/FCS_PILOT_1000_20261203.md s6
+235/250 scored (145 four-factor, 90 provisional), 55 lifecycles. Guard `wrongColumnReason` in scripts/fcs-lifecycle-score.ts (only CLEANMAX
+flagged; RAMKY false positive fixed by tightening). Lane-aware gap fill (lenders get printed NPA). 18 financials put in lanes per owner
+(data/fcs-financials-universe-20261127.json). Corrections: BHARATCOAL quarantined, SHILCTECH revenue corrected, AYE ROA row dropped
+(originals output/quarantine-1203/rest200/). 750 batch sets rescore identically. OPEN: INDIQUBE (IGAAP-eq vs Ind AS loss) owner call;
+batch-builder sets for the new stages not added. Backups: output/fcs-lifecycle-score.ts.bak-guard1203 (pre-guard), output/fcs-company-site-profiles.bak-rest200.json,
+.bak-fin1203.json, output/fcs-financials-universe.bak-rest200.json. NOT deployed, NOT committed.
+- 3 Dec ~17:00, owner "Use Ind AS" for INDIQUBE: IGAAP-equivalent rows removed (originals output/quarantine-1203/rest200/INDIQUBE-*);
+  re-read returned the press-release IGAAP figures again -> quarantined. INDIQUBE not scored (2/4). Profile note + results filing
+  INDIQUBE_03112026190216 set as the earnings/economics source. Band now 234/250 (144 four-factor, 90 provisional).
+- 3 Dec ~17:30, owner "Yes, add to batch": scripts/build-fcs-research-batch.ts gets 6 sets (fin250 x2, rest200, pilot1000, and the two
+  document-only web stages; fin250/web sets in FIN_SETS), names from data/pilot-1000/next250-20261203.json, and UNCHECKED = KSHINTL
+  (unreadable scan) + SEDEMAC (document-only, no Jun-26 XBRL for the guard, PDF never checked). Batch now 985 companies (was 762):
+  232 of the 751–1,000 band (142 four-factor, 90 provisional, 56 lifecycles, 14 financials). No existing company changed.
+  tsc, 3 verify suites, vite build, bms-v2 221 tests pass. Backups: output/fcs-research-batch-20261130.bak-band250.json,
+  output/build-fcs-research-batch.ts.bak-band250. NOT deployed, NOT committed. Next: owner deploys (new tag), or check SEDEMAC/KSHINTL first.
+- 3 Dec ~18:00, owner "Check SEDEMAC first": results PDF + presentation downloaded (owner OK); all 8 rows match the printed tables
+  (revenue 286.48 -> 400.64, PAT 30.14 -> 39.18, EBITDA 62 -> 76, segments, borrowings 50.63 -> 245.64, net worth 449.20 -> 522.07).
+  Admitted (FCS 60). Batch 986 companies; band 233 (143 four-factor, 90 provisional). Only KSHINTL held out. Checks pass.
+  NOT deployed, NOT committed.
+Deploy (owner, 3 Dec): gcloud.cmd run deploy alphasynth-equity --source . --project=my-nse-research-app --region=us-central1 --no-traffic --tag=fcsband1203 --revision-suffix=fcsband1203
+Rollback: fcssite1202.
+- 3 Dec evening: fcsband1203 LIVE (main URL serves it), verified: live batch byte-identical to local, 986 companies, SEDEMAC 60 / JSWHL 84 REBOUNDING / PSB 84. Rollback fcssite1202. Not committed.
+- 14 Dec, owner "Yes, start band" (ranks 1,001–1,500): list data/pilot-1000/band1001-1500-20261214.json (500 NSE cos not in the 750 or 751–1,000,
+  AMFI rank 1039–1663, ₹728–2,617 cr, all AMFI Small Cap; 6 REITs/InvITs out, MASTERTR kept — it is a broker). Symbols output/band1500-symbols.txt.
+  XBRL fetch running (one stream, ≥3 s): log output/fcs-band1500-xbrl-fetch.log; same 6 quarter ends as the 751–1,000 run.
+  ~40 likely financials by name — lanes need the owner's call after XBRL shows their income mix. Nothing in the batch, deployed or committed.
+  14 Dec ~15:05 IST, owner asked for two streams: stream 1 stopped at 256/500 (log output/fcs-band1500-xbrl-fetch-part1.log). Remaining 244 split:
+  A = output/band1500-streamA.txt (log fcs-band1500-xbrl-fetch-A.log, request log nse-xbrl-fetch-log.csv), B = band1500-streamB.txt
+  (fcs-band1500-xbrl-fetch-B.log, request log nse-xbrl-fetch-log-streamB.csv). fetch-nse-xbrl.mjs got an optional --log (backup output/fetch-nse-xbrl.mjs.bak-1214).
+- 14 Dec ~16:25 IST: band 1,001–1,500 XBRL fetched for all 500 (13 without any). Owner: store the financials in the EXISTING lane -> 44 added to
+  data/fcs-financials-universe-20261127.json (note_20261214; backup output/fcs-financials-universe.bak-band1500.json). Sub-lanes assigned by Claude, not
+  reviewed name by name. Stage output/fcs-xbrl-band1500 (pre-lane copy ...-prelane). XBRL-only: 143 four-factor, 312 provisional, 45 not scored.
+  Reader running: stage output/fcs-web-band1500-q0, targets data/fcs-band1500-{npa,full,exec}-targets.json (9 + 33 + 224), logs output/fcs-band1500-read-*.log.
+  Resume = same runner command (skips done companies). Profiles backups output/fcs-company-site-profiles.bak-band1500{,b}.json.
+  %TEMP%\fcs_local_token.txt was lost at the 14 Dec reboot; recreated (any GUID works, local only). Not in batch, deployed or committed.
+
+- 14 Dec 18:00 correction: 13 of the 500 band companies (DEEDEV SAKSOFT EMSLIMITED JNKINDIA SPORTKING SBC AURUM ASIANENE SAKAR SYNCOMF AEROENTER MENONBE VALIANTORG) are ALREADY in the live batch, so the band adds 487 new (1,502 studied in all). De-duplicate in the batch builder. Full table: Trading-Strategy/reports/FCS_all_companies_20261214.xlsx (band rows interim).
+
+- 14 Dec 18:20 owner asked to speed up reads: Execution reads split into 2 runner streams on the one reader (A -> output/fcs-web-band1500-q0, task b0asecjr7; B -> output/fcs-web-band1500-q0-B, task bdpy2elcy, --no-learn; targets data/fcs-band1500-exec-{A,B}.json). MERGE B results + raw into the main stage before scoring. Capped at 2 (NSE rule). 5 already-live names skipped. Retry after: TCC, CEINSYS, SHANTIGOLD (http_502).
+
+## RESUME 15 Dec — owner stopped for the day 14 Dec 18:55 (streams A, B and the reader all stopped; saved files parse OK)
+- Done in band 1,001-1,500: XBRL for all 500; 44 financials in lanes; 9 lender reads (7 got balance sheet; GICHSGFIN, UGROCAP did not); 33 full reads (11 four-factor; TCC, CEINSYS, SHANTIGOLD http_502); Execution reads 8 (before split) + 53 of 211 (31 found).
+- Next, in order:
+  1. Start the reader (port 3105; new token file if rebooted), then rerun BOTH streams with the same commands: main stage + data/fcs-band1500-exec-A.json (80 left); output/fcs-web-band1500-q0-B + exec-B.json --no-learn (78 left). Both with --only-factors execution --limit 300. Append to logs (>>). They skip finished companies. ~1h50.
+  2. Retry TCC, CEINSYS, SHANTIGOLD; look at the GICHSGFIN and UGROCAP PDFs.
+  3. Merge B's results and raw files into output/fcs-web-band1500-q0, rescore, wrong-column guard, web-only score for companies with no XBRL.
+  4. Lifecycles (back up and restore fcs-lifecycle-summary.json); spot-check against PDFs (document-only companies, lender NPA rows incl. ARMANFIN, CIFL year-ago).
+  5. Report + refresh Trading-Strategy/reports/FCS_all_companies_20261214.xlsx. 13 band companies are already live: de-duplicate (487 new).
+  6. Ask the owner before adding to the batch, committing or deploying.
+
+## 15 Dec 2026, 11:40 — wrong-company NSE filings found and fixed (NOT committed, NOT deployed)
+- Cause: with -NsePresentations the reader trusts nsearchives.nseindia.* as the company's "website", so a web search on that
+  host returned other companies' filings and nothing checked the owner. Found on BLSE (read BLS Polymers).
+- Exact test: output/nse-announcements-cache/<SYMBOL>.json is the company's own NSE list. Every NSE PDF used in any stage was tested.
+- LIVE (fcsband1203) Sep-2026 Execution wrong, wholly or partly, for 9: BEL, BSE (both Data Patterns), POWERINDIA (KSH International),
+  APOLLO, ETHOSLTD (both CleanMax), HCC (Vikran), KNRCON (G R Infra), CELLO (Waaree RTL), ORIENTCEM (Orient Bell).
+  Earlier quarters only: LUMAXTECH June (Lumax Industries), QPOWER March (Atlanta Electricals). Also IRFC March net worth (IRCON), not live.
+- Band 1,001-1,500, rows removed for 11: BLSE EPACK INDOTECH NAVKARCORP NCLIND OMAXE RACLGEAR RHETAN RIIL SEPC VIMTALABS.
+  Originals in output/quarantine-1215/wrong-company/.
+- Fix: nseFilingBelongsTo() in src/fcs-site-profiles.ts, used twice in server.ts; test scripts/verify-fcs-nse-filing-owner.ts.
+  Learner keeps `source`. 17 wrong addresses removed from the site-profile store (backup output/fcs-company-site-profiles.bak-owner1215.json).
+- Other corrections from PDF checks: SHRINGARMS (pat, net worth), MEIL (revenue, pat), RSL (lakhs labelled crore); originals in output/quarantine-1215/band1500/.
+- Re-reads running: stages fcs-nse-pres-b15fix-q0, -b15-q1 (stream 1) and -livefix-q0, -livefix-q1, -livefix-q2, -b15-q2 (stream 2).
+- Still to correct in the live batch, with the owner's OK: the companies above, plus NEPHROPLUS and AEQUS margins.
+
+## 15 Dec 2026, 14:00 — band 1,001–1,500 FINISHED locally (not in batch, not committed, not deployed)
+
+- 487 new companies (13 of 500 already live): 238 four-factor, 231 provisional, 18 not scored; 113 lifecycles
+  (44 Fading, 17 Watch, 15 Building, 12 Established, 12 Rebounding, 8 Recovering, 5 Emerging). Data: output/fcs-band1500-final.json.
+- Stages: XBRL output/fcs-xbrl-band1500/{q0,q1,q2}; web fills output/fcs-web-band1500-{q0,q1,q2}; lifecycle output/fcs-lifecycle-band1500-summary.json.
+- Ownership test: no band row uses another company's NSE filing. NAVKARCORP re-read (28.9->29.4 mn t, own filing but the parent group's
+  volume; revenue is only Rs 223 cr) NOT merged; Navkar stays provisional 60.
+- NOT checked against PDFs: the June/March Execution reads (b15-q1, b15-q2) behind the lifecycles.
+- Lender June/March NPA reads (b15npa-q1/q2): only PFS had March; no new lender lifecycle. GICHSGFIN gross stage 3 printed 4.52%->4.57%,
+  but the reader produces no row, so it stays unscored (never hand-write a row with its own validation).
+- Live corrections READY, need owner OK (live -> corrected): BEL 67->59p, BSE 79->85, POWERINDIA 66->67, APOLLO 76->87p, ETHOSLTD 56->60p,
+  HCC 46->30p, KNRCON 45->43, CELLO 41->45, ORIENTCEM 44->28p; NEPHROPLUS 72->~74 (PAT margin statutory, EBITDA margin still adjusted), AEQUS 44->44.
+  Work folder output/tmp-livefix; BSE co-location read twice with different values (236->234 vs 234->247): check the PDF before applying.
+- Checks passed: tsc, fundamental-review, sector-lens, fcs-preflight, guidance-grade, NSE owner (6), vite build, bms-v2 221/221.
+- Helper scripts: scripts/band1500-tools. Excel: Trading-Strategy/reports/FCS_all_companies_20261215.xlsx.
+- Next: owner OK for live corrections and for adding the band to build-fcs-research-batch.ts (de-duplicate 13); then Momentum Radar.
+
+## 15 Dec 2026 — live corrections APPLIED TO THE LOCAL BATCH (owner "Yes, correct them"); not committed, not deployed
+
+- scripts/build-livefix-1215.mjs -> output/fcs-livefix-1215; LIVEFIX set read first in build-fcs-research-batch.ts. 986 companies, 330 lifecycles, only 12 rows changed.
+- Applied: BEL 59p, BSE 87p, POWERINDIA 67, APOLLO 87p, ETHOSLTD 60p, HCC 30p, KNRCON 43, CELLO 45, ORIENTCEM 28p, NEPHROPLUS 74, AEQUS 44, QPOWER Mar-26 checkpoint 63->46 (Sep 85 same).
+- BSE is 87p, not the 85 quoted: the disputed co-location row is left out until its PDF page is checked. NEPHROPLUS EBITDA margin is still company-adjusted
+  (without it: 84). QPOWER's March segment rows (130->72, 95->5 ...) look odd: check before relying on 46.
+- Previous batch: output/fcs-research-batch-20261130.bak-livefix1215.json. Next: check the BSE + NEPHROPLUS PDFs (needs owner OK to download), add the band, deploy (owner), Momentum Radar.
+
+## 15 Dec 2026 — BSE and NEPHROPLUS checked on PDF page images; local batch rebuilt
+- BSE 86 four-factor: lots 100->120 mn (p14), co-location revenue 462->523 mn (p19). BOTH earlier reads had every chart value wrong (neighbouring chart /
+  wrong month). NEPHROPLUS 74: statutory EBITDA margin 26.02->22.12, PAT margin -3.86->11.05 (p13). pdftotext had scrambled that page: use images.
+- WIDER RISK: 244 live four-factor scores + 91 in the band use Execution read from documents by AI; charts can be misread from the RIGHT document.
+  Random 25-PDF sample drawn: output/spotcheck-1215/sample25.json, reports/PDF_check_sample_20261215.md. Download needs owner OK.
+
+## 15 Dec 2026 — 25-PDF random check of document-read Execution: 6 of 25 WRONG (live 2/15, band 4/10)
+- Wrong: RAYMONDREL (bookings not revenue, one project), GALLANTT (India-wide page), SALZERELEC (H1 as Q2), MOLDTKPAC (Pharma columns), YASHO (60% is volume
+  growth), IVALUE (funnel as order book). All corrected locally: RAYMONDREL 54->70p, GALLANTT 52->42p, SALZERELEC 45->66, MOLDTKPAC 64->67, YASHO 87->87p, IVALUE 65->57p.
+- Results: reports/PDF_check_sample_20261215.md. Originals output/quarantine-1215/sample25. Band now 236 four-factor, 233 provisional, 18 not scored, 113 lifecycles.
+- Rest to check: output/spotcheck-1215/remaining-exec-docs.json. Recommended: page-check all before deploying or adding the band (download needs owner OK).
+- Method: view page IMAGES, not text; check label, company (not industry), quarter (not H1), right columns, right measure.
+
+## 15 Dec 2026 — ALL 321 document-read Execution PDFs checked; corrections applied LOCALLY (not committed, not deployed)
+- Owner kept the PDFs on this PC: output/spotcheck-1215/rest/ (321 files, 302 companies). Per-figure record: Trading-Strategy/reports/PDF_check_record_Q2FY27.csv.
+- 676 stored figures: 100 wrong (50 corrected, 50 removed) in 61 of 302 companies (live 37 of 221, band 24 of 81). 70 figures have an earlier value computed from growth or taken from an earlier filing that was not opened.
+- Single list of corrections: scripts/pdf-corrections-1215.mjs. Live goes through scripts/build-livefix-1215.mjs; band through scripts/band1500-tools/pdf-fix-band.mjs (originals in output/quarantine-1215/pdf321).
+- Effect: 25 live scores and 16 band scores change. Local totals: 917 four-factor, 538 provisional, 442 lifecycles of 1,502. The live app (fcsband1203) is UNCHANGED.
+- Typical errors: whole-company revenue called a segment (guard misses other labels), half-year figures, swapped chart labels, reversed periods, profit or EBITDA read as revenue, one printed figure used for both periods.
+- Older quarters (June/March) used for lifecycles were NOT checked on the page.
+- Wider Execution rule (owner 15 Dec): prompt text in server.ts behind FCS_WIDE_EXECUTION=true (start-local-fcs-evidence.ps1 -WideExecution). Test stages output/fcs-web-wide-test-A and -B (30 provisional companies). Nothing from the test is in the batch.
+- Wider-rule test RESULT: 6 of 30 provisional companies got a usable-looking row (SHRINGARMS, VEDPOWER, KOLTEPATIL, PAGEIND, EBGNG, SRM), NOT page-checked. None is a product/region/channel split. Rejected by eye: DIAMONDYD (factory count), GUJTHEM (whole-company revenue), TCIEXP (84>84, same figure twice). NELCO reread failed (http 502).
+- Second pass used wider passage selection in src/fcs-factor-context.ts (also only when FCS_WIDE_EXECUTION=true). Reader stopped after the test.
+- NEXT: owner permission to download the test PDFs (output/spotcheck-1215/wide-test-docs.json) to see why 12 companies with a presentation return nothing; then decide on reading all provisional companies. After that: owner decisions on band, commit, deploy; then Momentum Radar.
+
+### 15 Dec (later): reading PDF pages, not only their text (test, nothing released)
+- New switch `-PdfPages` (FCS_PDF_PAGES=true) on scripts/start-local-fcs-evidence.ps1: attaches up to 2 company PDFs (14 MB) to the Execution read. Used with -WideExecution.
+- First run on 50 companies (output/fcs-web-wide-test3-A/-B): 30 provisional + 20 that had a known wrong figure in the 321-PDF check.
+- The 20: 18 returned figures, 66 in all; 58 right, 7 wrong (CENTENKA labels swapped x2, JLHL half-year as quarter x2, ROHLTD total keys and hotels, EMIL bill cuts not printed), 1 read correctly but not comparable (RML order wins vs previous quarter). EIHOTEL and JBMA returned nothing.
+- The 30: usable COHANCE, SHRINGARMS, VEDPOWER, KOLTEPATIL, GANESHCP; MCX not checked; EBGNG, SRM, INOXWIND, GUJTHEM wrong or whole-company.
+- Added behind the same switch: both values must be printed exactly (or follow from a printed growth rate, reported as computed); part-year flows, flows against the previous quarter, whole-company revenue and the same value twice are refused; a printed "+" heading is not a sum.
+- Retest of the same 50: output/fcs-web-wide-test4-A/-B (see scripts/band1500-tools/wide-results.mjs 4).
+- RETEST RESULT (final, test4): the 20 known-answer companies returned 53 figures (19 companies; JBMA none): 47 right (89%), 6 wrong: CENTENKA labels swapped x2, ROHLTD June-quarter bars used x3 (right: room 48.2>67.6, F&B 27.8>37.1, other 3.1>5.0), JLHL bed capacity as volume x1. First run was 58 of 66 (88%), so the stricter checks did NOT materially raise accuracy.
+- The 30 provisional: usable COHANCE, SHRINGARMS, VEDPOWER (one plant), KOLTEPATIL, PAGEIND, EBGNG touch points = 6. EBGNG also returned a wrong volume_growth 25>30 (not fixed). DIAMONDYD whole-company revenue leaked. NELCO http 502 each time.
+- After the retest, added and unit-checked only (not rerun): whole-company label "Sales/Income from operations", and capacity refused as a volume.
+- Known weakness: charts with Q2FY26 | Q1FY27 | Q2FY27 bars, and stacked charts. Every new figure from this route needs a page check before it enters the batch.
+- Owner decision pending: run the route on the 376 provisional companies with a Sep 2026 document (est. 5 h, est. 75 found at 6 of 30).
+
+### 15 Dec 18:52: 376-company page-reading run in progress (owner approved, three streams)
+- 346 queued in output/fcs-web-wide376-{A,B,C}; 228 read, 70 with figures, 2 AI 429 failures, 14 factor_extraction_failed, no NSE refusals. Not page-checked, not in the batch.
+- Resume: reader on with -GuidanceGrade -Ocr -NsePresentations -WideExecution -PdfPages, then `bash scripts/band1500-tools/run-wide376.sh A B C`. List: `node scripts/band1500-tools/wide-results376.mjs`.
+- Order after the run: retry failures, drop unusable figures, ASK before downloading PDFs, page-check every figure, rescore, then owner decisions (live corrections, band, commit, deploy), then Momentum Radar.
+
+## 16 Dec 2026 — wider Execution read FINISHED, page-checked and in the LOCAL batch (not committed, not deployed)
+- 346 companies read (376 with the test's 30); 102 had figures worth checking (+ GANESHCP). 104 PDFs downloaded with the owner's OK (389 MB, output/spotcheck-1215/wide376/).
+- 194 figures checked on page images: 164 right, 10 corrected, 20 removed. Verdicts: scripts/band1500-tools/wide376.verdicts.txt. All in reports/PDF_check_record_Q2FY27.csv (870 rows).
+- 90 companies became four-factor (55 live, 35 band). Local totals of 1,502: 1,007 four-factor (67.0%), 448 provisional, 47 not scored, 444 lifecycles (332 live + 112 band; new: KIMS Building, TRANSRAILL Watch).
+- Build: `npx tsx scripts/build-wide376-1216.ts` -> output/fcs-wide376-1216; score x0/w0 and bx0/bw0; lifecycle -> output/fcs-lifecycle-wide376-summary.json; WIDE376 set is read first in build-fcs-research-batch.ts. Every starting score was reproduced exactly first.
+- Band: the 35 rows are merged into output/fcs-xbrl-band1500/q0/scores.json, output/fcs-web-band1500-q0/scores.json and output/fcs-band1500-final.json (copies *.before-wide376.json). Rescoring the band from scratch loses them: merge again from bx0/scores.json.
+- Units spelled the scorer's way (same quantity or exact conversion). Refused, confirmed on the page but no allowed unit: ANTELOPUS, HINDOILEXP (barrels a day), BIGBLOC (cubic metres). GODIGIT: insurer lane does not count customers. Adding units or measures is an owner decision.
+- Comparisons with June or March 2026, not a year ago (counts and order books only): e.g. RVNL order book vs June (-3.6%) though its page says about +6% on the year.
+- Deploying the local batch would change 85 of 986 live rows. June/March quarters behind lifecycles are still NOT page-checked.
+- Checks: tsc, fundamental-review, sector-lens, fcs-preflight, guidance-grade, comparison-basis, site-profiles, segment-and-debt, vite build, bms-v2 221/221. Excel: reports/FCS_all_companies_20261216.xlsx (score column = live app for live companies; the new score is in the Note column).
+- NEXT: owner decisions: commit; add the band (487) to the batch; deploy (owner). Then Momentum Radar.
+
+## 16 Dec 2026 (later) — band 1,001–1,500 ADDED to the local batch (owner "Yes, add the 487"); not committed, not deployed
+- Batch now 1,455 companies: 1,007 four-factor, 448 provisional, 444 lifecycles, 162 in the Financials lane. 469 of the 487 have a score; 18 are not scored and so are not listed. All 986 earlier rows kept their values.
+- BAND sets are read last in build-fcs-research-batch.ts. Previous batch: output/fcs-research-batch-20261130.before-band.json.
+- src/fcs-research-batch.ts: fetch cache "force-cache" -> "no-cache"; the file keeps its name, so returning visitors could otherwise keep the old batch.
+- Segment rows read from documents now show the printed label instead of "segment_revenue" (wording only).
+- Viewed in the local app: Library loads 1,346 companies + 109 financials. 717 of the 1,346 rows carry "Unclassified" (size, sector or both), so sector/size filters miss them.
+- NEXT: owner decisions: commit, then deploy (owner). Then Momentum Radar.
+
+## 16 Dec 2026 (evening) — lifecycle re-read TEST of 30 (owner "Yes, test 30"); results NOT in the batch
+- scripts/lifecycle-reread.ts (pick / targets / build); list data/fcs-life-reread-symbols.json; reads output/fcs-nse-pres-life-{jun,mar}; runner output/run-life30.sh; evidence and summary output/life30-1216. 58 reads, 0 NSE refusals.
+- June and March read for September's measures (`definitions`). 22 of 30 form a lifecycle: 13 of 15 "measures differ", 9 of 15 "Execution missing". DBL should not count (order book: March vs 12 months earlier, June/September vs 3 months) -> 21.
+- Not formed: ARROWGREEN, MOSCHIP, MUKANDLTD (no NSE documents), NAZARA, PFS, PNGJL, QPOWER, RELIGARE.
+- PAGE CHECK NOT DONE: 83 figures in 45 PDFs (output/life30-1216/figs.json, urls.json); the PDFs are not downloaded yet.
+- Matching faults fixed in scripts/fcs-lifecycle-score.ts normalisePayload: segment name hidden behind "segment_revenue"; quarter labels "FY26 Q2", "2Q FY27". No score changed. With the fix about 15 more companies outside the test form a lifecycle from data in hand (estimate by pooling; not applied, not page-checked).
+- Builder: a set with only part of a company's evidence gives way to the next: NAVINFLUOR, TEJASNET, JSL reports now show all four factor tables (they show Execution only in the live app). Scores unchanged.
+- Existing lifecycles whose balance is compared over different spans by quarter: ASTRAMICRO, CENTUM, DIFFNKG, JNKINDIA, TRANSRAILL (5 of 444). Owner decision: set to pending. The rest of the run needs the same-span rule.
+
+### Page check of the 30-company test: DONE (16 Dec)
+- 45 PDFs downloaded with the owner's one-off permission (129 MB, output/spotcheck-1215/life30). 83 of 83 figures match their page; 1 (CANBK March 2025) is computed from printed growth. Record: Trading-Strategy/reports/PDF_check_lifecycle_test30.csv.
+- New rule in fcs-lifecycle-score.ts lifecycle mode: an Execution balance must be compared over the same span in all three quarters. DBL is now pending -> 21 of 30. Existing summaries were not rerun (the 5 existing cases await the owner).
+- Caution: lenders mix definitions: BAJFINANCE AUM (Mar/Jun) vs XBRL loans (Sep); CANBK domestic gross advances vs total advances; SURYODAY gross incl. IBPC vs XBRL advances. All compared over 12 months.
+- NEXT (owner OK needed): read the other 343, download their PDFs for checking, add results to the batch.
+
+## 16 Dec 2026 (late afternoon) — 343-company lifecycle re-read FINISHED, page-checked, in the LOCAL batch (owner "Yes, run the 343"); not committed, not deployed
+- Local batch: 1,455 companies, 1,007 four-factor, **605 lifecycles** (was 444: 166 added, 5 set to pending). FADING 220, ESTABLISHED 116, WATCH 95, REBOUNDING 57, BUILDING 55, RECOVERING 43, EMERGING 19.
+- 525 figures checked: 481 match, 34 corrected, 10 rows removed (26 companies). Record: Trading-Strategy/reports/PDF_check_lifecycle_343.csv. Six lifecycles lost: CAMS, GALLANTT, MAPMYINDIA, MASFIN, MAXHEALTH, ZYDUSWELL. Not reopened: V2RETAIL's June 2025 store count (216). CNL, MEDPLUS (June) and SASKEN (March) were checked against NSE results filings, not their own PDFs.
+- Corrections: output/life373-fix.py on output/life373-1216/t1,t2 (originals in output/life373-keep/before-fix; log fixlog.json). Do NOT run output/life373-build.sh: it deletes life373-1216 and the corrections.
+- Builder: LIFE373 overlay (output/fcs-lifecycle-life373-summary.json) applies only where no lifecycle exists; UNEQUAL_SPAN = ASTRAMICRO, CENTUM, DIFFNKG, JNKINDIA, TRANSRAILL pending, scores unchanged. Factor tables unchanged for all companies. Previous batch: output/fcs-research-batch-20261130.before-life373.json.
+- 26 September scores moved because the three quarters use only their common measures (existing convention): BOROSCI 78>65, CAMLINFINE 46>33, CLSEL 78>69, BCLIND 40>46; the other 22 by 1-5 points. Up to 18 of the 63 segment-matched lifecycles cover about 30% of revenue or less (rough check, a few shares understated by units; e.g. CAMLINFINE aroma, VSTIND tobacco); the older 444 have the same limit.
+- Checks: tsc, 12 verify suites, vite build, bms-v2 221/221, local app viewed. Excel: reports/FCS_all_companies_20261216_lifecycles.xlsx ("New version" columns).
+- Reader service stopped. NEXT: owner decisions: commit, deploy (owner). Then Momentum Radar.

@@ -1,0 +1,2005 @@
+{
+ "source": "next250-20261203 minus sample50",
+ "companies": [
+  {
+   "band_rank": 751,
+   "amfi_rank": 47,
+   "symbol": "VAML",
+   "company_name": "Vedanta Aluminium Metal Limited",
+   "isin": "INE1CDF01017",
+   "mcap_cr": 180909,
+   "amfi_category": "Large Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 752,
+   "amfi_rank": 246,
+   "symbol": "PGHH",
+   "company_name": "Procter & Gamble Hygiene & Health Care Ltd.",
+   "isin": "INE179A01014",
+   "mcap_cr": 34228,
+   "amfi_category": "Mid Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 754,
+   "amfi_rank": 274,
+   "symbol": "TVSHLTD",
+   "company_name": "TVS Holdings Limited",
+   "isin": "INE105A01035",
+   "mcap_cr": 28611,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 755,
+   "amfi_rank": 278,
+   "symbol": "GUJGASLTD",
+   "company_name": "Gujarat Gas Limited",
+   "isin": "INE844O01030",
+   "mcap_cr": 28259,
+   "amfi_category": "Small Cap",
+   "in_radar": false
+  },
+  {
+   "band_rank": 756,
+   "amfi_rank": 280,
+   "symbol": "METROBRAND",
+   "company_name": "Metro Brands Limited",
+   "isin": "INE317I01021",
+   "mcap_cr": 28038,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 757,
+   "amfi_rank": 322,
+   "symbol": "KIOCL",
+   "company_name": "KIOCL Limited",
+   "isin": "INE880L01014",
+   "mcap_cr": 22463,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 759,
+   "amfi_rank": 339,
+   "symbol": "HATSUN",
+   "company_name": "Hatsun Agro Products Ltd.",
+   "isin": "INE473B01035",
+   "mcap_cr": 20664,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 760,
+   "amfi_rank": 366,
+   "symbol": "SUNDRMFAST",
+   "company_name": "Sundram Fasteners Ltd.",
+   "isin": "INE387A01021",
+   "mcap_cr": 18200,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 761,
+   "amfi_rank": 371,
+   "symbol": "PSB",
+   "company_name": "PUNJAB & SIND BANK",
+   "isin": "INE608A01012",
+   "mcap_cr": 17921,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 762,
+   "amfi_rank": 390,
+   "symbol": "BHARATCOAL",
+   "company_name": "BHARAT COKING COAL LIMITED",
+   "isin": "INE05XR01022",
+   "mcap_cr": 16718,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 764,
+   "amfi_rank": 399,
+   "symbol": "VEDPOWER",
+   "company_name": "Vedanta Power Limited",
+   "isin": "INE694L01019",
+   "mcap_cr": 16346,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 765,
+   "amfi_rank": 408,
+   "symbol": "LMW",
+   "company_name": "LMW Limited",
+   "isin": "INE269B01029",
+   "mcap_cr": 15766,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 766,
+   "amfi_rank": 410,
+   "symbol": "VENTIVE",
+   "company_name": "Ventive Hospitality Limited",
+   "isin": "INE781S01027",
+   "mcap_cr": 15695,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 767,
+   "amfi_rank": 413,
+   "symbol": "BASF",
+   "company_name": "BASF India Ltd",
+   "isin": "INE373A01013",
+   "mcap_cr": 15519,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 769,
+   "amfi_rank": 418,
+   "symbol": "CMPDI",
+   "company_name": "Central Mine Planning & Design Institute Limited",
+   "isin": "INE05HV01027",
+   "mcap_cr": 15235,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 770,
+   "amfi_rank": 437,
+   "symbol": "VINATIORGA",
+   "company_name": "Vinati Organics Ltd.",
+   "isin": "INE410B01037",
+   "mcap_cr": 14548,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 771,
+   "amfi_rank": 459,
+   "symbol": "FINEORG",
+   "company_name": "Fine Organic Industries Limited",
+   "isin": "INE686Y01026",
+   "mcap_cr": 13895,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 772,
+   "amfi_rank": 473,
+   "symbol": "VOGL",
+   "company_name": "Vedanta Oil and Gas Limited",
+   "isin": "INE704J01044",
+   "mcap_cr": 13159,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 774,
+   "amfi_rank": 498,
+   "symbol": "INGERRAND",
+   "company_name": "Ingersoll-Rand (India) Ltd.",
+   "isin": "INE177A01018",
+   "mcap_cr": 12277,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 775,
+   "amfi_rank": 504,
+   "symbol": "HAPPYFORGE",
+   "company_name": "Happy Forgings Limited",
+   "isin": "INE330T01021",
+   "mcap_cr": 12070,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 776,
+   "amfi_rank": 527,
+   "symbol": "HEG",
+   "company_name": "HEG Ltd.",
+   "isin": "INE545A01024",
+   "mcap_cr": 10864,
+   "amfi_category": "Small Cap",
+   "in_radar": false
+  },
+  {
+   "band_rank": 777,
+   "amfi_rank": 536,
+   "symbol": "VISL",
+   "company_name": "Vedanta Iron and Steel Limited",
+   "isin": "INE1CLE01013",
+   "mcap_cr": 10637,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 779,
+   "amfi_rank": 568,
+   "symbol": "VESUVIUS",
+   "company_name": "Vesuvius India Ltd.",
+   "isin": "INE386A01023",
+   "mcap_cr": 9783,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 780,
+   "amfi_rank": 583,
+   "symbol": "ESABINDIA",
+   "company_name": "Esab India Ltd.",
+   "isin": "INE284A01012",
+   "mcap_cr": 8952,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 781,
+   "amfi_rank": 584,
+   "symbol": "GRINFRA",
+   "company_name": "G R Infraprojects Limited",
+   "isin": "INE201P01022",
+   "mcap_cr": 8925,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 782,
+   "amfi_rank": 585,
+   "symbol": "PGHL",
+   "company_name": "PROCTER & GAMBLE HEALTH LIMITED",
+   "isin": "INE199A01012",
+   "mcap_cr": 8924,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 784,
+   "amfi_rank": 589,
+   "symbol": "SHADOWFAX",
+   "company_name": "SHADOWFAX TECHNOLOGIES LIMITED",
+   "isin": "INE12UN01015",
+   "mcap_cr": 8874,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 785,
+   "amfi_rank": 595,
+   "symbol": "GENUSPOWER",
+   "company_name": "Genus Power Infrastructures Ltd.",
+   "isin": "INE955D01029",
+   "mcap_cr": 8719,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 786,
+   "amfi_rank": 602,
+   "symbol": "AMAGI",
+   "company_name": "Amagi Media Labs Limited",
+   "isin": "INE121R01077",
+   "mcap_cr": 8550,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 787,
+   "amfi_rank": 614,
+   "symbol": "SANOFI",
+   "company_name": "Sanofi India Ltd",
+   "isin": "INE058A01010",
+   "mcap_cr": 8308,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 789,
+   "amfi_rank": 652,
+   "symbol": "MAHLIFE",
+   "company_name": "Mahindra Lifespace Developers Ltd.",
+   "isin": "INE813A01018",
+   "mcap_cr": 7442,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 790,
+   "amfi_rank": 659,
+   "symbol": "TTKPRESTIG",
+   "company_name": "TTK Prestige Ltd.",
+   "isin": "INE690A01028",
+   "mcap_cr": 7319,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 791,
+   "amfi_rank": 669,
+   "symbol": "E2E",
+   "company_name": "E2E Networks Limited",
+   "isin": "INE255Z01027",
+   "mcap_cr": 7070,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 792,
+   "amfi_rank": 690,
+   "symbol": "ISGEC",
+   "company_name": "ISGEC Heavy Engineering Limited",
+   "isin": "INE858B01029",
+   "mcap_cr": 6757,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 794,
+   "amfi_rank": 695,
+   "symbol": "KALPATARU",
+   "company_name": "Kalpataru Limited",
+   "isin": "INE227J01012",
+   "mcap_cr": 6700,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 795,
+   "amfi_rank": 696,
+   "symbol": "KWIL",
+   "company_name": "Kwality Wall’s (India) Limited",
+   "isin": "INE2KCE01013",
+   "mcap_cr": 6634,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 796,
+   "amfi_rank": 698,
+   "symbol": "MAXESTATES",
+   "company_name": "Max Estates Limited",
+   "isin": "INE03EI01018",
+   "mcap_cr": 6577,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 797,
+   "amfi_rank": 699,
+   "symbol": "GALAXYSURF",
+   "company_name": "Galaxy Surfactants Limited",
+   "isin": "INE600K01018",
+   "mcap_cr": 6524,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 799,
+   "amfi_rank": 702,
+   "symbol": "GARFIBRES",
+   "company_name": "GARWARE TECHNICAL FIBRES LIMITED",
+   "isin": "INE276A01018",
+   "mcap_cr": 6467,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 800,
+   "amfi_rank": 704,
+   "symbol": "POWERICA",
+   "company_name": "Powerica Ltd.",
+   "isin": "INE921L01032",
+   "mcap_cr": 6393,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 801,
+   "amfi_rank": 712,
+   "symbol": "KINGFA",
+   "company_name": "Kingfa Science & Technology (India) Ltd",
+   "isin": "INE473D01015",
+   "mcap_cr": 6243,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 802,
+   "amfi_rank": 716,
+   "symbol": "PRECWIRE",
+   "company_name": "Precision Wires India ltd.",
+   "isin": "INE372C01037",
+   "mcap_cr": 6109,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 804,
+   "amfi_rank": 722,
+   "symbol": "HNDFDS",
+   "company_name": "Hindustan Foods Ltd.",
+   "isin": "INE254N01026",
+   "mcap_cr": 6033,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 805,
+   "amfi_rank": 723,
+   "symbol": "GREENLAM",
+   "company_name": "Greenlam Industries Ltd",
+   "isin": "INE544R01021",
+   "mcap_cr": 6020,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 806,
+   "amfi_rank": 724,
+   "symbol": "SGMART",
+   "company_name": "SG MART LIMITED",
+   "isin": "INE385F01024",
+   "mcap_cr": 6010,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 807,
+   "amfi_rank": 726,
+   "symbol": "SUPRAJIT",
+   "company_name": "Suprajit Engineering Ltd.",
+   "isin": "INE399C01030",
+   "mcap_cr": 5982,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 809,
+   "amfi_rank": 735,
+   "symbol": "SJS",
+   "company_name": "S.J.S. Enterprises Limited",
+   "isin": "INE284S01014",
+   "mcap_cr": 5810,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 810,
+   "amfi_rank": 737,
+   "symbol": "GANESHHOU",
+   "company_name": "GANESH HOUSING LIMITED",
+   "isin": "INE460C01014",
+   "mcap_cr": 5773,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 811,
+   "amfi_rank": 739,
+   "symbol": "NEPHROPLUS",
+   "company_name": "Nephrocare Health Services Limited",
+   "isin": "INE428V01029",
+   "mcap_cr": 5745,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 812,
+   "amfi_rank": 740,
+   "symbol": "MASFIN",
+   "company_name": "MAS Financial Services Limited",
+   "isin": "INE348L01012",
+   "mcap_cr": 5723,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 814,
+   "amfi_rank": 744,
+   "symbol": "LGBBROSLTD",
+   "company_name": "L.g.Balkrishnan & Bros. Ltd.",
+   "isin": "INE337A01034",
+   "mcap_cr": 5497,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 815,
+   "amfi_rank": 747,
+   "symbol": "SYMPHONY",
+   "company_name": "Symphony Limited",
+   "isin": "INE225D01027",
+   "mcap_cr": 5467,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 816,
+   "amfi_rank": 750,
+   "symbol": "CMRGREEN",
+   "company_name": "CMR Green Technologies Limited",
+   "isin": "INE00WV01027",
+   "mcap_cr": 5430,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 817,
+   "amfi_rank": 751,
+   "symbol": "CEIGALL",
+   "company_name": "Ceigall India Limited",
+   "isin": "INE0AG901020",
+   "mcap_cr": 5399,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 819,
+   "amfi_rank": 756,
+   "symbol": "ICRA",
+   "company_name": "ICRA Limited",
+   "isin": "INE725G01011",
+   "mcap_cr": 5346,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 820,
+   "amfi_rank": 761,
+   "symbol": "TIIL",
+   "company_name": "Technocraft Industries (India) Ltd.",
+   "isin": "INE545H01011",
+   "mcap_cr": 5306,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 821,
+   "amfi_rank": 762,
+   "symbol": "MHRIL",
+   "company_name": "Mahindra Holidays & Resorts India Limited",
+   "isin": "INE998I01010",
+   "mcap_cr": 5294,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 822,
+   "amfi_rank": 768,
+   "symbol": "SUNFLAG",
+   "company_name": "Sunflag Iron & Steel Co. Ltd.",
+   "isin": "INE947A01014",
+   "mcap_cr": 5165,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 824,
+   "amfi_rank": 780,
+   "symbol": "GULFOILLUB",
+   "company_name": "Gulf Oil Lubricants India Limited",
+   "isin": "INE635Q01029",
+   "mcap_cr": 5019,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 825,
+   "amfi_rank": 782,
+   "symbol": "LUMAXIND",
+   "company_name": "Lumax Industries Ltd.",
+   "isin": "INE162B01018",
+   "mcap_cr": 5013,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 826,
+   "amfi_rank": 790,
+   "symbol": "SHARDAMOTR",
+   "company_name": "Sharda Motor Industries Ltd",
+   "isin": "INE597I01028",
+   "mcap_cr": 4917,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 827,
+   "amfi_rank": 791,
+   "symbol": "SIS",
+   "company_name": "SIS LIMITED",
+   "isin": "INE285J01028",
+   "mcap_cr": 4890,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 829,
+   "amfi_rank": 797,
+   "symbol": "MIDWESTLTD",
+   "company_name": "Midwest Limited",
+   "isin": "INE0XAD01024",
+   "mcap_cr": 4805,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 830,
+   "amfi_rank": 798,
+   "symbol": "DHANUKA",
+   "company_name": "Dhanuka Agritech Ltd.",
+   "isin": "INE435G01025",
+   "mcap_cr": 4804,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 831,
+   "amfi_rank": 799,
+   "symbol": "UNIMECH",
+   "company_name": "Unimech Aerospace and Manufacturing Limited",
+   "isin": "INE0U3I01011",
+   "mcap_cr": 4776,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 832,
+   "amfi_rank": 801,
+   "symbol": "JUNIPER",
+   "company_name": "Juniper Hotels Limited",
+   "isin": "INE696F01016",
+   "mcap_cr": 4775,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 834,
+   "amfi_rank": 806,
+   "symbol": "SUVEN",
+   "company_name": "Suven Life Sciences Ltd.",
+   "isin": "INE495B01038",
+   "mcap_cr": 4674,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 835,
+   "amfi_rank": 807,
+   "symbol": "EPIGRAL",
+   "company_name": "Epigral Limited",
+   "isin": "INE071N01016",
+   "mcap_cr": 4655,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 836,
+   "amfi_rank": 808,
+   "symbol": "ITDC",
+   "company_name": "India Tourism Development Corporati",
+   "isin": "INE353K01014",
+   "mcap_cr": 4651,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 837,
+   "amfi_rank": 809,
+   "symbol": "SHILCTECH",
+   "company_name": "Shilchar Technologies Ltd.",
+   "isin": "INE024F01011",
+   "mcap_cr": 4622,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 839,
+   "amfi_rank": 814,
+   "symbol": "VSTTILLERS",
+   "company_name": "V.S.T.Tillers Tractors Ltd.",
+   "isin": "INE764D01017",
+   "mcap_cr": 4523,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 840,
+   "amfi_rank": 815,
+   "symbol": "BANARISUG",
+   "company_name": "Bannari Amman Sugars Ltd.",
+   "isin": "INE459A01010",
+   "mcap_cr": 4521,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 841,
+   "amfi_rank": 817,
+   "symbol": "VRLLOG",
+   "company_name": "VRL Logistics Limited",
+   "isin": "INE366I01010",
+   "mcap_cr": 4509,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 842,
+   "amfi_rank": 818,
+   "symbol": "SWARAJENG",
+   "company_name": "Swaraj Engines Ltd.",
+   "isin": "INE277A01016",
+   "mcap_cr": 4494,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 844,
+   "amfi_rank": 823,
+   "symbol": "KMEW",
+   "company_name": "Knowledge Marine & Engineering Works Limited",
+   "isin": "INE0CJD01029",
+   "mcap_cr": 4419,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 845,
+   "amfi_rank": 824,
+   "symbol": "MANINFRA",
+   "company_name": "MAN INFRACONSTRUCTION LIMITED",
+   "isin": "INE949H01023",
+   "mcap_cr": 4409,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 846,
+   "amfi_rank": 826,
+   "symbol": "PDSL",
+   "company_name": "PDS LIMITED",
+   "isin": "INE111Q01021",
+   "mcap_cr": 4384,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 847,
+   "amfi_rank": 828,
+   "symbol": "INNOVACAP",
+   "company_name": "INNOVA CAPTAB LIMITED",
+   "isin": "INE0DUT01020",
+   "mcap_cr": 4362,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 849,
+   "amfi_rank": 833,
+   "symbol": "MBAPL",
+   "company_name": "Madhya Bharat Agro Products Ltd.",
+   "isin": "INE900L01010",
+   "mcap_cr": 4309,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 850,
+   "amfi_rank": 834,
+   "symbol": "KISSHT",
+   "company_name": "OnEMI Technology Solutions Limited",
+   "isin": "INE12F801023",
+   "mcap_cr": 4307,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 851,
+   "amfi_rank": 836,
+   "symbol": "NIITMTS",
+   "company_name": "NIIT Learning Systems Limited",
+   "isin": "INE342G01023",
+   "mcap_cr": 4265,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 852,
+   "amfi_rank": 838,
+   "symbol": "ZOTA",
+   "company_name": "Zota Health Care Ltd.",
+   "isin": "INE358U01012",
+   "mcap_cr": 4253,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 854,
+   "amfi_rank": 840,
+   "symbol": "NORTHARC",
+   "company_name": "Northern Arc Capital Ltd.",
+   "isin": "INE850M01015",
+   "mcap_cr": 4217,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 855,
+   "amfi_rank": 841,
+   "symbol": "SENORES",
+   "company_name": "SENORES PHARMACEUTICALS LIMITED",
+   "isin": "INE0RB801010",
+   "mcap_cr": 4187,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 856,
+   "amfi_rank": 842,
+   "symbol": "GOLDIAM",
+   "company_name": "Goldiam International Ltd.",
+   "isin": "INE025B01025",
+   "mcap_cr": 4183,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 857,
+   "amfi_rank": 843,
+   "symbol": "CENTUM",
+   "company_name": "Centum Electronics Ltd",
+   "isin": "INE320B01020",
+   "mcap_cr": 4160,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 859,
+   "amfi_rank": 847,
+   "symbol": "VSTIND",
+   "company_name": "VST Industries Ltd.",
+   "isin": "INE710A01016",
+   "mcap_cr": 4120,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 860,
+   "amfi_rank": 849,
+   "symbol": "AVANTEL",
+   "company_name": "Avantel Limited",
+   "isin": "INE005B01027",
+   "mcap_cr": 4052,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 861,
+   "amfi_rank": 851,
+   "symbol": "TURTLEMINT",
+   "company_name": "Turtlemint Fintech Solutions Limited",
+   "isin": "INE0OC301013",
+   "mcap_cr": 4003,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 862,
+   "amfi_rank": 852,
+   "symbol": "AGIIL",
+   "company_name": "AGI Infra Limited",
+   "isin": "INE976R01033",
+   "mcap_cr": 4002,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 864,
+   "amfi_rank": 859,
+   "symbol": "DBCORP",
+   "company_name": "D.B.Corp Limited",
+   "isin": "INE950I01011",
+   "mcap_cr": 3916,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 865,
+   "amfi_rank": 860,
+   "symbol": "JKIL",
+   "company_name": "J. Kumar Infraprojects Limited",
+   "isin": "INE576I01022",
+   "mcap_cr": 3907,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 866,
+   "amfi_rank": 861,
+   "symbol": "ARTEMISMED",
+   "company_name": "Artemis Medicare Services Limited",
+   "isin": "INE025R01021",
+   "mcap_cr": 3906,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 867,
+   "amfi_rank": 862,
+   "symbol": "RELINFRA",
+   "company_name": "Reliance Infrastructure Ltd",
+   "isin": "INE036A01016",
+   "mcap_cr": 3902,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 869,
+   "amfi_rank": 865,
+   "symbol": "CHEMPLASTS",
+   "company_name": "Chemplast Sanmar Limited",
+   "isin": "INE488A01050",
+   "mcap_cr": 3885,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 870,
+   "amfi_rank": 869,
+   "symbol": "POCL",
+   "company_name": "Pondy Oxides & Chemicals Limited",
+   "isin": "INE063E01053",
+   "mcap_cr": 3852,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 871,
+   "amfi_rank": 870,
+   "symbol": "EMUDHRA",
+   "company_name": "eMudhra Limited",
+   "isin": "INE01QM01018",
+   "mcap_cr": 3840,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 872,
+   "amfi_rank": 872,
+   "symbol": "PAISALO",
+   "company_name": "PAISALO DIGITAL LIMITED",
+   "isin": "INE420C01059",
+   "mcap_cr": 3824,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 874,
+   "amfi_rank": 875,
+   "symbol": "SIGMAADV",
+   "company_name": "SIGMA ADVANCED SYSTEMS LIMITED",
+   "isin": "INE933B01012",
+   "mcap_cr": 3821,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 875,
+   "amfi_rank": 876,
+   "symbol": "AEROFLEX",
+   "company_name": "Aeroflex Industries Limited",
+   "isin": "INE024001021",
+   "mcap_cr": 3805,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 876,
+   "amfi_rank": 877,
+   "symbol": "RAJESHEXPO",
+   "company_name": "Rajesh Exports Ltd.",
+   "isin": "INE343B01030",
+   "mcap_cr": 3777,
+   "amfi_category": "Small Cap",
+   "in_radar": false
+  },
+  {
+   "band_rank": 877,
+   "amfi_rank": 880,
+   "symbol": "MOSCHIP",
+   "company_name": "MOSCHIP TECHNOLOGIES LIMITED",
+   "isin": "INE935B01025",
+   "mcap_cr": 3769,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 879,
+   "amfi_rank": 883,
+   "symbol": "RPEL",
+   "company_name": "RAGHAV PRODUCTIVITY ENHANCERS LIMITED",
+   "isin": "INE912T01018",
+   "mcap_cr": 3749,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 880,
+   "amfi_rank": 884,
+   "symbol": "JTEKTINDIA",
+   "company_name": "JTEKT India Limited",
+   "isin": "INE643A01035",
+   "mcap_cr": 3739,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 881,
+   "amfi_rank": 886,
+   "symbol": "GUJTHEM",
+   "company_name": "Gujarat Themis Biosyn Ltd.",
+   "isin": "INE942C01045",
+   "mcap_cr": 3733,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 882,
+   "amfi_rank": 887,
+   "symbol": "SHOPERSTOP",
+   "company_name": "Shoppers Stop Ltd",
+   "isin": "INE498B01024",
+   "mcap_cr": 3725,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 884,
+   "amfi_rank": 890,
+   "symbol": "TRUALT",
+   "company_name": "TRUALT BIOENERGY LIMITED",
+   "isin": "INE0MWH01014",
+   "mcap_cr": 3695,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 885,
+   "amfi_rank": 892,
+   "symbol": "BOSCH-HCIL",
+   "company_name": "BOSCH HOME COMFORT INDIA LIMITED",
+   "isin": "INE782A01015",
+   "mcap_cr": 3692,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 886,
+   "amfi_rank": 893,
+   "symbol": "VISHNU",
+   "company_name": "Vishnu Chemicals Limited",
+   "isin": "INE270I01022",
+   "mcap_cr": 3692,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 887,
+   "amfi_rank": 895,
+   "symbol": "FOSECOIND",
+   "company_name": "Foseco India Ltd",
+   "isin": "INE519A01011",
+   "mcap_cr": 3658,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 889,
+   "amfi_rank": 897,
+   "symbol": "ROLEXRINGS",
+   "company_name": "Rolex Rings Limited",
+   "isin": "INE645S01024",
+   "mcap_cr": 3647,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 890,
+   "amfi_rank": 899,
+   "symbol": "INDRAMEDCO",
+   "company_name": "Indraprastha Medical Corporation Lt",
+   "isin": "INE681B01017",
+   "mcap_cr": 3645,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 891,
+   "amfi_rank": 900,
+   "symbol": "MAHLOG",
+   "company_name": "Mahindra Logistics Limited",
+   "isin": "INE766P01016",
+   "mcap_cr": 3643,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 892,
+   "amfi_rank": 901,
+   "symbol": "GOPAL",
+   "company_name": "Gopal Snacks Limited",
+   "isin": "INE0L9R01028",
+   "mcap_cr": 3641,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 894,
+   "amfi_rank": 905,
+   "symbol": "SINDHUTRAD",
+   "company_name": "Sindhu Trade Links Limited",
+   "isin": "INE325D01025",
+   "mcap_cr": 3615,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 895,
+   "amfi_rank": 909,
+   "symbol": "HEIDELBERG",
+   "company_name": "HeidelbergCement  India Limited",
+   "isin": "INE578A01017",
+   "mcap_cr": 3608,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 896,
+   "amfi_rank": 910,
+   "symbol": "IBULLSLTD",
+   "company_name": "Indiabulls Limited",
+   "isin": "INE126M01010",
+   "mcap_cr": 3581,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 897,
+   "amfi_rank": 911,
+   "symbol": "INDIQUBE",
+   "company_name": "INDIQUBE SPACES LIMITED",
+   "isin": "INE06ST01018",
+   "mcap_cr": 3572,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 899,
+   "amfi_rank": 914,
+   "symbol": "SANATHAN",
+   "company_name": "Sanathan Textiles Limited",
+   "isin": "INE0JPD01013",
+   "mcap_cr": 3553,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 900,
+   "amfi_rank": 915,
+   "symbol": "RSYSTEMS",
+   "company_name": "R Systems International Limited",
+   "isin": "INE411H01032",
+   "mcap_cr": 3535,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 901,
+   "amfi_rank": 916,
+   "symbol": "KRISHANA",
+   "company_name": "Krishana Phoschem Ltd.",
+   "isin": "INE506W01012",
+   "mcap_cr": 3514,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 902,
+   "amfi_rank": 917,
+   "symbol": "UEL",
+   "company_name": "Ujaas Energy Limited",
+   "isin": "INE899L01030",
+   "mcap_cr": 3496,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 904,
+   "amfi_rank": 919,
+   "symbol": "ORCHPHARMA",
+   "company_name": "Orchid Pharma Limited",
+   "isin": "INE191A01027",
+   "mcap_cr": 3490,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 905,
+   "amfi_rank": 920,
+   "symbol": "SMSPHARMA",
+   "company_name": "SMS Pharmaceuticals Ltd",
+   "isin": "INE812G01025",
+   "mcap_cr": 3488,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 906,
+   "amfi_rank": 921,
+   "symbol": "VADILALIND",
+   "company_name": "Vadilal Industries Ltd.",
+   "isin": "INE694D01016",
+   "mcap_cr": 3483,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 907,
+   "amfi_rank": 923,
+   "symbol": "RPGLIFE",
+   "company_name": "RPG Life Sciences Limited",
+   "isin": "INE105J01010",
+   "mcap_cr": 3467,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 909,
+   "amfi_rank": 925,
+   "symbol": "SHANTIGEAR",
+   "company_name": "Shanthi Gears Ltd.",
+   "isin": "INE631A01022",
+   "mcap_cr": 3454,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 910,
+   "amfi_rank": 926,
+   "symbol": "INDOSTAR",
+   "company_name": "IndoStar Capital Finance Limited",
+   "isin": "INE896L01010",
+   "mcap_cr": 3446,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 911,
+   "amfi_rank": 927,
+   "symbol": "ARSSBL",
+   "company_name": "ANAND RATHI SHARE AND STOCK BROKERS LIMITED",
+   "isin": "INE549H01021",
+   "mcap_cr": 3442,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 912,
+   "amfi_rank": 931,
+   "symbol": "MANINDS",
+   "company_name": "Man Industries (India) Ltd",
+   "isin": "INE993A01026",
+   "mcap_cr": 3388,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 914,
+   "amfi_rank": 938,
+   "symbol": "ASHIANA",
+   "company_name": "Ashiana Housing Limited",
+   "isin": "INE365D01021",
+   "mcap_cr": 3307,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 915,
+   "amfi_rank": 939,
+   "symbol": "SANDHAR",
+   "company_name": "Sandhar Technologies Limited",
+   "isin": "INE278H01035",
+   "mcap_cr": 3305,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 916,
+   "amfi_rank": 940,
+   "symbol": "RAMRAT",
+   "company_name": "Ram Ratna Wires Ltd.",
+   "isin": "INE207E01023",
+   "mcap_cr": 3301,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 917,
+   "amfi_rank": 941,
+   "symbol": "KSL",
+   "company_name": "Kalyani Steels Ltd",
+   "isin": "INE907A01026",
+   "mcap_cr": 3284,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 919,
+   "amfi_rank": 943,
+   "symbol": "SSWL",
+   "company_name": "Steel Strips & Wheels Ltd",
+   "isin": "INE802C01033",
+   "mcap_cr": 3278,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 920,
+   "amfi_rank": 944,
+   "symbol": "KIRLOSIND",
+   "company_name": "Kirloskar Industries Ltd",
+   "isin": "INE250A01039",
+   "mcap_cr": 3277,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 921,
+   "amfi_rank": 945,
+   "symbol": "TFCILTD",
+   "company_name": "Tourism Finance Corpn. Of India Ltd",
+   "isin": "INE305A01023",
+   "mcap_cr": 3270,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 922,
+   "amfi_rank": 946,
+   "symbol": "RAYMONDREL",
+   "company_name": "Raymond Realty Limited",
+   "isin": "INE1SY401010",
+   "mcap_cr": 3262,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 924,
+   "amfi_rank": 949,
+   "symbol": "FLAIR",
+   "company_name": "Flair Writing Industries Limited",
+   "isin": "INE00Y201027",
+   "mcap_cr": 3227,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 925,
+   "amfi_rank": 950,
+   "symbol": "AYE",
+   "company_name": "Aye Finance Limited",
+   "isin": "INE501X01029",
+   "mcap_cr": 3224,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 926,
+   "amfi_rank": 951,
+   "symbol": "INTERARCH",
+   "company_name": "Interarch Building Solutions Limited",
+   "isin": "INE00M901018",
+   "mcap_cr": 3217,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 927,
+   "amfi_rank": 953,
+   "symbol": "WONDERLA",
+   "company_name": "Wonderla Holidays Limited",
+   "isin": "INE066O01014",
+   "mcap_cr": 3199,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 929,
+   "amfi_rank": 955,
+   "symbol": "NAVNETEDUL",
+   "company_name": "Navneet Education Limited",
+   "isin": "INE060A01024",
+   "mcap_cr": 3163,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 930,
+   "amfi_rank": 956,
+   "symbol": "FCL",
+   "company_name": "Fineotex Chemical Limited",
+   "isin": "INE045J01034",
+   "mcap_cr": 3155,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 931,
+   "amfi_rank": 957,
+   "symbol": "UFLEX",
+   "company_name": "Uflex Limited",
+   "isin": "INE516A01017",
+   "mcap_cr": 3150,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 932,
+   "amfi_rank": 959,
+   "symbol": "GUFICBIO",
+   "company_name": "Gufic BioSciences Ltd.",
+   "isin": "INE742B01025",
+   "mcap_cr": 3116,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 934,
+   "amfi_rank": 961,
+   "symbol": "PSPPROJECT",
+   "company_name": "PSP Projects Limited",
+   "isin": "INE488V01015",
+   "mcap_cr": 3088,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 935,
+   "amfi_rank": 963,
+   "symbol": "MARATHON",
+   "company_name": "Marathon Nextgen Realty Ltd",
+   "isin": "INE182D01020",
+   "mcap_cr": 3088,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 936,
+   "amfi_rank": 964,
+   "symbol": "BAJAJHIND",
+   "company_name": "Bajaj Hindusthan Sugar Limited",
+   "isin": "INE306A01021",
+   "mcap_cr": 3072,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 937,
+   "amfi_rank": 965,
+   "symbol": "ROSSTECH",
+   "company_name": "Rossell Techsys Limited",
+   "isin": "INE0OJW01016",
+   "mcap_cr": 3067,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 939,
+   "amfi_rank": 968,
+   "symbol": "SAMBHV",
+   "company_name": "SAMBHV STEEL TUBES LIMITED",
+   "isin": "INE12NJ01018",
+   "mcap_cr": 3032,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 940,
+   "amfi_rank": 969,
+   "symbol": "KDDL",
+   "company_name": "KDDL Ltd",
+   "isin": "INE291D01011",
+   "mcap_cr": 3031,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 941,
+   "amfi_rank": 970,
+   "symbol": "BALMLAWRIE",
+   "company_name": "Balmer Lawrie & Co. Ltd.",
+   "isin": "INE164A01016",
+   "mcap_cr": 3027,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 942,
+   "amfi_rank": 972,
+   "symbol": "CARRARO",
+   "company_name": "CARRARO INDIA LIMITED",
+   "isin": "INE0V7W01012",
+   "mcap_cr": 3009,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 944,
+   "amfi_rank": 974,
+   "symbol": "TVSSRICHAK",
+   "company_name": "TVS Srichakra Ltd.",
+   "isin": "INE421C01016",
+   "mcap_cr": 2990,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 945,
+   "amfi_rank": 975,
+   "symbol": "CYIENTDLM",
+   "company_name": "Cyient DLM Limited",
+   "isin": "INE055S01018",
+   "mcap_cr": 2986,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 946,
+   "amfi_rank": 976,
+   "symbol": "WSTCSTPAPR",
+   "company_name": "West Coast Paper Mills Limited",
+   "isin": "INE976A01021",
+   "mcap_cr": 2984,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 947,
+   "amfi_rank": 977,
+   "symbol": "BBL",
+   "company_name": "Bharat Bijlee Ltd.",
+   "isin": "INE464A01036",
+   "mcap_cr": 2982,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 949,
+   "amfi_rank": 979,
+   "symbol": "DCAL",
+   "company_name": "Dishman Carbogen Amcis Limited",
+   "isin": "INE385W01011",
+   "mcap_cr": 2969,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 950,
+   "amfi_rank": 980,
+   "symbol": "BHAGCHEM",
+   "company_name": "Bhagiradha Chemicals and Industries",
+   "isin": "INE414D01027",
+   "mcap_cr": 2958,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 951,
+   "amfi_rank": 981,
+   "symbol": "EFCIL",
+   "company_name": "EFC (I) LIMITED",
+   "isin": "INE886D01026",
+   "mcap_cr": 2952,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 952,
+   "amfi_rank": 982,
+   "symbol": "RAYMOND",
+   "company_name": "Raymond Limited",
+   "isin": "INE301A01014",
+   "mcap_cr": 2950,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 954,
+   "amfi_rank": 984,
+   "symbol": "RPTECH",
+   "company_name": "Rashi Peripherals Limited",
+   "isin": "INE0J1F01024",
+   "mcap_cr": 2947,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 955,
+   "amfi_rank": 985,
+   "symbol": "63MOONS",
+   "company_name": "63 Moons Technologies Limited",
+   "isin": "INE111B01023",
+   "mcap_cr": 2938,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 956,
+   "amfi_rank": 986,
+   "symbol": "NRBBEARING",
+   "company_name": "NRB Bearings Ltd.",
+   "isin": "INE349A01021",
+   "mcap_cr": 2930,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 957,
+   "amfi_rank": 987,
+   "symbol": "MPSLTD",
+   "company_name": "MPS Limited",
+   "isin": "INE943D01017",
+   "mcap_cr": 2930,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 959,
+   "amfi_rank": 990,
+   "symbol": "BOROLTD",
+   "company_name": "Borosil Limited",
+   "isin": "INE02PY01013",
+   "mcap_cr": 2912,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 960,
+   "amfi_rank": 991,
+   "symbol": "PREMEXPLN",
+   "company_name": "Premier Explosives Ltd.",
+   "isin": "INE863B01029",
+   "mcap_cr": 2910,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 961,
+   "amfi_rank": 992,
+   "symbol": "MAITHANALL",
+   "company_name": "Maithan Alloys Limited",
+   "isin": "INE683C01011",
+   "mcap_cr": 2905,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 962,
+   "amfi_rank": 993,
+   "symbol": "UNIVCABLES",
+   "company_name": "Universal Cables Ltd.",
+   "isin": "INE279A01012",
+   "mcap_cr": 2904,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 964,
+   "amfi_rank": 995,
+   "symbol": "MARINE",
+   "company_name": "Marine Electricals (India) Ltd.",
+   "isin": "INE01JE01028",
+   "mcap_cr": 2893,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 965,
+   "amfi_rank": 996,
+   "symbol": "GATEWAY",
+   "company_name": "Gateway Distriparks Limited",
+   "isin": "INE079J01017",
+   "mcap_cr": 2871,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 966,
+   "amfi_rank": 997,
+   "symbol": "HIRECT",
+   "company_name": "Hind Rectifiers Ltd.",
+   "isin": "INE835D01023",
+   "mcap_cr": 2867,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 967,
+   "amfi_rank": 999,
+   "symbol": "TATVA",
+   "company_name": "Tatva Chintan Pharma Chem Limited",
+   "isin": "INE0GK401011",
+   "mcap_cr": 2849,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 969,
+   "amfi_rank": 1001,
+   "symbol": "PARAGMILK",
+   "company_name": "Parag Milk Foods Limited",
+   "isin": "INE883N01014",
+   "mcap_cr": 2838,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 970,
+   "amfi_rank": 1002,
+   "symbol": "GRMOVER",
+   "company_name": "GRM Overseas Ltd.",
+   "isin": "INE192H01020",
+   "mcap_cr": 2835,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 971,
+   "amfi_rank": 1003,
+   "symbol": "JUBLCPL",
+   "company_name": "Jubilant Agri and Consumer Products Limited",
+   "isin": "INE03CC01015",
+   "mcap_cr": 2832,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 972,
+   "amfi_rank": 1004,
+   "symbol": "PRINCEPIPE",
+   "company_name": "Prince Pipes and Fittings Limited",
+   "isin": "INE689W01016",
+   "mcap_cr": 2820,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 974,
+   "amfi_rank": 1006,
+   "symbol": "DREDGECORP",
+   "company_name": "Dredging Corporation of India Ltd.",
+   "isin": "INE506A01018",
+   "mcap_cr": 2794,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 975,
+   "amfi_rank": 1007,
+   "symbol": "MEDIASSIST",
+   "company_name": "Medi Assist Healthcare Services Limited",
+   "isin": "INE456Z01021",
+   "mcap_cr": 2794,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 976,
+   "amfi_rank": 1009,
+   "symbol": "ROSSARI",
+   "company_name": "ROSSARI BIOTECH LIMITED",
+   "isin": "INE02A801020",
+   "mcap_cr": 2793,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 977,
+   "amfi_rank": 1011,
+   "symbol": "FUSION",
+   "company_name": "FUSION FINANCE LIMITED",
+   "isin": "INE139R01012",
+   "mcap_cr": 2767,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 979,
+   "amfi_rank": 1014,
+   "symbol": "DEEPINDS",
+   "company_name": "Deep Industries Limited",
+   "isin": "INE0FHS01024",
+   "mcap_cr": 2749,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 980,
+   "amfi_rank": 1015,
+   "symbol": "SETL",
+   "company_name": "STANDARD ENGINEERING TECHNOLOGY LIMITED",
+   "isin": "INE0M4D01010",
+   "mcap_cr": 2747,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 981,
+   "amfi_rank": 1016,
+   "symbol": "PATELENG",
+   "company_name": "Patel Engineering Ltd",
+   "isin": "INE244B01030",
+   "mcap_cr": 2744,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 982,
+   "amfi_rank": 1018,
+   "symbol": "POKARNA",
+   "company_name": "Pokarna Ltd.",
+   "isin": "INE637C01025",
+   "mcap_cr": 2739,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 984,
+   "amfi_rank": 1020,
+   "symbol": "POLYPLEX",
+   "company_name": "Polyplex Corporation Ltd.",
+   "isin": "INE633B01018",
+   "mcap_cr": 2736,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 985,
+   "amfi_rank": 1021,
+   "symbol": "SOTL",
+   "company_name": "Savita Oil Technologies Limited",
+   "isin": "INE035D01020",
+   "mcap_cr": 2728,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 986,
+   "amfi_rank": 1022,
+   "symbol": "SANGHVIMOV",
+   "company_name": "Sanghvi Movers Ltd.",
+   "isin": "INE989A01032",
+   "mcap_cr": 2714,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 987,
+   "amfi_rank": 1023,
+   "symbol": "EASEMYTRIP",
+   "company_name": "Easy Trip Planners Limited",
+   "isin": "INE07O001026",
+   "mcap_cr": 2712,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 989,
+   "amfi_rank": 1025,
+   "symbol": "GLOBUSSPR",
+   "company_name": "Globus Spirits Limited",
+   "isin": "INE615I01010",
+   "mcap_cr": 2707,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 990,
+   "amfi_rank": 1027,
+   "symbol": "DDEVPLSTIK",
+   "company_name": "DDEV PLASTIKS INDUSTRIES LIMITED",
+   "isin": "INE0HR601026",
+   "mcap_cr": 2682,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 991,
+   "amfi_rank": 1028,
+   "symbol": "RPSGVENT",
+   "company_name": "RPSG VENTURES LIMITED",
+   "isin": "INE425Y01011",
+   "mcap_cr": 2673,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 992,
+   "amfi_rank": 1029,
+   "symbol": "DALMIASUG",
+   "company_name": "Dalmia Bharat Sugar and Industries Ltd",
+   "isin": "INE495A01022",
+   "mcap_cr": 2645,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 994,
+   "amfi_rank": 1032,
+   "symbol": "SGFIN",
+   "company_name": "SG FINSERVE LIMITED",
+   "isin": "INE618R01015",
+   "mcap_cr": 2636,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 995,
+   "amfi_rank": 1033,
+   "symbol": "AJMERA",
+   "company_name": "Ajmera Realty & Infra India Limited",
+   "isin": "INE298G01035",
+   "mcap_cr": 2631,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 996,
+   "amfi_rank": 1034,
+   "symbol": "ARVSMART",
+   "company_name": "Arvind SmartSpaces Limited",
+   "isin": "INE034S01021",
+   "mcap_cr": 2627,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 997,
+   "amfi_rank": 1035,
+   "symbol": "JINDWORLD",
+   "company_name": "Jindal Worldwide Ltd.",
+   "isin": "INE247D01039",
+   "mcap_cr": 2627,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 999,
+   "amfi_rank": 1037,
+   "symbol": "INA",
+   "company_name": "INSOLATION ENERGY LIMITED",
+   "isin": "INE0LGX01024",
+   "mcap_cr": 2621,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 1000,
+   "amfi_rank": 1038,
+   "symbol": "NOCIL",
+   "company_name": "NOCIL Ltd",
+   "isin": "INE163A01018",
+   "mcap_cr": 2621,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  }
+ ]
+}

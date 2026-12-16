@@ -41,7 +41,7 @@ export type SiteProfile = {
   /** Where the Execution figure is printed, passed to the reader as a hint. */
   execution_hint?: { metric: string; label?: string; where: string } | null;
   /** Documents that produced admitted figures, newest first. */
-  known_documents?: Array<{ url: string; period_end: string; factors: string[]; seen_on: string }>;
+  known_documents?: Array<{ url: string; period_end: string; factors: string[]; seen_on: string; source?: string }>;
   broken?: Array<{ url: string; problem: string; seen_on: string }>;
   notes?: string[];
   /** URL parts that belong to another company on a shared domain (hyundai.com/ww/ is Hyundai Motor Company, Korea). */
@@ -168,4 +168,26 @@ export function decodeCodedLinkName(href: string): string | null {
 export function profileExcludes(profile: SiteProfile | null): (url: string) => boolean {
   const parts = (profile?.exclude_url_patterns || []).map(part => String(part).toLowerCase()).filter(Boolean);
   return (url: string) => { const text = String(url || "").toLowerCase(); return parts.some(part => text.includes(part)); };
+}
+
+const filingName = (url: string) => { try { return decodeURIComponent(new URL(url).pathname.split("/").pop() || "").toLowerCase(); } catch { return ""; } };
+
+/**
+ * Whose filing is it? NSE keeps every company's filings in one folder, so a web search limited to that host also
+ * returns other companies' documents (15 Dec 2026: Ethos was scored on CleanMax's segments, BEL on Data Patterns'
+ * order book). An NSE archive PDF is used for a company only when it is in that company's own NSE announcement
+ * list, saved by scripts/fetch-nse-presentations.mjs. No list means no NSE document. Other hosts are not affected.
+ */
+export function nseFilingBelongsTo(symbol: string, url: string, profile: SiteProfile | null = siteProfileFor(symbol),
+  listingDir = resolve("output/nse-announcements-cache")): boolean {
+  let host = "";
+  try { host = new URL(url).hostname.toLowerCase(); } catch { return false; }
+  if (!/^nsearchives\.nseindia\.(com|in)$/.test(host)) return true;
+  const name = filingName(url);
+  if (!name) return false;
+  if ((profile?.known_documents || []).some(doc => doc.source === "nse_company_presentation" && filingName(doc.url) === name)) return true;
+  try {
+    const rows = JSON.parse(readFileSync(resolve(listingDir, `${String(symbol || "").toUpperCase()}.json`), "utf8"));
+    return Array.isArray(rows) && rows.some((row: any) => filingName(String(row?.url || "")) === name);
+  } catch { return false; }
 }

@@ -54,4 +54,19 @@ export function createOfficialDocumentFetch(remoteFetch:typeof fetch=fetch,
   return remoteFetch(input, init);
  };
 }
-export const officialDocumentFetch=createOfficialDocumentFetch();
+// Local bulk runs only (16 Dec 2026): with FCS_LOCAL_PDF_DIR set, NSE files come from PDFs already downloaded one at a time
+// by the paced downloader, and the reader never contacts NSE itself, so many reads can run at once without adding NSE traffic.
+const networkFetch:typeof fetch=async(input,init)=>{
+ const dir=process.env.FCS_LOCAL_PDF_DIR;
+ if(dir){
+  const url=new URL(String(input));
+  if(/(^|\.)nseindia\.(com|in)$/.test(url.hostname)){
+   const name=url.pathname.split('/').pop()||'';
+   const bytes=/^[\w.&()+%,' -]+\.pdf$/i.test(name)?await readFile(path.join(dir,name)).catch(()=>null):null;
+   const response=bytes?new Response(new Uint8Array(bytes),{headers:{'content-type':'application/pdf','content-length':String(bytes.length)}}):new Response('not downloaded locally',{status:404});
+   Object.defineProperty(response,'url',{value:url.href});return response;
+  }
+ }
+ return fetch(input,init);
+};
+export const officialDocumentFetch=createOfficialDocumentFetch(networkFetch);

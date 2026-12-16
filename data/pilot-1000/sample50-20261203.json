@@ -1,0 +1,505 @@
+{
+ "rule": "every 5th of the next 250 (positions 3, 8, 13, ...)",
+ "companies": [
+  {
+   "band_rank": 753,
+   "amfi_rank": 255,
+   "symbol": "JBCHEPHARM",
+   "company_name": "J.B. Chemicals & Pharmaceuticals Lt",
+   "isin": "INE572A01036",
+   "mcap_cr": 32609,
+   "amfi_category": "Small Cap",
+   "in_radar": false
+  },
+  {
+   "band_rank": 758,
+   "amfi_rank": 333,
+   "symbol": "ASTRAZEN",
+   "company_name": "AstraZeneca Pharma India Ltd.",
+   "isin": "INE203A01020",
+   "mcap_cr": 21209,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 763,
+   "amfi_rank": 398,
+   "symbol": "JSWHL",
+   "company_name": "JSW Holdings Limited",
+   "isin": "INE824G01012",
+   "mcap_cr": 16397,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 768,
+   "amfi_rank": 414,
+   "symbol": "FRACTAL",
+   "company_name": "Fractal Analytics Limited",
+   "isin": "INE212S01015",
+   "mcap_cr": 15452,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 773,
+   "amfi_rank": 489,
+   "symbol": "CLEANMAX",
+   "company_name": "Clean Max Enviro Energy Solutions Limited",
+   "isin": "INE647U01026",
+   "mcap_cr": 12628,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 778,
+   "amfi_rank": 562,
+   "symbol": "SWANDEF",
+   "company_name": "SWAN DEFENCE AND HEAVY INDUSTRIES LIMITED",
+   "isin": "INE542F01020",
+   "mcap_cr": 9982,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 783,
+   "amfi_rank": 588,
+   "symbol": "SEDEMAC",
+   "company_name": "SEDEMAC MECHATRONICS LIMITED",
+   "isin": "INE00XB01019",
+   "mcap_cr": 8875,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 788,
+   "amfi_rank": 646,
+   "symbol": "TCI",
+   "company_name": "Transport Corporation of India Ltd",
+   "isin": "INE688A01022",
+   "mcap_cr": 7531,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 793,
+   "amfi_rank": 693,
+   "symbol": "DODLA",
+   "company_name": "Dodla Dairy Limited",
+   "isin": "INE021O01019",
+   "mcap_cr": 6719,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 798,
+   "amfi_rank": 701,
+   "symbol": "SHREEJISPG",
+   "company_name": "Shreeji Shipping Global Limited",
+   "isin": "INE1B6101010",
+   "mcap_cr": 6479,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 803,
+   "amfi_rank": 719,
+   "symbol": "FDC",
+   "company_name": "FDC Ltd.",
+   "isin": "INE258B01022",
+   "mcap_cr": 6091,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 808,
+   "amfi_rank": 727,
+   "symbol": "AJAXENGG",
+   "company_name": "AJAX Engineering Limited",
+   "isin": "INE274Y01021",
+   "mcap_cr": 5973,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 813,
+   "amfi_rank": 743,
+   "symbol": "BAJAJCON",
+   "company_name": "BAJAJ CONSUMER CARE LIMITED",
+   "isin": "INE933K01021",
+   "mcap_cr": 5609,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 818,
+   "amfi_rank": 754,
+   "symbol": "RUSTOMJEE",
+   "company_name": "Keystone Realtors Limited",
+   "isin": "INE263M01029",
+   "mcap_cr": 5380,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 823,
+   "amfi_rank": 774,
+   "symbol": "PILANIINVS",
+   "company_name": "Pilani Investment And Industries Corporation Limited",
+   "isin": "INE417C01014",
+   "mcap_cr": 5081,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 828,
+   "amfi_rank": 794,
+   "symbol": "CARERATING",
+   "company_name": "CARE Ratings Limited",
+   "isin": "INE752H01013",
+   "mcap_cr": 4862,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 833,
+   "amfi_rank": 804,
+   "symbol": "OMNI",
+   "company_name": "Omnitech Engineering Limited",
+   "isin": "INE0UH301010",
+   "mcap_cr": 4693,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 838,
+   "amfi_rank": 811,
+   "symbol": "RESPONIND",
+   "company_name": "Responsive Industries Ltd",
+   "isin": "INE688D01026",
+   "mcap_cr": 4566,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 843,
+   "amfi_rank": 819,
+   "symbol": "BANSALWIRE",
+   "company_name": "Bansal Wire Industries Limited",
+   "isin": "INE0B9K01025",
+   "mcap_cr": 4485,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 848,
+   "amfi_rank": 831,
+   "symbol": "EBGNG",
+   "company_name": "GNG Electronics Limited",
+   "isin": "INE18JU01028",
+   "mcap_cr": 4336,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 853,
+   "amfi_rank": 839,
+   "symbol": "GUJALKALI",
+   "company_name": "Gujarat Alkalis & Chemicals Ltd.",
+   "isin": "INE186A01019",
+   "mcap_cr": 4249,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 858,
+   "amfi_rank": 845,
+   "symbol": "STYLAMIND",
+   "company_name": "Stylam Industries Limited",
+   "isin": "INE239C01020",
+   "mcap_cr": 4141,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 863,
+   "amfi_rank": 855,
+   "symbol": "GOODLUCK",
+   "company_name": "Goodluck India Limited",
+   "isin": "INE127I01024",
+   "mcap_cr": 3972,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 868,
+   "amfi_rank": 863,
+   "symbol": "AGI",
+   "company_name": "AGI GREENPAC LIMITED",
+   "isin": "INE415A01038",
+   "mcap_cr": 3901,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 873,
+   "amfi_rank": 873,
+   "symbol": "PACEDIGITK",
+   "company_name": "Pace Digitek Limited",
+   "isin": "INE0S3G01027",
+   "mcap_cr": 3823,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 878,
+   "amfi_rank": 881,
+   "symbol": "ORIENTELEC",
+   "company_name": "Orient Electric Limited",
+   "isin": "INE142Z01019",
+   "mcap_cr": 3766,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 883,
+   "amfi_rank": 889,
+   "symbol": "GVPIL",
+   "company_name": "GE Power India Limited",
+   "isin": "INE878A01011",
+   "mcap_cr": 3703,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 888,
+   "amfi_rank": 896,
+   "symbol": "NACLIND",
+   "company_name": "NACL Industries Limited",
+   "isin": "INE295D01020",
+   "mcap_cr": 3657,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 893,
+   "amfi_rank": 904,
+   "symbol": "KSHINTL",
+   "company_name": "KSH INTERNATIONAL LIMITED",
+   "isin": "INE987S01020",
+   "mcap_cr": 3622,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 898,
+   "amfi_rank": 913,
+   "symbol": "SEAMECLTD",
+   "company_name": "Seamec Ltd",
+   "isin": "INE497B01018",
+   "mcap_cr": 3554,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 903,
+   "amfi_rank": 918,
+   "symbol": "HARSHA",
+   "company_name": "Harsha Engineers International Limited",
+   "isin": "INE0JUS01029",
+   "mcap_cr": 3492,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 908,
+   "amfi_rank": 924,
+   "symbol": "LUXIND",
+   "company_name": "LUX Industries Limited",
+   "isin": "INE150G01020",
+   "mcap_cr": 3461,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 913,
+   "amfi_rank": 936,
+   "symbol": "INDOTHAI",
+   "company_name": "Indo Thai Securities Limited",
+   "isin": "INE337M01021",
+   "mcap_cr": 3314,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 918,
+   "amfi_rank": 942,
+   "symbol": "PITTIENG",
+   "company_name": "PITTI ENGINEERING LIMITED",
+   "isin": "INE450D01021",
+   "mcap_cr": 3282,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 923,
+   "amfi_rank": 947,
+   "symbol": "RAMKY",
+   "company_name": "Ramky Infrastructure Limited",
+   "isin": "INE874I01013",
+   "mcap_cr": 3257,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 928,
+   "amfi_rank": 954,
+   "symbol": "KOLTEPATIL",
+   "company_name": "Kolte-Patil Developers Ltd",
+   "isin": "INE094I01018",
+   "mcap_cr": 3199,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 933,
+   "amfi_rank": 960,
+   "symbol": "SBCL",
+   "company_name": "Shivalik Bimetal Controls Ltd.",
+   "isin": "INE386D01027",
+   "mcap_cr": 3092,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 938,
+   "amfi_rank": 966,
+   "symbol": "MUTHOOTMF",
+   "company_name": "Muthoot Microfin Limited",
+   "isin": "INE046W01019",
+   "mcap_cr": 3061,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 943,
+   "amfi_rank": 973,
+   "symbol": "GREENPLY",
+   "company_name": "Greenply Industries Ltd",
+   "isin": "INE461C01038",
+   "mcap_cr": 3000,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 948,
+   "amfi_rank": 978,
+   "symbol": "HUBTOWN",
+   "company_name": "Hubtown Limited",
+   "isin": "INE703H01016",
+   "mcap_cr": 2975,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 953,
+   "amfi_rank": 983,
+   "symbol": "NSIL",
+   "company_name": "Nalwa Sons Investment Ltd",
+   "isin": "INE023A01030",
+   "mcap_cr": 2950,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 958,
+   "amfi_rank": 988,
+   "symbol": "SUNCLAY",
+   "company_name": "SUNDARAM-CLAYTON LIMITED",
+   "isin": "INE0Q3R01026",
+   "mcap_cr": 2930,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 963,
+   "amfi_rank": 994,
+   "symbol": "KKCL",
+   "company_name": "Kewal Kiran Clothing Ltd.",
+   "isin": "INE401H01017",
+   "mcap_cr": 2897,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 968,
+   "amfi_rank": 1000,
+   "symbol": "BLISSGVS",
+   "company_name": "Bliss GVS Pharma Limited",
+   "isin": "INE416D01022",
+   "mcap_cr": 2840,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 973,
+   "amfi_rank": 1005,
+   "symbol": "JINDALPOLY",
+   "company_name": "Jindal Poly Films Ltd.",
+   "isin": "INE197D01010",
+   "mcap_cr": 2812,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 978,
+   "amfi_rank": 1012,
+   "symbol": "AUTOAXLES",
+   "company_name": "Automotive Axles Ltd.",
+   "isin": "INE449A01011",
+   "mcap_cr": 2765,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 983,
+   "amfi_rank": 1019,
+   "symbol": "WHEELS",
+   "company_name": "WHEELS INDIA LTD",
+   "isin": "INE715A01015",
+   "mcap_cr": 2737,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 988,
+   "amfi_rank": 1024,
+   "symbol": "IOLCP",
+   "company_name": "IOL Chemicals & Pharmaceuticals Ltd",
+   "isin": "INE485C01029",
+   "mcap_cr": 2710,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 993,
+   "amfi_rank": 1031,
+   "symbol": "CARYSIL",
+   "company_name": "CARYSIL LIMITED",
+   "isin": "INE482D01024",
+   "mcap_cr": 2642,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  },
+  {
+   "band_rank": 998,
+   "amfi_rank": 1036,
+   "symbol": "UNICHEMLAB",
+   "company_name": "Unichem Laboratories Ltd.",
+   "isin": "INE351A01035",
+   "mcap_cr": 2626,
+   "amfi_category": "Small Cap",
+   "in_radar": true
+  }
+ ]
+}

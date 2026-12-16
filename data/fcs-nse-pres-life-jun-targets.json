@@ -1,0 +1,709 @@
+{
+ "MARKSANS": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "us & north america",
+    "label_hint": "US & North America"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "uk and europe",
+    "label_hint": "UK and Europe"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "australia & nz",
+    "label_hint": "Australia & NZ"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "rest of world row",
+    "label_hint": "Rest of World (ROW)"
+   }
+  ]
+ },
+ "GREENLAM": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "laminates & allied products",
+    "label_hint": "Laminates & Allied Products"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "plywood & allied products",
+    "label_hint": "Plywood & Allied Products"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "panel & allied products",
+    "label_hint": "Panel & Allied Products"
+   },
+   {
+    "factor": "execution",
+    "metric": "capacity_utilization",
+    "unit": "percent",
+    "consolidation_basis": "not_applicable",
+    "comparison_basis": "same_quarter_prior_year",
+    "label_hint": "Capacity Utilization (Annualized)"
+   }
+  ]
+ },
+ "SANGAMIND": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "execution",
+    "metric": "capacity_utilization",
+    "unit": "percent",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "label_hint": "Yarn"
+   }
+  ]
+ },
+ "EMCURE": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "issuer_defined_segment_basis",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "domestic inr mn",
+    "label_hint": "Domestic (INR Mn)"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "issuer_defined_segment_basis",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "europe inr mn",
+    "label_hint": "Europe (INR Mn)"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "issuer_defined_segment_basis",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "canada inr mn",
+    "label_hint": "Canada (INR Mn)"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "issuer_defined_segment_basis",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "row inr mn",
+    "label_hint": "RoW (INR Mn)"
+   }
+  ]
+ },
+ "DBL": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "execution",
+    "metric": "order_book",
+    "unit": "INR crore",
+    "consolidation_basis": "not_applicable",
+    "comparison_basis": "point_in_time_prior_period",
+    "label_hint": "Order book at a record ₹33,081 crore"
+   },
+   {
+    "factor": "execution",
+    "metric": "production_volume",
+    "unit": "million tonnes",
+    "consolidation_basis": "not_applicable",
+    "comparison_basis": "sequential_quarter",
+    "label_hint": "coal production"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "issuer_defined_segment_basis",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "mdo business revenue",
+    "label_hint": "MDO Business Revenue"
+   }
+  ]
+ },
+ "SURYODAY": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "execution",
+    "metric": "loan_assets",
+    "unit": "INR crore",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "point_in_time_prior_period",
+    "label_hint": "XBRL Advances"
+   }
+  ]
+ },
+ "LAURUSLABS": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "label_hint": "CDMO"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "small molecules",
+    "label_hint": "Small molecules"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "affordable medicines",
+    "label_hint": "Affordable Medicines"
+   }
+  ]
+ },
+ "RELIGARE": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "investment and financing activities",
+    "label_hint": "Investment and Financing Activities"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "broking related activities",
+    "label_hint": "Broking Related Activities"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "e-governance",
+    "label_hint": "E-Governance"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "insurance",
+    "label_hint": "Insurance"
+   }
+  ]
+ },
+ "NITINSPIN": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "exports",
+    "label_hint": "Exports"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "domestic",
+    "label_hint": "Domestic"
+   },
+   {
+    "factor": "execution",
+    "metric": "production_volume",
+    "unit": "tonnes",
+    "consolidation_basis": "not_applicable",
+    "comparison_basis": "same_quarter_prior_year",
+    "label_hint": "Yarn (MT)"
+   }
+  ]
+ },
+ "ABDL": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "label_hint": "P&A"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "mass premium & others",
+    "label_hint": "Mass Premium & Others"
+   }
+  ]
+ },
+ "BHARATWIRE": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "execution",
+    "metric": "sales_volume",
+    "unit": "tonnes",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "label_hint": "Volume (In MT)"
+   }
+  ]
+ },
+ "NAZARA": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated_segment_operating_basis",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "pc & console revenue",
+    "label_hint": "PC & Console Revenue"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated_segment_operating_basis",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "offline revenue",
+    "label_hint": "Offline Revenue"
+   }
+  ]
+ },
+ "ECLERX": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "execution",
+    "metric": "capacity_utilization",
+    "unit": "percent",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "label_hint": "Staff Utilization (Delivery)"
+   }
+  ]
+ },
+ "BAJFINANCE": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "execution",
+    "metric": "loan_assets",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period",
+    "label_hint": "XBRL Loans"
+   }
+  ]
+ },
+ "ALIVUS": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "issuer_defined_segment_basis",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "generic api",
+    "label_hint": "Generic API"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "issuer_defined_segment_basis",
+    "comparison_basis": "same_quarter_prior_year",
+    "label_hint": "CDMO"
+   }
+  ]
+ },
+ "QPOWER": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "execution",
+    "metric": "order_book",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period",
+    "label_hint": "Consolidated Order Book"
+   }
+  ]
+ },
+ "PFS": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "execution",
+    "metric": "loan_assets",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period",
+    "label_hint": "XBRL Loans"
+   }
+  ]
+ },
+ "CANBK": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "execution",
+    "metric": "loan_assets",
+    "unit": "INR crore",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "point_in_time_prior_period",
+    "label_hint": "XBRL Advances"
+   }
+  ]
+ },
+ "ARTEMISMED": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "execution",
+    "metric": "capacity_utilization",
+    "unit": "percent",
+    "consolidation_basis": "issuer_defined_segment_basis",
+    "comparison_basis": "same_quarter_prior_year",
+    "label_hint": "Bed Occupancy(%)"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "issuer_defined_segment_basis",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "revenue from overseas patients",
+    "label_hint": "Revenue from overseas patients"
+   }
+  ]
+ },
+ "KALPATARU": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "execution",
+    "metric": "order_inflow",
+    "unit": "INR crore",
+    "consolidation_basis": "not_applicable",
+    "comparison_basis": "same_quarter_prior_year",
+    "label_hint": "Pre-Sales value"
+   }
+  ]
+ },
+ "RELAXO": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "execution",
+    "metric": "sales_volume",
+    "unit": "million units",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "label_hint": "No. of Pairs sold (in Cr.)"
+   },
+   {
+    "factor": "execution",
+    "metric": "sales_volume",
+    "unit": "cr.",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "label_hint": "No. of Pairs sold (in Cr.)"
+   }
+  ]
+ },
+ "ICRA": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "ratings & ancillary services",
+    "label_hint": "Ratings & ancillary services"
+   }
+  ]
+ },
+ "VIYASH": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "formulations",
+    "label_hint": "Formulations"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "europe",
+    "label_hint": "Europe"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "emerging markets",
+    "label_hint": "Emerging Markets"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "india",
+    "label_hint": "India"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "label_hint": "USA"
+   }
+  ]
+ },
+ "MOSCHIP": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "silicon engineering solutions",
+    "label_hint": "Silicon Engineering Solutions"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "product engineering solutions",
+    "label_hint": "Product Engineering Solutions"
+   }
+  ]
+ },
+ "EIHAHOTELS": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "execution",
+    "metric": "capacity_utilization",
+    "unit": "percent",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "label_hint": "Occupancy"
+   }
+  ]
+ },
+ "UFBL": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "execution",
+    "metric": "store_count",
+    "unit": "count",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period",
+    "label_hint": "Restaurant count (#)"
+   },
+   {
+    "factor": "execution",
+    "metric": "store_count",
+    "unit": "#",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period",
+    "label_hint": "Restaurant count (#)"
+   }
+  ]
+ },
+ "ARROWGREEN": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "green products",
+    "label_hint": "Green Products"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "hightech products",
+    "label_hint": "Hightech Products"
+   }
+  ]
+ },
+ "PNGJL": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "retail inr mn",
+    "label_hint": "Retail (INR Mn)"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "franchisee inr mn",
+    "label_hint": "Franchisee (INR Mn)"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "label_hint": "Other (INR Mn)"
+   },
+   {
+    "factor": "execution",
+    "metric": "segment_revenue",
+    "unit": "INR crore",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "source_label": "e-commerce inr mn",
+    "label_hint": "E-Commerce(INR Mn)"
+   }
+  ]
+ },
+ "WESTLIFE": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "execution",
+    "metric": "volume_growth",
+    "unit": "percent",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "same_quarter_prior_year",
+    "label_hint": "SSSG (%)"
+   }
+  ]
+ }
+}

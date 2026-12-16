@@ -15,7 +15,7 @@ const DELAY_MS = Math.max(3000, Number(value("delay-ms", "3000")));
 const MAX_REQUESTS = Number(value("max-requests", "250"));
 const UA = { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36", Accept: "*/*" };
 const ROOT = "data/nse-xbrl-manual";
-const LOG = "output/nse-xbrl-fetch-log.csv";
+const LOG = value("log", "output/nse-xbrl-fetch-log.csv"); // --log: a separate request log per stream (14 Dec, two streams)
 
 const back1 = JSON.parse(readFileSync("data/fcs-lifecycle-targets-back1.json", "utf8"));
 const back2 = JSON.parse(readFileSync("data/fcs-lifecycle-targets-back2.json", "utf8"));

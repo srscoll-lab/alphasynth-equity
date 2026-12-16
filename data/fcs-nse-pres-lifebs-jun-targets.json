@@ -1,0 +1,314 @@
+{
+ "BAJAJHFL": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "balance_sheet",
+    "metric": "capital_adequacy",
+    "unit": "percent",
+    "consolidation_basis": "provider_reported_basis",
+    "comparison_basis": "point_in_time_prior_period"
+   }
+  ]
+ },
+ "CHOLAFIN": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "balance_sheet",
+    "metric": "gnpa",
+    "unit": "percent",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "nnpa",
+    "unit": "percent",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period"
+   }
+  ]
+ },
+ "CIFL": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "balance_sheet",
+    "metric": "nnpa",
+    "unit": "percent",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "point_in_time_prior_period"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "capital_adequacy",
+    "unit": "percent",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "point_in_time_prior_period"
+   }
+  ]
+ },
+ "CREDITACC": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "balance_sheet",
+    "metric": "gnpa",
+    "unit": "percent",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "point_in_time_prior_period"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "nnpa",
+    "unit": "percent",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "point_in_time_prior_period"
+   }
+  ]
+ },
+ "FIVESTAR": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "balance_sheet",
+    "metric": "gnpa",
+    "unit": "percent",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "point_in_time_prior_period"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "nnpa",
+    "unit": "percent",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "point_in_time_prior_period"
+   }
+  ]
+ },
+ "MUTHOOTFIN": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "balance_sheet",
+    "metric": "gnpa",
+    "unit": "percent",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "point_in_time_prior_period"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "nnpa",
+    "unit": "percent",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "point_in_time_prior_period"
+   }
+  ]
+ },
+ "REPCOHOME": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "balance_sheet",
+    "metric": "gnpa",
+    "unit": "percent",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "point_in_time_prior_period"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "nnpa",
+    "unit": "percent",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "point_in_time_prior_period"
+   }
+  ]
+ },
+ "SBFC": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "balance_sheet",
+    "metric": "gnpa",
+    "unit": "percent",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "point_in_time_prior_period"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "nnpa",
+    "unit": "percent",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "point_in_time_prior_period"
+   }
+  ]
+ },
+ "APTUS": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "balance_sheet",
+    "metric": "capital_adequacy",
+    "unit": "percent",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period"
+   }
+  ]
+ },
+ "ARMANFIN": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "balance_sheet",
+    "metric": "gnpa",
+    "unit": "percent",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "point_in_time_prior_period"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "nnpa",
+    "unit": "percent",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "point_in_time_prior_period"
+   }
+  ]
+ },
+ "HUDCO": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "balance_sheet",
+    "metric": "capital_adequacy",
+    "unit": "percent",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "point_in_time_prior_period"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "gnpa",
+    "unit": "percent",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "point_in_time_prior_period"
+   }
+  ]
+ },
+ "INDOSTAR": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "balance_sheet",
+    "metric": "gnpa",
+    "unit": "percent",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "nnpa",
+    "unit": "percent",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period"
+   }
+  ]
+ },
+ "MASFIN": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "balance_sheet",
+    "metric": "gnpa",
+    "unit": "percent",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period"
+   }
+  ]
+ },
+ "MUFIN": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "balance_sheet",
+    "metric": "gnpa",
+    "unit": "percent",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "point_in_time_prior_period"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "nnpa",
+    "unit": "percent",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "point_in_time_prior_period"
+   }
+  ]
+ },
+ "MUTHOOTMF": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "balance_sheet",
+    "metric": "gnpa",
+    "unit": "percent",
+    "consolidation_basis": "not_applicable",
+    "comparison_basis": "point_in_time_prior_period"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "nnpa",
+    "unit": "percent",
+    "consolidation_basis": "not_applicable",
+    "comparison_basis": "point_in_time_prior_period"
+   }
+  ]
+ },
+ "SAMMAANCAP": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "balance_sheet",
+    "metric": "gnpa",
+    "unit": "percent",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period"
+   },
+   {
+    "factor": "balance_sheet",
+    "metric": "nnpa",
+    "unit": "percent",
+    "consolidation_basis": "consolidated",
+    "comparison_basis": "point_in_time_prior_period"
+   }
+  ]
+ },
+ "TFCILTD": {
+  "target": "2026-06-30",
+  "cutoff": "2026-11-27",
+  "definitions": [
+   {
+    "factor": "balance_sheet",
+    "metric": "capital_adequacy",
+    "unit": "percent",
+    "consolidation_basis": "standalone",
+    "comparison_basis": "point_in_time_prior_period"
+   }
+  ]
+ }
+}

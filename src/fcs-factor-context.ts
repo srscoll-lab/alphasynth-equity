@@ -14,6 +14,10 @@ const TERMS: Record<FcsFactor, RegExp> = {
   balance_sheet: /\b(?:debt|equity|net worth|cash flow|cash and cash|liquidity|working capital|receivables|inventory|coverage|capital\s*adequacy|crar|asset quality|gnpa|nnpa|(?:gross|net)\s*npa|npas?|stage\s*(?:3|iii))\b/gi,
 };
 
+// Owner, 15 Dec 2026 (test only, FCS_WIDE_EXECUTION=true): product, region and channel splits for single-segment companies.
+const WIDE_EXECUTION = /\b(?:(?:product|category|brand|geograph\w*|region\w*|channel|customer|industry|end[- ]?use\w*|vertical|revenue|sales)[- ]?(?:wise|mix|split|break[- ]?up|breakdown)|(?:revenue|sales)\s+(?:by|from)|exports?|domestic|international|overseas|rooms|beds|branches|outlets|dealers|distributors)\b/gi;
+const wideExecution = () => typeof process !== 'undefined' && process.env.FCS_WIDE_EXECUTION === 'true';
+
 /** Statement headings whose whole table is kept (labels and numbers may be printed in separate blocks). */
 const STATEMENTS: Partial<Record<FcsFactor, RegExp>> = {
   // "Balance Sheet / Particulars / CONSOLIDATED / As at" (ITC, 19 Nov 2026): a few words may sit between.
@@ -36,10 +40,11 @@ export function selectFcsFactorContext(documents: readonly SourceText[], factor:
     const statements = STATEMENTS[factor] ? [...text.matchAll(new RegExp(STATEMENTS[factor]!.source, 'gi'))].slice(0, 2) : [];
     const statementRanges: Array<[number, number]> = statements.map(match => [match.index, Math.min(text.length, match.index + 5500)]);
     ranges.push(...statementRanges);
-    const pattern = new RegExp(TERMS[factor].source, 'gi');
+    const wide = factor === 'execution' && wideExecution();
+    const pattern = new RegExp(wide ? `${TERMS[factor].source}|${WIDE_EXECUTION.source}` : TERMS[factor].source, 'gi');
     const candidates: Array<{ start: number; end: number; score: number }> = [];
     for (const match of text.matchAll(pattern)) {
-      if (candidates.length >= 250) break;
+      if (candidates.length >= (wide ? 600 : 250)) break;
       const start = Math.max(0, match.index - 350);
       const end = Math.min(text.length, match.index + 850);
       const passage = text.slice(start, end);
@@ -52,10 +57,11 @@ export function selectFcsFactorContext(documents: readonly SourceText[], factor:
       const assetQuality = (factor === 'balance_sheet' && /stage\s*(?:3|iii)\b|\bg?n?npa\b|(?:gross|net)\s*npa|capital\s*adequacy|\bcrar\b/i.test(passage))
         // Same for insurer economics: VNB margin / combined ratio tables ranked behind other margin passages.
         || (factor === 'economics' && /\bvnb\b|value of new business|combined\s*ratio/i.test(passage)) ? 40 : 0;
-      candidates.push({ start, end, score: Math.min(numbers, 30) + Math.min(dates, 5) * 2 + assetQuality });
+      candidates.push({ start, end, score: Math.min(numbers, 30) + Math.min(dates, 5) * 2 + assetQuality
+        + (wide && new RegExp(WIDE_EXECUTION.source, 'i').test(passage) && numbers >= 4 ? 15 : 0) });
     }
     candidates.sort((a, b) => b.score - a.score || a.start - b.start);
-    ranges.push(...candidates.slice(0, factor === 'execution' ? 16 : 12).map(({ start, end }): [number, number] => [start, end]));
+    ranges.push(...candidates.slice(0, factor === 'execution' ? (wide ? 24 : 16) : 12).map(({ start, end }): [number, number] => [start, end]));
     // If the issuer uses unfamiliar labels, expose both ends rather than an
     // empty context. This does not grant any exemption from source verification.
     if (ranges.length === 1) ranges.push([Math.max(0, text.length - 2400), text.length]);
@@ -67,6 +73,6 @@ export function selectFcsFactorContext(documents: readonly SourceText[], factor:
       else merged.push([start, end]);
     }
     const selected = merged.map(([start, end]) => text.slice(start, end)).join('\n[Unrelated filing text omitted]\n');
-    return { ...document, text: selected.slice(0, (factor === 'execution' || factor === 'balance_sheet') ? 16000 : 12000) };
+    return { ...document, text: selected.slice(0, wide ? 26000 : (factor === 'execution' || factor === 'balance_sheet') ? 16000 : 12000) };
   });
 }
