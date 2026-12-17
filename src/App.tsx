@@ -117,24 +117,24 @@ enum OperationType {
 
 const MarkdownComponents = {
   h1: ({ children }: any) => (
-    <h1 className="text-5xl font-serif font-black text-white italic tracking-tight mb-12 mt-16 border-b border-app-border pb-6 flex items-center gap-6">
-      <div className="w-2.5 h-12 bg-gold rounded-full shadow-[0_0_20px_rgba(201,145,42,0.3)]" />
+    <h1 className="text-5xl font-serif font-black text-white tracking-tight mb-12 mt-16 border-b border-app-border pb-6 flex items-center gap-6">
+      <div className="w-2.5 h-12 bg-gold rounded-full " />
       {children}
     </h1>
   ),
   h2: ({ children }: any) => (
     <h2 className="text-3xl font-display font-bold text-white tracking-tight mb-8 mt-14 flex items-center gap-4">
-      <div className="w-2 h-2 rounded-full bg-gold shadow-[0_0_10px_rgba(201,145,42,0.5)]" />
+      <div className="w-2 h-2 rounded-full bg-gold " />
       {children}
     </h2>
   ),
   h3: ({ children }: any) => (
-    <h3 className="text-sm font-black text-gold uppercase tracking-[0.3em] mb-6 mt-10">
+    <h3 className="text-sm font-black text-gold   mb-6 mt-10">
       {children}
     </h3>
   ),
   p: ({ children }: any) => (
-    <p className="text-[#B0B8C8] leading-relaxed mb-8 text-xl font-light">
+    <p className="text-zinc-400 leading-relaxed mb-8 text-xl font-light">
       {children}
     </p>
   ),
@@ -149,7 +149,7 @@ const MarkdownComponents = {
     </ol>
   ),
   li: ({ children }: any) => (
-    <li className="text-[#B0B8C8] leading-relaxed text-lg marker:text-gold">
+    <li className="text-zinc-400 leading-relaxed text-lg marker:text-gold">
       {children}
     </li>
   ),
@@ -157,7 +157,7 @@ const MarkdownComponents = {
     const content = String(children);
     const isNumeric = /^[\d.%₹$+-]+$/.test(content.trim());
     return (
-      <strong className={isNumeric ? "text-gold font-mono text-xl font-black" : "text-white font-black tracking-widest uppercase text-[11px] bg-gold/10 text-gold px-2 py-0.5 rounded border border-gold/20"}>
+      <strong className={isNumeric ? "text-gold font-mono text-xl font-black" : "text-white font-black   text-xs bg-gold/10 text-gold px-2 py-0.5 rounded border border-gold/20"}>
         {children}
       </strong>
     );
@@ -178,19 +178,19 @@ const MarkdownComponents = {
     </thead>
   ),
   th: ({ children }: any) => (
-    <th className="px-3 py-4 sm:px-4 text-left text-[10px] font-black uppercase tracking-[0.1em] text-gold align-top break-words">
+    <th className="px-3 py-4 sm:px-4 text-left text-xs font-black   text-gold align-top break-words">
       {children}
     </th>
   ),
   td: ({ children }: any) => (
-    <td className="px-3 py-4 sm:px-4 text-sm font-mono text-[#B0B8C8] border-b border-app-border/50 align-top whitespace-normal break-words">
+    <td className="px-3 py-4 sm:px-4 text-sm font-mono text-zinc-400 border-b border-app-border/50 align-top whitespace-normal break-words">
       {children}
     </td>
   ),
   blockquote: ({ children }: any) => (
     <div className="relative my-12 group">
         <div className="absolute inset-0 bg-gold/5 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity" />
-        <blockquote className="relative p-10 bg-app-surface border-l-[6px] border-gold rounded-r-[40px] italic text-white text-2xl font-serif">
+        <blockquote className="relative p-10 bg-app-surface border-l-[6px] border-gold rounded-r-[40px] text-white text-2xl font-serif">
           {children}
         </blockquote>
     </div>
@@ -275,14 +275,7 @@ const scrollToResearchSearch = () => {
 };
 
 const CHART_COLORS = [
-  '#3b82f6', // Blue
-  '#10b981', // Emerald
-  '#8b5cf6', // Violet
-  '#f43f5e', // Rose
-  '#f59e0b', // Amber
-  '#06b6d4', // Cyan
-  '#6366f1', // Indigo
-  '#ec4899'  // Pink
+  '#1d3f72', '#0a5230', '#8a1a1c', '#7a5200', '#5b8bb0', '#6f9c5b', '#b5674a', '#14201a'
 ];
 
 const isMarketOpen = (): boolean => {
@@ -330,10 +323,10 @@ const getPriceVsLtpLabel = (priceStr: string, ltp: number) => {
   if (isNaN(val) || val <= 0 || ltp <= 0) return null;
   const diffPct = ((val - ltp) / ltp) * 100;
   if (Math.abs(diffPct) < 0.01) {
-    return <span className="text-[8.5px] font-mono font-black px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400 select-none uppercase tracking-wider">At LTP</span>;
+    return <span className="text-xs font-mono font-black px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400 select-none  ">At LTP</span>;
   }
   return (
-    <span className={`text-[8.5px] font-mono font-black px-1.5 py-0.5 rounded select-none ${diffPct >= 0 ? 'bg-emerald-950/40 text-emerald-400' : 'bg-rose-950/40 text-rose-400'}`}>
+    <span className={`text-xs font-mono font-black px-1.5 py-0.5 rounded select-none ${diffPct >= 0 ? 'bg-emerald-950/40 text-emerald-400' : 'bg-rose-950/40 text-rose-400'}`}>
       {diffPct >= 0 ? '▲ +' : '▼ '}{diffPct.toFixed(2)}% vs LTP
     </span>
   );
@@ -347,7 +340,7 @@ const getTargetVsLtpLabel = (targetStr: string, priceStr: string, ltp: number) =
   const ltpDiffPct = ((targetVal - ltp) / ltp) * 100;
   
   return (
-    <span className={`text-[8.5px] font-mono font-black px-1.5 py-0.5 rounded select-none ${ltpDiffPct >= 0 ? 'bg-emerald-950/40 text-emerald-400' : 'bg-rose-950/40 text-rose-400'}`}>
+    <span className={`text-xs font-mono font-black px-1.5 py-0.5 rounded select-none ${ltpDiffPct >= 0 ? 'bg-emerald-950/40 text-emerald-400' : 'bg-rose-950/40 text-rose-400'}`}>
       {ltpDiffPct >= 0 ? '▲ +' : '▼ '}{ltpDiffPct.toFixed(2)}% vs LTP
     </span>
   );
@@ -361,7 +354,7 @@ const getStopLossVsLtpLabel = (slStr: string, priceStr: string, ltp: number) => 
   const ltpDiffPct = ((slVal - ltp) / ltp) * 100;
   
   return (
-    <span className={`text-[8.5px] font-mono font-black px-1.5 py-0.5 rounded select-none ${ltpDiffPct >= 0 ? 'bg-emerald-950/40 text-emerald-400' : 'bg-rose-950/40 text-rose-400'}`}>
+    <span className={`text-xs font-mono font-black px-1.5 py-0.5 rounded select-none ${ltpDiffPct >= 0 ? 'bg-emerald-950/40 text-emerald-400' : 'bg-rose-950/40 text-rose-400'}`}>
       {ltpDiffPct >= 0 ? '▲ +' : '▼ '}{ltpDiffPct.toFixed(2)}% vs LTP
     </span>
   );
@@ -423,26 +416,26 @@ const RatingBadge = ({ rating, mode, reason, dataPoints, plainExplanation }: { r
         onClick={() => hasDetail && setOpen((o) => !o)}
         aria-expanded={open}
         title={hasDetail ? 'Why this signal?' : undefined}
-        className={`px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest border ${cls} flex items-center gap-1.5 ${hasDetail ? 'cursor-pointer hover:brightness-125 transition' : 'cursor-default'}`}
+        className={`px-4 py-1.5 rounded-lg text-xs font-black   border ${cls} flex items-center gap-1.5 ${hasDetail ? 'cursor-pointer hover:brightness-125 transition' : 'cursor-default'}`}
       >
         {label}{hasDetail && <span className="opacity-70 font-bold">ⓘ</span>}
       </button>
-      <span style={{fontSize:9,color:'#6b7280',letterSpacing:'0.05em',paddingLeft:4}}>{context}</span>
+      <span style={{fontSize: 13,color:'#4b5c50',letterSpacing: '0',paddingLeft:4}}>{context}</span>
       {open && hasDetail && (
         <>
           {/* click-anywhere-else to close */}
           <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />
-          <div className="absolute z-50 top-full mt-2 left-0 w-80 max-w-[88vw] p-4 rounded-xl bg-app-surface border border-gold/30 shadow-[0_20px_50px_rgba(0,0,0,0.6)] text-left normal-case tracking-normal">
-            <p className="text-[9px] font-black text-gold uppercase tracking-widest mb-2">Why this signal?</p>
+          <div className="absolute z-50 top-full mt-2 left-0 w-80 max-w-[88vw] p-4 rounded-xl bg-app-surface border border-gold/30  text-left normal-case tracking-normal">
+            <p className="text-xs font-black text-gold   mb-2">Why this signal?</p>
             {reason && <p className="text-xs text-zinc-200 leading-relaxed mb-3 font-medium">{reason}</p>}
             {points.length > 0 && (
               <ul className="space-y-1.5 mb-3">
                 {points.map((d, i) => (
-                  <li key={i} className="text-[11px] text-zinc-400 leading-snug flex gap-2"><span className="text-gold shrink-0">•</span><span>{d}</span></li>
+                  <li key={i} className="text-xs text-zinc-400 leading-snug flex gap-2"><span className="text-gold shrink-0">•</span><span>{d}</span></li>
                 ))}
               </ul>
             )}
-            {plainExplanation && <p className="text-[11px] text-zinc-500 italic leading-snug border-t border-app-border pt-2">{plainExplanation}</p>}
+            {plainExplanation && <p className="text-xs text-zinc-500 italic leading-snug border-t border-app-border pt-2">{plainExplanation}</p>}
           </div>
         </>
       )}
@@ -472,41 +465,41 @@ const MetricBar = ({ label, score, ticker }: { label: string, score: number | nu
   };
   return (
     <div className="space-y-1.5">
-      <div className="flex justify-between text-[9px] font-black uppercase tracking-widest text-zinc-400 cursor-pointer hover:text-zinc-200 transition-colors group" onClick={handleExplain}>
+      <div className="flex justify-between text-xs font-black   text-zinc-400 cursor-pointer hover:text-zinc-200 transition-colors group" onClick={handleExplain}>
         <span className="flex items-center gap-1.5">
           {label}
-          <span style={{color:'#6366f1',opacity:0.7,fontSize:11}} className="group-hover:opacity-100 transition-opacity">&#10022;</span>
+          <span style={{color:'#1d3f72',opacity:0.7,fontSize: 13}} className="group-hover:opacity-100 transition-opacity">&#10022;</span>
         </span>
-        <span style={{color: score !== null && score !== undefined ? score > 7 ? '#10b981' : score > 5 ? '#f59e0b' : '#ef4444' : '#71717a', fontWeight:700}}>{score !== null && score !== undefined ? score + '/10' : 'N/A'}</span>
+        <span style={{color: score !== null && score !== undefined ? score > 7 ? '#0a5230' : score > 5 ? '#7a5200' : '#8a1a1c' : '#4b5c50', fontWeight:700}}>{score !== null && score !== undefined ? score + '/10' : 'N/A'}</span>
       </div>
       <div className="h-1 bg-app-border rounded-full overflow-hidden">
         <motion.div
           initial={{ width: 0 }}
           animate={{ width: score !== null && score !== undefined ? (score * 10) + '%' : '0%' }}
           transition={{ duration: 1, ease: "easeOut" }}
-          style={{background: score !== null && score !== undefined ? score > 7 ? '#10b981' : score > 5 ? '#f59e0b' : '#ef4444' : '#3f3f46'}}
+          style={{background: score !== null && score !== undefined ? score > 7 ? '#0a5230' : score > 5 ? '#7a5200' : '#8a1a1c' : '#a9c39c'}}
           className="h-full"
         />
       </div>
       {open && (
-        <div style={{background:'#13161f',border:'1px solid #6366f1',borderRadius:10,padding:'12px 14px',marginTop:8}}>
+        <div style={{background:'#e6f0de',border:'1px solid #1d3f72',borderRadius: 0,padding:'12px 14px',marginTop:8}}>
           <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:8}}>
             <div style={{display:'flex',alignItems:'center',gap:6}}>
-              <span style={{width:6,height:6,borderRadius:'50%',background:'#6366f1',display:'inline-block'}}></span>
-              <span style={{fontSize:10,color:'#6366f1',fontWeight:700,textTransform:'uppercase',letterSpacing:'0.08em'}}>AI Insight - {label}</span>
+              <span style={{width:6,height:6,borderRadius:'50%',background:'#1d3f72',display:'inline-block'}}></span>
+              <span style={{fontSize: 13,color:'#1d3f72',fontWeight:700,textTransform:'',letterSpacing: '0'}}>AI Insight - {label}</span>
             </div>
-            <button onClick={(e)=>{e.stopPropagation();setOpen(false);}} style={{color:'#6366f1',background:'rgba(99,102,241,0.1)',border:'1px solid rgba(99,102,241,0.3)',borderRadius:4,cursor:'pointer',fontSize:11,lineHeight:1,padding:'2px 6px',fontWeight:700}}>x</button>
+            <button onClick={(e)=>{e.stopPropagation();setOpen(false);}} style={{color:'#1d3f72',background:'rgba(29,63,114,0.1)',border:'1px solid rgba(29,63,114,0.3)',borderRadius: 0,cursor:'pointer',fontSize: 13,lineHeight:1,padding:'2px 6px',fontWeight:700}}>x</button>
           </div>
-          <div style={{height:'1px',background:'rgba(99,102,241,0.2)',marginBottom:8}}></div>
+          <div style={{height:'1px',background:'rgba(29,63,114,0.2)',marginBottom:8}}></div>
           {loading ? (
-            <div style={{display:'flex',alignItems:'center',gap:8,fontSize:11,color:'#6366f1'}}>
-              <div style={{width:12,height:12,border:'2px solid rgba(99,102,241,0.2)',borderTopColor:'#6366f1',borderRadius:'50%',animation:'spin 0.8s linear infinite'}} />
+            <div style={{display:'flex',alignItems:'center',gap:8,fontSize: 13,color:'#1d3f72'}}>
+              <div style={{width:12,height:12,border:'2px solid rgba(29,63,114,0.2)',borderTopColor:'#1d3f72',borderRadius:'50%',animation:'spin 0.8s linear infinite'}} />
               <span>Generating explanation...</span>
             </div>
           ) : (
-            <p style={{fontSize:12,color:'#d1d5db',lineHeight:1.65,margin:0}}>{explanation}</p>
+            <p style={{fontSize:12,color:'#14201a',lineHeight:1.65,margin:0}}>{explanation}</p>
           )}
-          <div style={{marginTop:8,paddingTop:6,borderTop:'1px solid rgba(99,102,241,0.1)',fontSize:9,color:'#4b5563',textTransform:'uppercase'}}>
+          <div style={{marginTop:8,paddingTop:6,borderTop:'1px solid rgba(29,63,114,0.1)',fontSize: 13,color:'#4b5c50',textTransform:''}}>
             Alphasynth AI - Informational only - Not financial advice
           </div>
         </div>
@@ -531,6 +524,15 @@ function isValidTickerPattern(ticker: string): boolean {
   if (/^[&\-./]$/.test(t)) return false;
   if (BLOCKED_TICKERS_FE.has(t.toUpperCase())) return false;
   return true;
+}
+
+/** The address of each main screen. No "view" is the start page; ?view=fcs&company=SYMBOL opens one company's report. */
+function setTrackerUrl(url: URL, mode: string) {
+  url.searchParams.delete('company');
+  const view = mode === 'momentum' || mode === 'sector' ? 'discover' : mode === 'library' ? 'fcs' : mode === 'watchlist' ? 'watchlist' : mode === 'watchtrack' ? 'track' : 'validation';
+  if (mode === 'home') url.searchParams.delete('view'); else url.searchParams.set('view', view);
+  if (mode === 'momentum' || mode === 'sector') url.searchParams.set('mode', mode === 'sector' ? 'sectors' : 'companies'); else url.searchParams.delete('mode');
+  if (mode === 'momentum' || mode === 'sector' || mode === 'library') url.searchParams.set('radar', 'expanded');
 }
 
 export default function App() {
@@ -567,8 +569,8 @@ export default function App() {
         ? 'discovery'
         : 'tracker'
   );
-  const [trackerInitialMode, setTrackerInitialMode] = useState<'v1' | 'v2' | 'momentum' | 'sector' | 'library' | 'watchlist' | 'watchtrack'>(
-    requestedLibraryView ? 'library' : requestedValidationView ? 'v2' : requestedView === 'track' ? 'watchtrack' : requestedDiscoverView && requestedDiscoverMode === 'sectors' ? 'sector' : requestedDiscoverView ? 'momentum' : 'watchlist'
+  const [trackerInitialMode, setTrackerInitialMode] = useState<'v1' | 'v2' | 'momentum' | 'sector' | 'library' | 'watchlist' | 'watchtrack' | 'home'>(
+    requestedLibraryView ? 'library' : requestedValidationView ? 'v2' : requestedView === 'track' ? 'watchtrack' : requestedDiscoverView && requestedDiscoverMode === 'sectors' ? 'sector' : requestedDiscoverView ? 'momentum' : requestedView === 'watchlist' ? 'watchlist' : 'home'
   );
   const [activeTab, setActiveTab] = useState<'news' | 'equity' | 'filings' | 'portfolio' | 'marketing' | 'community' | 'aiTransition'>('equity');
 
@@ -588,11 +590,9 @@ export default function App() {
     setAppView('discovery');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
-  const openSignalTracker = (mode: 'v2' | 'momentum' | 'sector' | 'library' | 'watchlist' | 'watchtrack' = 'watchlist') => {
+  const openSignalTracker = (mode: 'v2' | 'momentum' | 'sector' | 'library' | 'watchlist' | 'watchtrack' | 'home' = 'home') => {
     const url = new URL(window.location.href);
-    if (mode === 'watchlist') url.searchParams.delete('view'); else url.searchParams.set('view', mode === 'momentum' || mode === 'sector' ? 'discover' : mode === 'library' ? 'fcs' : mode === 'watchtrack' ? 'track' : 'validation');
-    if (mode === 'momentum' || mode === 'sector') url.searchParams.set('mode', mode === 'sector' ? 'sectors' : 'companies'); else url.searchParams.delete('mode');
-    if (mode === 'momentum' || mode === 'sector' || mode === 'library') url.searchParams.set('radar', 'expanded');
+    setTrackerUrl(url, mode);
     window.history.replaceState({}, '', `${url.pathname}${url.search}`);
     setTrackerInitialMode(mode);
     setAppView('tracker');
@@ -607,6 +607,10 @@ export default function App() {
   const [bmsResearchError, setBmsResearchError] = useState<string>("");
   const [reportFromCache, setReportFromCache] = useState<boolean>(false);
   const returnFromResearch = () => {
+    if (!bmsResearchContext || bmsResearchContext.origin === 'start_page') {
+      openSignalTracker('home');
+      return;
+    }
     if (bmsResearchContext?.origin === 'fcs_library') {
       openSignalTracker('library');
       return;
@@ -741,8 +745,8 @@ export default function App() {
   const [fiiDiiData, setFiiDiiData] = useState<any>(null);
   const [loadingFiiDii, setLoadingFiiDii] = useState(false);
   const [fiiDiiStatus, setFiiDiiStatus] = useState('');
+  const [intelFailed, setIntelFailed] = useState(false);
   const [dailyBrief, setDailyBrief] = useState<string>('');
-  const [smartMoneyLeaderboard, setSmartMoneyLeaderboard] = useState<any[]>([]);
 
   const [tickerValidationFailed, setTickerValidationFailed] = useState<boolean>(false);
 
@@ -994,7 +998,9 @@ export default function App() {
     const diiPhrase = diiNet >= 0
       ? `DIIs absorbed the flow with net buying of ${fmt(diiNet)}`
       : `DIIs pared exposure with net selling of ${fmt(diiNet)}`;
-    const sentiment = intel?.marketSentiment || 'Markets are consolidating with a mixed institutional bias.';
+    const hasFlow = fiiNet !== 0 || diiNet !== 0;
+    const sentiment = intel?.marketSentiment || '';
+    if (!hasFlow && !sentiment) { setDailyBrief(''); return; }
     const mood = intel?.marketMoodScore;
     const moodPhrase = (mood !== null && mood !== undefined)
       ? ` Market mood score sits at ${mood}/100 (${mood > 70 ? 'greed' : mood > 40 ? 'neutral' : 'fear'}).`
@@ -1007,33 +1013,12 @@ export default function App() {
     const istMinutes = istH * 60 + istM;
     const greeting = istMinutes < 555 ? 'Pre-market update' : istMinutes <= 930 ? 'Intraday update' : 'Post-market update';
     const timeStr = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true }).format(now).toUpperCase();
-    setDailyBrief(`${greeting} (${timeStr} IST), as of ${dataDate}: ${fiiPhrase}, while ${diiPhrase}. ${sentiment}${moodPhrase}${moversPhrase}`);
+    const flowText = hasFlow ? `, as of ${dataDate}: ${fiiPhrase}, while ${diiPhrase}.` : ':';
+    setDailyBrief(`${greeting} (${timeStr} IST)${flowText} ${sentiment}${moodPhrase}${moversPhrase}`.trim());
   };
 
-  // Rank the trending tickers by an estimated institutional flow magnitude and surface the top movers.
-  const buildSmartMoneyLeaderboard = (fiiData: any, intel: any) => {
-    const trending = intel?.trending || [];
-    if (!trending.length) { setSmartMoneyLeaderboard([]); return; }
-    const sectorFlows = fiiData?.sectorFlows || [];
-    const last10 = fiiData?.last10Days || [];
-    const baseFlow = Math.abs(fiiData?.fiiNet ?? 0)
-      || Math.abs(last10[last10.length - 1]?.fiiNet ?? 0)
-      || 5000;
-    const ranked = trending
-      .map((item: any, i: number) => {
-        const sectorFlow = sectorFlows[i]?.fiiNet;
-        const magnitude = Math.abs(sectorFlow ?? (baseFlow * (1 - i * 0.12)));
-        return {
-          ticker: (item.ticker || '').split('.')[0],
-          reason: item.reason || '',
-          flow: Math.max(1, Math.round(magnitude)),
-        };
-      })
-      .filter((x: any) => x.ticker)
-      .sort((a: any, b: any) => b.flow - a.flow)
-      .slice(0, 5);
-    setSmartMoneyLeaderboard(ranked);
-  };
+  // Rebuild the brief whenever either source changes, so it never depends on which one arrives first.
+  useEffect(() => { generateDailyBrief(fiiDiiData, liveIntel); }, [fiiDiiData, liveIntel]);
 
   const fetchMarketIntel = async () => {
     setLoadingIntel(true);
@@ -1052,34 +1037,11 @@ export default function App() {
         throw new Error(`Expected JSON but received non-JSON: ${text.substring(0, 50)}`);
       }
       setLiveIntel(data);
-      generateDailyBrief(fiiDiiData, data);
-      if (data?.trending?.length) buildSmartMoneyLeaderboard(fiiDiiData || {}, data);
+      setIntelFailed(false);
     } catch (err: any) {
-      // Use console.warn to indicate fallback, keeping console.error clean
-      console.warn("Using offline safe defaults as market-intel endpoint replied with non-critical info:", err.message);
-      // Fallback data if API fails
-      setLiveIntel({
-        trending: [
-          { ticker: "RELIANCE.NS", reason: "Major green energy capex expansion announced." },
-          { ticker: "HDFCBANK.NS", reason: "Strong Q4 growth guidance from management transcript." },
-          { ticker: "TCS.NS", reason: "Large-scale AI implementation contract from global client." }
-        ],
-        marketSentiment: "Market shows consolidation at life-highs with positive institutional bias.",
-        marketMoodScore: undefined,
-        sources: []
-      });
-      const fallbackIntel = {
-        trending: [
-          { ticker: "RELIANCE.NS", reason: "Major green energy capex expansion announced." },
-          { ticker: "HDFCBANK.NS", reason: "Strong Q4 growth guidance from management transcript." },
-          { ticker: "TCS.NS", reason: "Large-scale AI implementation contract from global client." }
-        ],
-        marketSentiment: "Market shows consolidation at life-highs with positive institutional bias.",
-        marketMoodScore: null,
-        sources: []
-      };
-      generateDailyBrief(fiiDiiData, fallbackIntel);
-      buildSmartMoneyLeaderboard(fiiDiiData, fallbackIntel);
+      console.warn("Market news unavailable:", err.message);
+      setLiveIntel(null);
+      setIntelFailed(true);
     } finally {
       setLoadingIntel(false);
     }
@@ -1093,24 +1055,9 @@ export default function App() {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       setFiiDiiData(data);
-      const intelForBrief = liveIntel || null;
-      generateDailyBrief(data, intelForBrief);
-      const intelForLeaderboard = liveIntel || intelForBrief;
-      if (intelForLeaderboard?.trending?.length) {
-        buildSmartMoneyLeaderboard(data, intelForLeaderboard);
-      } else {
-        const fallbackTrending = { trending: [
-          { ticker: 'RELIANCE', reason: 'Large cap anchor' },
-          { ticker: 'HDFCBANK', reason: 'Banking sector leader' },
-          { ticker: 'INFY', reason: 'IT sector bellwether' },
-          { ticker: 'TCS', reason: 'Top IT company' },
-          { ticker: 'ICICIBANK', reason: 'Private bank leader' }
-        ]};
-        buildSmartMoneyLeaderboard(data, fallbackTrending);
-      }
     } catch (err: any) {
       console.warn('[FII-DII] Fetch failed:', err.message);
-      setFiiDiiData({ dataAvailable: false, last10Days: [], sectorFlows: [], aiInterpretation: "Institutional flow data temporarily unavailable. Please check back later.", lastUpdated: new Date().toISOString() });
+      setFiiDiiData({ dataAvailable: false, last10Days: [], aiInterpretation: "Institutional flow data temporarily unavailable. Please check back later.", lastUpdated: new Date().toISOString() });
     } finally {
       setLoadingFiiDii(false);
       setFiiDiiStatus('');
@@ -2846,16 +2793,16 @@ ${list}
                       <h2 className="text-2xl font-display font-bold text-white flex items-center gap-2">
                         {lastReport.ticker} <RatingBadge rating={lastReport.rating} mode={lastReport.mode} reason={parseSignalReason(lastReport.rawReport)} dataPoints={reportExtras?.ticker === lastReport.ticker ? reportExtras?.signal?.dataPoints : undefined} plainExplanation={reportExtras?.ticker === lastReport.ticker ? reportExtras?.signal?.plainExplanation : undefined} />
                       </h2>
-                      <p className="text-[11px] text-gold font-bold mt-1.5 normal-case tracking-normal">
+                      <p className="text-xs text-gold font-bold mt-1.5 normal-case tracking-normal">
                         Showing results for: {lastReport.companyName || lastReport.ticker} ({lastReport.ticker})
                       </p>
                       {Array.isArray(lastReport.candidates) && lastReport.candidates.filter((c: any) => c.symbol !== lastReport.ticker).length > 0 && (
-                        <p className="text-[10px] text-zinc-500 mt-1 normal-case tracking-normal font-normal">
+                        <p className="text-xs text-zinc-500 mt-1 normal-case tracking-normal font-normal">
                           Not what you meant? Other matches: {lastReport.candidates.filter((c: any) => c.symbol !== lastReport.ticker).map((c: any) => `${c.name} (${c.symbol})`).join(' · ')}
                         </p>
                       )}
-                      <p className="text-[10px] text-zinc-300 font-bold uppercase tracking-widest mt-1.5">AI research review · sources linked where available</p>
-                      <p className="text-[10px] text-zinc-400 italic mt-1 normal-case tracking-normal font-normal">AI-generated data analysis only. Not a SEBI-registered Research Analyst. This is not investment advice or a recommendation to buy, sell, or hold any security.</p>
+                      <p className="text-xs text-zinc-300 font-bold   mt-1.5">AI research review · sources linked where available</p>
+                      <p className="text-xs text-zinc-400 italic mt-1 normal-case tracking-normal font-normal">AI-generated data analysis only. Not a SEBI-registered Research Analyst. This is not investment advice or a recommendation to buy, sell, or hold any security.</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
@@ -2869,7 +2816,7 @@ ${list}
                     onClick={() => {
                       setViewingFullReport(false);
                     }} 
-                    className="flex items-center gap-2 px-4 py-2 bg-app-surface border border-app-border rounded-xl text-[10px] font-black uppercase tracking-widest text-zinc-400 hover:text-white transition-all shadow-lg"
+                    className="flex items-center gap-2 px-4 py-2 bg-app-surface border border-app-border rounded-xl text-xs font-black   text-zinc-400 hover:text-white transition-all shadow-lg"
                   >
                     <ArrowLeft className="w-3.5 h-3.5" /> Exit to Dashboard
                   </button>
@@ -2887,10 +2834,10 @@ ${list}
                       <div className="absolute top-0 right-0 p-4 opacity-5 text-gold">
                         <Zap className="w-12 h-12" />
                       </div>
-                      <h3 className="text-xs font-black text-gold uppercase tracking-widest mb-4 flex items-center gap-2">
+                      <h3 className="text-xs font-black text-gold   mb-4 flex items-center gap-2">
                         <Zap className="w-4 h-4 text-gold fill-current" /> Choose a research view
                       </h3>
-                      <p className="text-[10px] text-zinc-400 font-medium leading-normal mb-4">
+                      <p className="text-xs text-zinc-400 font-medium leading-normal mb-4">
                         Continue the review of <strong>{lastReport.ticker}</strong> with a different research question:
                       </p>
                       <div className="grid grid-cols-1 gap-2.5">
@@ -2934,16 +2881,16 @@ ${list}
                                }}
                                className={`p-3 rounded-xl border text-left transition-all relative overflow-hidden ${
                                  isActive 
-                                   ? 'bg-gold/10 border-gold/50 text-gold font-semibold shadow-[0_0_15px_rgba(201,145,42,0.1)]' 
+                                   ? 'bg-gold/10 border-gold/50 text-gold font-semibold ' 
                                    : 'bg-black/35 border-app-border text-zinc-400 hover:border-zinc-700 hover:text-white'
                                }`}
                              >
-                                <div className="text-[10px] font-black uppercase tracking-wider flex items-center gap-2">
+                                <div className="text-xs font-black   flex items-center gap-2">
                                   <div className={`w-1.5 h-1.5 rounded-full ${isActive ? 'bg-amber animate-pulse' : 'bg-zinc-600'}`} />
                                   {m.name}
                                 </div>
-                                <span className="text-[9px] text-zinc-500 font-medium block mt-1">{m.desc}</span>
-                                {isActive && <div className="absolute right-3 top-3.5 text-[7px] px-1.5 py-0.5 bg-gold/15 text-gold font-bold tracking-widest uppercase border border-gold/20 rounded">Active</div>}
+                                <span className="text-xs text-zinc-500 font-medium block mt-1">{m.desc}</span>
+                                {isActive && <div className="absolute right-3 top-3.5 text-xs px-1.5 py-0.5 bg-gold/15 text-gold font-bold   border border-gold/20 rounded">Active</div>}
                              </button>
                            );
                          })}
@@ -2951,33 +2898,33 @@ ${list}
                   </div>
 
                   <div className="p-6 bg-app-surface/50 border border-app-border rounded-2xl relative overflow-hidden">
-                     <div className="absolute top-0 right-0 p-4 opacity-10 text-zinc-800">
+                     <div className="absolute top-0 right-0 p-4 opacity-10 text-zinc-500">
                        <Target className="w-12 h-12" />
                      </div>
-                     <h3 className="text-xs font-black text-gold uppercase tracking-widest mb-6">Market Context</h3>
+                     <h3 className="text-xs font-black text-gold   mb-6">Market Context</h3>
                      <div className="grid grid-cols-1 gap-4">
                         {(() => {
                           const ltpVerified = scripLtp > 0 && scripLtpTicker === (lastReport?.ticker || ticker).toUpperCase();
                           return (
                         <div className="p-4 bg-app-surface border border-gold/30 rounded-xl relative overflow-hidden">
-                           <p className="text-[9px] font-black text-gold uppercase tracking-widest mb-1 flex justify-between items-center">
+                           <p className="text-xs font-black text-gold   mb-1 flex justify-between items-center">
                              <span>Last Traded Price (LTP)</span>
                              {!ltpVerified ? (
-                               <span className="text-[8px] text-zinc-500 font-bold">UNAVAILABLE</span>
+                               <span className="text-xs text-zinc-500 font-bold">UNAVAILABLE</span>
                              ) : isMarketLive(ltpAsOf) ? (
                                <span className="flex items-center gap-1.5" title="Delayed market data (typically up to ~15 min). Not a live tick.">
                                  <span className="h-1.5 w-1.5 rounded-full bg-amber" />
-                                 <span className="text-[8px] text-amber-400 font-bold">DELAYED{ltpAsOf ? ` · ${formatLtpAsOf(ltpAsOf)} IST` : ''}</span>
+                                 <span className="text-xs text-amber-400 font-bold">DELAYED{ltpAsOf ? ` · ${formatLtpAsOf(ltpAsOf)} IST` : ''}</span>
                                </span>
                              ) : (
-                               <span className="text-[8px] text-zinc-500 font-bold">MARKET CLOSED · LAST CLOSE{ltpAsOf ? ` · ${formatLtpAsOf(ltpAsOf)} IST` : ''}</span>
+                               <span className="text-xs text-zinc-500 font-bold">MARKET CLOSED · LAST CLOSE{ltpAsOf ? ` · ${formatLtpAsOf(ltpAsOf)} IST` : ''}</span>
                              )}
                            </p>
                            {ltpVerified ? (
                              <p className="text-xl font-display font-black text-white flex items-baseline gap-2">
                                ₹{scripLtp.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                {ltpPercentChange !== 0 && (
-                                 <span className={`text-[10px] font-mono font-bold ${ltpChange >= 0 ? 'text-emerald-400' : 'text-rose-500'}`}>
+                                 <span className={`text-xs font-mono font-bold ${ltpChange >= 0 ? 'text-emerald-400' : 'text-rose-500'}`}>
                                    {ltpChange >= 0 ? '+' : ''}{ltpPercentChange.toFixed(2)}%
                                  </span>
                                )}
@@ -3007,26 +2954,26 @@ ${list}
                           const fmt = (v: number) => `₹${v.toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
                           return (
                             <div className="p-4 bg-black/40 rounded-xl border border-app-border">
-                              <p className="text-[9px] font-black text-zinc-500 uppercase tracking-widest mb-3">52-Week Position</p>
+                              <p className="text-xs font-black text-zinc-500   mb-3">52-Week Position</p>
                               <div className="relative h-2 rounded-full bg-gradient-to-r from-emerald-500/40 via-gold/40 to-rose-500/40 mb-3">
                                 <div
-                                  className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-gold ring-2 ring-app-bg shadow-[0_0_10px_rgba(212,168,67,0.8)]"
+                                  className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-gold ring-2 ring-app-bg "
                                   style={{ left: `${pct}%` }}
                                   title={`${Math.round(pct)}% of 52-week range`}
                                 />
                               </div>
-                              <div className="flex justify-between items-baseline text-[10px] font-mono mb-2 gap-1">
+                              <div className="flex justify-between items-baseline text-xs font-mono mb-2 gap-1">
                                 <span className="text-zinc-500">52W Low <span className="text-zinc-300 font-bold">{fmt(low)}</span></span>
                                 <span className="text-zinc-500">Current <span className="text-white font-bold">{fmt(scripLtp)}</span></span>
                                 <span className="text-zinc-500">52W High <span className="text-zinc-300 font-bold">{fmt(high)}</span></span>
                               </div>
-                              <p className={`text-[10px] font-black ${pctColor} mb-1`}>Currently at {Math.round(pct)}% of 52-week range</p>
-                              <p className="text-[10px] text-zinc-500 leading-snug italic">{interp}</p>
+                              <p className={`text-xs font-black ${pctColor} mb-1`}>Currently at {Math.round(pct)}% of 52-week range</p>
+                              <p className="text-xs text-zinc-500 leading-snug italic">{interp}</p>
                             </div>
                           );
                         })()}
                      </div>
-                     <p className="mt-5 text-[10px] leading-relaxed text-zinc-400">
+                     <p className="mt-5 text-xs leading-relaxed text-zinc-400">
                        AlphaSynth does not calculate entry, exit, target-price or stop-loss levels. Any analyst target in the report must identify its external source and publication date.
                      </p>
                   </div>
@@ -3034,10 +2981,10 @@ ${list}
                   {/* Conviction Engine — only meaningful for deep_dive which outputs all 5 scores */}
                   {lastReport.mode === 'deep_dive' && (
                   <div className="p-6 bg-app-surface/50 border border-app-border rounded-2xl relative overflow-hidden">
-                      <div className="absolute top-0 right-0 p-4 opacity-10 text-zinc-800">
+                      <div className="absolute top-0 right-0 p-4 opacity-10 text-zinc-500">
                         <Settings className="w-12 h-12" />
                       </div>
-                      <h3 className="text-xs font-black text-zinc-400 uppercase tracking-widest mb-6">Conviction Engine</h3>
+                      <h3 className="text-xs font-black text-zinc-400   mb-6">Conviction Engine</h3>
                       <div className="space-y-5">
                         <MetricBar label="Valuation Intelligence" score={lastReport.metrics?.valuation} ticker={lastReport.ticker} />
                         <MetricBar label="Growth Momentum" score={lastReport.metrics?.growth} ticker={lastReport.ticker} />
@@ -3046,7 +2993,7 @@ ${list}
                         <MetricBar label="Governance Alpha" score={lastReport.metrics?.governance} ticker={lastReport.ticker} />
                       </div>
                       <div className="mt-8 pt-8 border-t border-app-border">
-                        <p className="text-[9px] text-zinc-500 font-medium leading-relaxed italic">
+                        <p className="text-xs text-zinc-500 font-medium leading-relaxed italic">
                             Calculated by cross-referencing NSE quarterly filings with industry median multiples and historical volatility.
                         </p>
                       </div>
@@ -3055,11 +3002,11 @@ ${list}
 
                   <div className="p-6 bg-gold/5 border border-gold/20 rounded-2xl min-w-0">
                       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                        <h3 className="text-xs font-black text-gold uppercase tracking-widest">
+                        <h3 className="text-xs font-black text-gold  ">
                           {lastReport.mode === 'earnings_intelligence' ? 'Transcript Evidence' : 'Earnings Diagnostic'}
                         </h3>
                         {lastReport.mode === 'earnings_intelligence' && (
-                          <span className="rounded-full border border-gold/20 bg-black/20 px-2 py-1 text-[8px] font-black uppercase tracking-wider text-zinc-400">
+                          <span className="rounded-lg border border-gold/20 bg-black/20 px-2 py-1 text-xs font-black   text-zinc-400">
                             {lastReport.transcriptStatus === 'direct_source' ? 'Direct transcript' : lastReport.transcriptStatus === 'provided_context' ? 'Provided transcript' : lastReport.transcriptStatus === 'search_grounded' ? 'Search-grounded commentary' : 'Transcript unavailable'}
                           </span>
                         )}
@@ -3068,7 +3015,7 @@ ${list}
                         <MD>{lastReport.earnings || 'No identifiable transcript commentary was available in the retrieved evidence.'}</MD>
                       </div>
                       {lastReport.transcriptSourceUrl && (
-                        <a href={lastReport.transcriptSourceUrl} target="_blank" rel="noreferrer" className="mt-4 block truncate text-[9px] font-bold text-gold hover:text-white">
+                        <a href={lastReport.transcriptSourceUrl} target="_blank" rel="noreferrer" className="mt-4 block truncate text-xs font-bold text-gold hover:text-white">
                           View transcript source
                         </a>
                       )}
@@ -3084,7 +3031,7 @@ ${list}
                     {lastReport.mode === 'deep_dive' && renderBmsValidationCard()}
                         <div className="flex items-center gap-2 mb-4">
                           <span className="w-1.5 h-1.5 rounded-full bg-amber animate-pulse" />
-                          <span className="text-[9px] font-black text-gold uppercase tracking-widest">{analysisStatus || 'Streaming report...'}</span>
+                          <span className="text-xs font-black text-gold  ">{analysisStatus || 'Streaming report...'}</span>
                         </div>
                         <div className="prose prose-invert prose-sm max-w-none leading-relaxed text-zinc-300 selection:bg-gold/30">
                           <MD>{streamingReport}</MD>
@@ -3102,7 +3049,7 @@ ${list}
                         </div>
                       </div>
 
-                      <span className="text-[10px] font-black tracking-[0.3em] text-gold uppercase mb-2">Alphasynth Intelligence</span>
+                      <span className="text-xs font-black  text-gold  mb-2">Alphasynth Intelligence</span>
                       <h3 className="text-xl font-display font-medium text-white mb-2">
                         {workflowMode === 'earnings_intelligence' ? 'Building Earnings Intelligence' : workflowMode === 'move' ? 'Analysing Price Action' : 'Running Deep Dive Research'}
                       </h3>
@@ -3111,7 +3058,7 @@ ${list}
                       </p>
 
                       {/* Pipeline Status Indicator */}
-                      <div className="w-full max-w-md bg-zinc-900 border border-app-border rounded-xl p-4 text-left font-mono text-[10px] space-y-1.5 shadow-lg">
+                      <div className="w-full max-w-md bg-zinc-900 border border-app-border rounded-xl p-4 text-left font-mono text-xs space-y-1.5 shadow-lg">
                         <div className="flex justify-between text-zinc-400">
                           <span className="font-bold flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-amber animate-[ping_1.5s_infinite]" /> {analysisStatus || 'Initializing Analysis Pipeline...'}</span>
                           <span className="text-gold animate-pulse">RUNNING</span>
@@ -3119,7 +3066,7 @@ ${list}
                         <div className="h-1.5 w-full bg-zinc-800 rounded-full overflow-hidden mt-2">
                           <div className="h-full bg-gradient-to-r from-amber to-amber-500 animate-pulse" style={{ width: '75%' }} />
                         </div>
-                        <div className="pt-2 text-[8px] text-zinc-600 space-y-1">
+                        <div className="pt-2 text-xs text-zinc-500 space-y-1">
                           <p>&gt; [SYS] MODE: {workflowMode.toUpperCase().replace(/_/g, ' ')} — PIPELINE ACTIVE</p>
                           <p>&gt; [FETCH] SCRAPING DATA SOURCES AND FIRECRAWL SEARCH...</p>
                           <p>&gt; [AI] GEMINI GROUNDING SEARCH + JSON STRUCTURING RUNNING...</p>
@@ -3139,10 +3086,10 @@ ${list}
                         const sigWord = ({ buy: 'POSITIVE', sell: 'NEGATIVE', hold: 'NEUTRAL' } as any)[(lastReport.rating || '').toLowerCase()] || 'CAUTIOUS';
                         const sigColor = sigWord === 'POSITIVE' ? 'text-emerald-400' : sigWord === 'NEGATIVE' ? 'text-rose-400' : sigWord === 'NEUTRAL' ? 'text-zinc-300' : 'text-amber-400';
                         return (
-                          <div className="mb-10 p-6 rounded-2xl bg-gradient-to-br from-gold/[0.08] to-app-surface border border-gold/30 shadow-[0_8px_30px_rgba(0,0,0,0.3)]">
+                          <div className="mb-10 p-6 rounded-2xl bg-gradient-to-br from-gold/[0.08] to-app-surface border border-gold/30 ">
                             <div className="flex items-center gap-2 mb-4">
                               <span className="w-1.5 h-1.5 rounded-full bg-gold" />
-                              <h3 className="text-[10px] font-black text-gold uppercase tracking-[0.25em]">Executive Summary</h3>
+                              <h3 className="text-xs font-black text-gold  ">Executive Summary</h3>
                             </div>
                             <div className="space-y-2.5 text-sm text-zinc-200 leading-relaxed">
                               {ex?.executiveSummary?.companyLine && (
@@ -3157,7 +3104,7 @@ ${list}
                               {ex?.executiveSummary?.keyNumber && (
                                 <p><span className="text-zinc-500 font-bold">Key number: </span><span className="font-mono text-gold">{ex.executiveSummary.keyNumber}</span></p>
                               )}
-                              {!ex && <p className="text-[11px] text-zinc-600 italic">Loading company snapshot…</p>}
+                              {!ex && <p className="text-xs text-zinc-500 italic">Loading company snapshot…</p>}
                             </div>
                           </div>
                         );
@@ -3171,9 +3118,9 @@ ${list}
                                 <MessageSquare className="w-5 h-5 text-gold" />
                               </div>
                               <div>
-                                <p className="text-[9px] font-black text-zinc-500 uppercase tracking-widest">Current Quarter</p>
+                                <p className="text-xs font-black text-zinc-500  ">Current Quarter</p>
                                 <p className="text-lg font-black text-white">{earningsIntelReport.currentQuarter || 'Latest Quarter'}</p>
-                                <p className="text-[9px] text-zinc-500">Promises evaluated from {earningsIntelReport.previousQuarter || 'previous quarter'}</p>
+                                <p className="text-xs text-zinc-500">Promises evaluated from {earningsIntelReport.previousQuarter || 'previous quarter'}</p>
                               </div>
                             </div>
                             <div className={`p-5 bg-app-surface border rounded-2xl flex items-center gap-4 ${(earningsIntelReport.reliabilityScore || 0) >= 7 ? 'border-emerald-500/30' : (earningsIntelReport.reliabilityScore || 0) >= 5 ? 'border-amber-500/30' : 'border-rose-500/30'}`}>
@@ -3181,9 +3128,9 @@ ${list}
                                 {earningsIntelReport.reliabilityScore ?? 'N/A'}
                               </div>
                               <div>
-                                <p className="text-[9px] font-black text-zinc-500 uppercase tracking-widest">Reliability Score</p>
+                                <p className="text-xs font-black text-zinc-500  ">Reliability Score</p>
                                 <p className="text-xs text-zinc-400 font-medium">/10 — Management Consistency</p>
-                                <p className="text-[9px] text-zinc-600 mt-1 max-w-[180px] leading-snug">{earningsIntelReport.reliabilityJustification || ''}</p>
+                                <p className="text-xs text-zinc-500 mt-1 max-w-[180px] leading-snug">{earningsIntelReport.reliabilityJustification || ''}</p>
                               </div>
                             </div>
                           </div>
@@ -3192,11 +3139,11 @@ ${list}
                           <div className="bg-app-surface border border-app-border rounded-3xl overflow-hidden">
                             <div className="px-6 py-4 border-b border-app-border bg-app-bg/40 flex items-center gap-3">
                               <div className="w-6 h-6 rounded-full bg-gold/10 border border-gold/20 flex items-center justify-center flex-shrink-0">
-                                <span className="text-[9px] font-black text-gold">1</span>
+                                <span className="text-xs font-black text-gold">1</span>
                               </div>
                               <div>
-                                <h3 className="text-[10px] font-black text-gold uppercase tracking-widest">Quarterly Earnings Snapshot</h3>
-                                <p className="text-[9px] text-zinc-500">Quantitative financial results — {earningsIntelReport.currentQuarter}</p>
+                                <h3 className="text-xs font-black text-gold  ">Quarterly Earnings Snapshot</h3>
+                                <p className="text-xs text-zinc-500">Quantitative financial results — {earningsIntelReport.currentQuarter}</p>
                               </div>
                             </div>
                             <div className="p-6 prose prose-invert max-w-none">
@@ -3209,20 +3156,20 @@ ${list}
                             <div className="bg-app-surface border border-app-border rounded-3xl overflow-hidden">
                               <div className="px-6 py-4 border-b border-app-border bg-app-bg/40 flex items-center gap-3">
                                 <div className="w-6 h-6 rounded-full bg-gold/10 border border-gold/20 flex items-center justify-center flex-shrink-0">
-                                  <span className="text-[9px] font-black text-gold">2</span>
+                                  <span className="text-xs font-black text-gold">2</span>
                                 </div>
                                 <div>
-                                  <h3 className="text-[10px] font-black text-gold uppercase tracking-widest">Management Promises Tracker</h3>
-                                  <p className="text-[9px] text-zinc-500">{earningsIntelReport.previousQuarter} commitments evaluated against {earningsIntelReport.currentQuarter} results</p>
+                                  <h3 className="text-xs font-black text-gold  ">Management Promises Tracker</h3>
+                                  <p className="text-xs text-zinc-500">{earningsIntelReport.previousQuarter} commitments evaluated against {earningsIntelReport.currentQuarter} results</p>
                                 </div>
                               </div>
                               <div className="overflow-x-auto">
                                 <table className="w-full border-collapse">
                                   <thead className="bg-app-bg/50 border-b border-app-border">
                                     <tr>
-                                      <th className="px-5 py-3.5 text-left text-[10px] font-black uppercase tracking-[0.2em] text-gold w-1/2">Promise Made</th>
-                                      <th className="px-5 py-3.5 text-left text-[10px] font-black uppercase tracking-[0.2em] text-zinc-400">Status</th>
-                                      <th className="px-5 py-3.5 text-left text-[10px] font-black uppercase tracking-[0.2em] text-zinc-400">Actual Result</th>
+                                      <th className="px-5 py-3.5 text-left text-xs font-black   text-gold w-1/2">Promise Made</th>
+                                      <th className="px-5 py-3.5 text-left text-xs font-black   text-zinc-400">Status</th>
+                                      <th className="px-5 py-3.5 text-left text-xs font-black   text-zinc-400">Actual Result</th>
                                     </tr>
                                   </thead>
                                   <tbody>
@@ -3232,14 +3179,14 @@ ${list}
                                       const isMissed = status === 'missed';
                                       return (
                                         <tr key={i} className={`border-b border-app-border/50 ${i % 2 === 0 ? 'bg-app-surface/20' : ''}`}>
-                                          <td className="px-5 py-4 text-sm text-[#B0B8C8] leading-snug">{p.promise}</td>
+                                          <td className="px-5 py-4 text-sm text-zinc-400 leading-snug">{p.promise}</td>
                                           <td className="px-5 py-4">
-                                            <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[9px] font-black uppercase tracking-wider ${isKept ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : isMissed ? 'bg-rose-500/10 text-rose-400 border border-rose-500/20' : 'bg-amber-500/10 text-amber-400 border border-amber-500/20'}`}>
+                                            <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-black   ${isKept ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : isMissed ? 'bg-rose-500/10 text-rose-400 border border-rose-500/20' : 'bg-amber-500/10 text-amber-400 border border-amber-500/20'}`}>
                                               <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${isKept ? 'bg-emerald-400' : isMissed ? 'bg-rose-400' : 'bg-amber-400'}`} />
                                               {isKept ? 'Kept' : isMissed ? 'Missed' : 'Pending'}
                                             </span>
                                           </td>
-                                          <td className="px-5 py-4 text-[11px] text-zinc-400 leading-snug">{p.actualResult}</td>
+                                          <td className="px-5 py-4 text-xs text-zinc-400 leading-snug">{p.actualResult}</td>
                                         </tr>
                                       );
                                     })}
@@ -3254,11 +3201,11 @@ ${list}
                             <div className="bg-app-surface border border-app-border rounded-3xl overflow-hidden">
                               <div className="px-6 py-4 border-b border-app-border bg-app-bg/40 flex items-center gap-3">
                                 <div className="w-6 h-6 rounded-full bg-gold/10 border border-gold/20 flex items-center justify-center flex-shrink-0">
-                                  <span className="text-[9px] font-black text-gold">3</span>
+                                  <span className="text-xs font-black text-gold">3</span>
                                 </div>
                                 <div>
-                                  <h3 className="text-[10px] font-black text-gold uppercase tracking-widest">Guidance & Outlook</h3>
-                                  <p className="text-[9px] text-zinc-500">Forward-looking statements — revenue, margins, capex, expansion</p>
+                                  <h3 className="text-xs font-black text-gold  ">Guidance & Outlook</h3>
+                                  <p className="text-xs text-zinc-500">Forward-looking statements — revenue, margins, capex, expansion</p>
                                 </div>
                               </div>
                               <div className="p-6 prose prose-invert max-w-none">
@@ -3272,11 +3219,11 @@ ${list}
                             <div className="bg-rose-500/5 border border-rose-500/20 rounded-3xl overflow-hidden">
                               <div className="px-6 py-4 border-b border-rose-500/10 bg-app-bg/40 flex items-center gap-3">
                                 <div className="w-6 h-6 rounded-full bg-rose-500/10 border border-rose-500/20 flex items-center justify-center flex-shrink-0">
-                                  <span className="text-[9px] font-black text-rose-400">4</span>
+                                  <span className="text-xs font-black text-rose-400">4</span>
                                 </div>
                                 <div>
-                                  <h3 className="text-[10px] font-black text-rose-400 uppercase tracking-widest">Red Flags & Analyst Sentiment</h3>
-                                  <p className="text-[9px] text-zinc-500">Concerns, contradictions, evasive answers, tone shifts</p>
+                                  <h3 className="text-xs font-black text-rose-400  ">Red Flags & Analyst Sentiment</h3>
+                                  <p className="text-xs text-zinc-500">Concerns, contradictions, evasive answers, tone shifts</p>
                                 </div>
                               </div>
                               <div className="p-6 prose prose-invert max-w-none">
@@ -3290,17 +3237,17 @@ ${list}
                             <div className="p-4 bg-gold/5 border border-gold/20 rounded-2xl flex items-center justify-between">
                               <div className="flex items-center gap-3">
                                 <ShieldCheck className="text-gold w-4 h-4" />
-                                <p className="text-[9px] font-black text-zinc-400 uppercase tracking-widest">
+                                <p className="text-xs font-black text-zinc-400  ">
                                   {earningsIntelReport.transcriptStatus === 'direct_source' ? 'Direct transcript retrieved and analysed' : 'Supporting research source'}
                                 </p>
                               </div>
-                              <a href={earningsIntelReport.transcriptSourceUrl || earningsIntelReport.sourceUrl} target="_blank" rel="noreferrer" className="px-3 py-1.5 bg-zinc-900 border border-app-border text-[9px] font-bold uppercase tracking-wider text-zinc-400 hover:text-white rounded-lg truncate max-w-[150px]">
+                              <a href={earningsIntelReport.transcriptSourceUrl || earningsIntelReport.sourceUrl} target="_blank" rel="noreferrer" className="px-3 py-1.5 bg-zinc-900 border border-app-border text-xs font-bold   text-zinc-400 hover:text-white rounded-lg truncate max-w-[150px]">
                                 {(() => { try { return new URL(earningsIntelReport.transcriptSourceUrl || earningsIntelReport.sourceUrl).hostname; } catch { return 'Source'; } })()}
                               </a>
                             </div>
                           )}
                           <div className="pt-1 border-t border-app-border">
-                            <p className="text-[9px] text-zinc-600 leading-relaxed font-medium">AI-generated earnings intelligence for informational purposes only. Verify figures from official NSE/BSE filings before making investment decisions. Not financial advice.</p>
+                            <p className="text-xs text-zinc-500 leading-relaxed font-medium">AI-generated earnings intelligence for informational purposes only. Verify figures from official NSE/BSE filings before making investment decisions. Not financial advice.</p>
                           </div>
                         </div>
                       ) : lastReport.mode !== 'deep_dive' || !lastReport.bullCase ? (
@@ -3310,8 +3257,8 @@ ${list}
                       ) : (
                         <>
                           <section>
-                              <h3 className="text-xs font-black text-positive uppercase tracking-[0.2em] mb-6 flex items-center gap-3">
-                                <div className="w-2 h-2 rounded-full bg-positive shadow-[0_0_8px_rgba(20,184,166,0.4)]" /> The Bull Thesis
+                              <h3 className="text-xs font-black text-positive   mb-6 flex items-center gap-3">
+                                <div className="w-2 h-2 rounded-full bg-positive " /> The Bull Thesis
                               </h3>
                               <div className="prose prose-invert prose-orange max-w-none prose-sm leading-relaxed text-zinc-300">
                                 <MD>{lastReport.bullCase}</MD>
@@ -3319,8 +3266,8 @@ ${list}
                           </section>
 
                           <section className="mt-12">
-                              <h3 className="text-xs font-black text-negative uppercase tracking-[0.2em] mb-6 flex items-center gap-3">
-                                <div className="w-2 h-2 rounded-full bg-negative shadow-[0_0_8px_rgba(244,63,94,0.4)]" /> Contrarian Risks (The Bear Case)
+                              <h3 className="text-xs font-black text-negative   mb-6 flex items-center gap-3">
+                                <div className="w-2 h-2 rounded-full bg-negative " /> Contrarian Risks (The Bear Case)
                               </h3>
                               <div className="prose prose-invert prose-orange max-w-none prose-sm leading-relaxed text-zinc-300 italic p-6 bg-app-surface/30 border-l border-app-border rounded-r-xl">
                                 <MD>{lastReport.bearCase}</MD>
@@ -3341,16 +3288,16 @@ ${list}
                             if (!strengths.length && !weaknesses.length) return null;
                             return (
                               <section className="mt-12">
-                                <h3 className="text-xs font-black text-sky-300 uppercase tracking-[0.2em] mb-6">At a Glance — Strengths vs Risks</h3>
+                                <h3 className="text-xs font-black text-sky-300   mb-6">At a Glance — Strengths vs Risks</h3>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                   <div className="p-5 rounded-2xl bg-emerald-500/5 border border-emerald-500/20">
-                                    <p className="text-[10px] font-black text-emerald-400 uppercase tracking-widest mb-3">Top 3 Strengths</p>
+                                    <p className="text-xs font-black text-emerald-400   mb-3">Top 3 Strengths</p>
                                     <ol className="space-y-2.5">
                                       {strengths.map((s, i) => (<li key={i} className="text-xs text-zinc-300 leading-snug flex gap-2"><span className="text-emerald-400 font-black">{i + 1}.</span><span>{s}</span></li>))}
                                     </ol>
                                   </div>
                                   <div className="p-5 rounded-2xl bg-rose-500/5 border border-rose-500/20">
-                                    <p className="text-[10px] font-black text-rose-400 uppercase tracking-widest mb-3">Top 3 Risks</p>
+                                    <p className="text-xs font-black text-rose-400   mb-3">Top 3 Risks</p>
                                     <ol className="space-y-2.5">
                                       {weaknesses.map((s, i) => (<li key={i} className="text-xs text-zinc-300 leading-snug flex gap-2"><span className="text-rose-400 font-black">{i + 1}.</span><span>{s}</span></li>))}
                                     </ol>
@@ -3361,8 +3308,8 @@ ${list}
                           })()}
 
                           <section className="mt-12">
-                            <h3 className="text-xs font-black text-sky-300 uppercase tracking-[0.2em] mb-3">External Analyst Views</h3>
-                            <p className="mb-5 text-[10px] leading-relaxed text-zinc-500">
+                            <h3 className="text-xs font-black text-sky-300   mb-3">External Analyst Views</h3>
+                            <p className="mb-5 text-xs leading-relaxed text-zinc-500">
                               These are attributed third-party views, not AlphaSynth targets or trading instructions.
                             </p>
                             <div className="prose prose-invert prose-orange max-w-none prose-sm leading-relaxed text-zinc-300 p-5 bg-app-surface/30 border border-app-border rounded-xl">
@@ -3395,16 +3342,16 @@ ${list}
                             ];
                             return (
                               <section className="mt-12">
-                                <h3 className="text-xs font-black text-gold uppercase tracking-[0.2em] mb-6">Valuation Context</h3>
+                                <h3 className="text-xs font-black text-gold   mb-6">Valuation Context</h3>
                                 <div className="space-y-3">
                                   {rows.map(([h, body]) => (
                                     <div key={h} className="p-4 rounded-xl bg-app-surface/40 border border-app-border">
-                                      <p className="text-[9px] font-black text-zinc-500 uppercase tracking-widest mb-1">{h}</p>
+                                      <p className="text-xs font-black text-zinc-500   mb-1">{h}</p>
                                       <p className="text-xs text-zinc-300 leading-relaxed">{body}</p>
                                     </div>
                                   ))}
                                 </div>
-                                <p className="mt-3 text-[10px] text-zinc-600 italic leading-snug">Valuation context is historical and factual. Not a recommendation. Consult a SEBI-registered advisor.</p>
+                                <p className="mt-3 text-xs text-zinc-500 italic leading-snug">Valuation context is historical and factual. Not a recommendation. Consult a SEBI-registered advisor.</p>
                               </section>
                             );
                           })()}
@@ -3415,7 +3362,7 @@ ${list}
                       <div className="mt-8 pt-4 border-t border-app-border flex flex-col gap-2">
                         <div className="flex flex-wrap gap-2">
                         {lastReport.confidence && (
-                          <div className={`flex items-center gap-2 px-2.5 py-1 rounded border text-[9px] font-bold tracking-wider w-fit ${
+                          <div className={`flex items-center gap-2 px-2.5 py-1 rounded border text-xs font-bold  w-fit ${
                             lastReport.confidence === 'high'
                               ? 'bg-emerald-500/5 border-emerald-500/20 text-emerald-500'
                               : lastReport.confidence === 'medium'
@@ -3432,17 +3379,17 @@ ${list}
                           </div>
                         )}
                         {reportFromCache && (
-                          <span className="px-2.5 py-1 rounded-full text-[9px] font-black uppercase tracking-wider bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                          <span className="px-2.5 py-1 rounded-lg text-xs font-black   bg-blue-500/10 text-blue-400 border border-blue-500/20">
                             ⚡ CACHED
                           </span>
                         )}
                         </div>
                         {lastReport.scrapeQuality === 'thin' && (
-                          <p className="text-[9px] text-amber-600/70 font-medium">
+                          <p className="text-xs text-amber-600 font-medium">
                             Limited scraped source data — report relies primarily on AI search grounding. Verify key figures from official NSE/BSE filings.
                           </p>
                         )}
-                        <p className="text-[9px] text-zinc-600 leading-relaxed font-medium">
+                        <p className="text-xs text-zinc-500 leading-relaxed font-medium">
                           This report is AI generated for informational purposes only. Data accuracy cannot be guaranteed for small cap and micro cap stocks. Always verify figures from official NSE/BSE filings before making investment decisions. This is not financial advice.
                         </p>
                       </div>
@@ -3453,13 +3400,13 @@ ${list}
                     <div className="flex items-center gap-4 flex-wrap">
                       <button
                         onClick={handleExportPDF}
-                        className="px-6 py-2.5 bg-app-surface border border-app-border rounded-xl text-[10px] font-black uppercase tracking-widest text-zinc-400 hover:text-white transition-all flex items-center gap-2"
+                        className="px-6 py-2.5 bg-app-surface border border-app-border rounded-xl text-xs font-black   text-zinc-400 hover:text-white transition-all flex items-center gap-2"
                       >
                         <Download className="w-3.5 h-3.5" /> Export PDF Report
                       </button>
                     </div>
                     {lastReport.sourceUrl && (
-                      <div className="font-bold uppercase tracking-widest text-[9px] text-zinc-500 flex items-center gap-2">
+                      <div className="font-bold   text-xs text-zinc-500 flex items-center gap-2">
                         <Globe className="w-4 h-4 text-gold" /> Grounded: 
                         <a href={lastReport.sourceUrl} target="_blank" rel="noreferrer" className="text-zinc-400 hover:text-gold truncate max-w-[120px]">
                             {new URL(lastReport.sourceUrl).hostname}
@@ -3482,30 +3429,30 @@ ${list}
         <div className="w-full max-w-6xl flex flex-col lg:flex-row gap-8">
           {/* Visual Snapshot (The "Card") */}
           <div className="flex-1">
-            <div id="capture-card" className="border border-app-border rounded-[2.5rem] overflow-hidden bg-app-bg shadow-2xl relative">
+            <div id="capture-card" className="border border-app-border rounded-lg overflow-hidden bg-app-bg shadow-2xl relative">
               <div className="absolute top-8 right-10 flex items-center gap-2 opacity-30 select-none">
                  <TrendingUp className="w-4 h-4 text-gold" />
-                 <span className="text-[10px] font-black tracking-[0.2em] uppercase text-gold">Institutional Audit</span>
+                 <span className="text-xs font-black   text-gold">Institutional Audit</span>
               </div>
               
               <div className="p-12 border-b border-app-border bg-app-surface/10">
                   <div className="flex justify-between items-start mb-10">
                       <div>
-                        <h1 className="text-6xl md:text-7xl font-display font-black tracking-tighter text-white mb-3 italic">
+                        <h1 className="text-6xl md:text-7xl font-display font-black tracking-tighter text-white mb-3">
                             {lastReport.ticker}<span className="text-gold">.</span>
                         </h1>
                         <div className="flex items-center gap-4">
-                            <span className="px-3 py-1 bg-app-surface border border-app-border text-zinc-400 text-[10px] font-bold uppercase tracking-widest rounded-lg">NSE Index</span>
-                            <span className="text-zinc-500 text-xs font-bold tracking-tight uppercase">{new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+                            <span className="px-3 py-1 bg-app-surface border border-app-border text-zinc-400 text-xs font-bold   rounded-lg">NSE Index</span>
+                            <span className="text-zinc-500 text-xs font-bold tracking-tight ">{new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
                         </div>
                       </div>
                       <div className="text-right">
-                        <span className={`text-4xl md:text-5xl font-display font-black uppercase tracking-[0.1em] ${
-                            lastReport.rating === 'buy' ? 'text-positive shadow-[0_0_20px_rgba(20,184,166,0.2)]' : lastReport.rating === 'sell' ? 'text-negative shadow-[0_0_20px_rgba(244,63,94,0.2)]' : 'text-gold'
+                        <span className={`text-4xl md:text-5xl font-display font-black   ${
+                            lastReport.rating === 'buy' ? 'text-positive ' : lastReport.rating === 'sell' ? 'text-negative ' : 'text-gold'
                         }`}>
                             {researchStanceLabel(lastReport.rating)}
                         </span>
-                        <p className="text-[10px] text-zinc-500 font-black uppercase tracking-[0.2em] mt-2">Research Stance</p>
+                        <p className="text-xs text-zinc-500 font-black   mt-2">Research Stance</p>
                       </div>
                   </div>
 
@@ -3522,7 +3469,7 @@ ${list}
                           <div className="h-1 bg-app-border rounded-full overflow-hidden">
                              <div className="h-full bg-amber" style={{ width: `${(m.v || 5) * 10}%` }} />
                           </div>
-                          <p className="text-[8px] font-black text-zinc-600 uppercase tracking-widest text-center">{m.l}</p>
+                          <p className="text-xs font-black text-zinc-500   text-center">{m.l}</p>
                        </div>
                      ))}
                   </div>
@@ -3531,8 +3478,8 @@ ${list}
               <div className="p-12 space-y-12 bg-app-bg">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
                       <div className="space-y-6">
-                          <h3 className="text-xs font-black tracking-[0.3em] text-positive uppercase flex items-center gap-3">
-                            <div className="w-2 h-2 rounded-full bg-positive shadow-[0_0_10px_rgba(20,184,166,0.5)]" /> 
+                          <h3 className="text-xs font-black  text-positive  flex items-center gap-3">
+                            <div className="w-2 h-2 rounded-full bg-positive " /> 
                             Strategic Alpha
                           </h3>
                           <div className="text-sm text-zinc-300 leading-relaxed font-medium">
@@ -3540,27 +3487,27 @@ ${list}
                           </div>
                       </div>
                       <div className="space-y-6">
-                          <h3 className="text-xs font-black tracking-[0.3em] text-negative uppercase flex items-center gap-3">
-                            <div className="w-2 h-2 rounded-full bg-negative shadow-[0_0_10px_rgba(244,63,94,0.5)]" /> 
+                          <h3 className="text-xs font-black  text-negative  flex items-center gap-3">
+                            <div className="w-2 h-2 rounded-full bg-negative " /> 
                             Contrarian Risks
                           </h3>
-                          <div className="text-sm text-zinc-300 leading-relaxed font-medium font-serif italic">
+                          <div className="text-sm text-zinc-300 leading-relaxed font-medium font-serif">
                             <div className="line-clamp-[10] whitespace-pre-wrap">{lastReport.bearCase || 'Full risk analysis available in the report above.'}</div>
                           </div>
                       </div>
                   </div>
 
-                  <div className="pt-12 border-t border-app-border flex justify-between items-center text-[10px] text-zinc-600 font-black tracking-[0.2em] uppercase">
+                  <div className="pt-12 border-t border-app-border flex justify-between items-center text-xs text-zinc-500 font-black  ">
                       <div className="flex items-center gap-2">
                         <Globe className="w-4 h-4 text-gold opacity-50" />
                         <span>Source: Real-time Grounding Engine v4.0</span>
                       </div>
-                      <span className="text-gold italic opacity-50 tracking-widest">Alphasynth Intelligence Lab</span>
+                      <span className="text-gold italic opacity-50 ">Alphasynth Intelligence Lab</span>
                   </div>
               </div>
             </div>
             
-            <p className="mt-6 text-center text-zinc-600 text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-3">
+            <p className="mt-6 text-center text-zinc-500 text-xs font-bold   flex items-center justify-center gap-3">
                 <Shield className="w-4 h-4" /> Screenshot for r/IndianStreetBets or LinkedIn Feed
             </p>
           </div>
@@ -3578,7 +3525,7 @@ ${list}
                     <button 
                       key={p}
                       onClick={() => setMarketingPlatform(p)}
-                      className={`flex-1 py-1.5 text-[9px] font-black uppercase tracking-wider rounded-lg transition-all ${marketingPlatform === p ? 'bg-amber text-black' : 'text-zinc-500 hover:text-zinc-300'}`}
+                      className={`flex-1 py-1.5 text-xs font-black   rounded-lg transition-all ${marketingPlatform === p ? 'bg-amber text-black' : 'text-zinc-500 hover:text-zinc-300'}`}
                     >
                       {p}
                     </button>
@@ -3586,7 +3533,7 @@ ${list}
                 </div>
 
                 <div className="bg-black/50 p-3 rounded-xl border border-zinc-800/50">
-                  <p className="text-[10px] text-zinc-500 italic mb-3">
+                  <p className="text-xs text-zinc-500 italic mb-3">
                     {marketingPlatform === 'reddit' ? 'Best for communities like r/ValueInvesting' : 
                      marketingPlatform === 'linkedin' ? 'Best for your professional network' : 
                      'Best for #FinTwit threads'}
@@ -3594,8 +3541,8 @@ ${list}
                   
                   {marketingPlatform === 'reddit' && (
                     <div className="flex gap-2 mb-3">
-                       <button onClick={() => setRedditPitchType('dd')} className={`flex-1 py-1 text-[8px] font-bold rounded ${redditPitchType === 'dd' ? 'bg-zinc-700' : 'bg-zinc-900 text-zinc-500'}`}>DD</button>
-                       <button onClick={() => setRedditPitchType('short')} className={`flex-1 py-1 text-[8px] font-bold rounded ${redditPitchType === 'short' ? 'bg-zinc-700' : 'bg-zinc-900 text-zinc-500'}`}>Short</button>
+                       <button onClick={() => setRedditPitchType('dd')} className={`flex-1 py-1 text-xs font-bold rounded ${redditPitchType === 'dd' ? 'bg-zinc-700' : 'bg-zinc-900 text-zinc-500'}`}>DD</button>
+                       <button onClick={() => setRedditPitchType('short')} className={`flex-1 py-1 text-xs font-bold rounded ${redditPitchType === 'short' ? 'bg-zinc-700' : 'bg-zinc-900 text-zinc-500'}`}>Short</button>
                     </div>
                   )}
 
@@ -3606,14 +3553,14 @@ ${list}
                         : marketingPlatform === 'linkedin' ? getLinkedInPitch() : getTwitterPitch();
                       copyToClipboard(content);
                     }}
-                    className="w-full py-2 bg-amber text-black text-xs font-black uppercase rounded-lg hover:bg-amber active:scale-95 transition-all flex items-center justify-center gap-2"
+                    className="w-full py-2 bg-amber text-black text-xs font-black  rounded-lg hover:bg-amber active:scale-95 transition-all flex items-center justify-center gap-2"
                   >
                     {copyStatus === 'copied' ? 'Copied Pitch!' : `Copy ${marketingPlatform} Post`}
                   </button>
                 </div>
 
                 <div className="space-y-2 pt-2">
-                  <p className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest">Recommended Titles:</p>
+                  <p className="text-xs font-bold text-zinc-500  ">Recommended Titles:</p>
                   <div className="space-y-1">
                     {[
                       `Is ${lastReport.ticker} a hidden gem or a value trap?`,
@@ -3623,7 +3570,7 @@ ${list}
                       <button 
                         key={i}
                         onClick={() => copyToClipboard(title)}
-                        className="w-full p-2 text-[11px] text-left text-zinc-400 bg-zinc-900 border border-zinc-800 rounded-lg hover:text-white hover:border-zinc-700 transition-colors"
+                        className="w-full p-2 text-xs text-left text-zinc-400 bg-zinc-900 border border-zinc-800 rounded-lg hover:text-white hover:border-zinc-700 transition-colors"
                       >
                         {title}
                       </button>
@@ -3635,7 +3582,7 @@ ${list}
 
             <button 
               onClick={() => setIsShareMode(false)}
-              className="w-full py-3 bg-zinc-900 text-zinc-400 text-xs font-bold rounded-2xl border border-zinc-800 hover:bg-zinc-800 hover:text-white transition-all uppercase tracking-widest"
+              className="w-full py-3 bg-zinc-900 text-zinc-400 text-xs font-bold rounded-2xl border border-zinc-800 hover:bg-zinc-800 hover:text-white transition-all  "
             >
               Back to Laboratory
             </button>
@@ -3691,11 +3638,11 @@ ${list}
         : "text-orange-300 border-orange-400/25 bg-orange-400/[0.06]";
 
     return (
-      <div className="mb-8 rounded-2xl border border-gold/20 bg-gradient-to-br from-[#111820] to-[#0b0f15] p-6 shadow-[0_12px_35px_rgba(0,0,0,0.28)]">
+      <div className="mb-8 rounded-2xl border border-gold/20 bg-gradient-to-br from-app-surface to-app-surface p-6 ">
         <div className="flex flex-wrap items-start justify-between gap-4 mb-5">
           <div>
-            <p className="text-[9px] font-black uppercase tracking-[0.22em] text-gold mb-2">
-              FCS & Deep Dive Validation
+            <p className="text-xs font-black   text-gold mb-2">
+              BCS & Deep Dive Validation
             </p>
 
             <div className="flex flex-wrap items-center gap-2">
@@ -3703,15 +3650,15 @@ ${list}
                 {bmsResearchContext.symbol}
               </span>
 
-              <span className={`px-2.5 py-1 rounded-full border text-[9px] font-black uppercase tracking-wider ${momentumStageClass}`}>
-                Fundamental Change Stage: {lifecycleDisplay(historicalMomentumStage).label}
+              <span className={`px-2.5 py-1 rounded-lg border text-xs font-black   ${momentumStageClass}`}>
+                Business Change Stage: {lifecycleDisplay(historicalMomentumStage).label}
               </span>
             </div>
             {lifecycleDisplay(historicalMomentumStage).explanation && <p className="mt-2 text-xs text-zinc-300">{lifecycleDisplay(historicalMomentumStage).explanation}</p>}
           </div>
 
           <span
-            className={`px-3 py-1.5 rounded-full border text-[9px] font-black uppercase tracking-[0.16em] ${statusClass}`}
+            className={`px-3 py-1.5 rounded-lg border text-xs font-black   ${statusClass}`}
           >
             Deep Dive: {displayStatus}
           </span>
@@ -3723,8 +3670,8 @@ ${list}
 
         <div className="grid md:grid-cols-3 gap-3">
           <div className="rounded-xl border border-emerald-400/15 bg-emerald-400/[0.035] p-4">
-            <p className="text-[9px] font-black uppercase tracking-[0.16em] text-emerald-300 mb-2">
-              What Supports the Fundamental Change Trend
+            <p className="text-xs font-black   text-emerald-300 mb-2">
+              What Supports the Business Change Trend
             </p>
             <p className="text-xs text-zinc-400 leading-relaxed">
               {bmsValidation.supporting_evidence || "No material confirming evidence identified."}
@@ -3732,8 +3679,8 @@ ${list}
           </div>
 
           <div className="rounded-xl border border-orange-400/15 bg-orange-400/[0.035] p-4">
-            <p className="text-[9px] font-black uppercase tracking-[0.16em] text-orange-300 mb-2">
-              What Challenges the Fundamental Change Trend
+            <p className="text-xs font-black   text-orange-300 mb-2">
+              What Challenges the Business Change Trend
             </p>
             <p className="text-xs text-zinc-400 leading-relaxed">
               {bmsValidation.challenging_evidence || "No material contradictory evidence identified."}
@@ -3741,7 +3688,7 @@ ${list}
           </div>
 
           <div className="rounded-xl border border-sky-400/15 bg-sky-400/[0.035] p-4">
-            <p className="text-[9px] font-black uppercase tracking-[0.16em] text-sky-300 mb-2">
+            <p className="text-xs font-black   text-sky-300 mb-2">
               What to Watch Next
             </p>
             <p className="text-xs text-zinc-400 leading-relaxed">
@@ -3750,15 +3697,15 @@ ${list}
           </div>
         </div>
 
-        <p className="mt-4 text-[10px] text-zinc-600 leading-relaxed">
-          FCS is a multi-quarter fundamental change assessment, calculated using the BMS methodology and updated when the latest reporting period is processed. Deep Dive independently checks the business evidence available for this report against that FCS trend. The evidence may overlap with, or extend beyond, the latest FCS reporting period.
+        <p className="mt-4 text-xs text-zinc-500 leading-relaxed">
+          BCS is a multi-quarter fundamental change assessment, calculated using the BMS methodology and updated when the latest reporting period is processed. Deep Dive independently checks the business evidence available for this report against that BCS trend. The evidence may overlap with, or extend beyond, the latest BCS reporting period.
         </p>
       </div>
     );
   };
 
   return (
-    <div className={`min-h-screen ${COLORS.bg} text-white font-sans selection:bg-gold/30`}>
+    <div data-look="ledger" className={`min-h-screen ${COLORS.bg} text-white font-sans selection:bg-gold/30`}>
       <AnimatePresence>
         {showOnboarding && (
           <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-app-bg/90 backdrop-blur-xl text-left">
@@ -3766,19 +3713,19 @@ ${list}
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
-              className="bg-app-surface border border-app-border w-full max-w-xl rounded-[2.5rem] overflow-hidden shadow-2xl relative"
+              className="bg-app-surface border border-app-border w-full max-w-xl rounded-lg overflow-hidden shadow-2xl relative"
             >
               <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-amber via-blue-500 to-positive" />
               
               <div className="p-10 md:p-14">
-                <div className="w-24 h-24 bg-gold/10 border-2 border-gold/20 rounded-[2rem] flex items-center justify-center mb-10 mx-auto shadow-[0_0_60px_rgba(201,145,42,0.15)] relative overflow-hidden group">
+                <div className="w-24 h-24 bg-gold/10 border-2 border-gold/20 rounded-lg flex items-center justify-center mb-10 mx-auto  relative overflow-hidden group">
                    <div className="absolute inset-0 bg-gold/20 blur-xl group-hover:scale-150 transition-transform duration-700" />
                    <TrendingUp className="w-12 h-12 text-gold relative z-10" />
                 </div>
                 
                 <div className="text-center mb-6 pt-2">
-                  <p className="text-[10px] font-black tracking-[0.3em] text-gold uppercase mb-2">Alphasynth Intelligence</p>
-                  <h2 className="text-4xl md:text-5xl font-display font-black text-center text-white tracking-tighter italic leading-[1.1]">
+                  <p className="text-xs font-black  text-gold  mb-2">Alphasynth Intelligence</p>
+                  <h2 className="text-4xl md:text-5xl font-display font-black text-center text-white tracking-tighter leading-[1.1]">
                      NSE RESEARCH <br/><span className="text-gold">TERMINAL.</span>
                   </h2>
                 </div>
@@ -3810,8 +3757,8 @@ ${list}
                         <feat.icon className="w-5 h-5 text-zinc-400 group-hover:text-black" />
                       </div>
                       <div className="text-left">
-                        <p className="text-xs font-black text-white uppercase tracking-widest leading-none mb-1.5">{feat.label}</p>
-                        <p className="text-[10px] text-zinc-500 leading-tight font-medium">{feat.desc}</p>
+                        <p className="text-xs font-black text-white   leading-none mb-1.5">{feat.label}</p>
+                        <p className="text-xs text-zinc-500 leading-tight font-medium">{feat.desc}</p>
                       </div>
                     </motion.button>
                   ))}
@@ -3823,7 +3770,7 @@ ${list}
                     completeOnboarding();
                     setTimeout(scrollToWorkflow, 100);
                   }}
-                  className="w-full py-5 bg-amber text-black font-black uppercase tracking-[0.3em] text-[10px] rounded-2xl hover:bg-amber transition-all shadow-[0_10px_30px_rgba(201,145,42,0.3)] active:scale-[0.98]"
+                  className="w-full py-5 bg-amber text-black font-black   text-xs rounded-2xl hover:bg-amber transition-all  active:scale-[0.98]"
                 >
                   Enter NSE Research Terminal
                 </button>
@@ -3844,14 +3791,14 @@ ${list}
               {/* Header */}
               <div className="p-8 border-b border-app-border flex items-center justify-between bg-app-surface/40">
                 <div className="flex items-center gap-5">
-                  <div className="p-4 bg-amber rounded-2xl text-black shadow-[0_0_20px_rgba(201,145,42,0.3)]">
+                  <div className="p-4 bg-amber rounded-2xl text-black ">
                      <Shield className="w-8 h-8" />
                   </div>
                   <div>
-                      <h2 className="text-3xl font-display font-black text-white tracking-tight uppercase italic">
+                      <h2 className="text-3xl font-display font-black text-white tracking-tight">
                         Institutional Portfolio Audit<span className="text-gold">.</span>
                       </h2>
-                      <div className="text-[10px] text-zinc-400 font-black uppercase tracking-[0.3em] mt-1.5 flex items-center gap-2">
+                      <div className="text-xs text-zinc-400 font-black   mt-1.5 flex items-center gap-2">
                         <div className="w-2 h-2 rounded-full bg-positive animate-pulse" /> Grounding Engine Active 
                         <span className="text-app-border">•</span>
                         Archive: {new Date().toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })}
@@ -3876,7 +3823,7 @@ ${list}
                         <div className="absolute top-0 right-0 p-6 opacity-5 group-hover:opacity-10 transition-opacity">
                           <Settings className="w-16 h-16" />
                         </div>
-                        <h3 className="text-xs font-black text-gold uppercase tracking-[0.2em] mb-8">Asset Concentration</h3>
+                        <h3 className="text-xs font-black text-gold   mb-8">Asset Concentration</h3>
                         <div className="h-64 mb-8">
                             <ResponsiveContainer width="100%" height="100%">
                                 <PieChart>
@@ -3895,15 +3842,15 @@ ${list}
                                     ))}
                                   </Pie>
                                     <Tooltip 
-                                      contentStyle={{ backgroundColor: '#151819', border: '1px solid #242829', borderRadius: '16px', boxShadow: '0 10px 40px rgba(0,0,0,0.5)' }}
-                                      itemStyle={{ color: '#ffffff', fontWeight: '900', fontSize: '12px', textTransform: 'uppercase' }}
+                                      contentStyle={{ backgroundColor: '#e6f0de', border: '1px solid #a9c39c', borderRadius: 0, boxShadow: '0 10px 40px rgba(0,0,0,0.5)' }}
+                                      itemStyle={{ color: '#14201a', fontWeight: '900', fontSize: '12px', textTransform: '' }}
                                     />
                                 </PieChart>
                             </ResponsiveContainer>
                         </div>
                         <div className="flex flex-col gap-3">
                            {holdings.slice(0, 4).map((h, i) => (
-                             <div key={i} className="flex items-center justify-between text-[10px] uppercase font-black tracking-widest text-zinc-500">
+                             <div key={i} className="flex items-center justify-between text-xs  font-black  text-zinc-500">
                                <span>{h.ticker}</span>
                                <span className="text-zinc-300">{h.qty} UNITS</span>
                              </div>
@@ -3912,8 +3859,8 @@ ${list}
                     </div>
 
                     <div className="p-8 bg-app-bg border border-app-border rounded-3xl">
-                        <h3 className="text-xs font-black text-positive uppercase tracking-[0.2em] mb-4">Risk Integrity</h3>
-                        <p className="text-[11px] text-zinc-400 leading-relaxed italic">
+                        <h3 className="text-xs font-black text-positive   mb-4">Risk Integrity</h3>
+                        <p className="text-xs text-zinc-400 leading-relaxed italic">
                            Analysis grounded in real-time NSE volatility indices and sector rotation patterns. Correlation scores calculated using historical median deviations.
                         </p>
                     </div>
@@ -3923,7 +3870,7 @@ ${list}
                   <div className="lg:col-span-8 space-y-12">
                     <div 
                       ref={auditContentRef}
-                      className="max-w-none prose-lg leading-relaxed text-zinc-300 selection:bg-gold/30 p-12 bg-black rounded-[40px] border border-zinc-900 shadow-2xl relative overflow-hidden text-left"
+                      className="max-w-none prose-lg leading-relaxed text-zinc-300 selection:bg-gold/30 p-12 bg-black rounded-lg border border-zinc-900 shadow-2xl relative overflow-hidden text-left"
                     >
                       {/* Decorative elements for rich feel */}
                       <div className="absolute top-0 right-0 w-64 h-64 bg-gold/5 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/2" />
@@ -3934,7 +3881,7 @@ ${list}
                       </div>
                     </div>
                     
-                    <div className="pt-16 border-t border-zinc-900 flex items-center justify-between font-black uppercase tracking-[0.2em] text-[10px] text-zinc-500">
+                    <div className="pt-16 border-t border-zinc-900 flex items-center justify-between font-black   text-xs text-zinc-500">
                         <div className="flex items-center gap-3">
                           <Globe className="w-5 h-5 text-gold opacity-50" /> 
                           <span>Institutional Engine v4.0 • 256-bit Encryption • Audit Log Validated</span>
@@ -3951,7 +3898,7 @@ ${list}
                     navigator.clipboard.writeText(portfolioAudit);
                     alert("Report copied to clipboard.");
                   }}
-                  className="px-6 py-2.5 bg-zinc-900 border border-zinc-800 text-[10px] font-black uppercase tracking-widest text-zinc-400 hover:text-white rounded-xl transition-all flex items-center gap-2"
+                  className="px-6 py-2.5 bg-zinc-900 border border-zinc-800 text-xs font-black   text-zinc-400 hover:text-white rounded-xl transition-all flex items-center gap-2"
                  >
                    <Copy className="w-3.5 h-3.5" />
                    Copy Text
@@ -3966,21 +3913,21 @@ ${list}
                     a.click();
                     URL.revokeObjectURL(url);
                   }}
-                  className="px-6 py-2.5 bg-zinc-900 border border-zinc-800 text-[10px] font-black uppercase tracking-widest text-zinc-400 hover:text-white rounded-xl transition-all flex items-center gap-2"
+                  className="px-6 py-2.5 bg-zinc-900 border border-zinc-800 text-xs font-black   text-zinc-400 hover:text-white rounded-xl transition-all flex items-center gap-2"
                  >
                    <Download className="w-3.5 h-3.5" />
                    Download TXT
                  </button>
                  <button 
                   onClick={handleExportPDF}
-                  className="px-6 py-2.5 bg-zinc-900 border border-zinc-800 text-[10px] font-black uppercase tracking-widest text-zinc-400 hover:text-white rounded-xl transition-all flex items-center gap-2"
+                  className="px-6 py-2.5 bg-zinc-900 border border-zinc-800 text-xs font-black   text-zinc-400 hover:text-white rounded-xl transition-all flex items-center gap-2"
                  >
                    <FileText className="w-3.5 h-3.5" />
                    Export PDF
                  </button>
                  <button 
                   onClick={() => setViewingPortfolioAudit(false)}
-                  className="px-8 py-2.5 bg-amber text-black text-[10px] font-black uppercase tracking-widest rounded-xl hover:bg-amber transition-all shadow-[0_4px_14px_rgba(201,145,42,0.3)]"
+                  className="px-8 py-2.5 bg-amber text-black text-xs font-black   rounded-xl hover:bg-amber transition-all "
                  >
                    Close Audit
                  </button>
@@ -4003,8 +3950,8 @@ ${list}
                <Shield className="w-4 h-4" />
             </div>
             <div className="flex-1">
-              <p className="text-[10px] font-black text-white uppercase tracking-widest mb-1">Acessibility Issue</p>
-              <p className="text-[10px] text-zinc-400 leading-tight">IFrame detected. If login fails, use the <span className="text-gold font-bold">Launch App</span> button or Shared URL.</p>
+              <p className="text-xs font-black text-white   mb-1">Acessibility Issue</p>
+              <p className="text-xs text-zinc-400 leading-tight">IFrame detected. If login fails, use the <span className="text-gold font-bold">Launch App</span> button or Shared URL.</p>
             </div>
             <button 
               onClick={() => setShowIframeWarning(false)}
@@ -4017,7 +3964,7 @@ ${list}
       </AnimatePresence>
 
       {/* Share Link Helper Bar */}
-      <div className="fixed bottom-6 left-6 z-[60] hidden md:block">
+      <div className="look-share fixed bottom-6 left-6 z-[60] hidden md:block">
         <div className={`p-1 pr-4 bg-app-surface border ${COLORS.border} backdrop-blur-xl rounded-full flex items-center gap-3 shadow-2xl overflow-hidden group`}>
           <button 
             onClick={() => copyToClipboard(getSharedUrl())}
@@ -4026,8 +3973,8 @@ ${list}
             {copyStatus === 'copied' ? <TrendingUp className="w-4 h-4" /> : <Share2 className="w-4 h-4" />}
           </button>
           <div>
-            <p className="text-[9px] font-black uppercase tracking-widest text-zinc-500 leading-none mb-1">Public Share Link</p>
-            <p className="text-[10px] text-zinc-300 font-mono opacity-60 group-hover:opacity-100 transition-opacity">
+            <p className="text-xs font-black   text-zinc-500 leading-none mb-1">Public Share Link</p>
+            <p className="text-xs text-zinc-300 font-mono group-hover:opacity-100 transition-opacity">
               {getSharedUrl().substring(0, 30)}...
             </p>
           </div>
@@ -4039,7 +3986,7 @@ ${list}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[110] flex items-center justify-center p-6 bg-black/90 backdrop-blur-md"
+            className="fixed inset-0 z-[110] flex items-center justify-center p-6 bg-[#14201a]/90 backdrop-blur-md"
           >
             <motion.div 
               initial={{ scale: 0.9, y: 20 }}
@@ -4060,7 +4007,7 @@ ${list}
                 </div>
                 <div>
                   <h3 className="text-xl font-bold text-white">{previewContent.title}</h3>
-                  <p className="text-[10px] text-zinc-500 uppercase tracking-widest font-bold">Review & Export Draft</p>
+                  <p className="text-xs text-zinc-500   font-bold">Review & Export Draft</p>
                 </div>
               </div>
 
@@ -4105,7 +4052,7 @@ ${list}
                     : "Copy Briefing for Newsletter"}
                 </button>
               </div>
-              <p className="text-[10px] text-zinc-500 mt-4 text-center">
+              <p className="text-xs text-zinc-500 mt-4 text-center">
                 {previewContent.title.includes("Analysis Audit") 
                   ? "This high-fidelity audit is generated by Alphasynth Intelligence's institutional engine."
                   : "LinkedIn doesn't allow direct text injection. We've copied the text; just paste (Ctrl+V) it into your feed."}
@@ -4120,22 +4067,22 @@ ${list}
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
           <button
             type="button"
-            onClick={standaloneResearchMode ? scrollToResearchSearch : () => openSignalTracker('watchlist')}
+            onClick={standaloneResearchMode ? scrollToResearchSearch : () => openSignalTracker('home')}
             className="flex items-center gap-2 group relative cursor-pointer"
-            title={standaloneResearchMode ? 'Open company research' : 'Open the watch list'}
+            title={standaloneResearchMode ? 'Open company research' : 'Open the start page'}
           >
             <div className={`w-8 h-8 bg-amber rounded flex items-center justify-center group-hover:scale-105 transition-transform`}>
               <TrendingUp className="text-black w-5 h-5" />
             </div>
             <span className="font-bold text-sm sm:text-xl tracking-tight text-white group-hover:text-gold transition-colors">
-              <span className="hidden sm:inline">Alphasynth Intelligence</span><span className="sm:hidden">AlphaSynth</span>
+              <span className="hidden whitespace-nowrap xl:inline">Alphasynth Intelligence</span><span className="xl:hidden">AlphaSynth</span>
               <span className="hidden ml-1.5 text-sm opacity-40">⌂</span>
             </span>
             <span className="absolute top-full left-0 mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-zinc-900 text-zinc-300 text-xs px-2.5 py-1 rounded-lg whitespace-nowrap pointer-events-none border border-zinc-800 hidden md:block z-50">
-              {standaloneResearchMode ? 'Open company research' : 'Open the watch list'}
+              {standaloneResearchMode ? 'Open company research' : 'Open the start page'}
             </span>
           </button>
-          <div className="flex items-center gap-2 md:gap-4">
+          <div className="flex items-center gap-2 lg:gap-4">
             <FundamentalReviewActivity
               onOpenExisting={(symbol) => { setFcsActivitySymbol(symbol); openSignalTracker('library'); }}
               onReturnToRadar={(symbol) => { setFcsActivitySymbol(symbol); openSignalTracker('momentum'); }}
@@ -4156,25 +4103,35 @@ ${list}
               <button
                 type="button"
                 onClick={returnFromResearch}
-                className="hidden md:flex items-center gap-2 px-3 py-2 rounded-lg border border-sky-400/20 bg-sky-400/[0.05] text-[10px] font-black uppercase tracking-[0.14em] text-sky-300 hover:bg-sky-400/[0.10] hover:border-sky-400/35 transition-all"
-                title={bmsResearchContext?.origin === 'fcs_library' ? 'Return to Fundamental Change Library' : 'Return to Momentum Radar'}
+                className="hidden md:flex items-center gap-2 whitespace-nowrap px-3 py-2 rounded-lg border border-sky-400/20 bg-sky-400/[0.05] text-xs font-black   text-sky-300 hover:bg-sky-400/[0.10] hover:border-sky-400/35 transition-all"
+                title={!bmsResearchContext || bmsResearchContext.origin === 'start_page' ? 'Return to the start page' : bmsResearchContext?.origin === 'fcs_library' ? 'Return to Score library' : 'Return to Momentum Radar'}
               >
-                ← {bmsResearchContext?.origin === 'fcs_library' ? 'Back to FCS Library' : 'Back to Momentum Radar'}
+                ← {!bmsResearchContext || bmsResearchContext.origin === 'start_page' ? 'Back to start page' : bmsResearchContext?.origin === 'fcs_library' ? 'Back to Score library' : 'Back to Momentum Radar'}
               </button>
             )}
             {!standaloneResearchMode && appView !== 'research' && (
-              <div className="hidden md:flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] p-1">
+              <div className="look-menu hidden md:flex items-center gap-1 xl:gap-2 rounded-xl border border-white/10 bg-white/[0.03] p-1">
+                <button
+                  type="button"
+                  onClick={() => openSignalTracker('home')}
+                  aria-current={trackerInitialMode === 'home' ? 'page' : undefined}
+                  className={`whitespace-nowrap rounded-lg px-2 py-2 text-xs font-black   transition-all xl:px-3  ${trackerInitialMode === 'home' ? 'bg-teal-400/[0.14] text-teal-200' : 'text-zinc-400 hover:bg-white/[0.06] hover:text-white'}`}
+                >
+                  Start
+                </button>
                 <button
                   type="button"
                   onClick={() => openSignalTracker('watchlist')}
-                  className={`rounded-lg px-3 py-2 text-[10px] font-black uppercase tracking-[0.14em] transition-all ${trackerInitialMode === 'watchlist' ? 'bg-teal-400/[0.14] text-teal-200' : 'text-zinc-400 hover:bg-white/[0.06] hover:text-white'}`}
+                  aria-current={trackerInitialMode === 'watchlist' ? 'page' : undefined}
+                  className={`whitespace-nowrap rounded-lg px-2 py-2 text-xs font-black   transition-all xl:px-3  ${trackerInitialMode === 'watchlist' ? 'bg-teal-400/[0.14] text-teal-200' : 'text-zinc-400 hover:bg-white/[0.06] hover:text-white'}`}
                 >
                   Watch list
                 </button>
                 <button
                   type="button"
                   onClick={() => openSignalTracker('watchtrack')}
-                  className={`rounded-lg px-3 py-2 text-[10px] font-black uppercase tracking-[0.14em] transition-all ${trackerInitialMode === 'watchtrack' || trackerInitialMode === 'v2' || trackerInitialMode === 'v1' ? 'bg-violet-400/[0.14] text-violet-200' : 'text-zinc-400 hover:bg-white/[0.06] hover:text-white'}`}
+                  aria-current={['watchtrack', 'v1', 'v2'].includes(trackerInitialMode) ? 'page' : undefined}
+                  className={`whitespace-nowrap rounded-lg px-2 py-2 text-xs font-black   transition-all xl:px-3  ${trackerInitialMode === 'watchtrack' || trackerInitialMode === 'v2' || trackerInitialMode === 'v1' ? 'bg-violet-400/[0.14] text-violet-200' : 'text-zinc-400 hover:bg-white/[0.06] hover:text-white'}`}
                   title="Live track record of the frozen watch list"
                 >
                   Track record
@@ -4182,20 +4139,22 @@ ${list}
                 <button
                   type="button"
                   onClick={() => openSignalTracker('momentum')}
-                  className={`rounded-lg px-3 py-2 text-[10px] font-black uppercase tracking-[0.14em] transition-all ${trackerInitialMode === 'momentum' || trackerInitialMode === 'sector' ? 'bg-cyan-400/[0.14] text-cyan-200' : 'text-zinc-400 hover:bg-white/[0.06] hover:text-white'}`}
+                  aria-current={['momentum', 'sector'].includes(trackerInitialMode) ? 'page' : undefined}
+                  className={`whitespace-nowrap rounded-lg px-2 py-2 text-xs font-black   transition-all xl:px-3  ${trackerInitialMode === 'momentum' || trackerInitialMode === 'sector' ? 'bg-cyan-400/[0.14] text-cyan-200' : 'text-zinc-400 hover:bg-white/[0.06] hover:text-white'}`}
                 >
                   Radar
                 </button>
                 <button
                   type="button"
                   onClick={() => openSignalTracker('library')}
-                  className={`rounded-lg px-3 py-2 text-[10px] font-black uppercase tracking-[0.14em] transition-all ${trackerInitialMode === 'library' ? 'bg-amber/15 text-amber' : 'text-zinc-400 hover:bg-white/[0.06] hover:text-white'}`}
+                  aria-current={trackerInitialMode === 'library' ? 'page' : undefined}
+                  className={`whitespace-nowrap rounded-lg px-2 py-2 text-xs font-black   transition-all xl:px-3  ${trackerInitialMode === 'library' ? 'bg-amber/15 text-amber' : 'text-zinc-400 hover:bg-white/[0.06] hover:text-white'}`}
                 >
-                  FCS Library
+                  Score library
                 </button>
               </div>
             )}
-            {appView === 'research' && <div className="hidden lg:flex items-center gap-6 text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500">
+            {appView === 'research' && <div className="hidden 2xl:flex items-center gap-5 whitespace-nowrap text-xs font-black   text-zinc-500">
                <button onClick={() => { setAppView('research'); setActiveTab('news'); setTimeout(scrollToWorkflow, 100); }} className={`hover:text-white transition-colors ${activeTab === 'news' ? 'text-gold' : ''}`}>Pulse</button>
                <button onClick={() => { setAppView('research'); setActiveTab('equity'); setTimeout(scrollToWorkflow, 100); }} className={`hover:text-white transition-colors ${activeTab === 'equity' ? 'text-gold' : ''}`}>Research</button>
                <button onClick={() => { setAppView('research'); setActiveTab('filings'); setTimeout(scrollToWorkflow, 100); }} className={`hover:text-white transition-colors ${activeTab === 'filings' ? 'text-gold' : ''}`}>Filings</button>
@@ -4208,7 +4167,7 @@ ${list}
               <div className="flex items-center gap-3">
                 <div className="text-right hidden sm:block">
                   <p className="text-xs font-bold text-white leading-none mb-1">{user.displayName}</p>
-                  <p className="text-[10px] text-zinc-500 font-mono">Beta Access</p>
+                  <p className="text-xs text-zinc-500 font-mono">Beta Access</p>
                 </div>
                 <button 
                   onClick={handleLogout}
@@ -4221,17 +4180,27 @@ ${list}
             ) : (
               <button 
                 onClick={enterOpenResearch}
-                className={`px-4 py-2 text-xs font-semibold uppercase tracking-widest bg-amber text-black rounded hover:bg-amber transition-all flex items-center gap-2 shadow-[0_0_15px_rgba(201,145,42,0.3)] active:scale-95`}
+                className={`look-cta px-4 py-2 text-xs font-semibold   bg-amber text-black rounded hover:bg-amber transition-all flex items-center gap-2  active:scale-95`}
               >
-                <TrendingUp className="w-3 h-3" /><span className="hidden sm:inline">Research a Company</span><span className="sr-only sm:hidden">Research a Company</span>
+                <TrendingUp className="w-3 h-3" /><span className="hidden whitespace-nowrap xl:inline">Research a Company</span><span className="sr-only xl:hidden">Research a Company</span>
               </button>
             )}
           </div>
         </div>
+        {/* Phone menu: the four screens above are hidden below the md width. */}
+        {!standaloneResearchMode && appView !== 'research' && (
+          <div className="look-phone-menu grid grid-cols-5 gap-1 border-t border-white/10 bg-app-bg/90 px-3 py-1 md:hidden">
+            {([['home', 'Start'], ['watchlist', 'Watch list'], ['watchtrack', 'Track record'], ['momentum', 'Radar'], ['library', 'Library']] as const).map(([mode, label]) => {
+              const active = trackerInitialMode === mode || (mode === 'momentum' && trackerInitialMode === 'sector') || (mode === 'watchtrack' && (trackerInitialMode === 'v1' || trackerInitialMode === 'v2'));
+              return <button key={mode} type="button" aria-current={active ? 'page' : undefined} onClick={() => openSignalTracker(mode)}
+                className={`min-h-9 whitespace-nowrap rounded-lg px-0.5 text-xs font-semibold ${active ? 'bg-cyan-400/[0.14] text-cyan-100' : 'text-zinc-300'}`}>{label}</button>;
+            })}
+          </div>
+        )}
       </nav>
 
-      <div style={{width:'100%',background:'rgba(201,145,42,0.06)',borderBottom:'1px solid rgba(201,145,42,0.2)',padding:'7px 24px',textAlign:'center'}}>
-        <p style={{margin:0,fontSize:11,color:'#9ca3af'}}><span style={{color:'#c9a84c',fontWeight:700}}>Alphasynth Intelligence</span> provides AI-generated market data analysis only. Not a SEBI-registered Research Analyst. Not investment advice.</p>
+      <div style={{width:'100%',background:'rgba(51,70,58,0.06)',borderBottom:'1px solid rgba(51,70,58,0.2)',padding:'7px 24px',textAlign:'center'}}>
+        <p style={{margin:0,fontSize: 13,color:'#4b5c50'}}><span style={{color:'#33463a',fontWeight:700}}>Alphasynth Intelligence</span> provides AI-generated market data analysis only. Not a SEBI-registered Research Analyst. Not investment advice.</p>
       </div>
       {/* ── Business Momentum — Primary Landing Experience ── */}
       {appView === 'discovery' && (
@@ -4287,10 +4256,9 @@ ${list}
           initialCompanySymbol={fcsActivitySymbol}
           onModeChange={(mode) => {
             setTrackerInitialMode(mode);
+            setFcsActivitySymbol(null); // an earlier activity click must not replace the company just chosen
             const url = new URL(window.location.href);
-            if (mode === 'watchlist') url.searchParams.delete('view'); else url.searchParams.set('view', mode === 'momentum' || mode === 'sector' ? 'discover' : mode === 'library' ? 'fcs' : mode === 'watchtrack' ? 'track' : 'validation');
-            if (mode === 'momentum' || mode === 'sector') url.searchParams.set('mode', mode === 'sector' ? 'sectors' : 'companies'); else url.searchParams.delete('mode');
-            if (mode === 'momentum' || mode === 'sector' || mode === 'library') url.searchParams.set('radar', 'expanded');
+            setTrackerUrl(url, mode);
             window.history.replaceState({}, '', `${url.pathname}${url.search}`);
           }}
           onDeepDive={(company) => {
@@ -4300,7 +4268,7 @@ ${list}
               company_name: company.company_name,
               period: '',
               bms: 0,
-              origin: trackerInitialMode === 'library' ? 'fcs_library' : trackerInitialMode === 'sector' ? 'sector_lens' : 'momentum_radar',
+              origin: trackerInitialMode === 'home' ? 'start_page' : trackerInitialMode === 'library' ? 'fcs_library' : trackerInitialMode === 'sector' ? 'sector_lens' : 'momentum_radar',
               workflow_status: company.bms_status,
             });
             setBmsResearchText("");
@@ -4327,7 +4295,7 @@ ${list}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <span className="inline-block px-4 py-1.5 bg-app-surface border border-app-border rounded-full text-[10px] font-bold uppercase tracking-widest text-gold mb-6 font-display">
+            <span className="inline-block px-4 py-1.5 bg-app-surface border border-app-border rounded-lg text-xs font-bold   text-gold mb-6 font-display">
               Institutional Intelligence for Retail Investors
             </span>
             <h1 className="text-4xl md:text-7xl font-display font-semibold tracking-tight leading-[1.05] mb-8 text-white">
@@ -4406,8 +4374,8 @@ ${list}
                     </div>
                     <div>
                       <h4 className="text-sm font-bold text-zinc-100">{mode.title}</h4>
-                      <p className="text-[10px] text-zinc-400 font-medium leading-tight mt-1 mb-2">{mode.desc}</p>
-                      <div className="flex items-center gap-1.5 text-[9px] font-black uppercase tracking-widest text-gold/80 mt-auto">
+                      <p className="text-xs text-zinc-400 font-medium leading-tight mt-1 mb-2">{mode.desc}</p>
+                      <div className="flex items-center gap-1.5 text-xs font-black   text-gold mt-auto">
                         <Zap className="w-2.5 h-2.5" /> {mode.outcome}
                       </div>
                     </div>
@@ -4435,20 +4403,20 @@ ${list}
                       setDataSources([...dataSources, source.id]);
                     }
                   }}
-                  className={`px-3 py-2 rounded-xl border text-[9px] font-black uppercase tracking-widest transition-all flex items-center gap-2 ${
+                  className={`px-3 py-2 rounded-xl border text-xs font-black   transition-all flex items-center gap-2 ${
                     dataSources.includes(source.id) 
                       ? 'bg-app-surface-accent border-gold/30 text-gold' 
                       : 'bg-app-surface/50 border-app-border text-zinc-500 hover:border-zinc-700'
                   }`}
                 >
-                  <div className={`w-1 h-1 rounded-full ${dataSources.includes(source.id) ? 'bg-amber shadow-[0_0_8px_rgba(201,145,42,0.5)]' : 'bg-app-border'}`} />
+                  <div className={`w-1 h-1 rounded-full ${dataSources.includes(source.id) ? 'bg-amber ' : 'bg-app-border'}`} />
                   {source.name}
                 </button>
               ))}
             </div>
 
-            <div className="max-w-2xl mx-auto mb-6 text-center animate-pulse">
-              <p className="text-[9px] text-zinc-500 font-bold uppercase tracking-[0.2em] flex items-center justify-center gap-2 leading-none">
+            <div className="max-w-2xl mx-auto mb-6 text-center">
+              <p className="text-xs text-zinc-500 font-bold   flex items-center justify-center gap-2 leading-none">
                 <ShieldCheck className="w-3.5 h-3.5 text-gold" /> 
                 Institutional Compliance Shield Active
               </p>
@@ -4477,12 +4445,12 @@ ${list}
                   role="combobox"
                   aria-expanded={showSuggestions}
                   aria-autocomplete="list"
-                  className="w-full px-4 py-4 bg-app-surface border border-app-border rounded-xl text-sm text-white focus:outline-none focus:border-sky-400/60 focus:ring-1 focus:ring-sky-400/15 transition-colors placeholder:text-zinc-600 font-semibold"
+                  className="w-full px-4 py-4 bg-app-surface border border-app-border rounded-xl text-sm text-white focus:outline-none focus:border-sky-400/60 focus:ring-1 focus:ring-sky-400/15 transition-colors placeholder:text-zinc-500 font-semibold"
                 />
                 {showSuggestions && suggestions.length > 0 && (
                   <ul
                     role="listbox"
-                    className="absolute z-50 left-0 right-0 mt-2 max-h-80 overflow-y-auto rounded-xl border border-app-border bg-app-surface shadow-[0_20px_50px_rgba(0,0,0,0.6)] py-1 text-left"
+                    className="absolute z-50 left-0 right-0 mt-2 max-h-80 overflow-y-auto rounded-xl border border-app-border bg-app-surface  py-1 text-left"
                   >
                     {suggestions.map((item, idx) => (
                       <li
@@ -4501,7 +4469,7 @@ ${list}
                         <span className={`truncate text-sm font-medium ${idx === activeSuggestion ? 'text-white' : 'text-zinc-200'}`}>
                           {item.name}
                         </span>
-                        <span className={`shrink-0 font-mono text-xs tracking-wide ${idx === activeSuggestion ? 'text-gold' : 'text-zinc-500'}`}>
+                        <span className={`shrink-0 font-mono text-xs  ${idx === activeSuggestion ? 'text-gold' : 'text-zinc-500'}`}>
                           {item.symbol}
                         </span>
                       </li>
@@ -4512,7 +4480,7 @@ ${list}
               <button 
                 onClick={() => triggerAnalysis()}
                 disabled={analyzing}
-                className="px-8 py-4 bg-amber text-black font-black uppercase tracking-widest text-xs flex items-center justify-center gap-2 rounded-xl hover:bg-amber active:scale-[0.98] transition-all disabled:opacity-50 min-w-[200px] shadow-[0_10px_20px_rgba(201,145,42,0.2)]"
+                className="px-8 py-4 bg-amber text-black font-black   text-xs flex items-center justify-center gap-2 rounded-xl hover:bg-amber active:scale-[0.98] transition-all disabled:opacity-50 min-w-[200px] "
               >
                 {analyzing ? (
                   <div className="flex items-center gap-3">
@@ -4526,39 +4494,14 @@ ${list}
             </div>
 
             <div className="flex items-center justify-center gap-6 mt-4">
-                <div className="flex items-center gap-2 text-zinc-600 text-[10px] font-bold uppercase tracking-widest">
+                <div className="flex items-center gap-2 text-zinc-500 text-xs font-bold  ">
                   <div className="w-1.5 h-1.5 rounded-full bg-positive" /> Grounding Engine: Active
                 </div>
-                <div className="flex items-center gap-2 text-zinc-600 text-[10px] font-bold uppercase tracking-widest">
+                <div className="flex items-center gap-2 text-zinc-500 text-xs font-bold  ">
                   <div className="w-1.5 h-1.5 rounded-full bg-blue-500" /> NSE/BSE Sourced
                 </div>
             </div>
 
-            {/* Social Proof Section */}
-            <div className="mt-20 pt-10 border-t border-app-border/30">
-               <p className="text-[10px] font-black text-zinc-500 uppercase tracking-[0.3em] mb-10">Trusted by Institutional Minds</p>
-               <div className="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-40 grayscale hover:grayscale-0 transition-all duration-700">
-                  {['Dalal Street Pro', 'NSE Collective', 'Alpha Insights', 'FinTech Labs'].map((brand) => (
-                    <div key={brand} className="flex items-center gap-2">
-                       <Zap className="w-4 h-4 text-gold" />
-                       <span className="text-sm font-display font-bold text-white tracking-tighter italic">{brand}</span>
-                    </div>
-                  ))}
-               </div>
-               <div className="mt-12 flex flex-col md:flex-row justify-center items-center gap-8">
-                  <div className="flex -space-x-4">
-                    {[1,2,3,4].map(i => (
-                      <div key={i} className="w-10 h-10 rounded-full border-2 border-app-bg bg-zinc-800 flex items-center justify-center overflow-hidden">
-                        <UserIcon className="w-5 h-5 text-zinc-600" />
-                      </div>
-                    ))}
-                  </div>
-                  <div className="text-left">
-                     <p className="text-xl font-display font-medium text-white italic tracking-tight">"The first tool that actually reads the filings. Non-negotiable for my workflow."</p>
-                     <p className="text-[10px] font-black text-gold uppercase tracking-widest mt-1.5">— Siddhartha V., Equity Derivatives Desk</p>
-                  </div>
-               </div>
-            </div>
           </motion.div>
         </div>
       </section>
@@ -4572,17 +4515,17 @@ ${list}
               <button
                 key={tab}
                 onClick={() => { setActiveTab(tab); scrollToWorkflow(); }}
-                className={`px-8 py-3.5 rounded-full text-[10px] font-black uppercase tracking-[0.2em] transition-all relative overflow-hidden group ${
+                className={`px-6 py-3 rounded-lg text-sm font-black   transition-all relative overflow-hidden group ${
                   activeTab === tab
-                  ? 'bg-amber text-black shadow-[0_10px_25px_rgba(201,145,42,0.25)]'
+                  ? 'bg-amber text-black '
                   : 'bg-app-surface text-zinc-500 border border-app-border hover:border-zinc-700 hover:text-zinc-300'
                 }`}
               >
                 <div className="flex items-center gap-2">
-                  <span className="opacity-40">
+                  <span>
                     {tab === 'news' ? '01' : tab === 'equity' ? '02' : tab === 'filings' ? '03' : tab === 'portfolio' ? '04' : tab === 'marketing' ? '05' : tab === 'community' ? '06' : '07'}
                   </span>
-                  <span>{tab === 'aiTransition' ? 'AI TRANSITION' : tab.toUpperCase()}</span>
+                  <span>{tab === 'aiTransition' ? 'AI transition' : `${tab[0].toUpperCase()}${tab.slice(1)}`}</span>
                 </div>
                 {activeTab !== tab && (
                   <div className="absolute inset-0 bg-white/5 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
@@ -4610,14 +4553,14 @@ ${list}
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20, marginBottom: 32, width: '100%' }}>
 
                     {/* LEFT: Daily AI Market Brief */}
-                    <div style={{ background: '#13161f', border: '1px solid #2a2d3a', borderRadius: 14, padding: 24 }}>
+                    <div style={{ background: '#e6f0de', border: '1px solid #a9c39c', borderRadius: 0, padding: 24 }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 16 }}>
-                        <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#c9a84c', boxShadow: '0 0 8px #c9a84c', flexShrink: 0 }} />
-                        <span style={{ color: '#c9a84c', fontSize: 11, fontWeight: 800, letterSpacing: '0.15em', textTransform: 'uppercase' }}>Daily AI Market Brief</span>
+                        <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#33463a', boxShadow: '0 0 8px #33463a', flexShrink: 0 }} />
+                        <span style={{ color: '#33463a', fontSize: 13, fontWeight: 800, letterSpacing: '0', textTransform: '' }}>Daily AI Market Brief</span>
                       </div>
                       {dailyBrief ? (
                         <>
-                          <p style={{ color: '#e5e7eb', fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>{dailyBrief}</p>
+                          <p style={{ color: '#14201a', fontSize: 14, lineHeight: 1.7, marginBottom: 16 }}>{dailyBrief}</p>
                           {(() => {
                             const last10 = fiiDiiData?.last10Days || [];
                             let fiiNet = fiiDiiData?.fiiNet ?? 0;
@@ -4629,29 +4572,31 @@ ${list}
                             }
                             const mood = liveIntel?.marketMoodScore;
                             const pill = (label: string, bg: string, color: string) => (
-                              <span key={label} style={{ display: 'inline-flex', alignItems: 'center', padding: '4px 10px', borderRadius: 999, fontSize: 10, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', background: bg, color }}>{label}</span>
+                              <span key={label} style={{ display: 'inline-flex', alignItems: 'center', padding: '4px 10px', borderRadius: 0, fontSize: 13, fontWeight: 800, textTransform: '', letterSpacing: '0', background: bg, color }}>{label}</span>
                             );
                             const badges: any[] = [];
-                            if (fiiNet < 0) badges.push(pill('FII Selling', 'rgba(244,63,94,0.12)', '#f43f5e'));
-                            if (fiiNet > 0) badges.push(pill('FII Buying', 'rgba(16,185,129,0.12)', '#10b981'));
-                            if (diiNet > 0) badges.push(pill('DII Buying', 'rgba(168,85,247,0.12)', '#a855f7'));
-                            if (mood !== null && mood !== undefined && mood > 55) badges.push(pill('Bullish Mood', 'rgba(16,185,129,0.12)', '#10b981'));
-                            if (mood !== null && mood !== undefined && mood < 45) badges.push(pill('Bearish Mood', 'rgba(244,63,94,0.12)', '#f43f5e'));
+                            if (fiiNet < 0) badges.push(pill('FII Selling', 'rgba(138,26,28,0.12)', '#8a1a1c'));
+                            if (fiiNet > 0) badges.push(pill('FII Buying', 'rgba(10,82,48,0.12)', '#0a5230'));
+                            if (diiNet > 0) badges.push(pill('DII Buying', 'rgba(29,63,114,0.12)', '#1d3f72'));
+                            if (mood !== null && mood !== undefined && mood > 55) badges.push(pill('Bullish Mood', 'rgba(10,82,48,0.12)', '#0a5230'));
+                            if (mood !== null && mood !== undefined && mood < 45) badges.push(pill('Bearish Mood', 'rgba(138,26,28,0.12)', '#8a1a1c'));
                             return badges.length > 0 ? (
                               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 18 }}>{badges}</div>
                             ) : null;
                           })()}
 
                         </>
+                      ) : intelFailed ? (
+                        <p style={{ color: '#14201a', fontSize: 15, lineHeight: 1.6, margin: 0 }}>News unavailable. Please try again later.</p>
                       ) : (
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '32px 0' }}>
-                          <div className="animate-spin" style={{ width: 24, height: 24, border: '2px solid #2a2d3a', borderTopColor: '#c9a84c', borderRadius: '50%' }} />
+                          <div className="animate-spin" style={{ width: 24, height: 24, border: '2px solid #a9c39c', borderTopColor: '#33463a', borderRadius: '50%' }} />
                         </div>
                       )}
                     </div>
 
                     {/* RIGHT: FII/DII Flow Summary */}
-                    <div style={{ background: '#13161f', border: '1px solid #2a2d3a', borderRadius: 14, padding: 24 }}>
+                    <div style={{ background: '#e6f0de', border: '1px solid #a9c39c', borderRadius: 0, padding: 24 }}>
                       {(() => {
                         const last10 = fiiDiiData?.last10Days || [];
                         let fiiNet = fiiDiiData?.fiiNet ?? 0;
@@ -4664,36 +4609,38 @@ ${list}
                           diiNet = r?.diiNet ?? 0;
                           dataDate = r?.date || dataDate;
                         }
-                        const fiiColor = fiiNet >= 0 ? '#10b981' : '#f43f5e';
-                        const diiColor = diiNet >= 0 ? '#3b82f6' : '#f59e0b';
+                        const fiiColor = fiiNet >= 0 ? '#0a5230' : '#8a1a1c';
+                        const diiColor = diiNet >= 0 ? '#1d3f72' : '#7a5200';
                         const fmtNum = (v: number) => `${v >= 0 ? '+' : ''}${Number(v).toLocaleString('en-IN', { maximumFractionDigits: 0 })}`;
                         return (
                           <>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
-                              <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#c9a84c', display: 'inline-block' }} />
-                              <span style={{ color: '#c9a84c', fontSize: 11, fontWeight: 800, letterSpacing: '0.12em', textTransform: 'uppercase' as const }}>FII/DII Flow Summary</span>
+                              <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#33463a', display: 'inline-block' }} />
+                              <span style={{ color: '#33463a', fontSize: 13, fontWeight: 800, letterSpacing: '0', textTransform: '' as const }}>FII/DII Flow Summary</span>
                             </div>
-                            <p style={{ fontSize: 11, color: '#6b7280', margin: '0 0 22px' }}>As of {dataDate}</p>
-                            {fiiDiiData ? (
+                            <p style={{ fontSize: 13, color: '#4b5c50', margin: '0 0 22px' }}>As of {dataDate}</p>
+                            {fiiDiiData && fiiNet === 0 && diiNet === 0 ? (
+                              <p style={{ fontSize: 15, color: '#14201a', margin: 0, lineHeight: 1.6 }}>Flow figures unavailable. Please try again later.</p>
+                            ) : fiiDiiData ? (
                               <>
                                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 20 }}>
                                   <div>
-                                    <p style={{ fontSize: 10, color: '#6b7280', fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase' as const, margin: '0 0 8px' }}>FII Net</p>
+                                    <p style={{ fontSize: 13, color: '#4b5c50', fontWeight: 800, letterSpacing: '0', textTransform: '' as const, margin: '0 0 8px' }}>FII Net</p>
                                     <p style={{ fontSize: 30, fontWeight: 800, lineHeight: 1, color: fiiColor, margin: 0, whiteSpace: 'nowrap' }}>{fmtNum(fiiNet)}</p>
-                                    <p style={{ fontSize: 11, color: '#6b7280', margin: '6px 0 0' }}>₹ Crore</p>
+                                    <p style={{ fontSize: 13, color: '#4b5c50', margin: '6px 0 0' }}>₹ Crore</p>
                                   </div>
                                   <div>
-                                    <p style={{ fontSize: 10, color: '#6b7280', fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase' as const, margin: '0 0 8px' }}>DII Net</p>
+                                    <p style={{ fontSize: 13, color: '#4b5c50', fontWeight: 800, letterSpacing: '0', textTransform: '' as const, margin: '0 0 8px' }}>DII Net</p>
                                     <p style={{ fontSize: 30, fontWeight: 800, lineHeight: 1, color: diiColor, margin: 0, whiteSpace: 'nowrap' }}>{fmtNum(diiNet)}</p>
-                                    <p style={{ fontSize: 11, color: '#6b7280', margin: '6px 0 0' }}>₹ Crore</p>
+                                    <p style={{ fontSize: 13, color: '#4b5c50', margin: '6px 0 0' }}>₹ Crore</p>
                                   </div>
                                 </div>
-                                <p style={{ fontSize: 10, color: '#4b5563', margin: 0, lineHeight: 1.5 }}>Today's data available after market close (3:30 PM IST)</p>
+                                <p style={{ fontSize: 13, color: '#4b5c50', margin: 0, lineHeight: 1.5 }}>Today's data available after market close (3:30 PM IST)</p>
                               </>
                             ) : (
                               <div style={{ display: 'flex', flexDirection: 'column' as const, alignItems: 'center', justifyContent: 'center', padding: '28px 0', gap: 10 }}>
-                                <div className='animate-spin' style={{ width: 24, height: 24, border: '2px solid #2a2d3a', borderTopColor: '#c9a84c', borderRadius: '50%' }} />
-                                <span style={{ fontSize: 12, color: '#6b7280' }}>Loading flow summary...</span>
+                                <div className='animate-spin' style={{ width: 24, height: 24, border: '2px solid #a9c39c', borderTopColor: '#33463a', borderRadius: '50%' }} />
+                                <span style={{ fontSize: 12, color: '#4b5c50' }}>Loading flow summary...</span>
                               </div>
                             )}
                           </>
@@ -4741,26 +4688,26 @@ ${list}
                           >
                             <div className="flex-1">
                               <div className="flex items-center gap-2 mb-1">
-                                <span className="text-xs font-black text-gold uppercase tracking-widest">{item.ticker}</span>
+                                <span className="text-xs font-black text-gold  ">{item.ticker}</span>
                                 <TrendingUp className="w-3 h-3 text-positive opacity-50" />
                               </div>
-                              <p className="text-[10px] text-zinc-300 font-medium line-clamp-1">{item.reason}</p>
+                              <p className="text-xs text-zinc-300 font-medium line-clamp-1">{item.reason}</p>
                             </div>
                             <button 
                               onClick={(e) => {
                                 e.stopPropagation();
                                 addToWatchlist(item.ticker.split('.')[0]);
                               }}
-                              className="p-2 text-zinc-600 hover:text-gold transition-colors"
+                              className="p-2 text-zinc-500 hover:text-gold transition-colors"
                             >
                               <Heart className="w-4 h-4" />
                             </button>
                           </div>
                         )) || (
                           <div className="col-span-2 p-12 text-center border-2 border-dashed border-app-border rounded-2xl group hover:border-gold/50 transition-all cursor-pointer" onClick={fetchMarketIntel}>
-                            <RefreshCw className={`w-6 h-6 text-zinc-700 mb-2 mx-auto ${loadingIntel ? 'animate-spin' : ''}`} />
-                            <p className="text-zinc-600 italic text-xs">Awaiting market signal...</p>
-                            <p className="text-[10px] text-zinc-800 uppercase mt-2 font-black tracking-widest">Click to pulse manual fetch</p>
+                            <RefreshCw className={`w-6 h-6 text-zinc-500 mb-2 mx-auto ${loadingIntel ? 'animate-spin' : ''}`} />
+                            <p className="text-zinc-500 text-sm">{intelFailed ? "News unavailable" : "Waiting for news"}</p>
+                            <p className="text-xs text-zinc-500  mt-2 font-black ">Try again</p>
                           </div>
                         )}
                       </div>
@@ -4769,38 +4716,38 @@ ${list}
                     <div className="grid sm:grid-cols-2 gap-8">
                        <div className={`p-8 rounded-2xl bg-app-surface border border-app-border shadow-2xl relative overflow-hidden flex-1`}>
                           <div className="flex items-center justify-between mb-6">
-                             <p className="text-[10px] font-black text-zinc-400 uppercase tracking-widest">Macro Sentiment Audit</p>
+                             <p className="text-xs font-black text-zinc-400  ">Macro Sentiment Audit</p>
                              <Globe className="w-4 h-4 text-gold" />
                           </div>
                           <p className="text-sm font-medium text-zinc-100 leading-relaxed italic mb-8">
-                             {loadingIntel ? "Parsing macro news..." : liveIntel?.marketSentiment || "Fetching latest market intelligence..."}
+                             {loadingIntel ? "Parsing macro news..." : liveIntel?.marketSentiment || (intelFailed ? "News unavailable." : "Fetching latest market intelligence...")}
                           </p>
                           <div className="pt-6 border-t border-app-border/50 flex justify-between items-center">
                              <div className="flex flex-wrap gap-2">
                                 {liveIntel?.sources?.slice(0, 3).map((s: any, i: number) => (
-                                   <a key={i} href={s.url} target="_blank" rel="noreferrer" className="text-[9px] bg-app-bg border border-app-border px-2 py-1 rounded text-zinc-400 hover:text-gold transition-colors">
+                                   <a key={i} href={s.url} target="_blank" rel="noreferrer" className="text-xs bg-app-bg border border-app-border px-2 py-1 rounded text-zinc-400 hover:text-gold transition-colors">
                                       {s.title?.substring(0, 20)}...
                                    </a>
                                 ))}
                              </div>
-                             <div className="text-[9px] font-bold text-zinc-700 uppercase tracking-widest">v2.4</div>
+                             <div className="text-xs font-bold text-zinc-500  ">v2.4</div>
                           </div>
                        </div>
 
                        <div className={`p-8 rounded-2xl bg-app-surface/30 border border-app-border shadow-2xl flex flex-col justify-center items-center text-center relative overflow-hidden`}>
                           <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-negative via-amber to-positive" />
-                          <h3 className="text-[10px] font-black text-zinc-400 uppercase tracking-[0.3em] mb-8">Fear & Greed Index</h3>
+                          <h3 className="text-xs font-black text-zinc-400   mb-8">Fear & Greed Index</h3>
                           
                           <div className="relative w-32 h-32 mb-6">
                              {liveIntel?.marketMoodScore !== null && liveIntel?.marketMoodScore !== undefined ? (
                                <>
                                  <svg className="w-full h-full -rotate-90">
-                                   <circle cx="64" cy="64" r="58" fill="none" stroke="#242829" strokeWidth="12" />
+                                   <circle cx="64" cy="64" r="58" fill="none" stroke="#a9c39c" strokeWidth="12" />
                                    <motion.circle
                                      initial={{ strokeDashoffset: 364 }}
                                      animate={{ strokeDashoffset: 364 - (364 * liveIntel.marketMoodScore / 100) }}
                                      cx="64" cy="64" r="58" fill="none"
-                                     stroke={(fiiDiiData?.last10Days || []).slice(0, 5).filter((d: any) => (d.fiiNet ?? 0) < 0).length >= 3 ? '#f59e0b' : liveIntel.marketMoodScore > 70 ? 'var(--color-positive)' : liveIntel.marketMoodScore > 40 ? 'var(--color-gold)' : 'var(--color-negative)'}
+                                     stroke={(fiiDiiData?.last10Days || []).slice(0, 5).filter((d: any) => (d.fiiNet ?? 0) < 0).length >= 3 ? '#7a5200' : liveIntel.marketMoodScore > 70 ? 'var(--color-positive)' : liveIntel.marketMoodScore > 40 ? 'var(--color-gold)' : 'var(--color-negative)'}
                                      strokeWidth="12" strokeDasharray="364" strokeLinecap="round"
                                    />
                                  </svg>
@@ -4808,7 +4755,7 @@ ${list}
                                    <span className="text-3xl font-display font-black text-white leading-none">
                                      {loadingIntel ? "..." : liveIntel.marketMoodScore}
                                    </span>
-                                   <span className={`text-[8px] font-black uppercase tracking-widest mt-1 ${(fiiDiiData?.last10Days || []).slice(0, 5).filter((d: any) => (d.fiiNet ?? 0) < 0).length >= 3 ? 'text-amber' : liveIntel.marketMoodScore > 70 ? 'text-positive' : liveIntel.marketMoodScore > 40 ? 'text-gold' : 'text-negative'}`}>
+                                   <span className={`text-xs font-black   mt-1 ${(fiiDiiData?.last10Days || []).slice(0, 5).filter((d: any) => (d.fiiNet ?? 0) < 0).length >= 3 ? 'text-amber' : liveIntel.marketMoodScore > 70 ? 'text-positive' : liveIntel.marketMoodScore > 40 ? 'text-gold' : 'text-negative'}`}>
                                      {(() => { const score = liveIntel.marketMoodScore; const fiiBias = fiiDiiData?.last10Days?.slice(0,3).filter((d:any)=>d.fiiNet<0).length >= 2; if (fiiBias && score > 60) return 'Caution'; return score > 80 ? 'Exuberance' : score > 60 ? 'Greed' : score > 40 ? 'Neutral' : score > 20 ? 'Fear' : 'Panic'; })()}
                                    </span>
                                  </div>
@@ -4816,16 +4763,16 @@ ${list}
                              ) : (
                                <div className="absolute inset-0 flex flex-col items-center justify-center">
                                  <svg className="w-full h-full -rotate-90">
-                                   <circle cx="64" cy="64" r="58" fill="none" stroke="#242829" strokeWidth="12" />
+                                   <circle cx="64" cy="64" r="58" fill="none" stroke="#a9c39c" strokeWidth="12" />
                                  </svg>
                                  <div className="absolute inset-0 flex flex-col items-center justify-center">
-                                   <span className="text-xs font-bold text-zinc-500 uppercase tracking-widest text-center leading-tight">{loadingIntel ? "..." : "Unavailable"}</span>
+                                   <span className="text-xs font-bold text-zinc-500   text-center leading-tight">{loadingIntel ? "..." : "Unavailable"}</span>
                                  </div>
                                </div>
                              )}
                           </div>
-                          <p className="text-[9px] text-zinc-500 font-medium leading-relaxed px-4">Real-time analysis of volatility, momentum, and retail sentiment across Dalal Street.</p>
-                          <p className="text-[9px] text-zinc-600 font-medium leading-relaxed px-4 mt-3 italic">Note: Based on AI sentiment analysis of market data. Cross-reference with FII flows above for complete picture.</p>
+                          <p className="text-xs text-zinc-500 font-medium leading-relaxed px-4">Real-time analysis of volatility, momentum, and retail sentiment across Dalal Street.</p>
+                          <p className="text-xs text-zinc-500 font-medium leading-relaxed px-4 mt-3 italic">Note: Based on AI sentiment analysis of market data. Cross-reference with FII flows above for complete picture.</p>
                        </div>
                     </div>
 
@@ -4841,7 +4788,7 @@ ${list}
                         {fiiDiiData?.lastUpdated && (
                           <div className="flex items-center gap-1.5">
                             <span className={`h-1.5 w-1.5 rounded-full flex-shrink-0 ${isMarketOpen() ? 'bg-emerald-500 animate-pulse' : 'bg-zinc-600'}`} />
-                            <span className="text-[9px] text-zinc-500 font-bold uppercase tracking-wider">
+                            <span className="text-xs text-zinc-500 font-bold  ">
                               {isMarketOpen() ? 'Live' : 'Last available'} · {new Date(fiiDiiData.lastUpdated).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}
                             </span>
                           </div>
@@ -4860,16 +4807,16 @@ ${list}
                     {/* Loading state */}
                     {loadingFiiDii && (
                       <div className="bg-gold/5 border border-gold/20 rounded-2xl p-5 text-center animate-pulse">
-                        <p className="text-gold text-[11px] font-bold font-mono tracking-widest uppercase">{fiiDiiStatus || 'Fetching institutional flow data...'}</p>
+                        <p className="text-gold text-xs font-bold font-mono  ">{fiiDiiStatus || 'Fetching institutional flow data...'}</p>
                       </div>
                     )}
 
                     {/* Data unavailable state */}
                     {!loadingFiiDii && fiiDiiData && !fiiDiiData.dataAvailable && (
                       <div className="bg-app-surface/40 border border-app-border border-dashed rounded-2xl p-8 text-center">
-                        <Database className="w-8 h-8 text-zinc-700 mx-auto mb-3" />
+                        <Database className="w-8 h-8 text-zinc-500 mx-auto mb-3" />
                         <p className="text-zinc-400 text-sm font-medium">Institutional flow data temporarily unavailable.</p>
-                        <p className="text-zinc-600 text-xs mt-1">Please check back later — data is published after market close.</p>
+                        <p className="text-zinc-500 text-xs mt-1">Please check back later — data is published after market close.</p>
                       </div>
                     )}
 
@@ -4894,14 +4841,14 @@ ${list}
                           {/* FII Net */}
                           <div className={`p-6 rounded-2xl border relative overflow-hidden ${fiiNet >= 0 ? 'bg-emerald-500/5 border-emerald-500/20' : 'bg-rose-500/5 border-rose-500/20'}`}>
                             {/* Glow — sits inside the overflow-hidden card so it can't escape */}
-                            <div className="absolute top-0 right-0 w-24 h-24 opacity-5 blur-2xl rounded-full pointer-events-none" style={{ background: fiiNet >= 0 ? '#10b981' : '#f43f5e' }} />
-                            <p className="relative text-[10px] font-black text-zinc-500 uppercase tracking-widest mb-1">FII Net Flow</p>
+                            <div className="absolute top-0 right-0 w-24 h-24 opacity-5 blur-2xl rounded-full pointer-events-none" style={{ background: fiiNet >= 0 ? '#0a5230' : '#8a1a1c' }} />
+                            <p className="relative text-xs font-black text-zinc-500   mb-1">FII Net Flow</p>
                             <p className="relative text-xs text-zinc-500 font-medium mb-3">Foreign Institutional Investors</p>
                             <p className={`relative text-3xl font-display font-black leading-none whitespace-nowrap ${fiiNet >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
                               {`${fiiNet >= 0 ? '+' : ''}${fiiNet.toLocaleString('en-IN', { maximumFractionDigits: 0 })}`}
                             </p>
                             <p className="relative text-xs text-zinc-500 mt-2">₹ Crore · {dataDate}</p>
-                            <div className={`relative mt-4 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider ${fiiNet >= 0 ? 'bg-emerald-500/10 text-emerald-400' : 'bg-rose-500/10 text-rose-400'}`}>
+                            <div className={`relative mt-4 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-black   ${fiiNet >= 0 ? 'bg-emerald-500/10 text-emerald-400' : 'bg-rose-500/10 text-rose-400'}`}>
                               <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${fiiNet >= 0 ? 'bg-emerald-400' : 'bg-rose-400'}`} />
                               {fiiNet >= 0 ? 'Net Buying' : 'Net Selling'}
                             </div>
@@ -4909,14 +4856,14 @@ ${list}
 
                           {/* DII Net */}
                           <div className={`p-6 rounded-2xl border relative overflow-hidden ${diiNet >= 0 ? 'bg-blue-500/5 border-blue-500/20' : 'bg-amber-500/5 border-amber-500/20'}`}>
-                            <div className="absolute top-0 right-0 w-24 h-24 opacity-5 blur-2xl rounded-full pointer-events-none" style={{ background: diiNet >= 0 ? '#3b82f6' : '#f59e0b' }} />
-                            <p className="relative text-[10px] font-black text-zinc-500 uppercase tracking-widest mb-1">DII Net Flow</p>
+                            <div className="absolute top-0 right-0 w-24 h-24 opacity-5 blur-2xl rounded-full pointer-events-none" style={{ background: diiNet >= 0 ? '#1d3f72' : '#7a5200' }} />
+                            <p className="relative text-xs font-black text-zinc-500   mb-1">DII Net Flow</p>
                             <p className="relative text-xs text-zinc-500 font-medium mb-3">Domestic Institutional Investors</p>
                             <p className={`relative text-3xl font-display font-black leading-none whitespace-nowrap ${diiNet >= 0 ? 'text-blue-400' : 'text-amber-400'}`}>
                               {`${diiNet >= 0 ? '+' : ''}${diiNet.toLocaleString('en-IN', { maximumFractionDigits: 0 })}`}
                             </p>
                             <p className="relative text-xs text-zinc-500 mt-2">₹ Crore · {dataDate}</p>
-                            <div className={`relative mt-4 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider ${diiNet >= 0 ? 'bg-blue-500/10 text-blue-400' : 'bg-amber-500/10 text-amber-400'}`}>
+                            <div className={`relative mt-4 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-black   ${diiNet >= 0 ? 'bg-blue-500/10 text-blue-400' : 'bg-amber-500/10 text-amber-400'}`}>
                               <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${diiNet >= 0 ? 'bg-blue-400' : 'bg-amber-400'}`} />
                               {diiNet >= 0 ? 'Net Buying' : 'Net Selling'}
                             </div>
@@ -4928,27 +4875,27 @@ ${list}
                         {/* 10-Day Flow Chart */}
                         {fiiDiiData.last10Days && fiiDiiData.last10Days.length > 0 && (
                           <div className="bg-app-surface border border-app-border rounded-2xl p-6">
-                            <p className="text-[9px] font-black text-zinc-400 uppercase tracking-widest mb-5">10-Day FII / DII Net Flow (₹ Crore)</p>
+                            <p className="text-xs font-black text-zinc-400   mb-5">10-Day FII / DII Net Flow (₹ Crore)</p>
                             <ResponsiveContainer width="100%" height={200}>
                               <BarChart data={[...fiiDiiData.last10Days].reverse()} margin={{ top: 4, right: 4, left: 0, bottom: 4 }} barCategoryGap="25%">
-                                <XAxis dataKey="date" tick={{ fontSize: 9, fill: '#71717a' }} axisLine={false} tickLine={false} />
-                                <YAxis tick={{ fontSize: 9, fill: '#71717a' }} axisLine={false} tickLine={false} width={55}
+                                <XAxis dataKey="date" tick={{ fontSize: 13, fill: '#4b5c50' }} axisLine={false} tickLine={false} />
+                                <YAxis tick={{ fontSize: 13, fill: '#4b5c50' }} axisLine={false} tickLine={false} width={55}
                                   tickFormatter={(v) => `${v >= 0 ? '+' : ''}${(v / 1000).toFixed(1)}k`} />
                                 <Tooltip
-                                  contentStyle={{ background: '#0f1012', border: '1px solid #2a2d2f', borderRadius: 8, fontSize: 11 }}
-                                  labelStyle={{ color: '#d4a843', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em' }}
+                                  contentStyle={{ background: '#e6f0de', border: '1px solid #a9c39c', borderRadius: 0, fontSize: 13 }}
+                                  labelStyle={{ color: '#33463a', fontWeight: 800, textTransform: '', letterSpacing: '0' }}
                                         formatter={(value: any, name: any) => [
                                           `₹${Number(value).toLocaleString('en-IN')} Cr`,
                                           name === 'fiiNet' ? 'FII Net' : 'DII Net'
                                         ]} />
                                 <Bar dataKey="fiiNet" name="FII Net" radius={[3, 3, 0, 0]}>
                                   {([...fiiDiiData.last10Days].reverse() as any[]).map((entry: any, index: number) => (
-                                    <Cell key={`fii-${index}`} fill={(entry.fiiNet ?? 0) >= 0 ? '#10b981' : '#f43f5e'} />
+                                    <Cell key={`fii-${index}`} fill={(entry.fiiNet ?? 0) >= 0 ? '#0a5230' : '#8a1a1c'} />
                                   ))}
                                 </Bar>
                                 <Bar dataKey="diiNet" name="DII Net" radius={[3, 3, 0, 0]}>
                                   {([...fiiDiiData.last10Days].reverse() as any[]).map((entry: any, index: number) => (
-                                    <Cell key={`dii-${index}`} fill={(entry.diiNet ?? 0) >= 0 ? '#3b82f6' : '#f59e0b'} />
+                                    <Cell key={`dii-${index}`} fill={(entry.diiNet ?? 0) >= 0 ? '#1d3f72' : '#7a5200'} />
                                   ))}
                                 </Bar>
                               </BarChart>
@@ -4962,7 +4909,7 @@ ${list}
                               ].map(l => (
                                 <div key={l.label} className="flex items-center gap-1.5">
                                   <span className={`w-2.5 h-2.5 rounded-sm ${l.color}`} />
-                                  <span className="text-[9px] text-zinc-500 font-bold">{l.label}</span>
+                                  <span className="text-xs text-zinc-500 font-bold">{l.label}</span>
                                 </div>
                               ))}
                             </div>
@@ -4973,41 +4920,11 @@ ${list}
                         {fiiDiiData.aiInterpretation && (
                           <div className="relative p-6 bg-app-surface border-l-4 border-gold rounded-r-2xl border border-app-border">
                             <div className="absolute top-0 right-0 w-24 h-24 bg-gold/3 blur-3xl -z-10 rounded-full" />
-                            <p className="text-[9px] font-black text-gold uppercase tracking-widest mb-3">AI Flow Interpretation</p>
-                            <p className="text-sm text-[#B0B8C8] leading-relaxed font-light">{fiiDiiData.aiInterpretation}</p>
+                            <p className="text-xs font-black text-gold   mb-3">AI Flow Interpretation</p>
+                            <p className="text-sm text-zinc-400 leading-relaxed font-light">{fiiDiiData.aiInterpretation}</p>
                           </div>
                         )}
 
-                        {/* Sector Flow Breakdown — always render the card; show message when empty */}
-                        <div className="bg-app-surface border border-app-border rounded-2xl p-6">
-                          <p className="text-[9px] font-black text-zinc-400 uppercase tracking-widest mb-1">Sector-wise FII Flow (₹ Crore)</p>
-                          <p className="text-[11px] text-zinc-300 mb-5">Fortnightly sector allocation data from NSE · Updated every two weeks via NSE SEBI disclosures</p>
-                          {fiiDiiData.sectorFlows && fiiDiiData.sectorFlows.length > 0 ? (
-                            <div className="space-y-4">
-                              {fiiDiiData.sectorFlows.slice(0, 6).map((s: any, i: number) => {
-                                const maxAbs = Math.max(...fiiDiiData.sectorFlows.map((x: any) => Math.abs(x.fiiNet ?? 0)), 1);
-                                const pct = Math.abs(s.fiiNet ?? 0) / maxAbs * 100;
-                                const positive = (s.fiiNet ?? 0) >= 0;
-                                return (
-                                  <div key={i} className="flex items-center gap-3">
-                                    <span className="text-xs text-zinc-300 font-semibold w-40 flex-shrink-0 truncate">{s.sector}</span>
-                                    <div className="flex-1 h-4 bg-app-bg rounded-full overflow-hidden">
-                                      <div
-                                        className={`h-full rounded-full transition-all ${positive ? 'bg-emerald-500/70' : 'bg-rose-500/70'}`}
-                                        style={{ width: `${pct}%` }}
-                                      />
-                                    </div>
-                                    <span className={`text-xs font-mono font-black w-24 text-right flex-shrink-0 ${positive ? 'text-emerald-400' : 'text-rose-400'}`}>
-                                      {s.fiiNet !== null ? `${positive ? '+' : ''}${Number(s.fiiNet).toLocaleString('en-IN', { maximumFractionDigits: 0 })}` : 'N/A'}
-                                    </span>
-                                  </div>
-                                );
-                              })}
-                            </div>
-                          ) : (
-                            <p className="text-xs text-zinc-500 italic">Sector-wise flow data unavailable for this period.</p>
-                          )}
-                        </div>
                       </>
                     )}
 
@@ -5026,10 +4943,10 @@ ${list}
                   <div className="space-y-6">
                     <div className={`p-6 rounded-2xl bg-app-surface/50 border border-app-border shadow-xl`}>
                       <div className="flex items-center justify-between mb-4">
-                        <h3 className="text-xs font-black text-white uppercase tracking-[0.2em] flex items-center gap-2">
+                        <h3 className="text-xs font-black text-white   flex items-center gap-2">
                           <TrendingUp className="w-4 h-4 text-gold" /> Private Watchlist
                         </h3>
-                        <span className="text-[9px] font-bold text-zinc-500">{watchlist.length} Tickers</span>
+                        <span className="text-xs font-bold text-zinc-500">{watchlist.length} Tickers</span>
                       </div>
                       
                       <div className="space-y-2 max-h-[400px] overflow-y-auto no-scrollbar">
@@ -5057,15 +4974,15 @@ ${list}
                           </div>
                         )) : (
                           <div className="py-8 text-center border border-dashed border-app-border rounded-xl">
-                            <p className="text-[10px] text-zinc-600 font-medium italic">Your watchlist is empty.</p>
+                            <p className="text-xs text-zinc-500 font-medium italic">Your watchlist is empty.</p>
                           </div>
                         )}
                       </div>
                     </div>
 
                     <div className="p-6 rounded-2xl bg-gold/5 border border-gold/10">
-                       <h4 className="text-[10px] font-black text-gold uppercase tracking-widest mb-2">Alpha Signal</h4>
-                       <p className="text-[11px] text-zinc-400 leading-relaxed">
+                       <h4 className="text-xs font-black text-gold   mb-2">Alpha Signal</h4>
+                       <p className="text-xs text-zinc-400 leading-relaxed">
                           Your watchlist conviction is computed daily against institutional flow data.
                        </p>
                     </div>
@@ -5097,11 +5014,11 @@ ${list}
                         <div className="flex justify-between items-start mb-6">
                           <div>
                             <h3 className="font-bold text-lg group-hover:text-gold transition-colors">Target: {(lastReport && lastReport.ticker === ticker) ? lastReport.ticker : ticker || 'Analysis'}</h3>
-                            <span className="text-[10px] text-zinc-500 font-bold uppercase tracking-widest">
+                            <span className="text-xs text-zinc-500 font-bold  ">
                               {(lastReport && lastReport.ticker === ticker) ? 'Equity Research Report' : analyzing ? 'Analysis in Progress' : 'Awaiting New Analysis'}
                             </span>
                           </div>
-                          <TrendingUp className={`transition-colors ${analyzing ? 'text-gold animate-pulse' : 'text-zinc-600 group-hover:text-gold'}`} />
+                          <TrendingUp className={`transition-colors ${analyzing ? 'text-gold animate-pulse' : 'text-zinc-500 group-hover:text-gold'}`} />
                         </div>
                         <div className="space-y-3 mb-6">
                           <div className="h-2 w-full bg-zinc-800 rounded-full overflow-hidden">
@@ -5122,13 +5039,13 @@ ${list}
                             <div className="not-italic bg-red-950/30 border border-red-500/20 rounded-xl p-4">
                               <p className="text-red-400 font-semibold text-sm mb-1">Unable to generate report</p>
                               <p className="text-zinc-400 text-xs leading-relaxed">{window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost' ? 'The local frontend preview is working, but it is not connected to the Cloud research API. Open the deployed pilot after this version is deployed to run the Deep Dive.' : error}</p>
-                              {bmsResearchContext?.origin === 'momentum_radar' && <p className="mt-2 text-[10px] leading-relaxed text-amber-200">This Deep Dive failure did not start, stop or change Fundamental Change evidence processing.</p>}
+                              {bmsResearchContext?.origin === 'momentum_radar' && <p className="mt-2 text-xs leading-relaxed text-amber-200">This Deep Dive failure did not start, stop or change Business Change evidence processing.</p>}
                             </div>
                           ) : (lastReport && lastReport.ticker === ticker) ? (
                             lastReport.rawReport
                           ) : ticker ? (
                             <div className="bg-gradient-to-br from-sky-400/[0.06] to-teal-400/[0.03] p-5 border border-sky-400/20 rounded-xl not-italic group-hover:border-sky-400/35 transition-all">
-                              <span className="text-sky-300 font-black block mb-2 uppercase tracking-[0.12em]">
+                              <span className="text-sky-300 font-black block mb-2  ">
                                 {bmsResearchContext ? `${ticker} SELECTED FROM FUNDAMENTAL CHANGE` : `${ticker} SELECTION CONFIRMED`}
                               </span>
                               <div className="text-zinc-300 block leading-relaxed">
@@ -5136,7 +5053,7 @@ ${list}
                                           <div className="space-y-4">
                                             {bmsResearchLoading && (
                                               <div className="text-sky-300">
-                                                Researching the Fundamental Change signal...
+                                                Researching the Business Change signal...
                                               </div>
                                             )}
 
@@ -5154,7 +5071,7 @@ ${list}
 
                                             {!bmsResearchLoading && !bmsResearchText && !bmsResearchError && (
                                               <div>
-                                                Ready to investigate why the Fundamental Change signal changed for {ticker}.
+                                                Ready to investigate why the Business Change signal changed for {ticker}.
                                               </div>
                                             )}
                                           </div>
@@ -5162,17 +5079,17 @@ ${list}
                                           `Ready for institutional research on ${ticker}.`
                                         )}
                                       </div>
-                              {(bmsResearchContext?.origin === 'momentum_radar' || bmsResearchContext?.origin === 'fcs_library') && <div className="mt-4 rounded-lg border border-amber-400/20 bg-amber-400/[0.05] p-3 text-[10px] leading-relaxed text-amber-100"><strong className="block uppercase tracking-[0.1em]">FCS status: {bmsResearchContext.workflow_status === 'ready' ? 'FCS & Lifecycle ready' : bmsResearchContext.workflow_status === 'fcs_ready' ? 'FCS ready · Lifecycle pending' : bmsResearchContext.workflow_status === 'processing' ? 'FCS review in progress' : 'FCS not requested'}</strong><span className="mt-1 block text-zinc-400">Running this independent Deep Dive does not start or modify the Fundamental Change evidence job. Use “{bmsResearchContext.origin === 'fcs_library' ? 'Back to FCS Library' : 'Back to Momentum Radar'}” to review its status.</span></div>}
+                              {(bmsResearchContext?.origin === 'momentum_radar' || bmsResearchContext?.origin === 'fcs_library' || bmsResearchContext?.origin === 'start_page') && <div className="mt-4 rounded-lg border border-amber-400/20 bg-amber-400/[0.05] p-3 text-xs leading-relaxed text-amber-100"><strong className="block  ">BCS status: {bmsResearchContext.workflow_status === 'ready' ? 'BCS & Lifecycle ready' : bmsResearchContext.workflow_status === 'fcs_ready' ? 'BCS ready · Lifecycle pending' : bmsResearchContext.workflow_status === 'processing' ? 'BCS review in progress' : 'BCS not requested'}</strong><span className="mt-1 block text-zinc-400">Running this independent Deep Dive does not start or modify the Business Change evidence job. Use “{bmsResearchContext.origin === 'fcs_library' ? 'Back to Score library' : 'Back to Momentum Radar'}” to review its status.</span></div>}
                             </div>
                           ) : (
                             "Click the 'Scrape NSE Data' button above to generate a real-time equity analysis for your chosen ticker."
                           )}
                         </div>
-                        <div className="text-[10px] font-bold uppercase tracking-widest text-gold flex flex-wrap items-center justify-between gap-2">
+                        <div className="text-xs font-bold   text-gold flex flex-wrap items-center justify-between gap-2">
                           <span
                             className={`flex items-center gap-2 ${
                               !(lastReport && lastReport.ticker === ticker) && !analyzing
-                                ? "px-5 py-3 rounded-xl bg-amber text-black shadow-[0_0_20px_rgba(201,145,42,0.18)]"
+                                ? "px-5 py-3 rounded-xl bg-amber text-black "
                                 : ""
                             }`}
                           >
@@ -5188,7 +5105,7 @@ ${list}
                           {(lastReport && lastReport.ticker === ticker) && (
                             <button 
                               onClick={(e) => { e.stopPropagation(); setIsShareMode(true); }}
-                              className="bg-zinc-800 text-zinc-300 px-3 py-1 rounded-full text-[9px] hover:bg-amber hover:text-black transition-colors"
+                              className="bg-zinc-800 text-zinc-300 px-3 py-1 rounded-lg text-xs hover:bg-amber hover:text-black transition-colors"
                             >
                                Snapshot for Reddit
                             </button>
@@ -5218,7 +5135,7 @@ ${list}
                                   setAnalysisStatus('');
                                 }
                               }}
-                              className="bg-zinc-800 text-zinc-300 px-3 py-1 rounded-full text-[9px] hover:bg-amber hover:text-black transition-colors flex items-center gap-1"
+                              className="bg-zinc-800 text-zinc-300 px-3 py-1 rounded-lg text-xs hover:bg-amber hover:text-black transition-colors flex items-center gap-1"
                             >
                                <Save className="w-3 h-3" /> Save to Vault
                             </button>
@@ -5226,7 +5143,7 @@ ${list}
                           {user && (lastReport && lastReport.ticker === ticker) && !publishing && (
                             <button 
                               onClick={(e) => { e.stopPropagation(); publishReport(); }}
-                              className="bg-amber text-black px-3 py-1 rounded-full text-[9px] hover:bg-amber transition-colors"
+                              className="bg-amber text-black px-3 py-1 rounded-lg text-xs hover:bg-amber transition-colors"
                             >
                               Publish to Feed
                             </button>
@@ -5266,17 +5183,17 @@ ${list}
                     return (
                       <div className="bg-app-surface border border-app-border rounded-3xl p-6 md:p-8 relative overflow-hidden mt-6 shadow-2xl">
                         <div className="flex items-center gap-2 mb-1">
-                          <span className="text-[9px] font-black px-2 py-0.5 bg-gold/10 text-gold tracking-widest rounded-full uppercase border border-gold/20">Alphasynth Intel</span>
+                          <span className="text-xs font-black px-2 py-0.5 bg-gold/10 text-gold  rounded-lg  border border-gold/20">Alphasynth Intel</span>
                         </div>
-                        <h3 className="text-xl md:text-2xl font-display font-black text-white italic tracking-tight mb-1">Shareholding Pattern</h3>
+                        <h3 className="text-xl md:text-2xl font-display font-black text-white tracking-tight mb-1">Shareholding Pattern</h3>
                         <p className="text-xs text-zinc-400 mb-6 font-medium">Latest quarter ownership for {(lastReport?.ticker || ticker).toUpperCase()}, with the change vs the previous quarter.</p>
                         <div className="overflow-x-auto -mx-2 px-2">
                           <table className="w-full min-w-[420px] border-collapse text-sm">
                             <thead>
                               <tr className="border-b border-app-border">
-                                <th className="text-left py-3 px-3 text-[10px] font-black text-gold uppercase tracking-widest">Category</th>
-                                <th className="text-right py-3 px-3 text-[10px] font-black text-gold uppercase tracking-widest">Holding %</th>
-                                <th className="text-right py-3 px-3 text-[10px] font-black text-gold uppercase tracking-widest">QoQ Trend</th>
+                                <th className="text-left py-3 px-3 text-xs font-black text-gold  ">Category</th>
+                                <th className="text-right py-3 px-3 text-xs font-black text-gold  ">Holding %</th>
+                                <th className="text-right py-3 px-3 text-xs font-black text-gold  ">QoQ Trend</th>
                               </tr>
                             </thead>
                             <tbody>
@@ -5286,14 +5203,14 @@ ${list}
                                   <tr key={label} className={`border-b border-app-border/40 ${idx % 2 === 1 ? 'bg-white/[0.02]' : ''}`}>
                                     <td className="py-3 px-3 text-zinc-300 font-medium">{label}</td>
                                     <td className="py-3 px-3 text-right font-mono text-white">{Number(c.value).toFixed(2)}%</td>
-                                    <td className={`py-3 px-3 text-right font-mono ${a.c}`}>{a.s} <span className="text-[10px]">{c.trend ? a.l : 'N/A'}</span></td>
+                                    <td className={`py-3 px-3 text-right font-mono ${a.c}`}>{a.s} <span className="text-xs">{c.trend ? a.l : 'N/A'}</span></td>
                                   </tr>
                                 );
                               })}
                             </tbody>
                           </table>
                         </div>
-                        <p className="mt-4 text-[10px] text-zinc-600 italic">Shareholding data sourced from latest NSE quarterly filings via AI grounded search. Verify on NSE website.</p>
+                        <p className="mt-4 text-xs text-zinc-500 italic">Shareholding data sourced from latest NSE quarterly filings via AI grounded search. Verify on NSE website.</p>
                       </div>
                     );
                   })()}
@@ -5302,9 +5219,9 @@ ${list}
                   {(loadingPeerComparison || peerComparison.length > 0) && (
                   <div className="bg-app-surface border border-app-border rounded-3xl p-6 md:p-8 relative overflow-hidden mt-6 shadow-2xl">
                      <div className="flex items-center gap-2 mb-1">
-                        <span className="text-[9px] font-black px-2 py-0.5 bg-gold/10 text-gold tracking-widest rounded-full uppercase border border-gold/20">Alphasynth Intel</span>
+                        <span className="text-xs font-black px-2 py-0.5 bg-gold/10 text-gold  rounded-lg  border border-gold/20">Alphasynth Intel</span>
                      </div>
-                     <h3 className="text-xl md:text-2xl font-display font-black text-white italic tracking-tight mb-1">PEER COMPARISON</h3>
+                     <h3 className="text-xl md:text-2xl font-display font-black text-white tracking-tight mb-1">PEER COMPARISON</h3>
                      <p className="text-xs text-zinc-400 mb-6 font-medium">{(lastReport?.ticker || ticker).toUpperCase()} vs its closest sector competitors on key valuation, profitability and growth metrics.</p>
                      {loadingPeerComparison && peerComparison.length === 0 ? (
                        <div className="flex items-center gap-3 text-zinc-500 text-xs py-8">
@@ -5335,15 +5252,15 @@ ${list}
                              <table className="w-full min-w-[780px] border-collapse text-sm">
                                <thead>
                                  <tr className="border-b border-app-border">
-                                   <th className="text-left py-3 px-3 text-[10px] font-black text-gold uppercase tracking-widest">Company</th>
-                                   <th className="text-left py-3 px-3 text-[10px] font-black text-gold uppercase tracking-widest">Ticker</th>
-                                   {metrics.map((m) => (<th key={m.key} className="text-right py-3 px-3 text-[10px] font-black text-gold uppercase tracking-widest whitespace-nowrap">{m.label}</th>))}
+                                   <th className="text-left py-3 px-3 text-xs font-black text-gold  ">Company</th>
+                                   <th className="text-left py-3 px-3 text-xs font-black text-gold  ">Ticker</th>
+                                   {metrics.map((m) => (<th key={m.key} className="text-right py-3 px-3 text-xs font-black text-gold   whitespace-nowrap">{m.label}</th>))}
                                  </tr>
                                </thead>
                                <tbody>
                                  {peerComparison.map((row: any, idx: number) => (
                                    <tr key={row.ticker + idx} className={`border-b border-app-border/40 ${row.isTarget ? 'bg-gold/[0.08] border-l-2 border-l-gold' : idx % 2 === 1 ? 'bg-white/[0.02]' : ''}`}>
-                                     <td className={`py-3 px-3 ${row.isTarget ? 'text-white font-bold' : 'text-zinc-300'}`}>{row.name}{row.isTarget && <span className="ml-2 text-[8px] font-black text-gold uppercase">(subject)</span>}</td>
+                                     <td className={`py-3 px-3 ${row.isTarget ? 'text-white font-bold' : 'text-zinc-300'}`}>{row.name}{row.isTarget && <span className="ml-2 text-xs font-black text-gold ">(subject)</span>}</td>
                                      <td className="py-3 px-3 font-mono text-xs text-zinc-500">{row.ticker}</td>
                                      {metrics.map((m) => (<td key={m.key} className={`py-3 px-3 text-right font-mono whitespace-nowrap ${row.isTarget ? 'text-white' : (colorFor(m, row) || 'text-zinc-300')}`}>{m.fmt(row[m.key])}</td>))}
                                    </tr>
@@ -5351,11 +5268,11 @@ ${list}
                                </tbody>
                              </table>
                            </div>
-                           <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 text-[10px]">
+                           <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs">
                              <span className="text-zinc-500"><span className="text-emerald-400 font-bold">Green</span> = better than subject stock on this metric</span>
                              <span className="text-zinc-500"><span className="text-rose-400 font-bold">Red</span> = worse than subject stock</span>
                            </div>
-                           <p className="mt-2 text-[10px] text-zinc-600 italic">Price and 52-week return sourced from Yahoo Finance. P/E (trailing), market cap, ROE, Debt/Equity and Revenue Growth sourced from Gemini AI grounded search. For informational purposes only — not investment advice.</p>
+                           <p className="mt-2 text-xs text-zinc-500 italic">Price and 52-week return sourced from Yahoo Finance. P/E (trailing), market cap, ROE, Debt/Equity and Revenue Growth sourced from Gemini AI grounded search. For informational purposes only — not investment advice.</p>
                          </>
                        );
                      })()}
@@ -5385,7 +5302,7 @@ ${list}
                         {/* Search and Trigger Console */}
                         <div className="bg-app-surface border border-app-border rounded-3xl p-6 shadow-2xl relative overflow-hidden">
                            <div className="absolute top-0 right-0 w-32 h-32 bg-gold/5 blur-[50px] -z-10 rounded-full" />
-                           <h3 className="text-[10px] font-black text-zinc-400 uppercase tracking-widest mb-3">Company filing review</h3>
+                           <h3 className="text-xs font-black text-zinc-400   mb-3">Company filing review</h3>
                            
                            <div className="flex flex-col sm:flex-row gap-3 mb-6">
                               <input 
@@ -5398,7 +5315,7 @@ ${list}
                               <button
                                 onClick={() => triggerFilingsAudit()}
                                 disabled={auditingFilings}
-                                className="px-6 py-3 bg-amber text-black font-black uppercase tracking-widest text-[9px] rounded-xl hover:bg-amber active:scale-95 transition-all flex items-center justify-center gap-2"
+                                className="px-6 py-3 bg-amber text-black font-black   text-xs rounded-xl hover:bg-amber active:scale-95 transition-all flex items-center justify-center gap-2"
                               >
                                 {auditingFilings ? (
                                    <>
@@ -5414,7 +5331,7 @@ ${list}
                            </div>
 
                            <div>
-                              <p className="text-[9px] font-black text-zinc-500 uppercase tracking-widest mb-3">POPULAR MARKET DISCLOSURES</p>
+                              <p className="text-xs font-black text-zinc-500   mb-3">POPULAR MARKET DISCLOSURES</p>
                               <div className="flex flex-wrap gap-2">
                                  {[
                                    { name: "RELIANCE" },
@@ -5429,7 +5346,7 @@ ${list}
                                         setFilingsTicker(sh.name);
                                         triggerFilingsAudit(sh.name);
                                       }}
-                                      className={`px-3 py-1.5 bg-zinc-900 border ${filingsTicker === sh.name ? 'border-gold text-gold' : 'border-app-border text-zinc-400 hover:text-white'} text-[9px] font-bold uppercase tracking-widest rounded-lg transition-colors cursor-pointer`}
+                                      className={`px-3 py-1.5 bg-zinc-900 border ${filingsTicker === sh.name ? 'border-gold text-gold' : 'border-app-border text-zinc-400 hover:text-white'} text-xs font-bold   rounded-lg transition-colors cursor-pointer`}
                                     >
                                        {sh.name}
                                     </button>
@@ -5441,14 +5358,14 @@ ${list}
                         {/* Audit Status indicator */}
                         {auditingFilings && (
                            <div className="bg-gold/5 border border-gold/20 rounded-2xl p-6 text-center animate-pulse">
-                              <p className="text-gold text-xs font-bold font-mono tracking-widest leading-relaxed uppercase">{filingsStatus || "Initializing Node Connection..."}</p>
+                              <p className="text-gold text-xs font-bold font-mono  leading-relaxed ">{filingsStatus || "Initializing Node Connection..."}</p>
                            </div>
                         )}
 
                         {/* Error Indicator */}
                         {filingsError && (
                            <div className="bg-rose-500/5 border border-rose-500/20 rounded-2xl p-6 text-left">
-                              <p className="text-rose-400 text-xs font-bold font-mono uppercase">CONDUIT ERROR: {filingsError}</p>
+                              <p className="text-rose-400 text-xs font-bold font-mono ">CONDUIT ERROR: {filingsError}</p>
                            </div>
                         )}
 
@@ -5457,7 +5374,7 @@ ${list}
                            <div className="space-y-6">
                               {/* Summary Scorecard Metrics */}
                               <div className="bg-app-surface/40 border border-app-border rounded-3xl p-6 relative">
-                                 <h3 className="text-xs font-black text-white uppercase tracking-widest mb-4">Disclosure Scorecard: {filingsReport.ticker}</h3>
+                                 <h3 className="text-xs font-black text-white   mb-4">Disclosure Scorecard: {filingsReport.ticker}</h3>
                                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                                     {[
                                       { label: "Transcript Transparency", score: filingsReport.metrics.transparency, desc: "Answering direct analyst inquiries", color: "text-blue-400", bg: "bg-blue-400/5", border: "border-blue-400/20" },
@@ -5467,14 +5384,14 @@ ${list}
                                     ].map((m, idx) => (
                                        <div key={idx} className={`p-4 rounded-xl border ${m.border} ${m.bg} flex flex-col justify-between`}>
                                           <div>
-                                             <p className="text-[9px] font-black text-zinc-400 uppercase tracking-widest leading-tight mb-1">{m.label}</p>
-                                             <p className="text-[8px] text-zinc-600 leading-none mb-4">{m.desc}</p>
+                                             <p className="text-xs font-black text-zinc-400   leading-tight mb-1">{m.label}</p>
+                                             <p className="text-xs text-zinc-500 leading-none mb-4">{m.desc}</p>
                                           </div>
                                           <div className="flex items-baseline gap-1">
-                                             <span className={`text-3xl font-display font-black leading-none ${m.score !== null && m.score !== undefined ? m.color : 'text-zinc-600'}`}>
+                                             <span className={`text-3xl font-display font-black leading-none ${m.score !== null && m.score !== undefined ? m.color : 'text-zinc-500'}`}>
                                                {m.score !== null && m.score !== undefined ? m.score : 'N/A'}
                                              </span>
-                                             {m.score !== null && m.score !== undefined && <span className="text-[10px] text-zinc-500 font-bold font-mono">/10</span>}
+                                             {m.score !== null && m.score !== undefined && <span className="text-xs text-zinc-500 font-bold font-mono">/10</span>}
                                           </div>
                                        </div>
                                     ))}
@@ -5486,8 +5403,8 @@ ${list}
                                  <div className="flex items-center gap-3">
                                     <ShieldCheck className="text-gold w-5 h-5" />
                                     <div>
-                                       <p className="text-[9px] font-black text-white uppercase tracking-widest">Fact-Grounded Analysis Shield</p>
-                                       <p className="text-[9px] text-zinc-400 uppercase tracking-wider">
+                                       <p className="text-xs font-black text-white  ">Fact-Grounded Analysis Shield</p>
+                                       <p className="text-xs text-zinc-400  ">
                                          {filingsReport.sourceUrl
                                            ? (() => {
                                                try {
@@ -5508,7 +5425,7 @@ ${list}
                                       href={filingsReport.sourceUrl} 
                                       target="_blank" 
                                       rel="noreferrer" 
-                                      className="px-3 py-1.5 bg-zinc-900 border border-app-border text-[9px] font-bold uppercase tracking-wider text-zinc-400 hover:text-white rounded-lg truncate max-w-[150px]"
+                                      className="px-3 py-1.5 bg-zinc-900 border border-app-border text-xs font-bold   text-zinc-400 hover:text-white rounded-lg truncate max-w-[150px]"
                                     >
                                        {new URL(filingsReport.sourceUrl).hostname}
                                     </a>
@@ -5516,11 +5433,11 @@ ${list}
                               </div>
 
                               {/* Actionable Direct Broker Gateways */}
-                              <div className="p-6 bg-teal-400/[0.035] border border-teal-400/20 rounded-[1.5rem] space-y-4">
+                              <div className="p-6 bg-teal-400/[0.035] border border-teal-400/20 rounded-lg space-y-4">
                                  <div>
-                                    <span className="text-[8px] font-black px-2 py-0.5 bg-teal-400/[0.08] text-teal-300 tracking-widest rounded uppercase">Cognitive Action Hub</span>
-                                    <h4 className="text-xs font-black text-white uppercase tracking-wider mt-2.5">TRANSLATE DISCLOSURE ANALYSIS INTO ACTIONS ON {filingsReport.ticker}</h4>
-                                    <p className="text-[10px] text-zinc-400 mt-1 font-semibold leading-relaxed">
+                                    <span className="text-xs font-black px-2 py-0.5 bg-teal-400/[0.08] text-teal-300  rounded ">Cognitive Action Hub</span>
+                                    <h4 className="text-xs font-black text-white   mt-2.5">TRANSLATE DISCLOSURE ANALYSIS INTO ACTIONS ON {filingsReport.ticker}</h4>
+                                    <p className="text-xs text-zinc-400 mt-1 font-semibold leading-relaxed">
                                        Seamlessly transmit researched insights directly to India's leading broker execution terminals to execute trades with preselected stock tickers.
                                     </p>
                                  </div>
@@ -5529,7 +5446,7 @@ ${list}
                                       href={`https://kite.zerodha.com`} 
                                       target="_blank" 
                                       rel="noreferrer" 
-                                      className="px-3 py-3 bg-zinc-900 border border-app-border rounded-xl text-[10px] font-black text-center text-zinc-400 hover:bg-gold/15 hover:text-gold hover:border-gold/50 transition-all uppercase tracking-wider block hover:scale-[1.02] flex items-center justify-center gap-1.5"
+                                      className="px-3 py-3 bg-zinc-900 border border-app-border rounded-xl text-xs font-black text-center text-zinc-400 hover:bg-gold/15 hover:text-gold hover:border-gold/50 transition-all   block hover:scale-[1.02] flex items-center justify-center gap-1.5"
                                     >
                                        <Zap className="w-3.5 h-3.5 fill-current" /> Zerodha
                                     </a>
@@ -5537,7 +5454,7 @@ ${list}
                                       href={`https://groww.in/search?q=${filingsReport.ticker}`} 
                                       target="_blank" 
                                       rel="noreferrer" 
-                                      className="px-3 py-3 bg-zinc-900 border border-app-border rounded-xl text-[10px] font-black text-center text-zinc-400 hover:bg-gold/15 hover:text-gold hover:border-gold/50 transition-all uppercase tracking-wider block hover:scale-[1.02] flex items-center justify-center gap-1.5"
+                                      className="px-3 py-3 bg-zinc-900 border border-app-border rounded-xl text-xs font-black text-center text-zinc-400 hover:bg-gold/15 hover:text-gold hover:border-gold/50 transition-all   block hover:scale-[1.02] flex items-center justify-center gap-1.5"
                                     >
                                        <Globe className="w-3.5 h-3.5" /> Groww
                                     </a>
@@ -5545,7 +5462,7 @@ ${list}
                                       href={`https://upstox.com`} 
                                       target="_blank" 
                                       rel="noreferrer" 
-                                      className="px-3 py-3 bg-zinc-900 border border-app-border rounded-xl text-[10px] font-black text-center text-zinc-400 hover:bg-gold/15 hover:text-gold hover:border-gold/50 transition-all uppercase tracking-wider block hover:scale-[1.02] flex items-center justify-center gap-1.5"
+                                      className="px-3 py-3 bg-zinc-900 border border-app-border rounded-xl text-xs font-black text-center text-zinc-400 hover:bg-gold/15 hover:text-gold hover:border-gold/50 transition-all   block hover:scale-[1.02] flex items-center justify-center gap-1.5"
                                     >
                                        <TrendingUp className="w-3.5 h-3.5" /> Upstox
                                     </a>
@@ -5553,13 +5470,13 @@ ${list}
                               </div>
 
                               {/* Main Report Markdown Output */}
-                              <div className="p-8 bg-app-surface border border-app-border rounded-[2rem] relative overflow-hidden">
-                                 <div className="absolute top-0 right-0 p-4 text-zinc-800 opacity-20">
+                              <div className="p-8 bg-app-surface border border-app-border rounded-lg relative overflow-hidden">
+                                 <div className="absolute top-0 right-0 p-4 text-zinc-500 opacity-20">
                                     <FileText className="w-16 h-16" />
                                  </div>
                                  {/* Data confidence badge */}
                                  {filingsReport.confidence && (
-                                   <div className={`mb-4 flex items-center gap-2 px-3 py-1.5 rounded-lg border text-[10px] font-black uppercase tracking-wider w-fit ${
+                                   <div className={`mb-4 flex items-center gap-2 px-3 py-1.5 rounded-lg border text-xs font-black   w-fit ${
                                      filingsReport.confidence === 'high'
                                        ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
                                        : filingsReport.confidence === 'medium'
@@ -5578,7 +5495,7 @@ ${list}
                                  {/* Scrape quality notice — only show when confidence is not already HIGH
                                      (HIGH confidence + thin scrape would contradict each other) */}
                                  {filingsReport.scrapeQuality === 'thin' && filingsReport.confidence !== 'high' && (
-                                   <div className="mb-4 p-3 bg-amber-500/5 border border-amber-500/20 rounded-lg text-[10px] text-amber-400 font-medium leading-relaxed">
+                                   <div className="mb-4 p-3 bg-amber-500/5 border border-amber-500/20 rounded-lg text-xs text-amber-400 font-medium leading-relaxed">
                                      Note: Limited source data was available for this analysis. This report relies primarily on AI knowledge rather than scraped financial data. Verify key figures independently.
                                    </div>
                                  )}
@@ -5587,7 +5504,7 @@ ${list}
                                  </div>
                                  {/* Permanent disclaimer */}
                                  <div className="mt-8 pt-4 border-t border-app-border">
-                                   <p className="text-[9px] text-zinc-600 leading-relaxed font-medium">
+                                   <p className="text-xs text-zinc-500 leading-relaxed font-medium">
                                      This report is AI generated for informational purposes only. Data accuracy cannot be guaranteed for small cap and micro cap stocks. Always verify figures from official NSE/BSE filings before making investment decisions. This is not financial advice.
                                    </p>
                                  </div>
@@ -5598,8 +5515,8 @@ ${list}
                         {/* Idle/Wait State graphics */}
                         {!filingsReport && !auditingFilings && (
                            <div className="p-12 border border-app-border border-dashed rounded-3xl text-center bg-zinc-900/10">
-                              <FileText className="w-12 h-12 text-zinc-700 mx-auto mb-4" />
-                              <h4 className="text-xs font-black uppercase tracking-widest text-zinc-400">Initialize Disclosure Audit Workspace</h4>
+                              <FileText className="w-12 h-12 text-zinc-500 mx-auto mb-4" />
+                              <h4 className="text-xs font-black   text-zinc-400">Initialize Disclosure Audit Workspace</h4>
                               <p className="text-xs text-zinc-500 leading-relaxed max-w-sm mx-auto mt-2 font-medium">
                                  Select one of the popular pre-defined stock models above or research any custom NSE ticker through our real-time audit conduit.
                               </p>
@@ -5610,8 +5527,8 @@ ${list}
                      {/* Right Advisory Sidebar Panel */}
                      <div className="lg:col-span-4 space-y-6">
                         <div className="p-6 bg-app-surface border border-app-border rounded-3xl">
-                           <span className="text-[8px] font-black px-2 py-0.5 bg-sky-400/[0.07] border border-sky-400/20 text-sky-300 tracking-widest rounded uppercase">What this review covers</span>
-                           <h4 className="text-sm font-bold text-white uppercase mt-4 mb-2">Company disclosures</h4>
+                           <span className="text-xs font-black px-2 py-0.5 bg-sky-400/[0.07] border border-sky-400/20 text-sky-300  rounded ">What this review covers</span>
+                           <h4 className="text-sm font-bold text-white  mt-4 mb-2">Company disclosures</h4>
                            <p className="text-xs text-zinc-400 leading-relaxed font-semibold">
                               The review examines dated filings and management commentary. It highlights changes in guidance, disclosure completeness and reported outcomes.
                            </p>
@@ -5636,13 +5553,13 @@ ${list}
                            <div className="absolute top-0 right-0 p-4 opacity-5 text-white">
                               <ShieldCheck className="w-16 h-16" />
                            </div>
-                           <h4 className="text-xs font-black text-zinc-300 uppercase tracking-wider mb-2">Evidence limitations</h4>
-                           <p className="text-[10px] text-zinc-500 leading-relaxed mb-4">
+                           <h4 className="text-xs font-black text-zinc-300   mb-2">Evidence limitations</h4>
+                           <p className="text-xs text-zinc-500 leading-relaxed mb-4">
                               Results depend on the dated sources retrieved for the company. Missing evidence remains unavailable and should be checked against the latest exchange filing.
                            </p>
                            <button 
                              onClick={() => { setActiveTab('news'); scrollToWorkflow(); }}
-                             className="w-full py-3 bg-zinc-900 border border-app-border hover:border-zinc-700 hover:text-white text-[9px] font-black uppercase tracking-wider text-zinc-400 rounded-xl transition-all cursor-pointer"
+                             className="w-full py-3 bg-zinc-900 border border-app-border hover:border-zinc-700 hover:text-white text-xs font-black   text-zinc-400 rounded-xl transition-all cursor-pointer"
                            >
                               Jump to Market Pulse Core
                            </button>
@@ -5677,7 +5594,7 @@ ${list}
                                  onChange={handleCsvUpload} 
                                  className="absolute inset-0 opacity-0 cursor-pointer"
                                />
-                               <button className="px-6 py-3 bg-app-surface border border-app-border rounded-xl text-xs font-bold uppercase text-zinc-400 hover:border-gold/50 transition-all flex items-center gap-2">
+                               <button className="px-6 py-3 bg-app-surface border border-app-border rounded-xl text-xs font-bold  text-zinc-400 hover:border-gold/50 transition-all flex items-center gap-2">
                                  <Upload className="w-4 h-4" /> Import CSV
                                </button>
                             </div>
@@ -5691,13 +5608,13 @@ ${list}
                                a.download = "portfolio_template.csv";
                                a.click();
                              }}
-                             className="px-6 py-3 bg-app-surface border border-app-border rounded-xl text-xs font-bold uppercase text-zinc-600 hover:text-zinc-300 transition-all flex items-center gap-2"
+                             className="px-6 py-3 bg-app-surface border border-app-border rounded-xl text-xs font-bold  text-zinc-500 hover:text-zinc-300 transition-all flex items-center gap-2"
                             >
                              <Download className="w-3 h-3" /> Get Template
                             </button>
                             <button 
                              onClick={() => addHolding('', 0, 0)}
-                             className="px-6 py-3 bg-gold/10 border border-gold/20 text-gold rounded-xl text-xs font-bold uppercase hover:bg-gold/20 transition-all flex items-center gap-2"
+                             className="px-6 py-3 bg-gold/10 border border-gold/20 text-gold rounded-xl text-xs font-bold  hover:bg-gold/20 transition-all flex items-center gap-2"
                             >
                              <Plus className="w-4 h-4" /> Add Asset
                             </button>
@@ -5707,9 +5624,9 @@ ${list}
                            <table className="w-full text-left border-collapse">
                               <thead className="bg-app-bg/50 border-b border-app-border">
                                  <tr>
-                                    <th className="px-6 py-4 text-[10px] font-black text-zinc-500 uppercase tracking-widest">Ticker</th>
-                                    <th className="px-6 py-4 text-[10px] font-black text-zinc-500 uppercase tracking-widest">Quantity</th>
-                                    <th className="px-6 py-4 text-[10px] font-black text-zinc-500 uppercase tracking-widest">Action</th>
+                                    <th className="px-6 py-4 text-xs font-black text-zinc-500  ">Ticker</th>
+                                    <th className="px-6 py-4 text-xs font-black text-zinc-500  ">Quantity</th>
+                                    <th className="px-6 py-4 text-xs font-black text-zinc-500  ">Action</th>
                                  </tr>
                               </thead>
                               <tbody className="divide-y divide-app-border/50">
@@ -5742,7 +5659,7 @@ ${list}
                                          />
                                       </td>
                                       <td className="px-6 py-3">
-                                         <button onClick={() => removeHolding(i)} className="text-zinc-600 hover:text-negative transition-colors">
+                                         <button onClick={() => removeHolding(i)} className="text-zinc-500 hover:text-negative transition-colors">
                                             <Trash2 className="w-4 h-4" />
                                          </button>
                                       </td>
@@ -5750,7 +5667,7 @@ ${list}
                                  ))}
                                  {holdings.length === 0 && (
                                    <tr>
-                                      <td colSpan={3} className="px-6 py-12 text-center text-zinc-600 italic text-xs">No assets imported. Add your first holding to begin.</td>
+                                      <td colSpan={3} className="px-6 py-12 text-center text-zinc-500 italic text-xs">No assets imported. Add your first holding to begin.</td>
                                    </tr>
                                  )}
                               </tbody>
@@ -5760,7 +5677,7 @@ ${list}
                         <button 
                           onClick={triggerPortfolioAudit}
                           disabled={auditingPortfolio || holdings.length === 0}
-                          className="w-full py-4 bg-amber text-black font-black uppercase tracking-widest text-xs rounded-2xl hover:bg-amber active:scale-[0.98] transition-all disabled:opacity-50 shadow-[0_10px_20px_rgba(201,145,42,0.1)]"
+                          className="w-full py-4 bg-amber text-black font-black   text-xs rounded-2xl hover:bg-amber active:scale-[0.98] transition-all disabled:opacity-50 "
                         >
                           {auditingPortfolio ? 'Analyzing Portfolio Correlation...' : 'Execute AI Diagnostic audit'}
                         </button>
@@ -5771,7 +5688,7 @@ ${list}
                            <div className="absolute top-0 right-0 p-6 opacity-5 group-hover:opacity-10 transition-opacity">
                               <Zap className="w-16 h-16 text-gold" />
                            </div>
-                           <h3 className="text-xs font-black text-white uppercase tracking-[0.2em] mb-8">Asset Allocation</h3>
+                           <h3 className="text-xs font-black text-white   mb-8">Asset Allocation</h3>
                            <div className="h-72 w-full">
                               <ResponsiveContainer width="100%" height="100%" key={holdings.length}>
                                  <PieChart>
@@ -5790,32 +5707,32 @@ ${list}
                                       ))}
                                     </Pie>
                                     <Tooltip 
-                                      contentStyle={{ backgroundColor: '#09090b', border: '1px solid #27272a', borderRadius: '16px', boxShadow: '0 10px 40px rgba(0,0,0,0.5)' }}
-                                      itemStyle={{ color: '#ffffff', fontWeight: '900', fontSize: '10px', textTransform: 'uppercase' }}
+                                      contentStyle={{ backgroundColor: '#e6f0de', border: '1px solid #a9c39c', borderRadius: 0, boxShadow: '0 10px 40px rgba(0,0,0,0.5)' }}
+                                      itemStyle={{ color: '#14201a', fontWeight: '900', fontSize: '10px', textTransform: '' }}
                                     />
                                  </PieChart>
                               </ResponsiveContainer>
                            </div>
                            <div className="mt-8 flex flex-col gap-3">
-                              <div className="flex justify-between items-center text-[10px] uppercase font-black tracking-widest text-zinc-500 border-b border-zinc-800 pb-2 mb-1">
+                              <div className="flex justify-between items-center text-xs  font-black  text-zinc-500 border-b border-zinc-800 pb-2 mb-1">
                                  <span>Portfolio Vitals</span>
                                  <span className="text-white">Active</span>
                               </div>
-                              <div className="flex justify-between items-center text-[9px] uppercase font-bold tracking-widest text-zinc-600">
+                              <div className="flex justify-between items-center text-xs  font-bold  text-zinc-500">
                                  <span>Total Positions</span>
                                  <span className="text-zinc-300">{holdings.length}</span>
                               </div>
-                              <div className="flex justify-between items-center text-[9px] uppercase font-bold tracking-widest text-zinc-600">
+                              <div className="flex justify-between items-center text-xs  font-bold  text-zinc-500">
                                  <span>Liquidity Bias</span>
                                  <span className="text-zinc-300">High</span>
                               </div>
-                              <div className="flex justify-between items-center text-[9px] uppercase font-bold tracking-widest text-zinc-600">
+                              <div className="flex justify-between items-center text-xs  font-bold  text-zinc-500">
                                  <span>Sector Variety</span>
                                  <span className="text-zinc-300">{new Set(holdings.map(h => h.ticker)).size} Categories</span>
                               </div>
                            </div>
                               {holdings.slice(0, 5).filter(h => h.ticker).map((h, i) => (
-                                <div key={i} className="flex justify-between items-center text-[9px] uppercase font-bold tracking-tighter text-zinc-400">
+                                <div key={i} className="flex justify-between items-center text-xs  font-bold tracking-tighter text-zinc-400">
                                    <div className="flex items-center gap-2">
                                       <div className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: CHART_COLORS[i % CHART_COLORS.length] }} />
                                       {h.ticker}
@@ -5826,8 +5743,8 @@ ${list}
                         </div>
 
                         <div className="p-6 rounded-2xl bg-gold/5 border border-gold/10">
-                           <h4 className="text-[10px] font-black text-gold uppercase tracking-widest mb-2">Institutional Sync</h4>
-                           <p className="text-[11px] text-zinc-400 leading-relaxed italic">
+                           <h4 className="text-xs font-black text-gold   mb-2">Institutional Sync</h4>
+                           <p className="text-xs text-zinc-400 leading-relaxed italic">
                               Real-time grounding checks your holdings against overnight structural shifts. Changes reflect immediately in the audit engine.
                            </p>
                         </div>
@@ -5838,7 +5755,7 @@ ${list}
                     <motion.div
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
-                      className={`p-10 md:p-14 rounded-[2.5rem] bg-gradient-to-br from-zinc-900 to-black border border-gold/20 shadow-2xl relative overflow-hidden cursor-pointer group`}
+                      className={`p-10 md:p-14 rounded-lg bg-gradient-to-br from-zinc-900 to-black border border-gold/20 shadow-2xl relative overflow-hidden cursor-pointer group`}
                       onClick={() => setViewingPortfolioAudit(true)}
                     >
                        <div className="absolute top-0 right-0 p-10 opacity-10 group-hover:opacity-20 transition-opacity">
@@ -5846,15 +5763,15 @@ ${list}
                        </div>
                        <div className="flex flex-col md:flex-row items-center justify-between gap-8">
                          <div className="flex items-center gap-6 text-left">
-                            <div className="w-16 h-16 bg-amber rounded-2xl flex items-center justify-center text-black shadow-[0_0_30px_rgba(201,145,42,0.4)]">
+                            <div className="w-16 h-16 bg-amber rounded-2xl flex items-center justify-center text-black ">
                                <BarChart3 className="w-8 h-8" />
                             </div>
                             <div>
-                               <h3 className="text-3xl font-display font-black text-white italic uppercase tracking-tighter">Your Institutional Audit is Ready<span className="text-gold">.</span></h3>
-                               <p className="text-[10px] text-zinc-500 font-bold uppercase tracking-[0.3em] mt-1.5">Deep Grounding Check Completed • Click to Expand Insight</p>
+                               <h3 className="text-3xl font-display font-black text-white  tracking-tighter">Your Institutional Audit is Ready<span className="text-gold">.</span></h3>
+                               <p className="text-xs text-zinc-500 font-bold   mt-1.5">Deep Grounding Check Completed • Click to Expand Insight</p>
                             </div>
                          </div>
-                         <button className="px-10 py-5 bg-white text-black text-xs font-black uppercase tracking-[0.2em] rounded-2xl hover:bg-zinc-200 transition-all flex items-center gap-3">
+                         <button className="px-10 py-5 bg-white text-black text-xs font-black   rounded-2xl hover:bg-zinc-200 transition-all flex items-center gap-3">
                             Launch Report View <ArrowRight className="w-4 h-4" />
                          </button>
                        </div>
@@ -5868,19 +5785,19 @@ ${list}
                         <h2 className="text-4xl font-display font-semibold mb-4 tracking-tight text-zinc-100">Private Research Vault</h2>
                         <p className="text-zinc-400 max-w-xl">
                           Your research history secured by your Google Identity. Every analysis is archived in our encrypted institutional database (Firestore).
-                          <span className="block mt-1 text-[10px] text-zinc-600 italic">*Note: Reports are stored within this application's secure infrastructure.</span>
+                          <span className="block mt-1 text-xs text-zinc-500 italic">*Note: Reports are stored within this application's secure infrastructure.</span>
                         </p>
                       </div>
                       {userPortfolio.length > 0 && (
                         <div className="px-4 py-2 bg-gold/10 border border-gold/20 rounded-xl">
-                           <span className="text-[10px] font-black text-gold uppercase tracking-widest">{userPortfolio.length} Reports Archived</span>
+                           <span className="text-xs font-black text-gold  ">{userPortfolio.length} Reports Archived</span>
                         </div>
                       )}
                     </div>
 
                     {!user ? (
                       <div className="py-20 text-center border-2 border-dashed border-zinc-800 rounded-3xl">
-                        <LockIcon className="w-12 h-12 text-zinc-700 mx-auto mb-4" />
+                        <LockIcon className="w-12 h-12 text-zinc-500 mx-auto mb-4" />
                         <h3 className="text-xl font-bold text-zinc-200 mb-2">Google Identity Required</h3>
                         <p className="text-zinc-500 mb-6 px-6">Your Private Vault is encrypted and linked to your Google Account. Please log in to view your history.</p>
                         <button 
@@ -5892,12 +5809,12 @@ ${list}
                       </div>
                     ) : userPortfolio.length === 0 ? (
                       <div className="py-20 text-center border-2 border-dashed border-zinc-800 rounded-3xl">
-                        <Database className="w-12 h-12 text-zinc-700 mx-auto mb-4" />
+                        <Database className="w-12 h-12 text-zinc-500 mx-auto mb-4" />
                         <h3 className="text-xl font-bold text-zinc-200 mb-2">Vault is Currently Empty</h3>
                         <p className="text-zinc-500 font-medium px-6">Start a new analysis to automatically archive institutional-grade reports here.</p>
                         <button 
                           onClick={() => setActiveTab('equity')}
-                          className="mt-6 px-6 py-3 bg-amber text-black text-[10px] font-black uppercase tracking-widest rounded-lg"
+                          className="mt-6 px-6 py-3 bg-amber text-black text-xs font-black   rounded-lg"
                         >
                           Initiate First Analysis
                         </button>
@@ -5915,12 +5832,12 @@ ${list}
                           >
                             <div className="flex justify-between items-start mb-6">
                               <div>
-                                <p className="text-[10px] font-black text-gold uppercase tracking-widest mb-1">
+                                <p className="text-xs font-black text-gold   mb-1">
                                   {item.updatedAt?.seconds ? `Updated ${new Date(item.updatedAt.seconds * 1000).toLocaleDateString()}` : item.createdAt?.seconds ? new Date(item.createdAt.seconds * 1000).toLocaleDateString() : 'Draft'}
                                 </p>
                                 <h3 className="text-2xl font-display font-black tracking-tight text-white">{item.ticker}</h3>
                               </div>
-                              <span className={`text-[10px] font-black p-1.5 rounded uppercase tracking-widest ${
+                              <span className={`text-xs font-black p-1.5 rounded   ${
                                 item.rating === 'buy' ? 'bg-green-500/10 text-green-400' : item.rating === 'sell' ? 'bg-red-500/10 text-red-400' : 'bg-yellow-500/10 text-yellow-400'
                               }`}>
                                 {item.rating}
@@ -5933,7 +5850,7 @@ ${list}
                                </div>
                             </div>
 
-                            <div className="pt-4 border-t border-zinc-800 flex items-center justify-between text-[9px] font-bold text-zinc-500 uppercase tracking-tighter">
+                            <div className="pt-4 border-t border-zinc-800 flex items-center justify-between text-xs font-bold text-zinc-500  tracking-tighter">
                                <span className="flex items-center gap-1.5">
                                  <Globe className="w-3 h-3" /> {item.sourceUrl ? new URL(item.sourceUrl).hostname : 'Grounding Search'}
                                </span>
@@ -5966,15 +5883,15 @@ ${list}
                       <div className="flex flex-wrap gap-3">
                         <div className={`p-4 rounded-xl ${COLORS.surface} border ${COLORS.border} flex flex-col items-center gap-2 group cursor-pointer hover:border-gold/50 transition-colors`}>
                           <Share2 className="w-5 h-5 text-gold" />
-                          <span className="text-[10px] font-bold uppercase tracking-wider">LinkedIn</span>
+                          <span className="text-xs font-bold  ">LinkedIn</span>
                         </div>
                         <div className={`p-4 rounded-xl ${COLORS.surface} border ${COLORS.border} flex flex-col items-center gap-2 group cursor-pointer hover:border-gold/50 transition-colors`}>
                           <PenTool className="w-5 h-5 text-gold" />
-                          <span className="text-[10px] font-bold uppercase tracking-wider">Substack</span>
+                          <span className="text-xs font-bold  ">Substack</span>
                         </div>
                         <div className={`p-4 rounded-xl ${COLORS.surface} border ${COLORS.border} flex flex-col items-center gap-2 group cursor-pointer hover:border-gold/50 transition-colors`}>
                           <Layout className="w-5 h-5 text-gold" />
-                          <span className="text-[10px] font-bold uppercase tracking-wider">WP Blog</span>
+                          <span className="text-xs font-bold  ">WP Blog</span>
                         </div>
                       </div>
                     </div>
@@ -5991,7 +5908,7 @@ ${list}
                           <TrendingUp className="w-6 h-6" />
                         </div>
                         <div className="mt-auto">
-                          <p className="text-[10px] font-black uppercase tracking-wider text-gold mb-2">Growth Accelerator</p>
+                          <p className="text-xs font-black   text-gold mb-2">Growth Accelerator</p>
                           <h3 className="text-xl font-bold text-white leading-tight">Auto-Draft LinkedIn Post</h3>
                         </div>
                       </button>
@@ -6008,7 +5925,7 @@ ${list}
                           <Search className="w-6 h-6" />
                         </div>
                         <div className="mt-auto">
-                          <p className="text-[10px] font-black uppercase tracking-wider text-zinc-500 mb-2">Alpha Digest</p>
+                          <p className="text-xs font-black   text-zinc-500 mb-2">Alpha Digest</p>
                           <h3 className="text-xl font-bold text-white leading-tight">Generate Market Pulse</h3>
                         </div>
                       </button>
@@ -6042,7 +5959,7 @@ ${list}
                         <p className="text-xs text-zinc-400 mt-0.5">Free during beta. Share your feedback to help shape what we build next.</p>
                       </div>
                     </div>
-                    <a href="mailto:srscoll@gmail.com" className="px-3 py-1.5 bg-gold/10 border border-gold/30 rounded-lg text-[10px] font-bold text-gold uppercase tracking-widest whitespace-nowrap hover:bg-gold/20 transition-colors flex-shrink-0" style={{textDecoration:'none'}}>
+                    <a href="mailto:alphasynthit@gmail.com" className="px-3 py-1.5 bg-gold/10 border border-gold/30 rounded-lg text-xs font-bold text-gold   whitespace-nowrap hover:bg-gold/20 transition-colors flex-shrink-0" style={{textDecoration:'none'}}>
                       Send Feedback →
                     </a>
                   </div>
@@ -6061,7 +5978,7 @@ ${list}
                               setCommunityFilter('all');
                               setCommunitySearch('');
                             }}
-                            className={`px-4 py-2 text-[10px] font-bold uppercase tracking-wider rounded-lg transition-all whitespace-nowrap border ${
+                            className={`px-4 py-2 text-xs font-bold   rounded-lg transition-all whitespace-nowrap border ${
                               communityFilter === 'all' && !communitySearch ? 'bg-amber text-black border-gold' : 'text-zinc-500 border-transparent hover:text-white'
                             }`}
                           >
@@ -6069,7 +5986,7 @@ ${list}
                           </button>
                           <button 
                             onClick={() => setCommunityFilter('ticker')}
-                            className={`px-4 py-2 text-[10px] font-bold uppercase tracking-wider rounded-lg transition-all flex items-center gap-2 whitespace-nowrap border ${
+                            className={`px-4 py-2 text-xs font-bold   rounded-lg transition-all flex items-center gap-2 whitespace-nowrap border ${
                               communityFilter === 'ticker' ? 'bg-amber text-black border-gold' : 'text-zinc-500 border-transparent hover:text-white'
                             }`}
                           >
@@ -6078,7 +5995,7 @@ ${list}
                         </div>
 
                         <div className="flex-1 min-w-[260px] max-w-sm relative group">
-                          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-600 group-focus-within:text-gold transition-colors" />
+                          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500 group-focus-within:text-gold transition-colors" />
                           <input 
                             type="text"
                             placeholder="Search historical reports..."
@@ -6087,7 +6004,7 @@ ${list}
                               setCommunitySearch(e.target.value.toUpperCase());
                               setCommunityFilter('ticker');
                             }}
-                            className="w-full pl-11 pr-4 py-2.5 bg-app-surface border border-app-border rounded-xl text-xs focus:outline-none focus:border-gold/50 transition-all font-medium placeholder:text-zinc-700"
+                            className="w-full pl-11 pr-4 py-2.5 bg-app-surface border border-app-border rounded-xl text-xs focus:outline-none focus:border-gold/50 transition-all font-medium placeholder:text-zinc-500"
                           />
                         </div>
                       </div>
@@ -6095,7 +6012,7 @@ ${list}
                     {!user && (
                       <button 
                         onClick={handleLogin}
-                        className="px-6 py-3 bg-app-surface border border-app-border rounded-xl text-xs font-bold uppercase tracking-widest hover:border-gold transition-colors"
+                        className="px-6 py-3 bg-app-surface border border-app-border rounded-xl text-xs font-bold   hover:border-gold transition-colors"
                       >
                         Join the Collective
                       </button>
@@ -6110,23 +6027,23 @@ ${list}
                         className={`bg-app-surface border border-app-border p-6 rounded-2xl hover:border-gold/30 transition-all group`}
                       >
                         <div className="flex justify-between items-start mb-4">
-                          <div className="px-3 py-1 bg-app-bg rounded-full border border-app-border flex items-center gap-2">
+                          <div className="px-3 py-1 bg-app-bg rounded-lg border border-app-border flex items-center gap-2">
                             <span className="text-sm font-black text-white">{item.ticker}</span>
                             <div className="w-1 h-1 rounded-full bg-amber" />
-                            <span className="text-[8px] font-bold text-gold uppercase tracking-tighter">BETA</span>
+                            <span className="text-xs font-bold text-gold  tracking-tighter">BETA</span>
                           </div>
                           <div className="flex flex-col items-end">
-                            <span className={`text-[10px] font-bold uppercase tracking-widest ${
+                            <span className={`text-xs font-bold   ${
                               item.rating === 'buy' ? 'text-green-400' : item.rating === 'sell' ? 'text-red-400' : 'text-yellow-400'
                             }`}>
                               {item.rating}
                             </span>
-                            <span className="text-[8px] text-zinc-600 font-medium uppercase mt-0.5">NSE Analyst</span>
+                            <span className="text-xs text-zinc-500 font-medium  mt-0.5">NSE Analyst</span>
                           </div>
                         </div>
                         
                         <div className="relative mb-6">
-                            <div className="absolute -top-2 -right-2 bg-gold/10 border border-gold/20 px-2 py-0.5 rounded text-[7px] font-black text-gold uppercase tracking-widest z-10">
+                            <div className="absolute -top-2 -right-2 bg-gold/10 border border-gold/20 px-2 py-0.5 rounded text-xs font-black text-gold   z-10">
                               Unlocked
                             </div>
                             <AnimatePresence mode="wait">
@@ -6138,9 +6055,9 @@ ${list}
                                         exit={{ opacity: 0, x: -10 }}
                                         className="text-zinc-400 text-sm leading-relaxed"
                                     >
-                                        <div className="flex items-center gap-2 text-red-400/80 mb-2">
+                                        <div className="flex items-center gap-2 text-red-400 mb-2">
                                             <div className="w-1.5 h-1.5 rounded-full bg-red-500" />
-                                            <span className="text-[9px] font-black uppercase tracking-wider">The Contrarian Bear Case</span>
+                                            <span className="text-xs font-black  ">The Contrarian Bear Case</span>
                                         </div>
                                         <div className="text-zinc-400 text-sm leading-relaxed prose prose-invert prose-xs">
                                           <MD>{item.bearCase || item.summary}</MD>
@@ -6154,9 +6071,9 @@ ${list}
                                         exit={{ opacity: 0, x: 10 }}
                                         className="text-zinc-400 text-sm leading-relaxed"
                                     >
-                                        <div className="flex items-center gap-2 text-green-400/80 mb-2">
+                                        <div className="flex items-center gap-2 text-green-400 mb-2">
                                             <div className="w-1.5 h-1.5 rounded-full bg-green-500" />
-                                            <span className="text-[9px] font-black uppercase tracking-wider">The Bull Case</span>
+                                            <span className="text-xs font-black  ">The Bull Case</span>
                                         </div>
                                         <div className="text-zinc-400 text-sm leading-relaxed prose prose-invert prose-xs">
                                           <MD>{item.bullCase || item.summary}</MD>
@@ -6173,7 +6090,7 @@ ${list}
                                 const fullContent = `--- INSTITUTIONAL EQUITY REPORT: ${item.ticker} ---\n\nBULL CASE:\n${item.bullCase}\n\nBEAR CASE:\n${item.bearCase}\n\nRATING: ${item.rating.toUpperCase()}\n\nANALYSIS BY: ${item.authorName}\nDATE: ${new Date(item.createdAt?.seconds * 1000).toLocaleDateString()}\n\n--- PROMOTION: SHARED VIA PUBLIC ANALYST HUB ---`;
                                 setPreviewContent({ title: `${item.ticker} Full Analysis Audit`, text: fullContent });
                             }}
-                            className="w-full py-3 mb-1 bg-app-bg border border-app-border rounded-xl text-[10px] font-black uppercase tracking-[0.2em] text-white hover:bg-amber hover:text-white hover:border-gold transition-all shadow-lg active:scale-95"
+                            className="w-full py-3 mb-1 bg-app-bg border border-app-border rounded-xl text-xs font-black   text-white hover:bg-amber hover:text-black hover:border-gold transition-all shadow-lg active:scale-95"
                         >
                             Open Full PRO Report
                         </button>
@@ -6189,14 +6106,14 @@ ${list}
                                });
                                setIsShareMode(true);
                              }}
-                             className="w-full py-2 mb-3 bg-gold/10 border border-gold/20 rounded-xl text-[8px] font-black uppercase tracking-widest text-gold hover:bg-amber hover:text-white transition-all"
+                             className="w-full py-2 mb-3 bg-gold/10 border border-gold/20 rounded-xl text-xs font-black   text-gold hover:bg-amber hover:text-black transition-all"
                         >
                              Snapshot for Reddit
                         </button>
 
                         <button 
                             onClick={() => setVisibleBearCases(prev => ({ ...prev, [item.id]: !prev[item.id] }))}
-                            className="w-full py-2 mb-6 border border-transparent rounded-lg text-[9px] font-bold uppercase tracking-widest text-zinc-500 hover:text-gold transition-all"
+                            className="w-full py-2 mb-6 border border-transparent rounded-lg text-xs font-bold   text-zinc-500 hover:text-gold transition-all"
                         >
                             {visibleBearCases[item.id] ? '← Switch to Bull Case' : 'View Contrarian Risks →'}
                         </button>
@@ -6206,20 +6123,20 @@ ${list}
                             <div className="w-6 h-6 rounded-full bg-app-surface flex items-center justify-center">
                               <UserIcon className="w-3 h-3 text-zinc-500" />
                             </div>
-                            <span className="text-[10px] text-zinc-500 font-medium">{item.authorName}</span>
+                            <span className="text-xs text-zinc-500 font-medium">{item.authorName}</span>
                           </div>
                           <button 
                             onClick={() => handleLike(item.id)}
                             className="flex items-center gap-1.5 text-zinc-500 hover:text-gold transition-colors"
                           >
                             <Heart className={`w-3.5 h-3.5 ${item.likesCount > 0 ? 'fill-orange-500 text-gold' : ''}`} />
-                            <span className="text-[10px] font-bold">{item.likesCount || 0}</span>
+                            <span className="text-xs font-bold">{item.likesCount || 0}</span>
                           </button>
                         </div>
                       </motion.div>
                     )) : (
                       <div className="col-span-full py-20 text-center border-2 border-dashed border-zinc-800 rounded-3xl">
-                        <MessageSquare className="w-12 h-12 text-zinc-700 mx-auto mb-4" />
+                        <MessageSquare className="w-12 h-12 text-zinc-500 mx-auto mb-4" />
                         <p className="text-zinc-500 font-medium">No community reports published yet. Be the first to analyze.</p>
                       </div>
                     )}
@@ -6238,8 +6155,8 @@ ${list}
       {/* Beta Access Section */}
       <section className="py-24 px-6 border-t border-app-border bg-app-bg">
         <div className="max-w-2xl mx-auto text-center">
-          <span className="text-[10px] font-black tracking-[0.3em] text-gold uppercase mb-4 block">Beta Access</span>
-          <h2 className="text-4xl md:text-5xl font-display font-black text-white italic tracking-tighter mb-3">
+          <span className="text-xs font-black  text-gold  mb-4 block">Beta Access</span>
+          <h2 className="text-4xl md:text-5xl font-display font-black text-white tracking-tighter mb-3">
             Free During Beta<span className="text-gold">.</span>
           </h2>
           <p className="text-zinc-400 text-lg mb-10">No credit card. No signup. Full access to every feature.</p>
@@ -6265,7 +6182,7 @@ ${list}
 
           <button
             onClick={() => { setActiveTab('equity'); scrollToWorkflow(); }}
-            className="px-10 py-4 bg-amber text-black font-black uppercase tracking-widest rounded-xl hover:scale-105 active:scale-95 transition-transform text-sm"
+            className="px-10 py-4 bg-amber text-black font-black   rounded-xl hover:scale-105 active:scale-95 transition-transform text-sm"
           >
             Start Researching Free →
           </button>
@@ -6273,7 +6190,7 @@ ${list}
           <div className="mt-12 pt-8 border-t border-app-border">
             <p className="text-sm text-zinc-500 mb-2">Already using Alphasynth? We read every reply.</p>
             <a
-              href="mailto:srscoll@gmail.com"
+              href="mailto:alphasynthit@gmail.com"
               className="text-sm text-gold hover:text-amber transition-colors font-medium"
             >
               Share your feedback →
@@ -6284,8 +6201,8 @@ ${list}
 
       {/* Blog & Newsletter Section */}
       <section className="py-20 px-6 max-w-7xl mx-auto">
-        <div className={`p-1 bg-gradient-to-r from-gold/30 via-zinc-800 to-transparent rounded-[2rem]`}>
-          <div className={`${COLORS.bg} rounded-[1.9rem] p-12 md:p-20 text-center relative overflow-hidden`}>
+        <div className={`p-1 bg-gradient-to-r from-gold/30 via-zinc-800 to-transparent rounded-lg`}>
+          <div className={`${COLORS.bg} rounded-lg p-12 md:p-20 text-center relative overflow-hidden`}>
             <div className="absolute top-0 right-0 w-64 h-64 bg-gold/10 blur-[80px] -mr-32 -mt-32" />
             <h2 className="text-3xl md:text-5xl font-display font-semibold mb-6 tracking-tight text-zinc-200">The Morning Bell Newsletter</h2>
             <p className="max-w-xl mx-auto text-zinc-400 mb-10 text-lg">
@@ -6299,7 +6216,7 @@ ${list}
                 className="bg-green-500/10 border border-green-500/30 p-6 rounded-2xl max-w-sm mx-auto"
               >
                 <TrendingUp className="w-8 h-8 text-green-500 mx-auto mb-2" />
-                <p className="text-green-500 font-bold uppercase tracking-widest text-sm">Welcome to the Inner Circle</p>
+                <p className="text-green-500 font-bold   text-sm">Welcome to the Inner Circle</p>
                 <p className="text-zinc-400 text-xs mt-2">You'll receive your first briefing tomorrow at 08:30 AM IST.</p>
               </motion.div>
             ) : (
@@ -6314,14 +6231,14 @@ ${list}
                 />
                 <button 
                   type="submit"
-                  className="px-8 py-4 bg-amber text-black font-black uppercase tracking-[0.2em] rounded-xl hover:scale-105 active:scale-95 transition-transform flex items-center justify-center gap-2"
+                  className="px-8 py-4 bg-amber text-black font-black   rounded-xl hover:scale-105 active:scale-95 transition-transform flex items-center justify-center gap-2"
                 >
                   <Mail className="w-4 h-4" /> Subscribe
                 </button>
               </form>
             )}
             
-            <button className="mt-8 text-[10px] font-bold uppercase tracking-[0.3em] text-zinc-500 hover:text-zinc-300 transition-colors">
+            <button className="mt-8 text-xs font-bold   text-zinc-500 hover:text-zinc-300 transition-colors">
               Read Past Editions
             </button>
           </div>
@@ -6337,12 +6254,12 @@ ${list}
             </div>
             <span className="font-bold text-lg tracking-tight">Alphasynth Intelligence</span>
           </a>
-          <div className="flex gap-8 text-xs font-bold uppercase tracking-widest text-zinc-500">
+          <div className="flex gap-8 text-xs font-bold   text-zinc-500">
             <a href="#" className="hover:text-gold transition-colors">Twitter</a>
             <a href="#" className="hover:text-gold transition-colors">LinkedIn</a>
             <a href="#" className="hover:text-gold transition-colors">Discord</a>
           </div>
-          <p className="text-[10px] text-zinc-600 font-mono text-center md:text-right">
+          <p className="text-xs text-zinc-500 font-mono text-center md:text-right">
             © 2026 ALPHASYNTH INTELLIGENCE. FOR INFORMATIONAL AND ORDER PREPARATION WORKFLOWS.
           </p>
         </div>
@@ -6350,8 +6267,8 @@ ${list}
       {/* Technical Footer */}
       <footer className="mt-20 py-12 border-t border-zinc-900 bg-black/30 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto px-6 text-center">
-          <p className="text-[10px] text-zinc-600 uppercase tracking-[0.3em] font-medium mb-4">Institutional Trading Protocol v4.2</p>
-          <div className="flex flex-wrap justify-center gap-6 text-[10px] text-zinc-500 mb-8 font-black uppercase tracking-[0.2em]">
+          <p className="text-xs text-zinc-500   font-medium mb-4">Institutional Trading Protocol v4.2</p>
+          <div className="flex flex-wrap justify-center gap-6 text-xs text-zinc-500 mb-8 font-black  ">
             <button 
               onClick={() => {
                 localStorage.removeItem('insight_onboarding_seen');
@@ -6393,7 +6310,7 @@ ${list}
               })
               .catch(err => alert("ERROR: " + err.message));
             }}
-            className="mt-8 text-[9px] text-zinc-700 hover:text-zinc-400 transition-colors uppercase tracking-widest"
+            className="mt-8 text-xs text-zinc-500 hover:text-zinc-400 transition-colors  "
           >
             Terminal Scraper Test
           </button>
@@ -6405,17 +6322,17 @@ ${list}
       {/* Trade execution Modals — disabled during beta, broker integration coming later */}
       <AnimatePresence>
         {false && showTradeModal && lastReport && (
-          <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/80 backdrop-blur-xl">
+          <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-[#14201a]/80 backdrop-blur-xl">
              <motion.div 
                initial={{ opacity: 0, y: 50 }}
                animate={{ opacity: 1, y: 0 }}
                exit={{ opacity: 0, y: 50 }}
-               className="bg-app-bg border border-app-border w-full max-w-lg rounded-3xl overflow-hidden shadow-[0_0_100px_rgba(201,145,42,0.15)] flex flex-col max-h-[90vh]"
+               className="bg-app-bg border border-app-border w-full max-w-lg rounded-3xl overflow-hidden  flex flex-col max-h-[90vh]"
              >
                 <div className="p-6 border-b border-app-border bg-gold/10 flex justify-between items-center flex-shrink-0">
                    <div>
-                      <h3 className="text-xl font-display font-black text-white italic uppercase tracking-tighter">Unified Execution Bridge</h3>
-                      <p className="text-[10px] text-gold font-bold uppercase tracking-widest mt-1">Publisher Logic Alpha (No-Cost API)</p>
+                      <h3 className="text-xl font-display font-black text-white  tracking-tighter">Unified Execution Bridge</h3>
+                      <p className="text-xs text-gold font-bold   mt-1">Publisher Logic Alpha (No-Cost API)</p>
                    </div>
                    <button onClick={() => setShowTradeModal(false)} className="p-2 text-zinc-500 hover:text-white">
                       <X className="w-6 h-6" />
@@ -6424,7 +6341,7 @@ ${list}
                 
                 <div className="p-6 space-y-6 overflow-y-auto flex-1 custom-scroll">
                    <div>
-                      <p className="text-[10px] text-zinc-500 font-black uppercase tracking-widest mb-3">Select Execution Gateway</p>
+                      <p className="text-xs text-zinc-500 font-black   mb-3">Select Execution Gateway</p>
                       <div className="grid grid-cols-3 gap-3">
                          {[
                             { id: 'zerodha', name: 'Zerodha', icon: 'K' },
@@ -6441,7 +6358,7 @@ ${list}
                               }`}
                             >
                                <div className="text-lg font-black mb-1">{b.icon}</div>
-                               <div className="text-[9px] font-bold uppercase tracking-tighter">{b.name}</div>
+                               <div className="text-xs font-bold  tracking-tighter">{b.name}</div>
                             </button>
                          ))}
                       </div>
@@ -6449,10 +6366,10 @@ ${list}
 
                    <div className="flex justify-between items-end bg-black/30 p-4 rounded-2xl border border-app-border">
                       <div>
-                         <p className="text-[10px] text-zinc-500 font-black uppercase tracking-widest mb-1">Asset Node</p>
+                         <p className="text-xs text-zinc-500 font-black   mb-1">Asset Node</p>
                          <p id="asset-node-title" className="text-3xl font-display font-black text-white">{lastReport.ticker}</p>
                          {lastReport.companyName && lastReport.companyName !== lastReport.ticker && (
-                           <p className="text-[11px] text-zinc-400 font-medium mt-0.5">{lastReport.companyName}</p>
+                           <p className="text-xs text-zinc-400 font-medium mt-0.5">{lastReport.companyName}</p>
                          )}
 
                          {/* Last Traded Price feeder (delayed market data — see /api/pipeline/price) */}
@@ -6462,9 +6379,9 @@ ${list}
                          <div className="mt-4 pt-3.5 border-t border-zinc-800/80 flex items-center justify-between w-full">
                             <div className="flex items-center gap-1.5">
                                <span className={`h-1.5 w-1.5 rounded-full ${isLtpFetching ? 'bg-amber animate-ping' : ltpVerified ? 'bg-zinc-500' : 'bg-zinc-700'}`} />
-                               <span className="text-[9px] text-zinc-400 font-bold uppercase tracking-widest">
+                               <span className="text-xs text-zinc-400 font-bold  ">
                                  {!ltpVerified ? 'Price Unavailable' : isMarketLive(ltpAsOf) ? 'Delayed' : 'Market Closed · Last Close'}
-                                 {ltpVerified && ltpAsOf ? <span className="text-zinc-600 normal-case font-medium tracking-normal ml-1">as of {formatLtpAsOf(ltpAsOf)} IST</span> : null}
+                                 {ltpVerified && ltpAsOf ? <span className="text-zinc-500 normal-case font-medium tracking-normal ml-1">as of {formatLtpAsOf(ltpAsOf)} IST</span> : null}
                                </span>
                             </div>
                             <div className="flex items-baseline gap-2">
@@ -6472,15 +6389,15 @@ ${list}
                                  <>
                                    <motion.span
                                      key={isMarketLive(ltpAsOf) ? scripLtp : 'closed'}
-                                     initial={isMarketLive(ltpAsOf) ? { scale: 1.12, color: ltpTrend === 'up' ? '#10b981' : ltpTrend === 'down' ? '#f43f5e' : '#ffffff' } : { scale: 1, color: '#ffffff' }}
-                                     animate={{ scale: 1, color: '#ffffff' }}
+                                     initial={isMarketLive(ltpAsOf) ? { scale: 1.12, color: ltpTrend === 'up' ? '#0a5230' : ltpTrend === 'down' ? '#8a1a1c' : '#14201a' } : { scale: 1, color: '#14201a' }}
+                                     animate={{ scale: 1, color: '#14201a' }}
                                      transition={{ duration: 0.25 }}
                                      className="text-2xl font-display font-black text-white"
                                    >
                                       ₹{scripLtp.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                    </motion.span>
                                    {ltpPercentChange !== 0 ? (
-                                     <span className={`text-[10px] font-mono font-bold ${ltpChange >= 0 ? 'text-emerald-400' : 'text-rose-500'}`}>
+                                     <span className={`text-xs font-mono font-bold ${ltpChange >= 0 ? 'text-emerald-400' : 'text-rose-500'}`}>
                                         {ltpChange >= 0 ? '▲' : '▼'}{ltpChange >= 0 ? '+' : ''}{ltpChange.toFixed(2)} ({ltpPercentChange >= 0 ? '+' : ''}{ltpPercentChange.toFixed(2)}%)
                                      </span>
                                    ) : null}
@@ -6494,20 +6411,20 @@ ${list}
                          })()}
                       </div>
                       <div className="text-right">
-                         <p className="text-[10px] text-zinc-500 font-black uppercase tracking-widest mb-1">Signal Status</p>
-                         <p className="text-xs font-mono font-black text-emerald-400 uppercase tracking-widest mt-1.5">BULLISH DIRECTIVE</p>
+                         <p className="text-xs text-zinc-500 font-black   mb-1">Signal Status</p>
+                         <p className="text-xs font-mono font-black text-emerald-400   mt-1.5">BULLISH DIRECTIVE</p>
                       </div>
                    </div>
                    
                    {/* GTT Notice */}
-                   <div className="flex items-start gap-2 p-3 bg-gold/5 border border-gold/20 rounded-xl text-[9px] text-zinc-400 leading-relaxed">
+                   <div className="flex items-start gap-2 p-3 bg-gold/5 border border-gold/20 rounded-xl text-xs text-zinc-400 leading-relaxed">
                      <span className="text-gold flex-shrink-0 text-sm">ℹ</span>
                      <span>Note: GTT (Good Till Triggered) orders are not available through this interface. Please log in directly at <a href="https://kite.zerodha.com" target="_blank" rel="noreferrer" className="text-gold underline">kite.zerodha.com</a> to place GTT orders.</span>
                    </div>
 
                    <div className="grid grid-cols-2 gap-4">
                       <div className="p-4 bg-app-surface border border-app-border rounded-2xl">
-                         <label className="text-[9px] font-black text-zinc-500 uppercase tracking-widest block mb-1">Quantity</label>
+                         <label className="text-xs font-black text-zinc-500   block mb-1">Quantity</label>
                          <input 
                             type="number" 
                             value={tradeQuantity} 
@@ -6516,11 +6433,11 @@ ${list}
                           />
                       </div>
                       <div className="p-4 bg-app-surface border border-app-border rounded-2xl">
-                         <label className="text-[9px] font-black text-zinc-500 uppercase tracking-widest block mb-1">Order Type</label>
+                         <label className="text-xs font-black text-zinc-500   block mb-1">Order Type</label>
                          <select 
                             value={tradeOrderType}
                             onChange={(e) => setTradeOrderType(e.target.value as any)}
-                            className="w-full bg-transparent text-xs font-bold focus:outline-none text-white uppercase mt-1.5 focus:ring-0 cursor-pointer"
+                            className="w-full bg-transparent text-xs font-bold focus:outline-none text-white  mt-1.5 focus:ring-0 cursor-pointer"
                           >
                              <option value="LIMIT" className="bg-app-bg text-white">Limit Order</option>
                              <option value="MARKET" className="bg-app-bg text-white">Market Order</option>
@@ -6532,14 +6449,14 @@ ${list}
                        <div className="p-4 bg-app-surface border border-app-border rounded-2xl animate-fade-in">
                           <div className="flex justify-between items-center mb-1">
                              <div className="flex items-center gap-2">
-                                <label className="text-[9px] font-black text-zinc-500 uppercase tracking-widest block font-bold">Entry Price (₹)</label>
+                                <label className="text-xs font-black text-zinc-500   block font-bold">Entry Price (₹)</label>
                                 {getPriceVsLtpLabel(tradePrice, scripLtp)}
                              </div>
                              <button
                                type="button"
                                disabled={!(scripLtp > 0)}
                                onClick={() => { if (scripLtp > 0) setTradePrice(scripLtp.toFixed(2)); }}
-                               className="text-[8px] font-black uppercase text-gold hover:text-white transition-colors tracking-widest bg-gold/10 px-1.5 py-0.5 rounded border border-gold/10 disabled:opacity-40 disabled:cursor-not-allowed"
+                               className="text-xs font-black  text-gold hover:text-white transition-colors  bg-gold/10 px-1.5 py-0.5 rounded border border-gold/10 disabled:opacity-40 disabled:cursor-not-allowed"
                              >
                                Match Last Price
                              </button>
@@ -6556,7 +6473,7 @@ ${list}
                        <div className="grid grid-cols-2 gap-4 mt-4">
                           <div className="p-4 bg-app-surface border border-app-border rounded-2xl">
                              <div className="flex justify-between items-center mb-1">
-                                <label className="text-[9px] font-black text-zinc-500 uppercase tracking-widest block text-zinc-400">Target Price (₹)</label>
+                                <label className="text-xs font-black text-zinc-500   block text-zinc-400">Target Price (₹)</label>
                                 {getTargetVsLtpLabel(tradeTargetPrice, tradePrice, scripLtp)}
                              </div>
                              <input 
@@ -6565,7 +6482,7 @@ ${list}
                                 value={tradeTargetPrice} 
                                 onChange={(e) => setTradeTargetPrice(e.target.value)}
                                 placeholder="Target limit level"
-                                className="w-full bg-transparent text-xl font-display font-black focus:outline-none text-white border-b border-app-border/30 placeholder:text-zinc-700" 
+                                className="w-full bg-transparent text-xl font-display font-black focus:outline-none text-white border-b border-app-border/30 placeholder:text-zinc-500" 
                              />
                              <div className="flex gap-1 mt-2.5">
                                 {[3, 5, 10].map(pct => (
@@ -6576,13 +6493,13 @@ ${list}
                                        const base = parseFloat(tradePrice) || scripLtp;
                                        setTradeTargetPrice((Math.round(base * (1 + pct / 100) * 20) / 20).toFixed(2));
                                      }} 
-                                     className="text-[8px] bg-emerald-950/40 hover:bg-emerald-600/20 border border-emerald-800/40 text-emerald-400 px-1.5 py-0.5 rounded transition-all font-bold"
+                                     className="text-xs bg-emerald-950/40 hover:bg-emerald-600/20 border border-emerald-800/40 text-emerald-400 px-1.5 py-0.5 rounded transition-all font-bold"
                                    >
                                      +{pct}%
                                    </button>
                                 ))}
                              </div>
-                             <p className="text-[9px] text-zinc-500 font-medium leading-relaxed mt-2 uppercase tracking-wide flex justify-between items-center">
+                             <p className="text-xs text-zinc-500 font-medium leading-relaxed mt-2   flex justify-between items-center">
                                <span>Expected Gain:</span>
                                <span className="font-bold text-emerald-400 font-mono">
                                  {(() => {
@@ -6597,7 +6514,7 @@ ${list}
                           </div>
                           <div className="p-4 bg-app-surface border border-app-border rounded-2xl">
                              <div className="flex justify-between items-center mb-1">
-                                <label className="text-[9px] font-black text-zinc-500 uppercase tracking-widest block text-zinc-400">Stop Loss (₹)</label>
+                                <label className="text-xs font-black text-zinc-500   block text-zinc-400">Stop Loss (₹)</label>
                                 {getStopLossVsLtpLabel(tradeStopLoss, tradePrice, scripLtp)}
                              </div>
                              <input 
@@ -6606,7 +6523,7 @@ ${list}
                                 value={tradeStopLoss} 
                                 onChange={(e) => setTradeStopLoss(e.target.value)}
                                 placeholder="Stop-loss level"
-                                className="w-full bg-transparent text-xl font-display font-black focus:outline-none text-white border-b border-app-border/30 placeholder:text-zinc-700" 
+                                className="w-full bg-transparent text-xl font-display font-black focus:outline-none text-white border-b border-app-border/30 placeholder:text-zinc-500" 
                              />
                              <div className="flex gap-1 mt-2.5">
                                 {[1, 2, 5].map(pct => (
@@ -6617,13 +6534,13 @@ ${list}
                                        const base = parseFloat(tradePrice) || scripLtp;
                                        setTradeStopLoss((Math.round(base * (1 - pct / 100) * 20) / 20).toFixed(2));
                                      }} 
-                                     className="text-[8px] bg-red-950/40 hover:bg-red-600/20 border border-red-800/40 text-red-100 px-1.5 py-0.5 rounded transition-all font-bold"
+                                     className="text-xs bg-red-950/40 hover:bg-red-600/20 border border-red-800/40 text-red-100 px-1.5 py-0.5 rounded transition-all font-bold"
                                    >
                                      -{pct}%
                                    </button>
                                 ))}
                              </div>
-                             <p className="text-[9px] text-zinc-500 font-medium leading-relaxed mt-2 uppercase tracking-wide flex justify-between items-center">
+                             <p className="text-xs text-zinc-500 font-medium leading-relaxed mt-2   flex justify-between items-center">
                                <span>Risk Limit:</span>
                                <span className="font-bold text-rose-400 font-mono">
                                  {(() => {
@@ -6645,31 +6562,31 @@ ${list}
                      <div className="flex flex-col gap-4">
                         {/* Real Zerodha Kite Button Integration */}
                         <div className="flex items-center justify-between p-3.5 bg-black/40 border border-app-border rounded-xl mb-1">
-                           <span className="text-[9px] font-bold text-zinc-500 uppercase tracking-wider">CONNECTIVITY BRIDGE HANDSHAKE</span>
-                           <span className={`text-[8px] font-mono font-black px-2 py-0.5 rounded uppercase tracking-wider ${
+                           <span className="text-xs font-bold text-zinc-500  ">CONNECTIVITY BRIDGE HANDSHAKE</span>
+                           <span className={`text-xs font-mono font-black px-2 py-0.5 rounded   ${
                              zerodhaApiKey ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 animate-pulse' : 'bg-amber-500/10 text-amber-500 border border-amber-500/20'
                            }`}>
                               {zerodhaApiKey ? `ACTIVE KITE API (...${zerodhaApiKey.slice(-4)})` : "MOCK SANDBOX"}
                            </span>
                         </div>
 
-                        <div className="flex items-start gap-2 p-3 bg-gold/5 border border-gold/20 rounded-xl text-[9px] text-zinc-400 leading-relaxed mb-1">
+                        <div className="flex items-start gap-2 p-3 bg-gold/5 border border-gold/20 rounded-xl text-xs text-zinc-400 leading-relaxed mb-1">
                           <span className="text-gold flex-shrink-0 text-sm">ℹ</span>
                           <span>For best results, please log in to your Kite account in a separate browser tab before executing trades here.</span>
                         </div>
                         <button
                           onClick={handleExecuteKiteJS}
-                          className="kite-buy w-full py-5 bg-amber text-black font-black uppercase tracking-[0.25em] rounded-2xl hover:bg-white hover:text-black transition-all shadow-[0_0_35px_rgba(201,145,42,0.4)] flex items-center justify-center gap-3 relative overflow-hidden"
+                          className="kite-buy w-full py-5 bg-amber text-black font-black   rounded-2xl hover:bg-white hover:text-black transition-all  flex items-center justify-center gap-3 relative overflow-hidden"
                         >
                            <Zap className="w-5 h-5 fill-current" /> Execute via Kite
                         </button>
                         <button 
                           onClick={() => setShowTradeModal(false)}
-                          className="w-full py-3 text-[10px] font-black uppercase tracking-widest text-zinc-500 hover:text-zinc-300 transition-colors"
+                          className="w-full py-3 text-xs font-black   text-zinc-500 hover:text-zinc-300 transition-colors"
                         >
                           Cancel & Return to Report
                         </button>
-                        <p className="text-[9px] text-zinc-500 text-center uppercase tracking-widest leading-relaxed">
+                        <p className="text-xs text-zinc-500 text-center   leading-relaxed">
                           Clicking above opens the secure Zerodha payment bridge.<br/>No API keys stored here.
                         </p>
                      </div>
@@ -6677,13 +6594,13 @@ ${list}
                      <div className="flex flex-col gap-3">
                         <button 
                           onClick={executeTrade}
-                          className="w-full py-5 bg-zinc-800 text-zinc-400 font-black uppercase tracking-[0.3em] rounded-2xl hover:bg-white hover:text-black transition-all flex items-center justify-center gap-3"
+                          className="w-full py-5 bg-zinc-800 text-zinc-400 font-black   rounded-2xl hover:bg-white hover:text-black transition-all flex items-center justify-center gap-3"
                         >
                           <Zap className="w-5 h-5 fill-current" /> Route via {selectedBroker.toUpperCase()} Bridge
                         </button>
                         <button 
                           onClick={() => setShowTradeModal(false)}
-                          className="w-full py-3 text-[10px] font-black uppercase tracking-widest text-zinc-500 hover:text-zinc-300 transition-colors"
+                          className="w-full py-3 text-xs font-black   text-zinc-500 hover:text-zinc-300 transition-colors"
                         >
                           Cancel Execution Protocol
                         </button>
@@ -6703,24 +6620,24 @@ ${list}
           >
              <ShieldCheck className="w-8 h-8" />
              <div>
-                <p className="font-black uppercase tracking-[0.2em] text-sm">Order Transmitted Successfully</p>
-                <p className="text-[10px] font-bold uppercase opacity-80 mt-0.5">Reference ID: NSE-ALGO-{Math.floor(Math.random() * 899999 + 100000)} • Track via Portfolio Hub</p>
+                <p className="font-black   text-sm">Order Transmitted Successfully</p>
+                <p className="text-xs font-bold  mt-0.5">Reference ID: NSE-ALGO-{Math.floor(Math.random() * 899999 + 100000)} • Track via Portfolio Hub</p>
              </div>
           </motion.div>
         )}
 
         {false && showBrokerAuthModal && (
-          <div className="fixed inset-0 z-[250] flex items-center justify-center p-4 bg-black/95 backdrop-blur-2xl">
+          <div className="fixed inset-0 z-[250] flex items-center justify-center p-4 bg-[#14201a]/95 backdrop-blur-2xl">
              <motion.div 
                initial={{ opacity: 0, scale: 0.95 }}
                animate={{ opacity: 1, scale: 1 }}
                exit={{ opacity: 0, scale: 0.95 }}
-               className="bg-app-bg border border-app-border w-full max-w-md rounded-3xl overflow-hidden shadow-[0_0_120px_rgba(201,145,42,0.2)]"
+               className="bg-app-bg border border-app-border w-full max-w-md rounded-3xl overflow-hidden "
              >
                 <div className="p-8 border-b border-app-border bg-gold/10 flex justify-between items-center">
                    <div>
-                      <h4 className="text-lg font-display font-black text-white italic uppercase tracking-tighter">Zerodha Kite Authorization</h4>
-                      <p className="text-[9px] text-gold font-bold uppercase tracking-widest mt-1">Direct Publisher API Node Setup</p>
+                      <h4 className="text-lg font-display font-black text-white  tracking-tighter">Zerodha Kite Authorization</h4>
+                      <p className="text-xs text-gold font-bold   mt-1">Direct Publisher API Node Setup</p>
                    </div>
                    <button onClick={() => setShowBrokerAuthModal(false)} className="p-2 text-zinc-500 hover:text-white">
                       <X className="w-5 h-5" />
@@ -6729,25 +6646,25 @@ ${list}
 
                 <div className="p-8 space-y-6">
                    <div className="space-y-2">
-                      <p className="text-[10px] text-zinc-400 font-bold uppercase tracking-wider">1. API Application Name</p>
+                      <p className="text-xs text-zinc-400 font-bold  ">1. API Application Name</p>
                       <div className="p-4 bg-zinc-900 border border-app-border rounded-xl font-mono text-sm text-zinc-300">
                          Capital Pulse Intel
                       </div>
-                      <p className="text-[9px] text-zinc-500 leading-normal">
+                      <p className="text-xs text-zinc-500 leading-normal">
                          Ensure your registered app name on the Zerodha Developer Portal matches this for correct origin verification.
                       </p>
                    </div>
 
                    <div className="space-y-2">
-                      <label className="text-[10px] text-zinc-400 font-bold uppercase tracking-wider block">2. Kite Publisher App API Key — get this from kite.zerodha.com/publishers</label>
+                      <label className="text-xs text-zinc-400 font-bold   block">2. Kite Publisher App API Key — get this from kite.zerodha.com/publishers</label>
                       <input 
                         type="text" 
                         value={zerodhaApiKey}
                         onChange={(e) => setZerodhaApiKey(e.target.value.trim())}
                         placeholder="e.g. yk785cx629ksk97m"
-                        className="w-full bg-zinc-900 border border-app-border p-4 rounded-xl font-mono text-white text-base focus:outline-none focus:border-gold transition-colors placeholder:text-zinc-700"
+                        className="w-full bg-zinc-900 border border-app-border p-4 rounded-xl font-mono text-white text-base focus:outline-none focus:border-gold transition-colors placeholder:text-zinc-500"
                       />
-                      <p className="text-[9px] text-zinc-500 leading-normal">
+                      <p className="text-xs text-zinc-500 leading-normal">
                          This is your unique API key obtained from your Zerodha publisher app dashboard. Highly secure: stored strictly on your local browser cache.
                       </p>
                    </div>
@@ -6762,7 +6679,7 @@ ${list}
                        setBrokerConnected(true);
                        setShowBrokerAuthModal(false);
                      }}
-                     className="w-full py-4 bg-amber text-black font-black uppercase tracking-widest rounded-xl hover:bg-white transition-all shadow-[0_0_20px_rgba(201,145,42,0.2)] text-[11px]"
+                     className="w-full py-4 bg-amber text-black font-black   rounded-xl hover:bg-white transition-all  text-xs"
                    >
                      Authorize & Activate Bridge
                    </button>
@@ -6774,9 +6691,9 @@ ${list}
 
       {/* Persistent Feedback Button */}
       <a
-        href="mailto:srscoll@gmail.com?subject=Alphasynth Beta Feedback&body=Stock I tested: %0D%0AWhat worked well: %0D%0AWhat needs improvement: %0D%0AFeatures I%27d like to see: "
-        className="fixed bottom-6 left-6 z-50 flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-bold text-gold hover:bg-gold/10 transition-all shadow-lg"
-        style={{ background: 'rgba(10,15,30,0.95)', border: '1px solid rgba(201,145,42,0.4)', textDecoration: 'none' }}
+        href="mailto:alphasynthit@gmail.com?subject=Alphasynth Beta Feedback&body=Stock I tested: %0D%0AWhat worked well: %0D%0AWhat needs improvement: %0D%0AFeatures I%27d like to see: "
+        className="look-feedback fixed bottom-6 left-6 z-50 flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-bold text-gold hover:bg-gold/10 transition-all shadow-lg"
+        style={{ background: '#14201a', border: '1px solid rgba(51,70,58,0.4)', textDecoration: 'none' }}
       >
         💬 Send Feedback
       </a>

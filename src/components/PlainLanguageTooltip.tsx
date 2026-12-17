@@ -15,13 +15,13 @@ export default function PlainLanguageTooltip({ label, explanation }: Props) {
       aria-label={`Explain ${label}`}
       aria-expanded={open}
       onClick={(event) => { event.stopPropagation(); setOpen((value) => !value); }}
-      className="rounded-full text-cyan-200/75 outline-none hover:text-cyan-100 focus-visible:ring-2 focus-visible:ring-cyan-300/60"
+      className="rounded-full text-cyan-200 outline-none hover:text-cyan-100 focus-visible:ring-2 focus-visible:ring-cyan-300/60"
     >
       <HelpCircle className="h-3.5 w-3.5" />
     </button>
     <span
       role="tooltip"
-      className={`${open ? "flex" : "hidden"} absolute left-0 top-full z-50 mt-2 w-64 rounded-xl border border-cyan-200/20 bg-[#07101e] p-3 text-left text-[11px] font-medium normal-case leading-relaxed tracking-normal text-zinc-200 shadow-2xl group-hover:flex`}
+      className={`${open ? "flex" : "hidden"} absolute left-0 top-full z-50 mt-2 w-64 rounded-xl border border-cyan-200/20 bg-app-surface p-3 text-left text-xs font-medium normal-case leading-relaxed tracking-normal text-zinc-200 shadow-2xl group-hover:flex`}
     >
       {explanation}
     </span>

@@ -88,7 +88,7 @@ export function canonicalEvidenceForSymbol(bundle: CanonicalEvidenceBundle, rawS
       validations: [],
       diagnostics: [{
         outcome: "no_approved_canonical_evidence",
-        detail: "This company is outside the currently approved canonical evidence gate. No FCS can be estimated.",
+        detail: "This company is outside the currently approved canonical evidence gate. No BCS can be estimated.",
       }],
     };
   }

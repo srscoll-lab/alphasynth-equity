@@ -6,12 +6,12 @@ const library = readFileSync(new URL("../src/components/FundamentalChangeLibrary
 
 assert.match(
   radar,
-  /onClick=\{\(\) => onBrowseLibrary\(company\.symbol\)\}[^>]*>.*View FCS &amp; lifecycle/s,
+  /onClick=\{\(\) => onBrowseLibrary\(record\.symbol\)\}[^>]*>.*View BCS &amp; lifecycle/s,
   "A lifecycle-ready Radar row must open the selected company in the FCS Library.",
 );
 assert.match(
   radar,
-  /onClick=\{\(\) => onBrowseLibrary\(company\.symbol\)\}[^>]*>View FCS review<\/button>/s,
+  /onClick=\{\(\) => onBrowseLibrary\(record\.symbol\)\}[^>]*>View BCS review<\/button>/s,
   "An FCS-ready Radar row must open the selected company in the FCS Library.",
 );
 

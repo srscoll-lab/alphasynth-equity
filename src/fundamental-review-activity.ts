@@ -79,5 +79,5 @@ export function startReviewActivityPolling() {
   return () => { window.clearInterval(timer); document.removeEventListener("visibilitychange", visible); window.removeEventListener("storage", storage); };
 }
 export function reviewActivityLabel(status: FundamentalReviewJob["status"]) {
-  return { not_started: "No review requested", queued: "Waiting to start", locating_evidence: "Finding evidence", validating_factors: "Checking four factors", scoring: "Calculating FCS", lifecycle_processing: "Checking lifecycle history", score_ready_lifecycle_pending: "FCS ready · lifecycle history pending", ready: "FCS and lifecycle ready", incomplete: "Review finished — no FCS generated", failed: "Review failed — processing stopped" }[status];
+  return { not_started: "No review requested", queued: "Waiting to start", locating_evidence: "Finding evidence", validating_factors: "Checking four factors", scoring: "Calculating BCS", lifecycle_processing: "Checking lifecycle history", score_ready_lifecycle_pending: "BCS ready · lifecycle history pending", ready: "BCS and lifecycle ready", incomplete: "Review finished — no BCS generated", failed: "Review failed — processing stopped" }[status];
 }

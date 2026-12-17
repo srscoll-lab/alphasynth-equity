@@ -468,13 +468,13 @@ export async function renderDossierPdf(payload: DossierPdfPayload): Promise<Buff
   const allClaims = Object.values(dossier.sections).flat();
   const supported = allClaims.filter((claim) => claim.status === "supported").length;
   const cards = [
-    ["FCS", fmt(bms?.score)], ["FCS LIFE-CYCLE", bms?.stage || "N/A"],
+    ["BCS", fmt(bms?.score)], ["BCS LIFE-CYCLE", bms?.stage || "N/A"],
     ["OFFICIAL SOURCES", fmt(dossier.sources.length)], ["SUPPORTED CLAIMS", fmt(supported)],
   ];
   cards.forEach(([label, value], index) => r.callout(label, value, r.margin + index * (cardWidth + cardGap), cardWidth));
   r.y += 58;
   r.heading("Investment-research orientation");
-  r.paragraph(`This dossier separates the Fundamental Change Score (FCS) for ${bms?.period || "the stated reporting period"} from subsequent company research. The FCS remains a dated, evidence-based assessment; later evidence is evaluated without rewriting the recorded score or lifecycle.`, { size: 9 });
+  r.paragraph(`This dossier separates the Business Change Score (BCS) for ${bms?.period || "the stated reporting period"} from subsequent company research. The BCS remains a dated, evidence-based assessment; later evidence is evaluated without rewriting the recorded score or lifecycle.`, { size: 9 });
   r.heading("Company history and identity");
   r.paragraph(enrichment?.executiveSummary?.companyHistory || "A concise verified company history was not available from the supplemental sources.", { color: enrichment?.executiveSummary?.companyHistory ? C.ink : C.slate });
   r.paragraph(enrichment?.promoterNames?.length
@@ -544,10 +544,10 @@ export async function renderDossierPdf(payload: DossierPdfPayload): Promise<Buff
       }))
     : (bms?.components || []).filter((item) => item.label.toLowerCase() !== "management").map((item) => ({ label: item.label, value: item.score, available: true }));
 
-  r.title("How the FCS was built", `Score based on ${bms?.period || "the stated reporting period"}. Bar height represents the normalized directional reading. Exact factor scores are printed only for high-confidence evidence; other readings use a directional band.`);
-  r.bars("The four parts of the Fundamental Change Score", componentBars, true, [C.green]);
+  r.title("How the BCS was built", `Score based on ${bms?.period || "the stated reporting period"}. Bar height represents the normalized directional reading. Exact factor scores are printed only for high-confidence evidence; other readings use a directional band.`);
+  r.bars("The four parts of the Business Change Score", componentBars, true, [C.green]);
   const coverageText = fcsFactors.length
-    ? `Comparable factor coverage: ${measuredFactors.length} of ${fcsFactors.length} factors, representing ${fmt(weightCoverage)}% of the overall score. N/A means previous and current figures were not both available; it is not neutral evidence. A high overall FCS must be interpreted alongside this coverage.`
+    ? `Comparable factor coverage: ${measuredFactors.length} of ${fcsFactors.length} factors, representing ${fmt(weightCoverage)}% of the overall score. N/A means previous and current figures were not both available; it is not neutral evidence. A high overall BCS must be interpreted alongside this coverage.`
     : "Comparable factor figures were not supplied. No factor-level conclusion should be inferred.";
   r.paragraph(coverageText, { size: 8, color: C.slate, bold: weightCoverage < 100 });
   const factorMetricText = (metric: BmsFactorAnalysis["factors"][number]["current"]["metrics"][number]) => {
@@ -573,7 +573,7 @@ export async function renderDossierPdf(payload: DossierPdfPayload): Promise<Buff
       : `${measurement.period || "Period unavailable"}: comparable figures not available`;
   };
   if (fcsFactors.length) {
-    r.heading("Four-part FCS explanation");
+    r.heading("Four-part BCS explanation");
     fcsFactors.forEach((factor, index) => {
       const definition = BMS_FACTOR_DEFINITIONS.find((item) => item.id === factor.id)!;
       const height = 68;
@@ -611,7 +611,7 @@ export async function renderDossierPdf(payload: DossierPdfPayload): Promise<Buff
     });
     r.paragraph("Only factors with comparable previous and current figures receive a momentum reading. A single dated observation is shown as current evidence only, without manufacturing a comparison. Missing factors are not treated as zero or neutral evidence.", { size: 7, color: C.slate });
   } else {
-    r.paragraph("Comparable figures for the four FCS factors were not supplied. No factor explanation has been added after the assessment.", { color: C.slate });
+    r.paragraph("Comparable figures for the four BCS factors were not supplied. No factor explanation has been added after the assessment.", { color: C.slate });
   }
 
   r.title("Market and financial evidence", usesOperatingProfit
@@ -622,7 +622,7 @@ export async function renderDossierPdf(payload: DossierPdfPayload): Promise<Buff
   r.table("Quarter-wise company performance", ["Period", "Basis", "Revenue Rs.Cr", `${profitLabel} Rs.Cr`, usesOperatingProfit ? "OPM %" : "EBITDA %", "PAT Rs.Cr", "EPS"], [20, 18, 22, 22, 18, 20, 14],
     financialRows.map((q) => [`${q.period}${q.sourceIds?.length ? ` [${q.sourceIds.join(", ")}]` : ""}`, q.basis, fmt(q.revenueCr), fmt(q.ebitdaCr), fmt(q.ebitdaMarginPct, "%"), fmt(q.patCr), fmt(q.eps)]));
 
-  r.title("Do later results support the FCS?", "This separate check asks whether subsequently published results and basic business-quality evidence support further investigation within the recorded FCS lifecycle. It does not recalculate the original FCS.");
+  r.title("Do later results support the BCS?", "This separate check asks whether subsequently published results and basic business-quality evidence support further investigation within the recorded BCS lifecycle. It does not recalculate the original BCS.");
   if (deliveryAssessment && deliveryCheck) {
     const direction = deliveryAssessment.deliveryDirection.replaceAll("_", " ").toUpperCase();
     const observedGates = deliveryCheck.input.qualityGates.filter((gate) => gate.result === "pass" || gate.result === "fail").length;
@@ -631,14 +631,14 @@ export async function renderDossierPdf(payload: DossierPdfPayload): Promise<Buff
     const confirmationGap = 8;
     const confirmationWidth = (r.width - confirmationGap * 3) / 4;
     [
-      ["FCS LIFE-CYCLE", lifecycleDisplay(deliveryAssessment.lifecycle).label],
+      ["BCS LIFE-CYCLE", lifecycleDisplay(deliveryAssessment.lifecycle).label],
       ["LATER-RESULTS READING", direction],
       ["RESULTS COVERAGE", `${fmt(deliveryAssessment.deliveryCoverage)}%`],
       ["QUALITY CHECKS COMPLETED", `${observedGates}/${deliveryCheck.input.qualityGates.length}`],
     ].forEach(([label, value], index) => r.callout(label, value, r.margin + index * (confirmationWidth + confirmationGap), confirmationWidth));
     r.y = confirmationY + 54;
     r.heading("Why this check exists");
-    r.paragraph(`The FCS lifecycle records how the company's fundamental change developed across comparable reporting-period checkpoints through ${bms?.period || deliveryCheck.input.lifecycleFreezeDate}. We then compare later published results with an earlier comparable reading and check whether basic financial, governance and operating-quality conditions have enough supporting evidence. The purpose is to prioritise research without rewriting history.`, { size: 8.5 });
+    r.paragraph(`The BCS lifecycle records how the company's fundamental change developed across comparable reporting-period checkpoints through ${bms?.period || deliveryCheck.input.lifecycleFreezeDate}. We then compare later published results with an earlier comparable reading and check whether basic financial, governance and operating-quality conditions have enough supporting evidence. The purpose is to prioritise research without rewriting history.`, { size: 8.5 });
     if (notDueGates) r.paragraph(`${notDueGates} balance-sheet check${notDueGates === 1 ? " is" : "s are"} not due for the latest quarter because this information is normally reviewed half-yearly. This is a reporting-timing status, not a pass, concern or zero score. The latest verified half-year or annual balance-sheet evidence should retain its original date.`, { size: 8, color: C.slate });
     r.table("Later-results comparison", ["Measure", "Previous", "Current", "Change", "Direction"], [38, 15, 15, 15, 17],
       deliveryAssessment.deliveryComponents.slice(0, 3).map((component) => [
@@ -649,12 +649,12 @@ export async function renderDossierPdf(payload: DossierPdfPayload): Promise<Buff
         component.direction.toUpperCase(),
       ]));
     r.heading("What the result means");
-    r.paragraph(`The FCS lifecycle through ${bms?.period || deliveryCheck.input.lifecycleFreezeDate} remains ${lifecycleDisplay(deliveryAssessment.lifecycle).label} (${lifecycleDisplay(deliveryAssessment.lifecycle).explanation}). The later-results reading is ${direction}, with ${fmt(deliveryAssessment.deliveryCoverage)}% results coverage. Business-quality status is ${deliveryAssessment.qualityStatus.replaceAll("_", " ")}. This can raise or lower research priority, but it cannot rewrite the recorded lifecycle or create a buy/sell conclusion.`, { size: 8.5, bold: true });
+    r.paragraph(`The BCS lifecycle through ${bms?.period || deliveryCheck.input.lifecycleFreezeDate} remains ${lifecycleDisplay(deliveryAssessment.lifecycle).label} (${lifecycleDisplay(deliveryAssessment.lifecycle).explanation}). The later-results reading is ${direction}, with ${fmt(deliveryAssessment.deliveryCoverage)}% results coverage. Business-quality status is ${deliveryAssessment.qualityStatus.replaceAll("_", " ")}. This can raise or lower research priority, but it cannot rewrite the recorded lifecycle or create a buy/sell conclusion.`, { size: 8.5, bold: true });
     r.table("How to interpret the checks", ["What the checks show", "What it means for research"], [36, 64], [
       ["Ahead delivery + all required checks met", "Higher priority within the same recorded lifecycle; investigate durability."],
       ["Mixed delivery", "Evidence points in opposing directions; retain for monitoring."],
       ["Behind delivery", "The momentum thesis may be weakening; require stronger subsequent evidence."],
-      ["Any required check not met", "Exclude from the refined shortlist while preserving the recorded FCS lifecycle."],
+      ["Any required check not met", "Exclude from the refined shortlist while preserving the recorded BCS lifecycle."],
       ["Limited coverage / unavailable checks", "Do not infer confirmation. Collect evidence and reassess after the next result."],
       ["Balance-sheet check not due", "Do not penalise the company. Carry the latest verified half-year or annual observation with its original date."],
     ]);
@@ -667,7 +667,7 @@ export async function renderDossierPdf(payload: DossierPdfPayload): Promise<Buff
     ]);
     r.paragraph(`Calculated later using information available through ${deliveryCheck.input.expectationFreezeDate}. This comparison was not recorded prospectively on the earlier date.`, { size: 7.5, color: C.slate });
   } else {
-    r.paragraph("Previous and current results were not sufficient for comparison. The recorded FCS lifecycle remains the only classification shown, and no later-results conclusion should be inferred.", { color: C.slate });
+    r.paragraph("Previous and current results were not sufficient for comparison. The recorded BCS lifecycle remains the only classification shown, and no later-results conclusion should be inferred.", { color: C.slate });
   }
 
   r.title("Material developments and risks", "The narrative is intentionally selective: only developments, operating evidence, commitments and risks that warrant investor attention are shown.");

@@ -85,7 +85,7 @@ export class FundamentalReviewService {
     } catch (error) {
       await this.transition(job, "failed", {
         failureCode: "QUEUE_ENQUEUE_FAILED",
-        message: "The review could not be queued. No FCS was generated.",
+        message: "The review could not be queued. No BCS was generated.",
       });
       throw error;
     }
@@ -197,7 +197,7 @@ export class FundamentalReviewService {
         return this.transition(job, "incomplete", {
           scoreResult: scorePayload,
           failureCode: "SCORE_NOT_PUBLISHABLE",
-          message: "Four factors were found, but the authoritative validator did not approve a publishable FCS.",
+          message: "Four factors were found, but the authoritative validator did not approve a publishable BCS.",
         });
       }
       job.scoreResult = { ...scorePayload, information_cutoff: job.informationCutoff };
@@ -206,10 +206,10 @@ export class FundamentalReviewService {
       await this.completeHistory(job, scoreHeaders, evidenceHeaders, documents, { candidates: qualifiedCandidates, validations });
       return this.transition(job, job.scoreResult.lifecycle_ready === true ? "ready" : "score_ready_lifecycle_pending", {
         message: job.scoreResult.lifecycle_ready === true
-          ? "FCS and three-period lifecycle are ready. The assessed reporting periods are shown in the report."
+          ? "BCS and three-period lifecycle are ready. The assessed reporting periods are shown in the report."
           : job.lastCompletedLifecycle
-            ? `Current FCS is ready. Latest-period history is incomplete; the last completed lifecycle ends ${job.lastCompletedLifecycle.latestPeriodEnd}.`
-            : "Current FCS is ready; lifecycle is unavailable because comparable quarterly FCS history is incomplete.",
+            ? `Current BCS is ready. Latest-period history is incomplete; the last completed lifecycle ends ${job.lastCompletedLifecycle.latestPeriodEnd}.`
+            : "Current BCS is ready; lifecycle is unavailable because comparable quarterly BCS history is incomplete.",
       });
     } catch (error) {
       return this.transition(job, "failed", {

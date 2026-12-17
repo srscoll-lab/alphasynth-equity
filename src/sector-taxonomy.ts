@@ -109,6 +109,6 @@ export function classifySectorTaxonomy(company: TaxonomyCompany): SectorTaxonomy
 
 export const sectorTaxonomyMetadata = {
   name: "AlphaSynth sector taxonomy v1",
-  versionDate: "2026-10-12",
-  description: "Official broad NSE industry labels supplemented by conservative, deterministic subsector and multi-label theme assignments.",
+  versionDate: "2026-12-16",
+  description: "Official broad NSE industry labels, with AlphaSynth labels for actively traded companies outside the NSE index lists, supplemented by conservative, deterministic subsector and multi-label theme assignments.",
 };

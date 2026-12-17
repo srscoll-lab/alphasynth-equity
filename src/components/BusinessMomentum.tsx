@@ -230,21 +230,21 @@ function priorYearComparison(period: string): string {
 
 function bmsDirectionText(company: BmsCompany): string {
   if (company.bms_change_reliability === "New signal") {
-    return "New FCS signal";
+    return "New BCS signal";
   }
 
   if (company.bms_change === null) {
-    return "No prior FCS comparison";
+    return "No prior BCS comparison";
   }
 
   const points = scorePointChange(company.bms_change);
   const sign = points > 0 ? "+" : "";
 
   if (company.bms_change_reliability === "Limited history") {
-    return `${sign}${points} FCS pts since last result`;
+    return `${sign}${points} BCS pts since last result`;
   }
 
-  return `${sign}${points} FCS pts since last result`;
+  return `${sign}${points} BCS pts since last result`;
 }
 
 function reliabilityLabel(company: BmsCompany): string | null {
@@ -458,7 +458,7 @@ function researchAction(company: BmsCompany) {
       priority: "MEDIUM",
       title: "Improvement Has Persisted",
       copy: "The initial improvement has survived confirmation, but further evidence is needed before treating it as a stronger acceleration signal.",
-      nextTrigger: "Look for another period of improving fundamentals or broader confirmation across the FCS factors.",
+      nextTrigger: "Look for another period of improving fundamentals or broader confirmation across the BCS factors.",
       tone: "amber",
     };
   }
@@ -489,7 +489,7 @@ function researchAction(company: BmsCompany) {
     state: "STAND ASIDE",
     priority: "LOW",
     title: "No Active Momentum Signal",
-    copy: "Current FCS evidence does not justify prioritising this company for momentum research.",
+    copy: "Current BCS evidence does not justify prioritising this company for momentum research.",
     nextTrigger: "Revisit if a future result produces a meaningful positive change in the underlying business factors.",
     tone: "zinc",
   };
@@ -799,7 +799,7 @@ export default function BusinessMomentum({
         y += 1;
       });
 
-      drawBars("Fundamental Change Score components", [
+      drawBars("Business Change Score components", [
         { label: "Earnings", value: score100(selected?.earnings || 0) },
         { label: "Economics", value: score100(selected?.economics || 0) },
         { label: "Execution", value: score100(selected?.execution || 0) },
@@ -981,16 +981,16 @@ export default function BusinessMomentum({
 
     try {
       const response = await fetch("/api/bms/lifecycle");
-      if (!response.ok) throw new Error("Fundamental Change service unavailable");
+      if (!response.ok) throw new Error("Business Change service unavailable");
 
       const contentType = response.headers.get("content-type") || "";
       if (!contentType.includes("application/json")) {
-        throw new Error("The Fundamental Change API is not connected in this local preview. Open Signal Tracker to review the frozen study.");
+        throw new Error("The Business Change API is not connected in this local preview. Open Signal Tracker to review the frozen study.");
       }
       const payload: BmsResponse = await response.json();
       setData(payload);
     } catch (err: any) {
-      setError(err?.message || "Unable to load Fundamental Change data");
+      setError(err?.message || "Unable to load Business Change data");
     } finally {
       setLoading(false);
     }
@@ -1319,7 +1319,7 @@ export default function BusinessMomentum({
   }
 
   return (
-    <section className="relative overflow-hidden border-b border-app-border bg-[#080b12]">
+    <section className="relative overflow-hidden border-b border-app-border bg-app-surface">
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute -top-40 left-[12%] w-[560px] h-[560px] rounded-full bg-emerald-500/10 blur-[150px]" />
         <div className="absolute top-0 right-[4%] w-[460px] h-[460px] rounded-full bg-sky-500/[0.07] blur-[140px]" />
@@ -1332,10 +1332,10 @@ export default function BusinessMomentum({
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-emerald-400/20 bg-emerald-400/5 text-emerald-300 text-[10px] font-black uppercase tracking-[0.22em] mb-6"
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-emerald-400/20 bg-emerald-400/5 text-emerald-300 text-xs font-black   mb-6"
             >
               <Activity className="w-3.5 h-3.5" />
-              Fundamental Change Intelligence
+              Business Change Intelligence
             </motion.div>
 
             <motion.h1
@@ -1352,14 +1352,14 @@ export default function BusinessMomentum({
             </motion.h1>
 
             <p className="max-w-2xl text-zinc-400 text-base md:text-lg leading-relaxed">
-              AlphaSynth combines market recognition with evidence-qualified business analysis. Use the Momentum Radar to discover companies, the four-factor Fundamental Change Score to verify reported business change, and Lifecycle V2.1 to follow whether that change persists, recovers or fades.
+              AlphaSynth combines market recognition with evidence-qualified business analysis. Use the Momentum Radar to discover companies, the four-factor Business Change Score to verify reported business change, and Lifecycle V2.1 to follow whether that change persists, recovers or fades.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <button type="button" onClick={onOpenMomentum} className="inline-flex items-center gap-2 rounded-xl border border-cyan-300/30 bg-cyan-300/[0.10] px-4 py-3 text-[10px] font-black uppercase tracking-[0.14em] text-cyan-100 hover:bg-cyan-300/[0.16]">
+              <button type="button" onClick={onOpenMomentum} className="inline-flex items-center gap-2 rounded-xl border border-cyan-300/30 bg-cyan-300/[0.10] px-4 py-3 text-xs font-black   text-cyan-100 hover:bg-cyan-300/[0.16]">
                 <TrendingUp className="h-4 w-4" /> Explore Momentum Radar <ArrowRight className="h-3.5 w-3.5" />
               </button>
-              <button type="button" onClick={onOpenTracker} className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-[10px] font-black uppercase tracking-[0.14em] text-zinc-200 hover:bg-white/[0.08]">
-                <Layers3 className="h-4 w-4" /> Open FCS &amp; Lifecycle <ArrowRight className="h-3.5 w-3.5" />
+              <button type="button" onClick={onOpenTracker} className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-xs font-black   text-zinc-200 hover:bg-white/[0.08]">
+                <Layers3 className="h-4 w-4" /> Open BCS &amp; Lifecycle <ArrowRight className="h-3.5 w-3.5" />
               </button>
             </div>
           </div>
@@ -1368,8 +1368,8 @@ export default function BusinessMomentum({
             <div className="rounded-3xl border border-white/10 bg-white/[0.035] backdrop-blur-xl p-6 shadow-2xl">
               <div className="flex items-center justify-between mb-5">
                 <div>
-                  <p className="text-[10px] uppercase tracking-[0.2em] font-black text-zinc-500">
-                    FCS Coverage
+                  <p className="text-xs   font-black text-zinc-500">
+                    BCS Coverage
                   </p>
                   <p className="text-sm text-zinc-300 mt-1">
                     Four-factor-qualified companies available to study
@@ -1379,7 +1379,7 @@ export default function BusinessMomentum({
                 <button
                   onClick={loadBms}
                   className="p-2 rounded-xl border border-white/10 hover:bg-white/5 transition-colors"
-                  title="Refresh Fundamental Change data"
+                  title="Refresh Business Change data"
                 >
                   <RefreshCw
                     className={`w-4 h-4 text-zinc-400 ${
@@ -1417,11 +1417,11 @@ export default function BusinessMomentum({
         <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-3 mb-8">
           {[
             { icon: TrendingUp, step: "01 · Discover", title: "Market recognition", copy: "Scan 477 companies for trend, relative strength, liquidity and segment-aware momentum. This prioritises research; it does not predict returns.", tone: "text-cyan-300" },
-            { icon: ShieldCheck, step: "02 · Verify", title: "Fundamental Change Score", copy: "Test earnings, economics, execution and balance-sheet change using comparable, source-qualified evidence. Calculated with the BMS V2 methodology.", tone: "text-emerald-300" },
+            { icon: ShieldCheck, step: "02 · Verify", title: "Business Change Score", copy: "Test earnings, economics, execution and balance-sheet change using comparable, source-qualified evidence. Calculated with the BMS V2 methodology.", tone: "text-emerald-300" },
             { icon: Layers3, step: "03 · Follow", title: "Lifecycle V2.1", copy: "Track reported business change across comparable periods, including improvement, recovery, no clear trend and recent weakening.", tone: "text-violet-300" },
             { icon: Eye, step: "04 · Investigate", title: "Evidence and research", copy: "Open the underlying comparisons, qualifications and company research before forming a view.", tone: "text-gold" },
           ].map(({ icon: Icon, step, title, copy, tone }) => <div key={step} className="rounded-2xl border border-white/10 bg-white/[0.025] p-4">
-            <div className={`flex items-center gap-2 text-[9px] font-black uppercase tracking-[0.16em] ${tone}`}><Icon className="h-4 w-4" />{step}</div>
+            <div className={`flex items-center gap-2 text-xs font-black   ${tone}`}><Icon className="h-4 w-4" />{step}</div>
             <h2 className="mt-3 text-base font-semibold text-white">{title}</h2>
             <p className="mt-2 text-xs leading-relaxed text-zinc-500">{copy}</p>
           </div>)}
@@ -1443,7 +1443,7 @@ export default function BusinessMomentum({
                     : "border-white/10 bg-white/[0.025] hover:bg-white/[0.045]"
                 }`}
               >
-                <p className="text-[9px] uppercase tracking-[0.18em] font-black text-zinc-500">
+                <p className="text-xs   font-black text-zinc-500">
                   {stage.label}
                 </p>
                 <p className="text-2xl font-mono font-bold text-white mt-1">
@@ -1462,10 +1462,10 @@ export default function BusinessMomentum({
           </div>
         ) : (
           <div className="grid lg:grid-cols-[1.12fr_.88fr] gap-6">
-            <div className="rounded-3xl border border-white/10 bg-[#0d1119]/90 overflow-hidden">
+            <div className="rounded-3xl border border-white/10 bg-app-surface overflow-hidden">
               <div className="px-6 py-5 border-b border-white/10 flex items-center justify-between">
                 <div>
-                  <p className="text-[10px] uppercase tracking-[0.2em] font-black text-gold">
+                  <p className="text-xs   font-black text-gold">
                     Momentum Lifecycle Radar
                   </p>
                   <h2 className="text-xl font-semibold text-white mt-1">
@@ -1485,7 +1485,7 @@ export default function BusinessMomentum({
                   value={searchTerm}
                   onChange={(event) => setSearchTerm(event.target.value)}
                   placeholder="Search symbol or company..."
-                  className="w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-white placeholder:text-zinc-600 outline-none focus:border-emerald-400/30 focus:bg-white/[0.025] transition-all"
+                  className="w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-white placeholder:text-zinc-500 outline-none focus:border-emerald-400/30 focus:bg-white/[0.025] transition-all"
                 />
               </div>
 
@@ -1511,7 +1511,7 @@ export default function BusinessMomentum({
                           : "hover:bg-white/[0.025]"
                       }`}
                     >
-                      <span className="w-7 text-xs font-mono text-zinc-600">
+                      <span className="w-7 text-xs font-mono text-zinc-500">
                         {String(index + 1).padStart(2, "0")}
                       </span>
 
@@ -1522,14 +1522,14 @@ export default function BusinessMomentum({
                           </span>
 
                           <span
-                            className={`px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider border ${momentumStageClass(company)}`}
+                            className={`px-2 py-0.5 rounded-lg text-xs font-black   border ${momentumStageClass(company)}`}
                           >
                             {momentumStageLabel(company)}
                           </span>
 
                           {reliabilityLabel(company) && (
                             <span
-                              className={`px-2 py-0.5 rounded-full text-[8px] font-black uppercase tracking-wider border ${reliabilityClass(company)}`}
+                              className={`px-2 py-0.5 rounded-lg text-xs font-black   border ${reliabilityClass(company)}`}
                             >
                               {reliabilityLabel(company)}
                             </span>
@@ -1538,7 +1538,7 @@ export default function BusinessMomentum({
                           {company.reversal_warning &&
                             company.reversal_warning !== "None" && (
                               <span
-                                className={`px-2 py-0.5 rounded-full text-[8px] font-black uppercase tracking-wider border ${reversalClass(company)}`}
+                                className={`px-2 py-0.5 rounded-lg text-xs font-black   border ${reversalClass(company)}`}
                               >
                                 {company.reversal_warning} REVERSAL
                               </span>
@@ -1565,8 +1565,8 @@ export default function BusinessMomentum({
                       </div>
 
                       <div className="text-right">
-                        <p className="text-[9px] uppercase tracking-widest text-zinc-600 font-black">
-                          FCS
+                        <p className="text-xs   text-zinc-500 font-black">
+                          BCS
                         </p>
                         <p className={`text-xl font-mono font-bold ${
                           company.fading_warning ? "text-amber-300" : "text-emerald-300"
@@ -1575,7 +1575,7 @@ export default function BusinessMomentum({
                         </p>
                       </div>
 
-                      <ArrowRight className="w-4 h-4 text-zinc-600" />
+                      <ArrowRight className="w-4 h-4 text-zinc-500" />
                     </button>
                   ))}
 
@@ -1608,12 +1608,12 @@ export default function BusinessMomentum({
               </div>
             </div>
 
-            <div className="rounded-3xl border border-white/10 bg-gradient-to-b from-[#111720] to-[#0b0e14] p-7 min-h-[520px]">
+            <div className="rounded-3xl border border-white/10 bg-gradient-to-b from-app-surface to-app-surface p-7 min-h-[520px]">
               {selected && action && selectedMeta ? (
                 <>
                   <div className="flex items-start justify-between gap-4 mb-6">
                     <div>
-                      <p className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-300 mb-2">
+                      <p className="text-xs font-black   text-emerald-300 mb-2">
                         Momentum Snapshot
                       </p>
                       <h2 className="text-3xl font-display font-semibold text-white">
@@ -1621,7 +1621,7 @@ export default function BusinessMomentum({
                       </h2>
                       <div className="flex flex-wrap items-center gap-2 mt-2">
                         <span
-                          className={`px-3 py-1.5 rounded-full border text-[11px] uppercase tracking-[0.08em] font-black ${momentumStageClass(selected)}`}
+                          className={`px-3 py-1.5 rounded-lg border text-xs   font-black ${momentumStageClass(selected)}`}
                         >
                           {selectedStage}
                         </span>
@@ -1636,19 +1636,19 @@ export default function BusinessMomentum({
                           ? "border-amber-400/25 bg-amber-400/[0.07]"
                           : "border-emerald-400/20 bg-emerald-400/[0.06]"
                       }`}>
-                        <span className={`text-[11px] font-black text-center leading-tight px-2 ${
+                        <span className={`text-xs font-black text-center leading-tight px-2 ${
                           selectedIsFading ? "text-amber-300" : "text-emerald-300"
                         }`}>
                           {selectedSnapshotLabel}
                         </span>
-                        <span className="text-[9px] uppercase tracking-[0.12em] font-semibold text-zinc-400 text-center leading-tight">
+                        <span className="text-xs   font-semibold text-zinc-400 text-center leading-tight">
                           {selectedIsFading ? "DIRECTION SINCE LAST RESULT" : "CURRENT FUNDAMENTAL MOMENTUM"}
                         </span>
                       </div>
 
                         {selectedBmsChange !== null && (
                           <span
-                            className={`text-[9px] font-mono ${selectedBmsChange > 0
+                            className={`text-xs font-mono ${selectedBmsChange > 0
                                 ? "text-emerald-300"
                                 : selectedBmsChange < 0
                                   ? "text-amber-300"
@@ -1667,13 +1667,13 @@ export default function BusinessMomentum({
                   </div>
 
                   <div className="mb-5 px-1">
-                    <p className="text-[11px] text-zinc-400 leading-relaxed max-w-2xl">
+                    <p className="text-xs text-zinc-400 leading-relaxed max-w-2xl">
                       <span className="font-bold text-zinc-300">
-                        What FCS means:{" "}
+                        What BCS means:{" "}
                       </span>
                       {selectedIsFading ? (
                         <>
-                          The current Fundamental Change Score remains above neutral, but it has <span className="font-bold text-amber-300">weakened materially since the last result</span>. The lifecycle therefore shows recent weakening.
+                          The current Business Change Score remains above neutral, but it has <span className="font-bold text-amber-300">weakened materially since the last result</span>. The lifecycle therefore shows recent weakening.
                         </>
                       ) : (
                         <>
@@ -1682,8 +1682,8 @@ export default function BusinessMomentum({
                       )}
                     </p>
 
-                    <p className="text-[9px] text-zinc-500 mt-1.5 leading-relaxed">
-                      Lifecycle shows <span className="font-bold text-zinc-400">how reported fundamental change is evolving across successive results</span> — improvement, sustained strength, no clear trend or recent weakening. It combines current FCS strength, movement in FCS since the last result and evidence maturity. It is <span className="font-bold text-zinc-400">not a company-quality, valuation or investment recommendation.</span>
+                    <p className="text-xs text-zinc-500 mt-1.5 leading-relaxed">
+                      Lifecycle shows <span className="font-bold text-zinc-400">how reported fundamental change is evolving across successive results</span> — improvement, sustained strength, no clear trend or recent weakening. It combines current BCS strength, movement in BCS since the last result and evidence maturity. It is <span className="font-bold text-zinc-400">not a company-quality, valuation or investment recommendation.</span>
                     </p>
                   </div>
 
@@ -1693,8 +1693,8 @@ export default function BusinessMomentum({
                         ? "border-amber-400/15 bg-amber-400/[0.035]"
                         : "border-emerald-400/15 bg-emerald-400/[0.035]"
                     }`}>
-                      <p className="text-[9px] uppercase tracking-[0.18em] font-black text-zinc-500">
-                        Current FCS Level
+                      <p className="text-xs   font-black text-zinc-500">
+                        Current BCS Level
                       </p>
                       <div className="flex items-end gap-2 mt-2">
                         <span className={`text-2xl font-mono font-bold ${
@@ -1702,18 +1702,18 @@ export default function BusinessMomentum({
                         }`}>
                           {score100(selected.bms)}
                         </span>
-                        <span className="text-[10px] font-bold text-zinc-400 mb-1">
+                        <span className="text-xs font-bold text-zinc-400 mb-1">
                           {selectedIsFading ? `${selectedMomentum} LEVEL · WEAKENING` : selectedMomentum}
                         </span>
                       </div>
-                      <p className="text-[10px] text-zinc-500 mt-2 leading-relaxed">
+                      <p className="text-xs text-zinc-500 mt-2 leading-relaxed">
                         Based on {selected.period} vs{" "}
                         {priorYearComparison(selected.period)} fundamentals
                       </p>
                     </div>
 
                     <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-4">
-                      <p className="text-[9px] uppercase tracking-[0.18em] font-black text-zinc-500">
+                      <p className="text-xs   font-black text-zinc-500">
                         Momentum Direction
                       </p>
                       <p className={`text-sm font-bold mt-2 ${
@@ -1725,28 +1725,28 @@ export default function BusinessMomentum({
                       }`}>
                         {bmsDirectionText(selected)}
                       </p>
-                      <p className="text-[10px] text-zinc-500 mt-2 leading-relaxed">
+                      <p className="text-xs text-zinc-500 mt-2 leading-relaxed">
                         {selected.previous_bms !== null
-                          ? `Previous FCS ${score100(selected.previous_bms)} → Current FCS ${score100(selected.bms)}`
-                          : "Prior FCS unavailable"}
+                          ? `Previous BCS ${score100(selected.previous_bms)} → Current BCS ${score100(selected.bms)}`
+                          : "Prior BCS unavailable"}
                       </p>
                     </div>
 
                     <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-4">
-                      <p className="text-[9px] uppercase tracking-[0.18em] font-black text-zinc-500">
+                      <p className="text-xs   font-black text-zinc-500">
                         Lifecycle & Evidence
                       </p>
                       <p className="text-sm font-bold text-white mt-2">
                         {selectedStage}
                       </p>
-                      <p className="text-[10px] text-zinc-500 mt-2 leading-relaxed">
+                      <p className="text-xs text-zinc-500 mt-2 leading-relaxed">
                         Evidence: {selected.evidence_strength || `${selected.evidence_count} points`}
                       </p>
 
                       <div className="flex flex-wrap gap-2 mt-3">
                         {reliabilityLabel(selected) && (
                           <span
-                            className={`px-2 py-1 rounded-lg text-[8px] font-black uppercase tracking-wider border ${reliabilityClass(selected)}`}
+                            className={`px-2 py-1 rounded-lg text-xs font-black   border ${reliabilityClass(selected)}`}
                           >
                             {reliabilityLabel(selected)}
                           </span>
@@ -1755,7 +1755,7 @@ export default function BusinessMomentum({
                         {selected.reversal_warning &&
                           selected.reversal_warning !== "None" && (
                             <span
-                              className={`px-2 py-1 rounded-lg text-[8px] font-black uppercase tracking-wider border ${reversalClass(selected)}`}
+                              className={`px-2 py-1 rounded-lg text-xs font-black   border ${reversalClass(selected)}`}
                             >
                               {selected.reversal_warning} REVERSAL WARNING
                             </span>
@@ -1767,11 +1767,11 @@ export default function BusinessMomentum({
                   <div className="rounded-2xl border border-sky-400/15 bg-sky-400/[0.025] p-4 mb-6">
                     <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
                       <div>
-                        <p className="text-[9px] uppercase tracking-[0.18em] font-black text-zinc-500">
+                        <p className="text-xs   font-black text-zinc-500">
                           Market Context
                         </p>
 
-                        <p className="text-[10px] text-zinc-500 mt-1">
+                        <p className="text-xs text-zinc-500 mt-1">
                           Price performance is context only — not a valuation or investment signal.
                         </p>
                       </div>
@@ -1781,7 +1781,7 @@ export default function BusinessMomentum({
                         !marketContext.unavailable &&
                         marketContext.price && (
                           <div className="text-right">
-                            <p className="text-[9px] uppercase tracking-wider text-zinc-600">
+                            <p className="text-xs   text-zinc-500">
                               Current Price
                             </p>
                             <p className="text-lg font-mono font-bold text-white">
@@ -1794,12 +1794,12 @@ export default function BusinessMomentum({
                     {marketContextLoading ? (
                       <div className="py-5 text-center">
                         <RefreshCw className="w-4 h-4 animate-spin text-zinc-500 mx-auto mb-2" />
-                        <p className="text-[10px] text-zinc-600">
+                        <p className="text-xs text-zinc-500">
                           Loading market context…
                         </p>
                       </div>
                     ) : marketContext?.unavailable ? (
-                      <p className="text-[10px] text-zinc-600 py-3">
+                      <p className="text-xs text-zinc-500 py-3">
                         Market performance is temporarily unavailable.
                       </p>
                     ) : marketContext?.periods ? (
@@ -1815,7 +1815,7 @@ export default function BusinessMomentum({
                               key={label}
                               className="rounded-xl border border-white/[0.07] bg-black/20 p-3"
                             >
-                              <p className="text-[9px] font-black tracking-wider text-zinc-500">
+                              <p className="text-xs font-black  text-zinc-500">
                                 {label}
                               </p>
 
@@ -1827,12 +1827,12 @@ export default function BusinessMomentum({
                                 {formatReturn(period?.stockReturn)}
                               </p>
 
-                              <p className="text-[9px] text-zinc-600 mt-2">
+                              <p className="text-xs text-zinc-500 mt-2">
                                 Nifty {formatReturn(period?.niftyReturn)}
                               </p>
 
                               <p
-                                className={`text-[9px] font-bold mt-1 ${returnClass(
+                                className={`text-xs font-bold mt-1 ${returnClass(
                                   period?.relativeReturn
                                 )}`}
                               >
@@ -1843,11 +1843,11 @@ export default function BusinessMomentum({
                         </div>
 
                         <div className="mt-3 pt-3 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-2">
-                          <p className="text-[9px] text-zinc-600">
+                          <p className="text-xs text-zinc-500">
                             Relative return = stock return minus Nifty 50 return
                           </p>
 
-                          <p className="text-[9px] text-zinc-600">
+                          <p className="text-xs text-zinc-500">
                             Source: Yahoo Finance · delayed market data
                           </p>
                         </div>
@@ -1857,10 +1857,10 @@ export default function BusinessMomentum({
 
                   <div className="rounded-2xl border border-white/10 bg-black/20 p-4 mb-6">
                     <div className="flex items-center justify-between mb-3">
-                      <span className="text-[9px] uppercase tracking-[0.18em] font-black text-zinc-500">
+                      <span className="text-xs   font-black text-zinc-500">
                         Momentum Trajectory
                       </span>
-                      <span className="text-[10px] text-zinc-600">
+                      <span className="text-xs text-zinc-500">
                         <span className="text-zinc-500">Persistence: </span>
                         {selected.improving_streak > 0
                           ? `${selected.improving_streak} consecutive improving ${selected.improving_streak === 1 ? "quarter" : "quarters"}`
@@ -1886,10 +1886,10 @@ export default function BusinessMomentum({
                               }}
                             />
                           </div>
-                          <p className="text-center text-[9px] text-zinc-600 mt-2">
+                          <p className="text-center text-xs text-zinc-500 mt-2">
                             {point.period}
                           </p>
-                          <p className="text-center text-[8px] font-bold text-zinc-400 uppercase leading-tight">
+                          <p className="text-center text-xs font-bold text-zinc-400  leading-tight">
                             {fundamentalMomentumLabel(point.bms)}
                           </p>
                         </div>
@@ -1922,7 +1922,7 @@ export default function BusinessMomentum({
                   <div className="mt-6 rounded-2xl border border-emerald-400/15 bg-emerald-400/[0.035] p-5">
                     <div className="flex items-center gap-2 mb-3">
                       <Sparkles className="w-4 h-4 text-emerald-300" />
-                      <span className="text-[10px] uppercase tracking-[0.18em] font-black text-emerald-300">
+                      <span className="text-xs   font-black text-emerald-300">
                         What changed
                       </span>
                     </div>
@@ -1947,12 +1947,12 @@ export default function BusinessMomentum({
                     <div className="flex items-center justify-between gap-3 mb-4">
                       <div className="flex items-center gap-2">
                         <TrendingUp className="w-4 h-4 text-gold" />
-                        <span className="text-[10px] uppercase tracking-[0.18em] font-black text-gold">
+                        <span className="text-xs   font-black text-gold">
                           Momentum Brief
                         </span>
                       </div>
 
-                      <span className="px-2 py-1 rounded-lg border border-white/10 bg-white/[0.04] text-[9px] font-black tracking-widest text-zinc-300">
+                      <span className="px-2 py-1 rounded-lg border border-white/10 bg-white/[0.04] text-xs font-black  text-zinc-300">
                         RESEARCH PRIORITY: {action.priority}
                       </span>
                     </div>
@@ -1966,7 +1966,7 @@ export default function BusinessMomentum({
                         ? "border-amber-400/20 bg-amber-400/[0.06]"
                         : "border-white/10 bg-white/[0.025]"
                     }`}>
-                      <p className={`text-[11px] font-black uppercase tracking-[0.18em] ${
+                      <p className={`text-xs font-black   ${
                         action.tone === "emerald"
                           ? "text-emerald-300"
                           : action.tone === "rose"
@@ -1988,7 +1988,7 @@ export default function BusinessMomentum({
                     </div>
 
                     <div className="mt-4 border-t border-white/[0.07] pt-4">
-                      <p className="text-[9px] uppercase tracking-[0.18em] font-black text-zinc-500 mb-2">
+                      <p className="text-xs   font-black text-zinc-500 mb-2">
                         What would change the signal?
                       </p>
                       <p className="text-sm text-zinc-300 leading-relaxed">
@@ -2000,7 +2000,7 @@ export default function BusinessMomentum({
                   <div className="mt-6 rounded-2xl border border-gold/15 bg-gold/[0.025] p-4">
                     <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
                       <div className="max-w-xl">
-                        <p className="text-[9px] uppercase tracking-[0.18em] font-black text-zinc-500">
+                        <p className="text-xs   font-black text-zinc-500">
                           Further Investigation
                         </p>
 
@@ -2013,7 +2013,7 @@ export default function BusinessMomentum({
                       <div className="flex flex-wrap gap-2">
                         <button
                           onClick={() => setEvidenceOpen(true)}
-                          className="flex items-center justify-center gap-2 rounded-xl border border-blue-400/30 bg-blue-400/[0.08] text-blue-300 px-4 py-3 text-[10px] font-black uppercase tracking-[0.14em] transition-all hover:bg-blue-400/[0.14]"
+                          className="flex items-center justify-center gap-2 rounded-xl border border-blue-400/30 bg-blue-400/[0.08] text-blue-300 px-4 py-3 text-xs font-black   transition-all hover:bg-blue-400/[0.14]"
                         >
                           View Evidence Report
                           <Eye className="w-4 h-4" />
@@ -2021,7 +2021,7 @@ export default function BusinessMomentum({
 
                         <button
                           onClick={() => onDeepDive?.(selected)}
-                          className={`flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-[10px] font-black uppercase tracking-[0.14em] transition-all ${
+                          className={`flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-black   transition-all ${
                             selectedStage === "EMERGING" ||
                             selectedStage === "BUILDING"
                               ? "border border-gold/40 bg-gold text-black hover:bg-gold/90"
@@ -2035,12 +2035,12 @@ export default function BusinessMomentum({
                     </div>
 
                     <div className="grid md:grid-cols-2 gap-2 mt-4 pt-4 border-t border-white/[0.06]">
-                      <p className="text-[9px] text-zinc-600 leading-relaxed">
+                      <p className="text-xs text-zinc-500 leading-relaxed">
                         <span className="font-bold text-zinc-500">Evidence Report:</span>{" "}
                         See how the signal was built, what supports it and what remains uncertain.
                       </p>
 
-                      <p className="text-[9px] text-zinc-600 leading-relaxed">
+                      <p className="text-xs text-zinc-500 leading-relaxed">
                         <span className="font-bold text-zinc-500">Deep Dive:</span>{" "}
                         Full company, valuation, sector, earnings and risk research.
                       </p>
@@ -2051,11 +2051,11 @@ export default function BusinessMomentum({
                     <div className="mt-4 rounded-2xl border border-emerald-400/15 bg-emerald-400/[0.025] p-5">
                       <div className="flex items-center justify-between gap-3 mb-4">
                         <div>
-                          <p className="text-[9px] uppercase tracking-[0.18em] font-black text-emerald-300">
+                          <p className="text-xs   font-black text-emerald-300">
                             Signal Investigation
                           </p>
 
-                          <p className="text-[10px] text-zinc-500 mt-1">
+                          <p className="text-xs text-zinc-500 mt-1">
                             Why AlphaSynth flagged {selected.symbol} now
                           </p>
                         </div>
@@ -2068,9 +2068,9 @@ export default function BusinessMomentum({
                       {researchLoading && (
                         <div className="py-4">
                           <p className="text-sm text-zinc-400">
-                            Investigating the Fundamental Change signal…
+                            Investigating the Business Change signal…
                           </p>
-                          <p className="text-[10px] text-zinc-600 mt-2">
+                          <p className="text-xs text-zinc-500 mt-2">
                             Reviewing supporting evidence, challenges and what to watch next.
                           </p>
                         </div>
@@ -2137,15 +2137,15 @@ export default function BusinessMomentum({
                     <div className="mt-4 rounded-2xl border border-blue-400/15 bg-blue-400/[0.025] p-5">
                       <div className="flex items-center justify-between gap-3">
                         <div>
-                          <p className="text-[9px] uppercase tracking-[0.18em] font-black text-blue-300">Research Dossier · PDF</p>
-                          <p className="mt-1 text-[9px] text-zinc-600">How the signal was built, later-results comparison, financial evidence and cited sources</p>
+                          <p className="text-xs   font-black text-blue-300">Research Dossier · PDF</p>
+                          <p className="mt-1 text-xs text-zinc-500">How the signal was built, later-results comparison, financial evidence and cited sources</p>
                         </div>
                         {dossier && (
                           <button
                             type="button"
                             onClick={downloadDossierPdf}
                             disabled={!dossierReadiness?.ready}
-                            className="flex items-center gap-1.5 rounded-lg border border-blue-400/25 px-3 py-2 text-[9px] font-black uppercase tracking-wider text-blue-300 transition-colors hover:bg-blue-400/10 disabled:cursor-not-allowed disabled:border-zinc-700 disabled:text-zinc-600 disabled:hover:bg-transparent"
+                            className="flex items-center gap-1.5 rounded-lg border border-blue-400/25 px-3 py-2 text-xs font-black   text-blue-300 transition-colors hover:bg-blue-400/10 disabled:cursor-not-allowed disabled:border-zinc-700 disabled:text-zinc-500 disabled:hover:bg-transparent"
                           >
                             <Download className="h-3.5 w-3.5" /> {dossierReadiness?.ready ? "Download PDF" : "PDF not ready"}
                           </button>
@@ -2155,8 +2155,8 @@ export default function BusinessMomentum({
                       {dossierError && <p className="mt-3 text-sm text-red-300">{dossierError}</p>}
                       {dossier && dossierReadiness && !dossierReadiness.ready && (
                         <div className="mt-3 rounded-xl border border-amber-400/20 bg-amber-400/[0.04] p-3">
-                          <p className="text-[10px] font-bold text-amber-200">The evidence is not complete enough for a defensible PDF.</p>
-                          <ul className="mt-2 space-y-1 text-[9px] text-zinc-500">
+                          <p className="text-xs font-bold text-amber-200">The evidence is not complete enough for a defensible PDF.</p>
+                          <ul className="mt-2 space-y-1 text-xs text-zinc-500">
                             {dossierReadiness.reasons.slice(0, 5).map((reason) => <li key={reason}>- {reason}</li>)}
                           </ul>
                         </div>
@@ -2171,7 +2171,7 @@ export default function BusinessMomentum({
                             ].map(([label, value]) => (
                               <div key={label} className="rounded-xl border border-white/[0.06] bg-white/[0.02] px-3 py-2.5">
                                 <p className="text-base font-black text-zinc-100">{value}</p>
-                                <p className="text-[8px] font-bold uppercase tracking-wider text-zinc-600">{label}</p>
+                                <p className="text-xs font-bold   text-zinc-500">{label}</p>
                               </div>
                             ))}
                           </div>
@@ -2179,17 +2179,17 @@ export default function BusinessMomentum({
                             <section className="rounded-xl border border-emerald-400/15 bg-emerald-400/[0.035] p-3">
                               <div className="flex items-start justify-between gap-3">
                                 <div>
-                                  <h4 className="text-[9px] font-black uppercase tracking-widest text-emerald-300">Later-results check</h4>
-                          <p className="mt-1 text-[10px] text-zinc-500">Later published results are compared with the earlier reading; the recorded BMS V1 methodology lifecycle remains unchanged.</p>
+                                  <h4 className="text-xs font-black   text-emerald-300">Later-results check</h4>
+                          <p className="mt-1 text-xs text-zinc-500">Later published results are compared with the earlier reading; the recorded BMS V1 methodology lifecycle remains unchanged.</p>
                                 </div>
                                 <div className="text-right">
-                                  <p className="text-sm font-black uppercase text-zinc-100">{dossierDeliveryCheck.assessment.deliveryDirection.replaceAll("_", " ")}</p>
-                                  <p className="text-[8px] uppercase tracking-wider text-zinc-600">{dossierDeliveryCheck.assessment.deliveryCoverage}% coverage</p>
+                                  <p className="text-sm font-black  text-zinc-100">{dossierDeliveryCheck.assessment.deliveryDirection.replaceAll("_", " ")}</p>
+                                  <p className="text-xs   text-zinc-500">{dossierDeliveryCheck.assessment.deliveryCoverage}% coverage</p>
                                 </div>
                               </div>
                               <div className="mt-3 space-y-2">
                                 {dossierDeliveryCheck.assessment.deliveryComponents.slice(0, 3).map((component) => (
-                                  <div key={component.id} className="grid grid-cols-[1fr_auto] items-center gap-3 text-[10px]">
+                                  <div key={component.id} className="grid grid-cols-[1fr_auto] items-center gap-3 text-xs">
                                     <span className="text-zinc-400">{component.label}</span>
                                     <span className={component.direction === "positive" ? "text-emerald-300" : component.direction === "negative" ? "text-amber-300" : "text-zinc-300"}>
                                       {component.baseline}{component.unit} → {component.outcome}{component.unit} ({component.change > 0 ? "+" : ""}{component.change}{component.unit})
@@ -2197,20 +2197,20 @@ export default function BusinessMomentum({
                                   </div>
                                 ))}
                               </div>
-                              <p className="mt-3 text-[8px] leading-relaxed text-zinc-600">
+                              <p className="mt-3 text-xs leading-relaxed text-zinc-500">
                                 Reconstructed today from published quarterly history. It was not recorded prospectively on that historical comparison date and is not an entry recommendation.
                               </p>
                             </section>
                           )}
                           <section>
-                            <h4 className="text-[9px] font-black uppercase tracking-widest text-zinc-400">Key developments</h4>
+                            <h4 className="text-xs font-black   text-zinc-400">Key developments</h4>
                             {dossierHighlights.length ? (
                               <ul className="mt-2 space-y-2 text-xs leading-relaxed text-zinc-400">
                                 {dossierHighlights.map((claim) => <li key={claim.claimId}>• {claim.text}</li>)}
                               </ul>
-                            ) : <p className="mt-2 text-xs text-zinc-600">No verified developments available.</p>}
+                            ) : <p className="mt-2 text-xs text-zinc-500">No verified developments available.</p>}
                           </section>
-                          <p className="text-[9px] leading-relaxed text-zinc-600">
+                          <p className="text-xs leading-relaxed text-zinc-500">
                             The PDF contains the complete cited dossier{dossier.quarterlyPerformance?.length ? ", quarter-wise performance" : ""}, the lifecycle-confirmation methodology and quality-control record.
                           </p>
                         </div>
@@ -2227,13 +2227,13 @@ export default function BusinessMomentum({
           </div>
         )}
 
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 text-[11px] text-zinc-600">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 text-xs text-zinc-500">
           <p>
-            FCS identifies changes in reported business fundamentals. Research priorities are
+            BCS identifies changes in reported business fundamentals. Research priorities are
             workflow prompts, not buy/sell recommendations.
           </p>
           <p>
-            Market Recognition remains separate from the Fundamental Change Score.
+            Market Recognition remains separate from the Business Change Score.
           </p>
         </div>
       </div>

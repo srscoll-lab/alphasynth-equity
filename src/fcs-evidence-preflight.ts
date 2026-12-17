@@ -150,7 +150,7 @@ export function withCurrentPublication(record: FcsEvidencePreflightRecord,
   if (!current) return record;
   return { ...record, status: "report_ready", requestEnabled: false, action: "view_report",
     reasonCodes: [...record.reasonCodes.filter((code) => code !== "built_in_report_older_quarter"), "published_report_covers_latest_quarter"],
-    reason: `A four-factor FCS report for ${current.fcsPeriod} is already published. Open it; a new review would repeat the same quarter.`,
+    reason: `A four-factor BCS report for ${current.fcsPeriod} is already published. Open it; a new review would repeat the same quarter.`,
     evidenceCheckedAt: current.informationCutoff, evidenceCutoff: current.informationCutoff,
     evidence: { publishedFourFactorReport: true, approvedFourFactorEvidence: true, currentComparableDocumentsVerified: true } };
 }
@@ -174,7 +174,7 @@ export function deterministicFcsPreflight(symbol: string, today: Date = new Date
       requestEnabled: false,
       action: "view_report",
       reasonCodes: ["published_four_factor_report"],
-      reason: "A four-factor FCS report is already published. Open the existing report; no new paid review is required.",
+      reason: "A four-factor BCS report is already published. Open the existing report; no new paid review is required.",
       evidenceCheckedAt: report.fcsAsOf,
       evidenceCutoff: report.fcsAsOf,
       evidence: {
@@ -198,7 +198,7 @@ function withoutBuiltInReport(clean: string, company: (typeof radarCompanies)[nu
       requestEnabled: true,
       action: "request_fcs",
       reasonCodes: ["verified_official_quarter_pair", "four_factor_families_detected"],
-      reason: "Official current and comparable documents are readable and all four factor families were detected. FCS generation remains subject to the publication gate.",
+      reason: "Official current and comparable documents are readable and all four factor families were detected. BCS generation remains subject to the publication gate.",
       evidenceCheckedAt: approval!.checkedAt,
       evidenceCutoff: approval!.evidenceCutoff,
       evidence: {
@@ -244,7 +244,7 @@ export function providerAssistedFcsPreflight(record: FcsEvidencePreflightRecord,
       requestEnabled: true,
       action: "request_fcs",
       reasonCodes: [...record.reasonCodes, "tapetide_discovery_available", "controlled_large_mid_cap_beta"],
-      reason: "A controlled FCS review can be requested for this large- or mid-cap company. Completion is not guaranteed: a report is published only when all four factors are verified from company documents and Tapetide data (beta sources, not cross-verified with NSE/BSE). The free data plan allows a limited number of reviews per day.",
+      reason: "A controlled BCS review can be requested for this large- or mid-cap company. Completion is not guaranteed: a report is published only when all four factors are verified from company documents and Tapetide data (beta sources, not cross-verified with NSE/BSE). The free data plan allows a limited number of reviews per day.",
     };
   }
   return {
@@ -253,7 +253,7 @@ export function providerAssistedFcsPreflight(record: FcsEvidencePreflightRecord,
     requestEnabled: false,
     action: "deep_dive_only",
     reasonCodes: [...record.reasonCodes, "tapetide_discovery_available", "outside_controlled_large_mid_cap_beta"],
-    reason: "Document discovery is available, but new FCS requests in this controlled beta are currently limited to large- and mid-cap companies.",
+    reason: "Document discovery is available, but new BCS requests in this controlled beta are currently limited to large- and mid-cap companies.",
   };
 }
 
@@ -275,7 +275,7 @@ export function buildFcsEvidencePreflightSnapshot(today: Date = new Date()): Fcs
     evidenceCutoff: expandedRadarData.market_data.as_of_date,
     policy: {
       baselineUsesModelCalls: false,
-      requestEnablementRule: "Enable a new FCS request only after all four factor families and current/comparable official documents pass deterministic preflight.",
+      requestEnablementRule: "Enable a new BCS request only after all four factor families and current/comparable official documents pass deterministic preflight.",
       largeCapRule: "Large-cap membership determines priority, never evidence eligibility.",
     },
     priorityBatch: {

@@ -42,7 +42,14 @@ export type FundamentalChangeRecord = {
 export const withLane = (symbol: string): Pick<FundamentalChangeRecord, "lane" | "financialKind"> =>
   FINANCIAL_KIND[symbol] ? { lane: "financials", financialKind: FINANCIAL_KIND[symbol] } : {};
 
-const radarBySymbol = new Map(expandedRadarData.companies.map((company) => [company.symbol, company]));
+// A report filed under an earlier NSE symbol (for example MAHSCOOTER, now BAJAJNIV) still finds its company.
+const radarBySymbol = new Map(expandedRadarData.companies.flatMap((company) => {
+  const former = (company as { former_symbol?: string }).former_symbol;
+  return former ? [[former, company], [company.symbol, company]] as const : [[company.symbol, company]] as const;
+}));
+
+/** The company's present NSE symbol, where a report was filed under an earlier one. */
+export const currentSymbol = (symbol: string): string => radarBySymbol.get(symbol)?.symbol ?? symbol;
 
 /** "Q2 FY27" -> "Q1 FY27"; "Q1 FY27" -> "Q4 FY26". */
 export function priorQuarterLabel(period:string):string|null{
@@ -71,7 +78,9 @@ export function researchBatchLibraryRecord(company:ResearchBatchCompany,informat
   fcsChange:change.fcsChange,previousPeriod:change.previousPeriod,
   momentumState:radar?.radar_state||'UNAVAILABLE',momentumScore:radar?.experimental_rank_score??null,momentumAsOf:radar?.as_of_date||'',
   universeRelativeStrength:radar?.relative_strength_to_universe??null,sectorRelativeStrength:radar?.relative_strength_to_sector??null,
-  sourceCohort:'research_batch',researchBatch:true,...withLane(company.symbol)};
+  sourceCohort:'research_batch',researchBatch:true,...withLane(company.symbol),
+  // The batch names its own financials; the fixed symbol list stops at the first 750 companies (found 17 Dec 2026).
+  ...(company.lane==='financials'?{lane:'financials' as const,financialKind:company.financialKind}:{})};
 }
 
 export function onDemandLibraryRecord(publication:FcsPublicationSummary):FundamentalChangeRecord {

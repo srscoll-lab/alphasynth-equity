@@ -4,7 +4,7 @@
  * disbursements, asset quality) and Tapetide's Sales/Operating Profit rows do not fit.
  * Turned away before any data call, with a plain message.
  */
-export const FINANCIAL_SECTOR_NOT_SUPPORTED_MESSAGE = "Banks, NBFCs and insurance companies are not yet supported in the AlphaSynth FCS beta. "
+export const FINANCIAL_SECTOR_NOT_SUPPORTED_MESSAGE = "Banks, NBFCs and insurance companies are not yet supported in the AlphaSynth BCS beta. "
   + "Their results need sector-specific measures (loan book, deposits, disbursements, asset quality), which are planned. No review was started.";
 
 const FINANCIAL_NAME = /\bbank\b|\bfinanc(?:e|ial|ing)\b|\bfinserv\b|\binsurance\b|\bnbfc\b|\bhousing finance\b|\bcapital\s+(?:ltd|limited)\b|\bfincorp\b|\bcredit\b|\blending\b/i;

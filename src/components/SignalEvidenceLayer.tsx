@@ -395,15 +395,15 @@ export default function SignalEvidenceLayer({
   return (
     <main className="min-h-screen bg-app-bg pt-20 pb-16 px-4 md:px-6 text-zinc-100">
       <div className="mx-auto max-w-7xl">
-        <button type="button" onClick={onClose} className="mb-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-zinc-400 transition-colors hover:text-white">
+        <button type="button" onClick={onClose} className="mb-5 inline-flex items-center gap-2 text-xs font-bold   text-zinc-400 transition-colors hover:text-white">
           <ArrowLeft className="h-4 w-4" /> Back to signal tracker
         </button>
 
-        <section className="overflow-hidden rounded-[28px] border border-teal-400/20 bg-gradient-to-br from-[#0d1728] via-[#101a2b] to-[#0b1321] shadow-2xl">
+        <section className="overflow-hidden rounded-lg border border-teal-400/20 bg-gradient-to-br from-app-surface via-app-surface to-app-surface shadow-2xl">
           <header className="border-b border-white/10 px-5 py-6 md:px-8 md:py-8">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
               <div className="max-w-3xl">
-                <div className="text-[10px] font-black uppercase tracking-[0.2em] text-teal-300">Signal evidence workspace · {company.symbol}</div>
+                <div className="text-xs font-black   text-teal-300">Signal evidence workspace · {company.symbol}</div>
                 <h1 className="mt-3 text-3xl font-semibold text-white md:text-5xl">Why this signal?</h1>
                 <p className="mt-3 text-sm leading-relaxed text-zinc-300 md:text-base">
                   <span className="font-semibold text-white">{company.name.replace(/[.\s]+$/, "")}.</span>{" "}
@@ -412,16 +412,16 @@ export default function SignalEvidenceLayer({
               </div>
               <div className="grid min-w-[290px] grid-cols-2 gap-3">
                 <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
-                  <div className="text-[9px] font-black uppercase tracking-wider text-zinc-500">BMS display score</div>
+                  <div className="text-xs font-black   text-zinc-500">BMS display score</div>
                   <div className="mt-2 text-3xl font-mono font-bold text-white">{displayScore(company.rawBms)}</div>
-                  <div className="mt-1 text-xs text-zinc-300">{lifecycleDisplay(company.lifecycle).label} · {company.period}</div><div className="mt-1 text-[10px] text-zinc-400">{lifecycleDisplay(company.lifecycle).explanation}</div>
+                  <div className="mt-1 text-xs text-zinc-300">{lifecycleDisplay(company.lifecycle).label} · {company.period}</div><div className="mt-1 text-xs text-zinc-400">{lifecycleDisplay(company.lifecycle).explanation}</div>
                 </div>
                 <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
-                  <div className="text-[9px] font-black uppercase tracking-wider text-zinc-500">Research readiness</div>
-                  <span className={`mt-3 inline-flex rounded-full border px-2.5 py-1 text-[9px] font-black uppercase tracking-wider ${qualificationStyle[qualificationStatus]}`}>
+                  <div className="text-xs font-black   text-zinc-500">Research readiness</div>
+                  <span className={`mt-3 inline-flex rounded-lg border px-2.5 py-1 text-xs font-black   ${qualificationStyle[qualificationStatus]}`}>
                     {qualificationLabel[qualificationStatus]}
                   </span>
-                  <div className="mt-2 text-[10px] text-zinc-500">Separate from BMS V1</div>
+                  <div className="mt-2 text-xs text-zinc-500">Separate from BMS V1</div>
                 </div>
               </div>
             </div>
@@ -440,7 +440,7 @@ export default function SignalEvidenceLayer({
               <TriangleAlert className="h-8 w-8 text-amber-300" />
               <h2 className="mt-4 text-xl font-semibold text-white">Signal explanation unavailable</h2>
               <p className="mt-2 max-w-xl text-sm text-zinc-400">{error}</p>
-              <button type="button" onClick={() => setReloadKey(value => value + 1)} className="mt-5 inline-flex items-center gap-2 rounded-xl border border-teal-400/30 bg-teal-400/10 px-4 py-2.5 text-xs font-black uppercase tracking-wider text-teal-200 hover:bg-teal-400/15">
+              <button type="button" onClick={() => setReloadKey(value => value + 1)} className="mt-5 inline-flex items-center gap-2 rounded-xl border border-teal-400/30 bg-teal-400/10 px-4 py-2.5 text-xs font-black   text-teal-200 hover:bg-teal-400/15">
                 <RefreshCw className="h-4 w-4" /> Try again
               </button>
             </div>
@@ -456,12 +456,12 @@ export default function SignalEvidenceLayer({
                     ["quality", "Business quality"],
                     ["sources", "Sources & limits"],
                   ] as Array<[EvidenceTab, string]>).map(([id, label]) => (
-                    <button key={id} type="button" onClick={() => setActiveTab(id)} className={`whitespace-nowrap rounded-lg px-3 py-2 text-[10px] font-black uppercase tracking-[0.1em] transition-colors ${activeTab === id ? "bg-teal-300 text-slate-950" : "text-zinc-400 hover:text-white"}`}>
+                    <button key={id} type="button" onClick={() => setActiveTab(id)} className={`whitespace-nowrap rounded-lg px-3 py-2 text-xs font-black   transition-colors ${activeTab === id ? "bg-amber text-slate-950" : "text-zinc-400 hover:text-white"}`}>
                       {label}
                     </button>
                   ))}
                 </nav>
-                <button type="button" onClick={downloadPdf} disabled={!data.readiness.ready || downloading} className="inline-flex items-center justify-center gap-2 rounded-xl border border-blue-400/25 px-4 py-2.5 text-[10px] font-black uppercase tracking-wider text-blue-300 hover:bg-blue-400/10 disabled:cursor-not-allowed disabled:border-zinc-700 disabled:text-zinc-600 disabled:hover:bg-transparent">
+                <button type="button" onClick={downloadPdf} disabled={!data.readiness.ready || downloading} className="inline-flex items-center justify-center gap-2 rounded-xl border border-blue-400/25 px-4 py-2.5 text-xs font-black   text-blue-300 hover:bg-blue-400/10 disabled:cursor-not-allowed disabled:border-zinc-700 disabled:text-zinc-500 disabled:hover:bg-transparent">
                   {downloading ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
                   {data.readiness.ready ? "Download full PDF" : "PDF not yet available"}
                 </button>
@@ -471,7 +471,7 @@ export default function SignalEvidenceLayer({
                 {activeTab === "methodology" && (
                   <section>
                     <div className="max-w-3xl">
-                      <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.16em] text-teal-300"><BarChart3 className="h-4 w-4" /> Four-part signal explanation</div>
+                      <div className="flex items-center gap-2 text-xs font-black   text-teal-300"><BarChart3 className="h-4 w-4" /> Four-part signal explanation</div>
                       <h2 className="mt-3 text-2xl font-semibold text-white md:text-3xl">How this signal was built</h2>
                       <p className="mt-3 text-sm leading-relaxed text-zinc-400">A score and confidence answer different questions. The score describes measured direction; confidence describes the completeness and comparability of the evidence supporting it.</p>
                     </div>
@@ -491,18 +491,18 @@ export default function SignalEvidenceLayer({
                             <div className="grid gap-5 lg:grid-cols-[190px_1fr]">
                               <div>
                                 <div className="text-lg font-semibold text-white">{factor.label}</div>
-                                <div className="mt-3 flex items-end gap-3"><span className={`${exactScoreVisible ? "text-3xl font-mono" : "text-xl"} font-bold ${reading.color}`}>{comparable ? (hasConflictingEarningsEvidence(factor) ? reading.label : exactScoreVisible ? `${score}/100` : reading.label) : partial ? (hasCurrent ? "Current evidence only" : "Earlier evidence only") : "N/A"}</span><span className="pb-1 text-[10px] font-black uppercase tracking-wider text-zinc-400">{formatWeight(factor.weight)}% weight</span></div>
+                                <div className="mt-3 flex items-end gap-3"><span className={`${exactScoreVisible ? "text-3xl font-mono" : "text-xl"} font-bold ${reading.color}`}>{comparable ? (hasConflictingEarningsEvidence(factor) ? reading.label : exactScoreVisible ? `${score}/100` : reading.label) : partial ? (hasCurrent ? "Current evidence only" : "Earlier evidence only") : "N/A"}</span><span className="pb-1 text-xs font-black   text-zinc-400">{formatWeight(factor.weight)}% weight</span></div>
                                 <div className="mt-2 text-xs font-semibold text-zinc-200">{comparable ? (hasConflictingEarningsEvidence(factor) ? reading.detail : exactScoreVisible ? reading.label : reading.detail) : partial ? "Shown for context; no momentum comparison calculated" : "Previous and current figures unavailable"}</div>
-                                <div className="mt-1 text-[10px] font-black uppercase tracking-wider text-zinc-400">{(comparable || partial) ? `Evidence confidence: ${factor.confidence}` : "Evidence confidence: unavailable"}</div>
+                                <div className="mt-1 text-xs font-black   text-zinc-400">{(comparable || partial) ? `Evidence confidence: ${factor.confidence}` : "Evidence confidence: unavailable"}</div>
                               </div>
                               <div>
                                 <p className="text-sm font-semibold text-zinc-200">{definition?.purpose}</p>
                                 <p className="mt-1 text-xs text-zinc-300">What we check: {definition?.evidenceSignals}. Review frequency: {readable(definition?.cadence)}.</p>
-                                <p className="mt-1 text-[10px] text-zinc-500">Comparison used: {readable(factor.comparisonBasis)}.</p>
+                                <p className="mt-1 text-xs text-zinc-500">Comparison used: {readable(factor.comparisonBasis)}.</p>
                                 <div className="mt-4 grid gap-3 md:grid-cols-2">
                                   {([["Previous", factor.previous], ["Current", factor.current]] as const).map(([label, measurement]) => (
                                     <div key={label} className="rounded-xl border border-white/[0.07] bg-black/15 p-3">
-                                      <div className="text-[9px] font-black uppercase tracking-wider text-zinc-400">{label} · {measurement.period || "period unavailable"}</div>
+                                      <div className="text-xs font-black   text-zinc-400">{label} · {measurement.period || "period unavailable"}</div>
                                       {measurement.metrics.length ? <div className="mt-2 space-y-1 text-xs text-zinc-200">{measurement.metrics.slice(0, 4).map(metric => <div key={metric.key} className="flex justify-between gap-4"><span className="text-zinc-400">{metric.label}</span><span className="text-right font-medium text-zinc-100">{metricText(metric)}</span></div>)}</div> : <p className="mt-2 text-xs text-zinc-500">Evidence for this side of the comparison was not available.</p>}
                                     </div>
                                   ))}
@@ -519,7 +519,7 @@ export default function SignalEvidenceLayer({
                 {activeTab === "delivery" && (
                   <section>
                     <div className="max-w-3xl">
-                      <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.16em] text-sky-300"><CheckCircle2 className="h-4 w-4" /> Later-results check</div>
+                      <div className="flex items-center gap-2 text-xs font-black   text-sky-300"><CheckCircle2 className="h-4 w-4" /> Later-results check</div>
                       <h2 className="mt-3 text-2xl font-semibold text-white md:text-3xl">Did subsequently published delivery support the signal?</h2>
                       <p className="mt-3 text-sm leading-relaxed text-zinc-400">This comparison helps rank research priorities inside the recorded lifecycle. It cannot rewrite the BMS V1 result or create a recommendation.</p>
                     </div>
@@ -531,17 +531,17 @@ export default function SignalEvidenceLayer({
                             ["Delivery direction", readable(data.deliveryCheck.assessment.deliveryDirection)],
                             ["Results coverage", `${data.deliveryCheck.assessment.deliveryCoverage}%`],
                             ["Business quality status", readable(data.deliveryCheck.assessment.qualityStatus)],
-                          ].map(([label, value]) => <div key={label} className="rounded-2xl border border-white/10 bg-black/15 p-4"><div className="text-[9px] font-black uppercase tracking-wider text-zinc-500">{label}</div><div className="mt-2 text-lg font-semibold text-white">{value}</div></div>)}
+                          ].map(([label, value]) => <div key={label} className="rounded-2xl border border-white/10 bg-black/15 p-4"><div className="text-xs font-black   text-zinc-500">{label}</div><div className="mt-2 text-lg font-semibold text-white">{value}</div></div>)}
                         </div>
                         <div className="mt-6 overflow-hidden rounded-2xl border border-white/10">
-                          <div className="hidden grid-cols-[1.5fr_repeat(4,0.7fr)] gap-3 bg-white/[0.04] px-5 py-3 text-[9px] font-black uppercase tracking-wider text-zinc-500 md:grid"><span>Measure</span><span>Previous</span><span>Current</span><span>Change</span><span>Direction</span></div>
+                          <div className="hidden grid-cols-[1.5fr_repeat(4,0.7fr)] gap-3 bg-white/[0.04] px-5 py-3 text-xs font-black   text-zinc-500 md:grid"><span>Measure</span><span>Previous</span><span>Current</span><span>Change</span><span>Direction</span></div>
                           {data.deliveryCheck.assessment.deliveryComponents.map(component => (
                             <div key={component.id} className="grid gap-2 border-t border-white/[0.07] px-5 py-4 first:border-t-0 md:grid-cols-[1.5fr_repeat(4,0.7fr)] md:gap-3">
                               <span className="text-sm font-medium text-zinc-200">{component.label}</span>
                               <span className="text-xs text-zinc-400"><span className="md:hidden">Previous: </span>{component.baseline}{component.unit}</span>
                               <span className="text-xs text-zinc-400"><span className="md:hidden">Current: </span>{component.outcome}{component.unit}</span>
                               <span className="text-xs text-zinc-300"><span className="md:hidden">Change: </span>{component.change > 0 ? "+" : ""}{component.change}{component.unit}</span>
-                              <span className={`text-xs font-bold uppercase ${component.direction === "positive" ? "text-emerald-300" : component.direction === "negative" ? "text-red-300" : "text-zinc-400"}`}>{component.direction}</span>
+                              <span className={`text-xs font-bold  ${component.direction === "positive" ? "text-emerald-300" : component.direction === "negative" ? "text-red-300" : "text-zinc-400"}`}>{component.direction}</span>
                             </div>
                           ))}
                         </div>
@@ -554,16 +554,16 @@ export default function SignalEvidenceLayer({
                 {activeTab === "quality" && (
                   <section>
                     <div className="max-w-3xl">
-                      <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.16em] text-amber-200"><ShieldCheck className="h-4 w-4" /> Research readiness</div>
+                      <div className="flex items-center gap-2 text-xs font-black   text-amber-200"><ShieldCheck className="h-4 w-4" /> Research readiness</div>
                       <h2 className="mt-3 text-2xl font-semibold text-white md:text-3xl">Business quality checks and management track record</h2>
                       <p className="mt-3 text-sm leading-relaxed text-zinc-400">These checks decide whether a company is ready for the refined research shortlist, needs caution, or should be excluded. Missing information and checks that are not yet due never count as passes.</p>
                     </div>
                     <div className="mt-7 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
                       {qualityGates.map(gate => (
                         <article key={gate.id} className="rounded-2xl border border-white/10 bg-white/[0.025] p-4">
-                          <div className="flex items-start justify-between gap-3"><h3 className="text-sm font-semibold text-white">{gate.label}</h3><span className={`rounded-full border px-2 py-1 text-[8px] font-black uppercase tracking-wider ${gateStyle[gate.result]}`}>{checkResultLabel[gate.result]}</span></div>
+                          <div className="flex items-start justify-between gap-3"><h3 className="text-sm font-semibold text-white">{gate.label}</h3><span className={`rounded-lg border px-2 py-1 text-xs font-black   ${gateStyle[gate.result]}`}>{checkResultLabel[gate.result]}</span></div>
                           <p className="mt-3 text-xs leading-relaxed text-zinc-500">{gate.explanation || (gate.result === "not_due" ? "This information is not normally reported for the current period." : "No verified information was available for this check.")}</p>
-                          <div className="mt-3 text-[9px] uppercase tracking-wider text-zinc-600">{checkImportanceLabel(gate.severity)} · {gate.evidenceRefs.length} supporting source{gate.evidenceRefs.length === 1 ? "" : "s"}</div>
+                          <div className="mt-3 text-xs   text-zinc-500">{checkImportanceLabel(gate.severity)} · {gate.evidenceRefs.length} supporting source{gate.evidenceRefs.length === 1 ? "" : "s"}</div>
                         </article>
                       ))}
                     </div>
@@ -577,18 +577,18 @@ export default function SignalEvidenceLayer({
                             ["Due for review", management.assessment.commitmentCounts.matured],
                             ["Still pending", management.assessment.commitmentCounts.pending],
                             ["Changes in tone", management.assessment.currentCommentary.length],
-                          ].map(([label, value]) => <div key={label} className="rounded-xl border border-white/[0.07] bg-black/15 p-3"><div className="text-lg font-bold text-white">{value}</div><div className="mt-1 text-[8px] font-black uppercase tracking-wider text-zinc-600">{label}</div></div>)}</div>
+                          ].map(([label, value]) => <div key={label} className="rounded-xl border border-white/[0.07] bg-black/15 p-3"><div className="text-lg font-bold text-white">{value}</div><div className="mt-1 text-xs font-black   text-zinc-500">{label}</div></div>)}</div>
                         </div>
                       ) : <p className="mt-4 text-sm leading-relaxed text-zinc-500">{management?.reason || "There is not yet enough history to judge whether management has delivered on earlier statements. The company is not assumed to have passed this check."}</p>}
                     </div>
-                    {qualification?.reasons?.length ? <div className="mt-5 rounded-2xl border border-amber-400/15 bg-amber-400/[0.035] p-5"><div className="text-[10px] font-black uppercase tracking-wider text-amber-200">Why this research-readiness status applies</div><ul className="mt-3 space-y-2 text-sm leading-relaxed text-zinc-400">{qualification.reasons.map(reason => <li key={reason}>• {reason}</li>)}</ul></div> : null}
+                    {qualification?.reasons?.length ? <div className="mt-5 rounded-2xl border border-amber-400/15 bg-amber-400/[0.035] p-5"><div className="text-xs font-black   text-amber-200">Why this research-readiness status applies</div><ul className="mt-3 space-y-2 text-sm leading-relaxed text-zinc-400">{qualification.reasons.map(reason => <li key={reason}>• {reason}</li>)}</ul></div> : null}
                   </section>
                 )}
 
                 {activeTab === "sources" && (
                   <section>
                     <div className="max-w-3xl">
-                      <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.16em] text-blue-300"><FileCheck2 className="h-4 w-4" /> Sources and completeness</div>
+                      <div className="flex items-center gap-2 text-xs font-black   text-blue-300"><FileCheck2 className="h-4 w-4" /> Sources and completeness</div>
                       <h2 className="mt-3 text-2xl font-semibold text-white md:text-3xl">Sources, coverage and limits</h2>
                       <p className="mt-3 text-sm leading-relaxed text-zinc-400">This screen shows what is available and what is missing. The PDF becomes available only when the company has enough verified information for a useful report.</p>
                     </div>
@@ -597,19 +597,19 @@ export default function SignalEvidenceLayer({
                       ["Dossier verified facts", supportedClaims],
                       ["Comparable core factors", `${data.readiness.coverage.completeBmsFactors}/4`],
                       ["Quality checks completed", data.readiness.coverage.observedQualityGates],
-                    ].map(([label, value]) => <div key={label} className="rounded-2xl border border-white/10 bg-black/15 p-4"><div className="text-2xl font-bold text-white">{value}</div><div className="mt-1 text-[9px] font-black uppercase tracking-wider text-zinc-500">{label}</div></div>)}</div>
+                    ].map(([label, value]) => <div key={label} className="rounded-2xl border border-white/10 bg-black/15 p-4"><div className="text-2xl font-bold text-white">{value}</div><div className="mt-1 text-xs font-black   text-zinc-500">{label}</div></div>)}</div>
                     {!data.dossierAvailable && <div className="mt-5 rounded-2xl border border-sky-400/20 bg-sky-400/[0.04] p-5"><div className="text-sm font-semibold text-sky-200">Optional dossier evidence unavailable</div><p className="mt-2 text-sm leading-relaxed text-zinc-400">{data.dossierIssue} This count applies only to the optional dossier and PDF-readiness layer. The four-factor BMS comparison ledger shown above remains available and separately qualified; the absent dossier evidence keeps only the full PDF disabled.</p></div>}
                     {!data.readiness.ready && <div className="mt-5 rounded-2xl border border-amber-400/20 bg-amber-400/[0.04] p-5"><div className="text-sm font-semibold text-amber-200">Why the PDF is not yet available</div><ul className="mt-3 space-y-2 text-sm leading-relaxed text-zinc-400">{data.readiness.reasons.map(reason => <li key={reason}>• {reason}</li>)}</ul></div>}
                     <div className="mt-6 overflow-hidden rounded-2xl border border-white/10">
                       {data.dossier.sources.map((source, index) => (
                         <div key={source.sourceId} className={`grid gap-2 px-5 py-4 md:grid-cols-[110px_1fr_140px] md:items-center ${index ? "border-t border-white/[0.07]" : ""}`}>
-                          <div className="text-[9px] font-black uppercase tracking-wider text-zinc-500">{source.sourceId}</div>
+                          <div className="text-xs font-black   text-zinc-500">{source.sourceId}</div>
                           <a href={source.url} target="_blank" rel="noreferrer" className="min-w-0 truncate text-sm text-sky-300 hover:text-sky-200">{source.url} <ExternalLink className="ml-1 inline h-3 w-3" /></a>
                           <div className="text-xs text-zinc-500 md:text-right">Published {formatDate(source.publishedAt)}</div>
                         </div>
                       ))}
                     </div>
-                    <p className="mt-5 text-xs leading-relaxed text-zinc-600">This is a research-prioritisation aid, not investment advice. Missing values remain unavailable; social commentary cannot change BMS; and reconstructed delivery evidence is labelled separately from the prospectively recorded signal.</p>
+                    <p className="mt-5 text-xs leading-relaxed text-zinc-500">This is a research-prioritisation aid, not investment advice. Missing values remain unavailable; social commentary cannot change BMS; and reconstructed delivery evidence is labelled separately from the prospectively recorded signal.</p>
                   </section>
                 )}
               </div>

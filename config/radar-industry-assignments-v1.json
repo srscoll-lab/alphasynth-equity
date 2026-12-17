@@ -1,0 +1,1072 @@
+{
+ "version": "1.0.0",
+ "created": "2026-12-16",
+ "purpose": "Industry for actively traded companies outside the official NSE index lists, which carry no industry label there. Used only when the official list gives none.",
+ "rule": "Official NSE industry names only, placed like similar companies in the official index lists. Where a company files several segments, those belonging to the same industry are added and the largest (latest filed quarter) decides.",
+ "basis": {
+  "FILED_SEGMENT": "Segment or activity stated in the company's own results filing saved on 16 Dec 2026.",
+  "COMPANY_BUSINESS": "The filing states no segment; assigned from the company's main known business."
+ },
+ "not_official": "These are AlphaSynth assignments, not NSE classifications.",
+ "companies": [
+  {
+   "symbol": "63MOONS",
+   "company_name": "63 moons technologies limited",
+   "industry": "Information Technology",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Software services / Solutions; Profit / (loss) before tax  of discontinued operations",
+   "source_file": "INTEGRATED_FILING_INDAS_1752830_04112026060447_WEB.xml"
+  },
+  {
+   "symbol": "AEROENTER",
+   "company_name": "Aeroflex Enterprises Limited",
+   "industry": "Capital Goods",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Flexible Packaging; Flexible Flow Solution; Engineering Services; Financing; Trading",
+   "source_file": "INTEGRATED_FILING_INDAS_1753103_04112026074537_WEB.xml",
+   "review_note": "Mixed: flexible flow products are the largest reported segment; packaging and financing also reported."
+  },
+  {
+   "symbol": "AGIIL",
+   "company_name": "Agi Infra Limited",
+   "industry": "Realty",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "AHCL",
+   "company_name": "Anlon Healthcare Limited",
+   "industry": "Healthcare",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "ANTELOPUS",
+   "company_name": "Antelopus Selan Energy Limited",
+   "industry": "Oil Gas & Consumable Fuels",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "APOLLOPIPE",
+   "company_name": "Apollo Pipes Limited",
+   "industry": "Capital Goods",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "ARFIN",
+   "company_name": "Arfin India Limited",
+   "industry": "Metals & Mining",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "ARIS",
+   "company_name": "Arisinfra Solutions Limited",
+   "industry": "Services",
+   "basis": "COMPANY_BUSINESS",
+   "review_note": "Construction-material supply; could also be placed in Construction Materials."
+  },
+  {
+   "symbol": "ASIANENE",
+   "company_name": "Asian Energy Services Limited",
+   "industry": "Oil Gas & Consumable Fuels",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Oil and gas; Mineral and other energy services",
+   "source_file": "INTEGRATED_FILING_INDAS_1750181_30102026061437_WEB.xml"
+  },
+  {
+   "symbol": "AVADHSUGAR",
+   "company_name": "Avadh Sugar & Energy Limited",
+   "industry": "Fast Moving Consumer Goods",
+   "basis": "FILED_SEGMENT",
+   "evidence": "SUGAR; DISTILLERY; CO-GENERATION",
+   "source_file": "INTEGRATED_FILING_INDAS_1754312_05112026094422_WEB.xml"
+  },
+  {
+   "symbol": "AVANTEL",
+   "company_name": "Avantel Limited",
+   "industry": "Capital Goods",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Communications and signal processing products; Health Care",
+   "source_file": "INTEGRATED_FILING_INDAS_1746162_26102026065825_WEB.xml",
+   "review_note": "Defence communication products; could also be placed in Telecommunication."
+  },
+  {
+   "symbol": "BAJAJHIND",
+   "company_name": "Bajaj Hindusthan Sugar Limited",
+   "industry": "Fast Moving Consumer Goods",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Sugar; Distillery; Power",
+   "source_file": "INTEGRATED_FILING_INDAS_1756034_11112026031015_WEB.xml"
+  },
+  {
+   "symbol": "BBL",
+   "company_name": "Bharat Bijlee Limited",
+   "industry": "Capital Goods",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Power systems; Industrial systems",
+   "source_file": "INTEGRATED_FILING_INDAS_1746825_27102026045300_WEB.xml"
+  },
+  {
+   "symbol": "BEPL",
+   "company_name": "Bhansali Engineering Polymers Limited",
+   "industry": "Chemicals",
+   "basis": "FILED_SEGMENT",
+   "evidence": "The Company operates in a single segment namely “Highly Specialized Engineering Thermoplastics”   6",
+   "source_file": "INTEGRATED_FILING_INDAS_1741791_19102026055040_WEB.xml"
+  },
+  {
+   "symbol": "BIRLACABLE",
+   "company_name": "Birla Cable Limited",
+   "industry": "Telecommunication",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "BLISSGVS",
+   "company_name": "Bliss GVS Pharma Limited",
+   "industry": "Healthcare",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "CARYSIL",
+   "company_name": "CARYSIL LIMITED",
+   "industry": "Consumer Durables",
+   "basis": "FILED_SEGMENT",
+   "evidence": "The Company has single reportable segment namely Kitchen & Bath Products for the purpose of Ind AS on segment reporting",
+   "source_file": "INTEGRATED_FILING_INDAS_1711139_10082026055434_WEB.xml"
+  },
+  {
+   "symbol": "CHEMPLASTS",
+   "company_name": "Chemplast Sanmar Limited",
+   "industry": "Chemicals",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Specialities; Commodity",
+   "source_file": "INTEGRATED_FILING_INDAS_1752992_04112026070523_WEB.xml"
+  },
+  {
+   "symbol": "COMSYN",
+   "company_name": "Commercial Syn Bags Limited",
+   "industry": "Capital Goods",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "CONFIPET",
+   "company_name": "Confidence Petroleum India Limited",
+   "industry": "Oil Gas & Consumable Fuels",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Cylinder Division; LPG Division",
+   "source_file": "INTEGRATED_FILING_INDAS_1576251_14112025112142_WEB.xml"
+  },
+  {
+   "symbol": "CYIENTDLM",
+   "company_name": "Cyient DLM Limited",
+   "industry": "Capital Goods",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "DALMIASUG",
+   "company_name": "Dalmia Bharat Sugar and Industries Limited",
+   "industry": "Fast Moving Consumer Goods",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Sugar; Distillery",
+   "source_file": "INTEGRATED_FILING_INDAS_1752262_03112026085507_WEB.xml"
+  },
+  {
+   "symbol": "DEEDEV",
+   "company_name": "DEE Development Engineers Limited",
+   "industry": "Capital Goods",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Piping division; Power Divison; Heavy Fabrication; Unallocated",
+   "source_file": "INTEGRATED_FILING_INDAS_1758324_14112026043309_WEB.xml"
+  },
+  {
+   "symbol": "DEEPINDS",
+   "company_name": "Deep Industries Limited",
+   "industry": "Oil Gas & Consumable Fuels",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "DELTACORP",
+   "company_name": "Delta Corp Limited",
+   "industry": "Consumer Services",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Casino Gaming; Hospitality",
+   "source_file": "INTEGRATED_FILING_INDAS_1742120_19102026095420_WEB.xml"
+  },
+  {
+   "symbol": "DHAMPURSUG",
+   "company_name": "Dhampur Sugar Mills Limited",
+   "industry": "Fast Moving Consumer Goods",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Sugar; Power; Ethanol; Chemicals; Potable Spirits",
+   "source_file": "INTEGRATED_FILING_INDAS_1758589_14112026071806_WEB.xml"
+  },
+  {
+   "symbol": "DHANBANK",
+   "company_name": "Dhanlaxmi Bank Limited",
+   "industry": "Financial Services",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Treasury; Retail Banking",
+   "source_file": "INTEGRATED_FILING_BANKING_1746094_26102026061810_WEB.xml"
+  },
+  {
+   "symbol": "DIVGIITTS",
+   "company_name": "Divgi Torqtransfer Systems Limited",
+   "industry": "Automobile and Auto Components",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "DWARKESH",
+   "company_name": "Dwarikesh Sugar Industries Limited",
+   "industry": "Fast Moving Consumer Goods",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Sugar Segment; Distillery Segment",
+   "source_file": "INTEGRATED_FILING_INDAS_1748843_29102026041939_WEB.xml"
+  },
+  {
+   "symbol": "DYCL",
+   "company_name": "Dynamic Cables Limited",
+   "industry": "Capital Goods",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "EMUDHRA",
+   "company_name": "eMudhra Limited",
+   "industry": "Information Technology",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Trust services; Enterprise solutions- India; Enterprise solutions- Outside India",
+   "source_file": "INTEGRATED_FILING_INDAS_1753281_04112026103821_WEB.xml"
+  },
+  {
+   "symbol": "EPACKPEB",
+   "company_name": "EPack Prefab Technologies Limited",
+   "industry": "Capital Goods",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Contracts of Prefabricated Buildings & Building Material; EPS Beads",
+   "source_file": "INTEGRATED_FILING_INDAS_1751516_02112026090847_WEB.xml",
+   "review_note": "Pre-engineered buildings; could also be placed in Construction."
+  },
+  {
+   "symbol": "EXICOM",
+   "company_name": "Exicom Tele-Systems Limited",
+   "industry": "Capital Goods",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Critical Power; EV Charger",
+   "source_file": "INTEGRATED_FILING_INDAS_1753079_04112026073457_WEB.xml"
+  },
+  {
+   "symbol": "FCL",
+   "company_name": "Fineotex Chemical Limited",
+   "industry": "Chemicals",
+   "basis": "FILED_SEGMENT",
+   "evidence": "The Company mainly operates in a single primary business segment of Speciality Chemicals, therefore disclosure requirements as per Ind AS 108, \"Operating Segments\" are not applicable to the Company",
+   "source_file": "INTEGRATED_FILING_INDAS_1700322_23072026070610_WEB.xml"
+  },
+  {
+   "symbol": "FILATEX",
+   "company_name": "Filatex India Limited",
+   "industry": "Textiles",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Based on the guiding principles given in IndAS 108 - Operating Segments, the Group's business activity falls within a single operating segment, namely, manufacture of polyester goods",
+   "source_file": "INTEGRATED_FILING_INDAS_1757625_13112026061742_WEB.xml"
+  },
+  {
+   "symbol": "FINEORG",
+   "company_name": "Fine Organic Industries Limited",
+   "industry": "Chemicals",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "FUSION",
+   "company_name": "Fusion Finance Limited",
+   "industry": "Financial Services",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "GALAXYSURF",
+   "company_name": "Galaxy Surfactants Limited",
+   "industry": "Chemicals",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "GANDHAR",
+   "company_name": "Gandhar Oil Refinery (India) Limited",
+   "industry": "Oil Gas & Consumable Fuels",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Accordingly, the company has only one reportable segment “petroleum products / specialty oils” as per IND AS 108- “Operating Segment”",
+   "source_file": "INTEGRATED_FILING_INDAS_1747074_27102026063420_WEB.xml"
+  },
+  {
+   "symbol": "GCSL",
+   "company_name": "Gretex Corporate Services Limited",
+   "industry": "Financial Services",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "GENESYS",
+   "company_name": "Genesys International Corporation Limited",
+   "industry": "Information Technology",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "GHCLTEXTIL",
+   "company_name": "GHCL Textiles Limited",
+   "industry": "Textiles",
+   "basis": "FILED_SEGMENT",
+   "evidence": "The Company is engaged in the business of \"Textiles\" activity and hence has only one reportable operating segment as per Ind AS 108-Operating Segment",
+   "source_file": "INTEGRATED_FILING_INDAS_1754250_05112026084801_WEB.xml"
+  },
+  {
+   "symbol": "GNA",
+   "company_name": "GNA Axles Limited",
+   "industry": "Automobile and Auto Components",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "GOODLUCK",
+   "company_name": "Goodluck India Limited",
+   "industry": "Capital Goods",
+   "basis": "FILED_SEGMENT",
+   "evidence": "3 The Company is in the business of manufacturing of steel products and hence has only one reportable operating segment as per IND AS 108- Operating Segments",
+   "source_file": "INTEGRATED_FILING_INDAS_1748083_28102026064150_WEB.xml"
+  },
+  {
+   "symbol": "GRMOVER",
+   "company_name": "GRM Overseas Limited",
+   "industry": "Fast Moving Consumer Goods",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Food; Edible Oil",
+   "source_file": "INTEGRATED_FILING_INDAS_1758744_14112026091616_WEB.xml"
+  },
+  {
+   "symbol": "GUJENERGY",
+   "company_name": "GUJARAT ENERGY LIMITED",
+   "industry": "Oil Gas & Consumable Fuels",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "GVPIL",
+   "company_name": "GE Power India Limited",
+   "industry": "Capital Goods",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "HIKAL",
+   "company_name": "Hikal Limited",
+   "industry": "Healthcare",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Pharmaceuticals; Crop Protection and speciality ingridents",
+   "source_file": "INTEGRATED_FILING_INDAS_1752083_03112026064803_WEB.xml"
+  },
+  {
+   "symbol": "HINDOILEXP",
+   "company_name": "Hindustan Oil Exploration Company Limited",
+   "industry": "Oil Gas & Consumable Fuels",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "HUBTOWN",
+   "company_name": "Hubtown Limited",
+   "industry": "Realty",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "IBULLSLTD",
+   "company_name": "Indiabulls Limited",
+   "industry": "Financial Services",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Financing and related activities; Broking and related activities; Real Estate development and related activities; Equipment renting service and related activities; Asset reconstruction and related activities",
+   "source_file": "INTEGRATED_FILING_NBFC_INDAS_1753412_05112026010628_WEB.xml",
+   "review_note": "Close call: financing, broking and asset reconstruction together are slightly larger than real estate."
+  },
+  {
+   "symbol": "IDEAFORGE",
+   "company_name": "Ideaforge Technology Limited",
+   "industry": "Capital Goods",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "INDSWFTLAB",
+   "company_name": "Ind-Swift Laboratories Limited",
+   "industry": "Healthcare",
+   "basis": "FILED_SEGMENT",
+   "evidence": "The Company is exclusively in the Pharmaceutical Business segment",
+   "source_file": "INTEGRATED_FILING_INDAS_1749411_29102026083730_WEB.xml"
+  },
+  {
+   "symbol": "INTERARCH",
+   "company_name": "Interarch Building Solutions Limited",
+   "industry": "Capital Goods",
+   "basis": "COMPANY_BUSINESS",
+   "review_note": "Pre-engineered steel buildings; could also be placed in Construction."
+  },
+  {
+   "symbol": "IOLCP",
+   "company_name": "IOL Chemicals and Pharmaceuticals Limited",
+   "industry": "Healthcare",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Pharmaceutical; Chemical; Unallocated",
+   "source_file": "INTEGRATED_FILING_INDAS_1750576_30102026103655_WEB.xml"
+  },
+  {
+   "symbol": "IZMO",
+   "company_name": "IZMO Limited",
+   "industry": "Information Technology",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "JASH",
+   "company_name": "Jash Engineering Limited",
+   "industry": "Capital Goods",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Engineering products for water and waste water, bulk solids handling and general engineering industry",
+   "source_file": "INTEGRATED_FILING_INDAS_1753097_04112026074335_WEB.xml"
+  },
+  {
+   "symbol": "JAYBARMARU",
+   "company_name": "Jay Bharat Maruti Limited",
+   "industry": "Automobile and Auto Components",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "JAYKAY",
+   "company_name": "Jaykay Enterprises Limited",
+   "industry": "Information Technology",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Defence and Aerospace Division; Digital Manufacturing and Advance system; Digital Service",
+   "source_file": "INTEGRATED_FILING_INDAS_1757855_13112026075128_WEB.xml",
+   "review_note": "Mixed: digital services are the largest reported segment; defence and digital manufacturing also reported."
+  },
+  {
+   "symbol": "JGCHEM",
+   "company_name": "J.G.Chemicals Limited",
+   "industry": "Chemicals",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "JISLJALEQS",
+   "company_name": "Jain Irrigation Systems Limited",
+   "industry": "Capital Goods",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Hi-tech Agri Input Products; Plastic Division; Agro Processing Division",
+   "source_file": "INTEGRATED_FILING_INDAS_1752838_04112026060805_WEB.xml",
+   "review_note": "Irrigation and plastics together are larger than food processing."
+  },
+  {
+   "symbol": "JTLIND",
+   "company_name": "JTL INDUSTRIES LIMITED",
+   "industry": "Capital Goods",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "JYOTISTRUC",
+   "company_name": "Jyoti Structures Limited",
+   "industry": "Construction",
+   "basis": "FILED_SEGMENT",
+   "evidence": "The Company is in the business of execution of projects related to power transmission and as such there are no separate reportable operating segments as defined by Ind AS 108 - \"Operating Segments\"",
+   "source_file": "INTEGRATED_FILING_INDAS_1752232_03112026082405_WEB.xml"
+  },
+  {
+   "symbol": "KDDL",
+   "company_name": "KDDL Limited",
+   "industry": "Consumer Durables",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Precision and watch components; Watches, accessories and other luxury items and related services",
+   "source_file": "INTEGRATED_FILING_INDAS_1758147_13112026114750_WEB.xml"
+  },
+  {
+   "symbol": "KERNEX",
+   "company_name": "Kernex Microsystems (India) Limited",
+   "industry": "Capital Goods",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "KIRIINDUS",
+   "company_name": "Kiri Industries Limited",
+   "industry": "Chemicals",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "KOPRAN",
+   "company_name": "Kopran Limited",
+   "industry": "Healthcare",
+   "basis": "FILED_SEGMENT",
+   "evidence": "3) The Company and the subsidiaries together referred to as \"Group\" are engaged primarily in the pharmaceuticals business and there are no separate reportable segments as per Ind AS 108 on \" Operating Segment Reporting\"",
+   "source_file": "INTEGRATED_FILING_INDAS_1751929_03112026053338_WEB.xml"
+  },
+  {
+   "symbol": "KRISHANA",
+   "company_name": "Krishana Phoschem Limited",
+   "industry": "Chemicals",
+   "basis": "FILED_SEGMENT",
+   "evidence": "The Company's operations fall within a single business segment \"Fertilisers and Other Trading Materials\"",
+   "source_file": "INTEGRATED_FILING_INDAS_1758430_14112026055103_WEB.xml"
+  },
+  {
+   "symbol": "KRISHNADEF",
+   "company_name": "Krishna Defence And Allied Industries Limited",
+   "industry": "Capital Goods",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Dairy & Kitchen equipment's segment; Defence Products",
+   "source_file": "INTEGRATED_FILING_NONINDAS_1575180_14112025053617_WEB.xml"
+  },
+  {
+   "symbol": "KROSS",
+   "company_name": "Kross Limited",
+   "industry": "Automobile and Auto Components",
+   "basis": "FILED_SEGMENT",
+   "evidence": "ulations 2015The company is engaged in manufacturing and sales of Motor vehicle parts & accessories and the management review the performance of the company as single operating segment in accordance with Ind AS 108 Operating segments notifi",
+   "source_file": "INTEGRATED_FILING_INDAS_1740982_17102026071227_WEB.xml"
+  },
+  {
+   "symbol": "LMW",
+   "company_name": "LMW Limited",
+   "industry": "Capital Goods",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Textile Machinery Division; Machine Tool & Foundry Division; Advanced Technology Centre",
+   "source_file": "INTEGRATED_FILING_INDAS_1742805_21102026030603_WEB.xml"
+  },
+  {
+   "symbol": "MACPOWER",
+   "company_name": "Macpower CNC Machines Limited",
+   "industry": "Capital Goods",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "MAHLOG",
+   "company_name": "Mahindra Logistics Limited",
+   "industry": "Services",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Supply Chain Management; Enterprise Mobility Services",
+   "source_file": "INTEGRATED_FILING_INDAS_1745136_23102026094806_WEB.xml"
+  },
+  {
+   "symbol": "MANAKCOAT",
+   "company_name": "Manaksia Coated Metals & Industries Limited",
+   "industry": "Capital Goods",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Metal Products",
+   "source_file": "INTEGRATED_FILING_INDAS_1692409_14072026052124_WEB.xml"
+  },
+  {
+   "symbol": "MANALIPETC",
+   "company_name": "Manali Petrochemicals Limited",
+   "industry": "Chemicals",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "MANINDS",
+   "company_name": "Man Industries (India) Limited",
+   "industry": "Capital Goods",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Manufacturing and trading in Steel Products; Real Estate",
+   "source_file": "INTEGRATED_FILING_INDAS_1756619_12112026051339_WEB.xml"
+  },
+  {
+   "symbol": "MANINFRA",
+   "company_name": "Man Infraconstruction Limited",
+   "industry": "Realty",
+   "basis": "FILED_SEGMENT",
+   "evidence": "EPC (Engineering, Procurement and Contracting); Real Estate; Unallocated",
+   "source_file": "INTEGRATED_FILING_INDAS_1748881_29102026043336_WEB.xml",
+   "review_note": "Real estate is larger than construction contracting in the latest quarter."
+  },
+  {
+   "symbol": "MANOMAY",
+   "company_name": "Manomay Tex India Limited",
+   "industry": "Textiles",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "MARINE",
+   "company_name": "Marine Electricals (India) Limited",
+   "industry": "Capital Goods",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Marine; Industry",
+   "source_file": "INTEGRATED_FILING_INDAS_1752921_04112026063822_WEB.xml"
+  },
+  {
+   "symbol": "MEDIASSIST",
+   "company_name": "Medi Assist Healthcare Services Limited",
+   "industry": "Financial Services",
+   "basis": "COMPANY_BUSINESS",
+   "review_note": "Health-insurance administration; could also be placed in Healthcare."
+  },
+  {
+   "symbol": "MOBIKWIK",
+   "company_name": "One Mobikwik Systems Limited",
+   "industry": "Financial Services",
+   "basis": "FILED_SEGMENT",
+   "evidence": "The Company operates in a single operating segment which is financial and payment services",
+   "source_file": "INTEGRATED_FILING_INDAS_1751341_02112026064824_WEB.xml"
+  },
+  {
+   "symbol": "MOREPENLAB",
+   "company_name": "Morepen Laboratories Limited",
+   "industry": "Healthcare",
+   "basis": "FILED_SEGMENT",
+   "evidence": "The Company is engaged in the Pharmaceutical Business Segment",
+   "source_file": "INTEGRATED_FILING_INDAS_1747091_27102026063922_WEB.xml"
+  },
+  {
+   "symbol": "MOSCHIP",
+   "company_name": "Moschip Technologies Limited",
+   "industry": "Information Technology",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Silicon Engineering Solutions; Product Engineering Solutions; Unallocated",
+   "source_file": "INTEGRATED_FILING_INDAS_1748391_28102026112136_WEB.xml"
+  },
+  {
+   "symbol": "MOTISONS",
+   "company_name": "Motisons Jewellers Limited",
+   "industry": "Consumer Durables",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "MUFIN",
+   "company_name": "Mufin Green Finance Limited",
+   "industry": "Financial Services",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "NELCO",
+   "company_name": "NELCO Limited",
+   "industry": "Telecommunication",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "NOCIL",
+   "company_name": "NOCIL Limited",
+   "industry": "Chemicals",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Company is primarily engaged in the business of manufacture of Rubber Chemicals, which in the context of Indian Accounting Standard (Ind AS) 108 on ' Operating Segments ',",
+   "source_file": "INTEGRATED_FILING_INDAS_1749081_29102026055931_WEB.xml"
+  },
+  {
+   "symbol": "NRBBEARING",
+   "company_name": "NRB Bearing Limited",
+   "industry": "Automobile and Auto Components",
+   "basis": "COMPANY_BUSINESS",
+   "review_note": "Bearings mainly for vehicles; could also be placed in Capital Goods."
+  },
+  {
+   "symbol": "ONEPOINT",
+   "company_name": "One Point One Solutions Limited",
+   "industry": "Services",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "ORCHPHARMA",
+   "company_name": "Orchid Pharma Limited",
+   "industry": "Healthcare",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "ORIENTHOT",
+   "company_name": "Oriental Hotels Limited",
+   "industry": "Consumer Services",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Disclosure of segment wise information is not applicable as Hoteliering is the Company’s only business segment",
+   "source_file": "INTEGRATED_FILING_INDAS_1693086_15072026030739_WEB.xml"
+  },
+  {
+   "symbol": "PACEDIGITK",
+   "company_name": "Pace Digitek Limited",
+   "industry": "Capital Goods",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Energy; Telecom",
+   "source_file": "INTEGRATED_FILING_INDAS_1750832_31102026090238_WEB.xml",
+   "review_note": "Energy systems are now the largest reported segment; telecom infrastructure is smaller."
+  },
+  {
+   "symbol": "PANAMAPET",
+   "company_name": "Panama Petrochem Limited",
+   "industry": "Oil Gas & Consumable Fuels",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "PARACABLES",
+   "company_name": "Paramount Communications Limited",
+   "industry": "Capital Goods",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Wires and Cables; Pipes",
+   "source_file": "INTEGRATED_FILING_INDAS_1715073_14082026082719_WEB.xml"
+  },
+  {
+   "symbol": "PARAGMILK",
+   "company_name": "Parag Milk Foods Limited",
+   "industry": "Fast Moving Consumer Goods",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "PGHH",
+   "company_name": "Procter & Gamble Hygiene and Health Care Limited",
+   "industry": "Fast Moving Consumer Goods",
+   "basis": "FILED_SEGMENT",
+   "evidence": "The Company's operating segments under Ind AS 108 – Operating Segments are as follows:   - Health Care Products – Comprising of Ointment and Creams, Cough Drops and Tablets",
+   "source_file": "INTEGRATED_FILING_INDAS_1756607_12112026050307_WEB.xml"
+  },
+  {
+   "symbol": "POCL",
+   "company_name": "Pondy Oxides & Chemicals Limited",
+   "industry": "Metals & Mining",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Lead; Copper",
+   "source_file": "INTEGRATED_FILING_INDAS_1756886_12112026073329_WEB.xml"
+  },
+  {
+   "symbol": "PREMEXPLN",
+   "company_name": "Premier Explosives Limited",
+   "industry": "Chemicals",
+   "basis": "FILED_SEGMENT",
+   "evidence": "3 The group is engaged in the business of \"High Energy Materials\" and has only one reportable segment in accordance with Ind AS 108 \"Operating Segment\"",
+   "source_file": "INTEGRATED_FILING_INDAS_1756727_12112026061849_WEB.xml"
+  },
+  {
+   "symbol": "PROTEAN",
+   "company_name": "Protean eGov Technologies Limited",
+   "industry": "Information Technology",
+   "basis": "COMPANY_BUSINESS",
+   "review_note": "Government and tax technology services; could also be placed in Financial Services."
+  },
+  {
+   "symbol": "QUADFUTURE",
+   "company_name": "Quadrant Future Tek Limited",
+   "industry": "Capital Goods",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Cable Division; TCS Division",
+   "source_file": "INTEGRATED_FILING_INDAS_1755866_10112026054323_WEB.xml"
+  },
+  {
+   "symbol": "RATNAVEER",
+   "company_name": "Ratnaveer Precision Engineering Limited",
+   "industry": "Capital Goods",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "RAYMOND",
+   "company_name": "Raymond Limited",
+   "industry": "Capital Goods",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Precision technology and auto component; Aerospace and defence",
+   "source_file": "INTEGRATED_FILING_INDAS_1746773_27102026043321_WEB.xml",
+   "review_note": "Precision technology, auto component and aerospace segments after its demergers."
+  },
+  {
+   "symbol": "RAYMONDREL",
+   "company_name": "Raymond Realty Limited",
+   "industry": "Realty",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "RICOAUTO",
+   "company_name": "Rico Auto Industries Limited",
+   "industry": "Automobile and Auto Components",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "RISHABH",
+   "company_name": "Rishabh Instruments Limited",
+   "industry": "Capital Goods",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "ROLEXRINGS",
+   "company_name": "Rolex Rings Limited",
+   "industry": "Automobile and Auto Components",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "ROSSTECH",
+   "company_name": "Rossell Techsys Limited",
+   "industry": "Capital Goods",
+   "basis": "FILED_SEGMENT",
+   "evidence": "The company operates in only one segment - Engineering and Manufacturing of electrical wire harness and interconnect systems",
+   "source_file": "INTEGRATED_FILING_INDAS_1665650_11052026072414_WEB.xml"
+  },
+  {
+   "symbol": "RPEL",
+   "company_name": "Raghav Productivity Enhancers Limited",
+   "industry": "Capital Goods",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "RPTECH",
+   "company_name": "Rashi Peripherals Limited",
+   "industry": "Services",
+   "basis": "FILED_SEGMENT",
+   "evidence": "The Company operates in a single operating segment namely Computer Systems, Software & Peripherals, Mobiles",
+   "source_file": "INTEGRATED_FILING_INDAS_1754317_05112026094812_WEB.xml"
+  },
+  {
+   "symbol": "RSYSTEMS",
+   "company_name": "R Systems International Limited",
+   "industry": "Information Technology",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Information technology services; Knowledge services",
+   "source_file": "INTEGRATED_FILING_INDAS_1752319_03112026095320_WEB.xml"
+  },
+  {
+   "symbol": "SAKAR",
+   "company_name": "Sakar Healthcare Limited",
+   "industry": "Healthcare",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "SAMBHV",
+   "company_name": "Sambhv Steel Tubes Limited",
+   "industry": "Capital Goods",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "SANGHVIMOV",
+   "company_name": "Sanghvi Movers Limited",
+   "industry": "Services",
+   "basis": "FILED_SEGMENT",
+   "evidence": "(a) Crane hiring and other ancillary services; (b) Wind E&C; (c) Project EPC",
+   "source_file": "INTEGRATED_FILING_INDAS_1751298_02112026062239_WEB.xml"
+  },
+  {
+   "symbol": "SBC",
+   "company_name": "SBC Exports Limited",
+   "industry": "Textiles",
+   "basis": "FILED_SEGMENT",
+   "evidence": "IT Support Services; Garments Sales; Tour & Travel Services",
+   "source_file": "INTEGRATED_FILING_INDAS_1739393_15102026075730_WEB.xml",
+   "review_note": "Mixed: garments are the largest reported segment; IT support and travel also reported."
+  },
+  {
+   "symbol": "SBCL",
+   "company_name": "Shivalik Bimetal Controls Limited",
+   "industry": "Capital Goods",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "SETL",
+   "company_name": "Standard Engineering Technology Limited",
+   "industry": "Capital Goods",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Engineering & Technology; AI Data Center; Eliminations",
+   "source_file": "INTEGRATED_FILING_INDAS_1753986_05112026065300_WEB.xml"
+  },
+  {
+   "symbol": "SGFIN",
+   "company_name": "SG Finserve Limited",
+   "industry": "Financial Services",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "SHANTIGOLD",
+   "company_name": "Shanti Gold International Limited",
+   "industry": "Consumer Durables",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "SHRINGARMS",
+   "company_name": "Shringar House of Mangalsutra Limited",
+   "industry": "Consumer Durables",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "SIRCA",
+   "company_name": "Sirca Paints India Limited",
+   "industry": "Consumer Durables",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "SMCGLOBAL",
+   "company_name": "SMC Global Securities Limited",
+   "industry": "Financial Services",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Broking, Distribution and Trading; Insurance Broking; Financing activities",
+   "source_file": "INTEGRATED_FILING_NBFC_INDAS_1746326_26102026094955_WEB.xml"
+  },
+  {
+   "symbol": "SMSPHARMA",
+   "company_name": "SMS Pharmaceuticals Limited",
+   "industry": "Healthcare",
+   "basis": "FILED_SEGMENT",
+   "evidence": "The Group is engaged in the manufacturing of Active Pharmaceutical Ingredients and their intermediates and the same constitutes a single reportable business segment as per Ind AS108",
+   "source_file": "INTEGRATED_FILING_INDAS_1569183_08112025052545_WEB.xml"
+  },
+  {
+   "symbol": "SOLARA",
+   "company_name": "Solara Active Pharma Sciences Limited",
+   "industry": "Healthcare",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "SOTL",
+   "company_name": "Savita Oil Technologies Limited",
+   "industry": "Oil Gas & Consumable Fuels",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Petroleum Products; Wind Power",
+   "source_file": "INTEGRATED_FILING_INDAS_1752174_03112026074342_WEB.xml"
+  },
+  {
+   "symbol": "SPORTKING",
+   "company_name": "Sportking India Limited",
+   "industry": "Textiles",
+   "basis": "FILED_SEGMENT",
+   "evidence": "The company is a single segment company engaged in textile business",
+   "source_file": "INTEGRATED_FILING_INDAS_1749713_30102026020036_WEB.xml"
+  },
+  {
+   "symbol": "SSWL",
+   "company_name": "Steel Strips Wheels Limited",
+   "industry": "Automobile and Auto Components",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "STLNETWORK",
+   "company_name": "STL Networks Limited",
+   "industry": "Telecommunication",
+   "basis": "COMPANY_BUSINESS",
+   "review_note": "Network integration; could also be placed in Information Technology."
+  },
+  {
+   "symbol": "STYLEBAAZA",
+   "company_name": "Baazar Style Retail Limited",
+   "industry": "Consumer Services",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "SUBEXLTD",
+   "company_name": "Subex Limited",
+   "industry": "Information Technology",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "SYNCOMF",
+   "company_name": "Syncom Formulations (India) Limited",
+   "industry": "Healthcare",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Pharmaceuticals Drugs & Formulations; Trading of Commodities; Renting of Property",
+   "source_file": "INTEGRATED_FILING_INDAS_1757630_13112026061824_WEB.xml"
+  },
+  {
+   "symbol": "TATVA",
+   "company_name": "Tatva Chintan Pharma Chem Limited",
+   "industry": "Chemicals",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "TBZ",
+   "company_name": "Tribhovandas Bhimji Zaveri Limited",
+   "industry": "Consumer Durables",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "TFCILTD",
+   "company_name": "Tourism Finance Corporation of India Limited",
+   "industry": "Financial Services",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Since all activities are related to the main activity there is no separate reportable segment as per the Ind AS 108 on 'Operating Segments'",
+   "source_file": "INTEGRATED_FILING_NBFC_INDAS_1752032_03112026062731_WEB.xml"
+  },
+  {
+   "symbol": "TIIL",
+   "company_name": "Technocraft Industries (India) Limited",
+   "industry": "Capital Goods",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Drum Closures Division; Scaffoldings Division; Yarn Division; Garment Division; Engineering & Design Division; Fabric Division (Discontinued Operation)",
+   "source_file": "INTEGRATED_FILING_INDAS_1757350_13112026042234_WEB.xml"
+  },
+  {
+   "symbol": "TRUALT",
+   "company_name": "TruAlt Bioenergy Limited",
+   "industry": "Oil Gas & Consumable Fuels",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Ethanol and other products; Compressed Biogas",
+   "source_file": "INTEGRATED_FILING_INDAS_1745055_23102026082040_WEB.xml",
+   "review_note": "Fuel ethanol producer; could also be placed with sugar and distillery companies."
+  },
+  {
+   "symbol": "UNIVCABLES",
+   "company_name": "Universal Cables Limited",
+   "industry": "Capital Goods",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "UTTAMSUGAR",
+   "company_name": "Uttam Sugar Mills Limited",
+   "industry": "Fast Moving Consumer Goods",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Sugar; Cogeneration; Distillery",
+   "source_file": "INTEGRATED_FILING_INDAS_1750793_31102026070927_WEB.xml"
+  },
+  {
+   "symbol": "VENUSPIPES",
+   "company_name": "Venus Pipes & Tubes Limited",
+   "industry": "Capital Goods",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "VINCOFE",
+   "company_name": "Vintage Coffee And Beverages Limited",
+   "industry": "Fast Moving Consumer Goods",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "VINDHYATEL",
+   "company_name": "Vindhya Telelinks Limited",
+   "industry": "Construction",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Cables; Engineering, Procurement & Cinstruction (EPC)",
+   "source_file": "INTEGRATED_FILING_INDAS_1753191_04112026085734_WEB.xml",
+   "review_note": "Construction contracting is larger than cables in the latest quarter."
+  },
+  {
+   "symbol": "VRLLOG",
+   "company_name": "VRL Logistics Limited",
+   "industry": "Services",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "WALCHANNAG",
+   "company_name": "Walchandnagar Industries Limited",
+   "industry": "Capital Goods",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Heavy Engineering; Foundry and Machine Shop",
+   "source_file": "INTEGRATED_FILING_INDAS_1751518_02112026091126_WEB.xml"
+  },
+  {
+   "symbol": "WHEELS",
+   "company_name": "Wheels India Limited",
+   "industry": "Automobile and Auto Components",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Automotive; Industrial",
+   "source_file": "INTEGRATED_FILING_INDAS_1749034_29102026053544_WEB.xml"
+  },
+  {
+   "symbol": "WSTCSTPAPR",
+   "company_name": "West Coast Paper Mills Limited",
+   "industry": "Forest Materials",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Paper and Paper Board; Telecommunication Cables",
+   "source_file": "INTEGRATED_FILING_INDAS_1754913_06112026055027_WEB.xml"
+  },
+  {
+   "symbol": "YASHO",
+   "company_name": "Yasho Industries Limited",
+   "industry": "Chemicals",
+   "basis": "COMPANY_BUSINESS"
+  },
+  {
+   "symbol": "YATRA",
+   "company_name": "Yatra Online Limited",
+   "industry": "Consumer Services",
+   "basis": "FILED_SEGMENT",
+   "evidence": "Air Ticketing; Hotels and Packages",
+   "source_file": "INTEGRATED_FILING_INDAS_1757098_12112026113708_WEB.xml"
+  }
+ ],
+ "accuracy_check": {
+  "date": "2026-12-16",
+  "compared_with_official": 24,
+  "matched": 21,
+  "differed": {
+   "HAPPYFORGE": "NSE: Capital Goods",
+   "SGMART": "NSE: Metals & Mining",
+   "SUNFLAG": "NSE: Capital Goods"
+  },
+  "note": "24 of the original 170 entered the official index lists of 16 Dec 2026; they were removed here because NSE labels them itself."
+ }
+}

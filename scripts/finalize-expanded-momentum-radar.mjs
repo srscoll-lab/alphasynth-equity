@@ -7,6 +7,15 @@ const seedPath = path.resolve(argument("seed") || "src/data/bmsMomentumRadarExpa
 const outputPath = path.resolve(argument("output") || "output/bmsMomentumRadarDaily.json");
 const input = JSON.parse(fs.readFileSync(inputPath, "utf8"));
 const seed = JSON.parse(fs.readFileSync(seedPath, "utf8"));
+// Official index lists carry no industry for companies outside them; these documented assignments fill only those gaps.
+const assignments = JSON.parse(fs.readFileSync(path.resolve(argument("industries") || "config/radar-industry-assignments-v1.json"), "utf8"));
+const assignedIndustry = new Map(assignments.companies.map((company) => [company.symbol, company.industry]));
+function segmentWithIndustry(symbol, segment) {
+  const official = segment.industry && segment.industry_source !== "ALPHASYNTH_ASSIGNED" ? segment.industry : null;
+  if (official) return { ...segment, industry_source: segment.industry_source ?? "OFFICIAL_NSE_INDEX_LIST" };
+  const assigned = assignedIndustry.get(symbol) ?? null;
+  return { ...segment, industry: assigned, industry_source: assigned ? "ALPHASYNTH_ASSIGNED" : null };
+}
 const seedBySymbol = new Map(seed.companies.map((company) => [company.symbol, company]));
 const inputSymbols = new Set(input.companies.map((company) => company.symbol));
 if (input.companies.length !== seed.companies.length || inputSymbols.size !== seedBySymbol.size
@@ -17,7 +26,8 @@ if (input.companies.length !== seed.companies.length || inputSymbols.size !== se
 const threshold = Number(seed.selection_gate_policy.minimum_traded_value_inr);
 const minCoverage = 0.8;
 const minFrequency = Number(seed.selection_gate_policy.minimum_trading_frequency_126);
-const criticalFlags = new Set(seed.selection_gate_policy.critical_quality_flags);
+// An unexplained one-day price break makes trend readings unreliable, so it holds a company back like stale prices do.
+const criticalFlags = new Set([...seed.selection_gate_policy.critical_quality_flags, "price_break"]);
 const median = (values) => {
   const sorted = values.filter(Number.isFinite).sort((a, b) => a - b);
   if (!sorted.length) return null;
@@ -28,7 +38,8 @@ const round = (value, digits = 6) => Number.isFinite(value) ? Number(value.toFix
 
 for (const company of input.companies) {
   const stable = seedBySymbol.get(company.symbol);
-  company.market_cap_segment = stable.market_cap_segment;
+  for (const field of ["scan_order", "isin", "former_symbol"]) if (stable[field] !== undefined) company[field] = stable[field];
+  company.market_cap_segment = segmentWithIndustry(company.symbol, stable.market_cap_segment);
   const liquidityPass = company.data_status === "full_history"
     && Number(company.median_daily_traded_value_60) >= threshold
     && Number(company.traded_value_coverage_60) >= minCoverage
@@ -103,7 +114,7 @@ const qualified = input.companies.filter((company) => company.liquidity_gate.qua
 input.schema_version = seed.schema_version;
 input.policy_id = seed.policy_id;
 input.universe = { ...seed.universe, scanned: input.companies.length, expected: input.companies.length, offset: 0 };
-input.selection_gate_policy = seed.selection_gate_policy;
+input.selection_gate_policy = { ...seed.selection_gate_policy, critical_quality_flags: [...criticalFlags] };
 input.segment_registry = seed.segment_registry;
 input.current_trigger_policy = seed.current_trigger_policy;
 input.summary.segment_counts = Object.fromEntries(segmentIds.map((id) => [id, input.companies.filter((company) => company.market_cap_segment.id === id).length]));

@@ -7,7 +7,7 @@ assert.deepEqual(readStoredReviewJobs({ getItem: () => "bad json" }), {});
 assert.deepEqual(readStoredReviewJobs({ getItem: () => '[1,2]' }), {});
 assert.deepEqual(readStoredReviewJobs({ getItem: () => JSON.stringify({ "../../bad": make("queued") }) }), {});
 assert.equal(Object.keys(readStoredReviewJobs({ getItem: () => JSON.stringify({ ADANIPORTS: make("queued") }) })).length, 1);
-assert.match(reviewActivityLabel("incomplete"), /finished.*no FCS/);
+assert.match(reviewActivityLabel("incomplete"), /finished.*no BCS/);
 assert.match(reviewActivityLabel("failed"), /stopped/);
 assert.equal(make("incomplete", { resultAvailable: true }).resultAvailable, false);
 assert.equal(publishedFundamentalReviewResult({ ...make("incomplete"), scoreResult: { fcs_score: 60, score_publishable: true } }), null);

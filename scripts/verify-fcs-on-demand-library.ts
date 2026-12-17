@@ -13,5 +13,5 @@ assert.equal(row.sourceCohort,'on_demand');assert.equal(row.momentumScore,null);
 assert.deepEqual(fundamentalChangeLibrary,original);
 assert.equal(mergeFcsPublications(fundamentalChangeLibrary,[publication,publication],onDemandLibraryRecord).length,records.length);
 const markup=renderToStaticMarkup(createElement(LatestPublishedFcs,{symbol:'NEWTEST',companyName:'New Test Limited',hasEarlierSnapshot:false}));
-assert.match(markup,/Loading the published FCS/);assert.doesNotMatch(markup,/earlier report remains/);
+assert.match(markup,/Loading the published BCS/);assert.doesNotMatch(markup,/earlier report remains/);
 console.log('On-demand library admission, deduplication, unavailable momentum, frozen snapshot preservation and report loading UI passed. No jobs or model calls.');

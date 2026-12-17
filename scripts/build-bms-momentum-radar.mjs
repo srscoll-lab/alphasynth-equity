@@ -107,15 +107,34 @@ function observationsThroughCutoff(observations) {
   return observations.filter((point) => point.date <= requestedAsOfDate);
 }
 
+/** After a symbol change the provider may still keep the history under the old symbol; use it only while it is as recent and longer. */
+async function observationsFor(company) {
+  const read = async (symbol) => observationsThroughCutoff(await fetchYahooCached(`${symbol}.NS`));
+  let observations = [];
+  let failure = null;
+  try { observations = await read(company.symbol); } catch (error) { failure = error; }
+  if (company.former_symbol && observations.length < 252) {
+    const earlier = await read(company.former_symbol).catch(() => []);
+    if (earlier.length > observations.length && (!observations.length || earlier.at(-1).date >= observations.at(-1).date)) {
+      return { observations: earlier, yahooSymbol: `${company.former_symbol}.NS` };
+    }
+  }
+  if (!observations.length) throw failure ?? new Error(`no observations through requested cutoff ${requestedAsOfDate}`);
+  return { observations, yahooSymbol: `${company.symbol}.NS` };
+}
+
 function loadUniverse(filePath) {
   if (filePath.toLowerCase().endsWith(".json")) {
     const parsed = JSON.parse(fs.readFileSync(filePath, "utf8"));
     const rows = Array.isArray(parsed) ? parsed : parsed.companies;
     if (!Array.isArray(rows)) throw new Error(`JSON universe must be an array or contain companies: ${filePath}`);
-    return rows.map((row) => ({
+    // Percentiles break ties by position in this list, so a fixed scan order keeps scores from moving when the file is re-sorted.
+    const position = (row) => Number.isInteger(row.scan_order) ? row.scan_order : Number.MAX_SAFE_INTEGER;
+    return [...rows].sort((left, right) => position(left) - position(right)).map((row) => ({
       symbol: String(row.symbol ?? row.s ?? "").trim().toUpperCase(),
       company_name: String(row.company_name ?? row.name ?? row.n ?? row.symbol ?? row.s ?? "").trim(),
       series: String(row.series ?? "").trim().toUpperCase(),
+      former_symbol: String(row.former_symbol ?? "").trim().toUpperCase(),
     })).filter((row) => row.symbol);
   }
   return parseCsv(fs.readFileSync(filePath, "utf8")).map((row) => {
@@ -140,6 +159,21 @@ function benchmarkReturn(benchmark, observations, lag) {
   const currentDate = observations.at(-1).date;
   const previousDate = observations.at(-(lag + 1)).date;
   return change(observationAtOrBefore(benchmark, currentDate)?.close, observationAtOrBefore(benchmark, previousDate)?.close);
+}
+
+// NSE price bands stop most shares at 20% a day, so a larger one-day step in the series usually means a demerger, bonus or
+// split that the provider has not adjusted. It is flagged, never corrected: the cause cannot be known from prices alone.
+const priceBreakThreshold = 0.25;
+function largestPriceBreak(observations) {
+  const recent = observations.slice(-253);
+  let largest = null;
+  for (let index = 1; index < recent.length; index += 1) {
+    const step = change(recent[index].close, recent[index - 1].close);
+    if (Number.isFinite(step) && Math.abs(step) > priceBreakThreshold && (!largest || Math.abs(step) > Math.abs(largest.change))) {
+      largest = { date: recent[index].date, change: round(step, 4) };
+    }
+  }
+  return largest;
 }
 
 function featuresFor(company, observations, benchmark) {
@@ -202,6 +236,7 @@ function featuresFor(company, observations, benchmark) {
     traded_value_coverage_60: round(tradedValues60.length / Math.min(60, observations.length)),
     trading_frequency_126: benchmarkSessions126.length >= 126 ? round(benchmarkSessions126.filter((point) => companyDates.has(point.date)).length / 126) : null,
     annualized_volatility_63: round(standardDeviation(returns.slice(-63)) * Math.sqrt(252)),
+    price_break: largestPriceBreak(observations),
     data_status: observations.length >= policy.market_data.minimum_full_history_sessions ? "full_history" : observations.length >= policy.market_data.minimum_partial_history_sessions ? "partial_history" : "insufficient_history",
   };
 }
@@ -291,9 +326,8 @@ async function main() {
   let completed = 0;
   const fetched = await mapConcurrent(selected, async (company) => {
     try {
-      const observations = observationsThroughCutoff(await fetchYahooCached(`${company.symbol}.NS`));
-      if (!observations.length) throw new Error(`no observations through requested cutoff ${requestedAsOfDate}`);
-      return featuresFor(company, observations, benchmark);
+      const { observations, yahooSymbol } = await observationsFor(company);
+      return { ...featuresFor(company, observations, benchmark), yahoo_symbol: yahooSymbol };
     } catch (error) {
       return { symbol: company.symbol, company_name: company.company_name, yahoo_symbol: `${company.symbol}.NS`, data_status: "provider_unavailable", error: String(error?.message || error) };
     } finally {
@@ -317,6 +351,7 @@ async function main() {
       const lagDays = Math.floor((Date.parse(benchmark.at(-1).date) - Date.parse(company.as_of_date)) / 86_400_000);
       if (lagDays > 4) company.quality_flags.push("stale_price");
     }
+    if (company.price_break) company.quality_flags.push("price_break");
     if (Number.isFinite(company.average_traded_value_20) && company.average_traded_value_20 < 10_000_000) company.quality_flags.push("illiquid");
     if (Number.isFinite(company.annualized_volatility_63) && company.annualized_volatility_63 > 0.6) company.quality_flags.push("high_volatility");
   }

@@ -23,6 +23,6 @@ export function lifecyclePendingExplanation(reason: unknown, gaps: unknown): str
     const missing = gap.missing_factors.filter((factor) => FACTOR_NAMES[factor]).map((factor) => FACTOR_NAMES[factor]);
     if (missing.length) lines.push(`Quarter ending ${dated(gap.period_end)}: ${missing.join(", ")} not available from the company documents and data used.`);
   }
-  if (lines.length) lines.push("A three-quarter lifecycle needs all four factors in each quarter. The current FCS above is unaffected.");
+  if (lines.length) lines.push("A three-quarter lifecycle needs all four factors in each quarter. The current BCS above is unaffected.");
   return lines;
 }

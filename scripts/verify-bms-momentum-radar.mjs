@@ -12,6 +12,8 @@ assert.equal(radar.universe.scanned, radar.companies.length);
 assert.equal(new Set(radar.companies.map((company) => company.symbol)).size, radar.companies.length);
 for (const company of radar.companies) {
   assert.ok(["DORMANT", "STARTING", "CONFIRMED", "EXTENDED", "DETERIORATING", "INSUFFICIENT_HISTORY"].includes(company.radar_state), `${company.symbol}: invalid state`);
+  assert.equal(Boolean(company.price_break), company.quality_flags.includes("price_break"), `${company.symbol}: price break and its flag disagree`);
+  if (company.price_break) assert.notEqual(company.selection_gate?.eligible, true, `${company.symbol}: an unexplained price break must not be prioritised`);
   if (company.data_status === "full_history") {
     assert.ok(Number.isFinite(company.experimental_rank_score), `${company.symbol}: missing rank`);
     assert.ok(company.experimental_rank_score >= 0 && company.experimental_rank_score <= 100, `${company.symbol}: rank outside range`);

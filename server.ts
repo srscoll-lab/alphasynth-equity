@@ -7,6 +7,8 @@ import { Resend } from "resend";
 import Firecrawl from "@mendable/firecrawl-js";
 import { GoogleAuth } from "google-auth-library";
 import { isOfficialDossierSource, isResearchDossier } from "./src/dossier";
+import { buildRadarStates } from "./src/radar-states";
+import { gzipStatic, sendCachedJson } from "./src/server-compression";
 import { collectOfficialEvidence, exactEvidenceDate, financialReportingPeriodCount, mergeOfficialEvidenceAdmissions } from "./src/dossier-evidence";
 import { dossierCompanyProfile } from "./src/dossier-companies";
 import { renderDossierPdf, type DossierPdfPayload } from "./src/dossier-pdf";
@@ -1045,16 +1047,6 @@ function validateTicker(ticker: string): { isValid: boolean } {
   return { isValid: true };
 }
 
-const SERVER_INTEL_FALLBACK = {
-  trending: [
-    { ticker: "RELIANCE.NS", reason: "Major green energy capex expansion announced in recent reports." },
-    { ticker: "HDFCBANK.NS", reason: "Strong growth guidance from management transcripts." }
-  ],
-  marketSentiment: "Market data temporarily unavailable. Please retry for live sentiment.",
-  marketMoodScore: null,
-  sources: [],
-  snapshotTime: new Date().toISOString()
-};
 // ── In-memory report cache — keyed by "TICKER_mode", 30-minute TTL ────────
 const reportCache = new Map<string, { data: any; timestamp: number }>();
 const CACHE_TTL_MS       = 30 * 60 * 1000;  // 30 min for reports
@@ -1322,7 +1314,8 @@ Company: ${companyName || ticker}`;
       });
       res.json(JSON.parse(sanitizeGroundingJson(structResult.text || "")));
     } catch (error: any) {
-      res.json(SERVER_INTEL_FALLBACK);
+      console.warn('[MARKET-INTEL] News unavailable:', error?.message);
+      res.status(503).json({ error: 'News unavailable' });
     }
   });
 
@@ -5267,12 +5260,12 @@ For each item, preserve source_id and url. Return sentiment as positive, neutral
       supportedSymbols,
       supportedSymbolCount,
       scopeMessage: supportedSymbolCount
-        ? `New FCS requests are enabled for ${supportedSymbolCount} large- and mid-cap companies in the controlled beta. Starting a review does not guarantee a report; a score is published only when original issuer or exchange documents pass all four V2 evidence gates.`
+        ? `New BCS requests are enabled for ${supportedSymbolCount} large- and mid-cap companies in the controlled beta. Starting a review does not guarantee a report; a score is published only when original issuer or exchange documents pass all four V2 evidence gates.`
         : `Preflight covers ${preflight.summary.total} priority companies, but no new request currently has verified current/comparable four-factor evidence. ${preflight.summary.byStatus.report_ready} published reports remain available.`,
       activationState: available ? "available" : "not_activated",
       unavailableReason: available
         ? null
-        : "New FCS processing is not yet activated. Existing published FCS reports remain available.",
+        : "New BCS processing is not yet activated. Existing published BCS reports remain available.",
       durableRuntimeConfigured: fundamentalReviewRuntimeConfigured(),
       tapetideConfigured: tapetideFcsConfigured(),
       preflightSummary: preflight.summary,
@@ -5505,8 +5498,7 @@ For each item, preserve source_id and url. Return sentiment as positive, neutral
     });
   });
 
-  app.get("/api/bms/momentum-radar", async (_req, res) => {
-    res.setHeader("Cache-Control", "no-store");
+  const loadMomentumRadar = async (): Promise<any> => {
     const validate = (payload: any) => {
       if (!payload || !Array.isArray(payload.companies) || !payload.companies.length) throw new Error("Momentum Radar payload has no companies");
       if (!payload.generated_at || !payload.market_data?.as_of_date) throw new Error("Momentum Radar payload is missing freshness metadata");
@@ -5515,16 +5507,33 @@ For each item, preserve source_id and url. Return sentiment as positive, neutral
     };
     try {
       const payload = validate(await readCloudMomentumRadar());
-      return res.json({ ...payload, runtime_source: "cloud_daily_snapshot" });
+      return { ...payload, runtime_source: "cloud_daily_snapshot" };
     } catch (error: any) {
       console.error("momentum-radar cloud read failed; serving bundled safety copy:", error?.message || error);
-      try {
-        const fallbackPath = path.join(process.cwd(), "src", "data", "bmsMomentumRadarExpanded.json");
-        const payload = validate(JSON.parse(fs.readFileSync(fallbackPath, "utf8")));
-        return res.json({ ...payload, runtime_source: "bundled_fallback", refresh_warning: "The daily cloud snapshot is unavailable; this is the last bundled verified snapshot." });
-      } catch {
-        return res.status(503).json({ error: "Momentum Radar data is temporarily unavailable" });
-      }
+      const fallbackPath = path.join(process.cwd(), "src", "data", "bmsMomentumRadarExpanded.json");
+      const payload = validate(JSON.parse(fs.readFileSync(fallbackPath, "utf8")));
+      return { ...payload, runtime_source: "bundled_fallback", refresh_warning: "The daily cloud snapshot is unavailable; this is the last bundled verified snapshot." };
+    }
+  };
+
+  app.get("/api/bms/momentum-radar", async (req, res) => {
+    res.setHeader("Cache-Control", "no-store");
+    try {
+      const radar = await loadMomentumRadar();
+      return await sendCachedJson(req, res, "momentum-radar", `${radar.runtime_source}:${radar.generated_at}`, () => radar);
+    } catch {
+      return res.status(503).json({ error: "Momentum Radar data is temporarily unavailable" });
+    }
+  });
+
+  // Each company's current state only, for the watch list landing page (the full snapshot is several megabytes).
+  app.get("/api/bms/momentum-radar/states", async (req, res) => {
+    res.setHeader("Cache-Control", "no-store");
+    try {
+      const radar = await loadMomentumRadar();
+      return await sendCachedJson(req, res, "momentum-radar-states", `${radar.runtime_source}:${radar.generated_at}`, () => buildRadarStates(radar));
+    } catch {
+      return res.status(503).json({ error: "Momentum Radar data is temporarily unavailable" });
     }
   });
 
@@ -5627,14 +5636,14 @@ For each item, preserve source_id and url. Return sentiment as positive, neutral
     const preflight = runtimeFcsPreflightForSymbol(symbol, await currentPublications(30_000));
     if (preflight.status === "report_ready") {
       return res.status(409).json({
-        error: "A published four-factor FCS already exists. Open the existing report instead of starting a paid review.",
+        error: "A published four-factor BCS already exists. Open the existing report instead of starting a paid review.",
         code: "FUNDAMENTAL_REVIEW_ALREADY_PUBLISHED",
         preflight,
       });
     }
     if (!preflight.requestEnabled) {
       return res.status(409).json({
-        error: "A new FCS request is not enabled because current and comparable evidence has not passed the company-specific four-factor preflight. Deep Dive remains available.",
+        error: "A new BCS request is not enabled because current and comparable evidence has not passed the company-specific four-factor preflight. Deep Dive remains available.",
         code: "FUNDAMENTAL_REVIEW_PREFLIGHT_NOT_READY",
         preflight,
       });
@@ -5645,7 +5654,7 @@ For each item, preserve source_id and url. Return sentiment as positive, neutral
       return res.status(409).json({
         error: fundamentalReviewRequestScope() === "radar_universe"
           ? "This symbol is outside the scanned NSE Momentum Radar universe. No job was started."
-          : "New FCS processing for this company is not enabled in the controlled beta. No job was started.",
+          : "New BCS processing for this company is not enabled in the controlled beta. No job was started.",
         code: "FUNDAMENTAL_REVIEW_SYMBOL_NOT_ENABLED",
         supportedSymbols,
       });
@@ -5740,7 +5749,7 @@ For each item, preserve source_id and url. Return sentiment as positive, neutral
       const record = payload.job || payload;
       const job = publicFundamentalReviewJob(record, { symbol });
       const result = publishedFundamentalReviewResult(record);
-      if (!result) return res.status(409).json({ error: "No publishable FCS report is available from this attempt. Check the review outcome.", job });
+      if (!result) return res.status(409).json({ error: "No publishable BCS report is available from this attempt. Check the review outcome.", job });
       return res.json({ job, informationCutoff: record.informationCutoff || "", result });
     } catch {
       return res.status(502).json({ error: "The report could not be loaded. Check latest status and try again." });
@@ -6785,11 +6794,12 @@ reliabilityJustification: SECTION 5 — Exactly 2-3 sentences synthesising how w
       try {
         const searchPrompt = `Search for the latest FII (Foreign Institutional Investor) and DII (Domestic Institutional Investor) net buy/sell activity in Indian equity markets for the most recent trading day as of ${todayStr}.
 
-You MUST provide all four of the following:
+Provide the following:
 1. TODAY'S FII NET FLOW: exact figure in crores INR (positive = net buying, negative = net selling)
 2. TODAY'S DII NET FLOW: exact figure in crores INR
 3. LAST 10 TRADING DAYS: FII net and DII net flows with exact dates (DD-Mon format)
-4. SECTOR-WISE FII BREAKDOWN: net FII flow in crores for at least 5 major sectors — Banking, IT/Technology, Pharma, Auto, FMCG, Energy/Oil & Gas, Metals. If exact sector data is not available, provide your best estimate based on sector index movements and institutional activity signals that day, and clearly label each figure as "est."
+
+Give only figures you found in a source. Never estimate. If a figure is not published, say so.
 
 Sources: NSE India (nseindia.com), SEBI, Moneycontrol, Economic Times Markets.`;
         const searchRes = await ai.models.generateContent({
@@ -6813,7 +6823,6 @@ Sources: NSE India (nseindia.com), SEBI, Moneycontrol, Economic Times Markets.`;
         fiiNet: null,
         diiNet: null,
         last10Days: [],
-        sectorFlows: [],
         aiInterpretation: "Institutional flow data is currently unavailable. Please check back after market hours for the latest figures.",
         lastUpdated: new Date().toISOString()
       });
@@ -6832,12 +6841,11 @@ Rules:
 - fiiNet: today's FII net flow as a plain number in crores INR. Positive = net buying, Negative = net selling. Use null if genuinely unavailable.
 - diiNet: today's DII net flow as a plain number in crores INR. Positive = net buying, Negative = net selling. Use null if genuinely unavailable.
 - last10Days: array of up to 10 recent trading day objects with date (DD-Mon format), fiiNet (number or null), diiNet (number or null). Most recent first.
-- sectorFlows: array of 5-7 sector objects. REQUIRED — always populate this. For each: sector name (string), fiiNet (number in crores — positive=buying, negative=selling, or null if completely unknown). Include at minimum: Banking, IT, Pharma, Auto, FMCG. If exact numbers aren't in the source data, use reasonable estimates from sector index movements and mark the sector name with " (est)" suffix.
 - aiInterpretation: 2-3 sentences of plain English interpretation of what today's FII/DII activity means for Indian markets — no jargon, no numbers that aren't also in the data fields.
 - dataAvailable: true if we have at least today's fiiNet or diiNet, false otherwise.
 - date: the date of the most recent data (DD-Mon-YYYY or similar format).
 
-For fiiNet and diiNet at the top level: use null only if genuinely unavailable. For sectorFlows: always provide at least 5 entries even if some values are estimates.`;
+For fiiNet and diiNet at the top level: use null only if genuinely unavailable. Never estimate or fill in a figure that is not in the data.`;
 
       const structRes = await ai.models.generateContent({
         model: "gemini-2.5-flash",
@@ -6863,21 +6871,10 @@ For fiiNet and diiNet at the top level: use null only if genuinely unavailable. 
                   required: ["date"]
                 }
               },
-              sectorFlows: {
-                type: "ARRAY",
-                items: {
-                  type: "OBJECT",
-                  properties: {
-                    sector: { type: "STRING" },
-                    fiiNet: { type: "NUMBER" }
-                  },
-                  required: ["sector"]
-                }
-              },
               aiInterpretation: { type: "STRING" },
               dataAvailable: { type: "BOOLEAN" }
             },
-            required: ["date", "aiInterpretation", "dataAvailable", "last10Days", "sectorFlows"]
+            required: ["date", "aiInterpretation", "dataAvailable", "last10Days"]
           }
         }
       });
@@ -6905,19 +6902,13 @@ For fiiNet and diiNet at the top level: use null only if genuinely unavailable. 
           diiNet: toNum(d.diiNet)
         }));
       }
-      if (Array.isArray(parsed.sectorFlows)) {
-        parsed.sectorFlows = parsed.sectorFlows.map((s: any) => ({
-          sector: s.sector || '',
-          fiiNet: toNum(s.fiiNet)
-        }));
-      }
 
       const hasData = parsed.fiiNet !== null || parsed.diiNet !== null || (parsed.last10Days && parsed.last10Days.length > 0);
       parsed.dataAvailable = hasData;
       parsed.lastUpdated = new Date().toISOString();
       parsed.sourceUrl = sourceUrl;
 
-      console.log(`[FII-DII] Complete | FII: ${parsed.fiiNet} | DII: ${parsed.diiNet} | Days: ${parsed.last10Days?.length} | Sectors: ${parsed.sectorFlows?.length}`);
+      console.log(`[FII-DII] Complete | FII: ${parsed.fiiNet} | DII: ${parsed.diiNet} | Days: ${parsed.last10Days?.length}`);
       return res.json(parsed);
 
     } catch (structErr: any) {
@@ -6928,7 +6919,6 @@ For fiiNet and diiNet at the top level: use null only if genuinely unavailable. 
         fiiNet: null,
         diiNet: null,
         last10Days: [],
-        sectorFlows: [],
         aiInterpretation: "Institutional flow data could not be parsed. Please retry.",
         lastUpdated: new Date().toISOString()
       });
@@ -6980,6 +6970,7 @@ For fiiNet and diiNet at the top level: use null only if genuinely unavailable. 
     app.use(vite.middlewares);
   } else {
     const distPath = path.join(process.cwd(), 'dist');
+    app.use(gzipStatic(distPath));
     app.use(express.static(distPath));
     app.get('*', (req, res) => res.sendFile(path.join(distPath, 'index.html')));
   }
