@@ -8,6 +8,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { measureLabel, unusualEarlierPeriod } from "../src/measure-labels.ts";
 
 const read = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
 const batch = read("public/data/fcs-research-batch-20261130.json");
@@ -67,7 +68,7 @@ for (const company of batch.companies) {
     revenue: [revenue.previous, revenue.current], profit: [round(profit.previous), round(profit.current)], margin: [round(margin.previous), round(margin.current)],
     activelyTraded: Boolean(market.liquidity_gate?.qualified), financial: company.lane === "financials",
     price: price.total === undefined ? null : price.total, priceQuarters: price.quarters ?? null, priceNote: price.reason ?? null,
-    evidence: company.factors.map((item) => ({ label: (LABEL[item.metric] ?? item.label).replace(/^./, (c) => c.toUpperCase()), previous: round(item.previous), current: round(item.current), unit: item.unit, url: item.url, presentation: /presentation/i.test(item.source) })),
+    evidence: company.factors.map((item) => ({ label: LABEL[item.metric] ?? measureLabel(company.symbol, item), ...(/XBRL/.test(item.source) || !unusualEarlierPeriod(item) ? {} : { earlier: unusualEarlierPeriod(item) }), previous: round(item.previous), current: round(item.current), unit: item.unit, url: item.url, presentation: /presentation/i.test(item.source) })),
   });
 }
 companies.sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }));

@@ -1,3 +1,4 @@
+import { DeepDiveButton } from "../deep-dive-access";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, BookOpen, BookOpenCheck, Calculator, Download, FileCheck2, Library, RotateCcw, Search, ShieldCheck, SlidersHorizontal } from "lucide-react";
 import { fundamentalChangeLibrary, onDemandLibraryRecord, researchBatchLibraryRecord, withoutEarlierMethodLenders, type FundamentalChangeRecord } from "../data/fundamentalChangeLibrary";
@@ -252,12 +253,12 @@ export default function FundamentalChangeLibrary({ initialSymbol = null, openedF
   if(selectedRecord?.researchBatch)return <main className="min-h-screen bg-app-bg px-4 pb-16 pt-24 text-zinc-100 md:px-6"><div className="mx-auto max-w-7xl">
     <button type="button" onClick={closeReport} className="mb-6 text-cyan-100 underline">{returnsToStart ? "Back to start page" : "Back to score library"}</button>
     <ResearchBatchReport symbol={selectedRecord.symbol}/>
-    <button type="button" onClick={()=>onDeepDive({symbol:selectedRecord.symbol,company_name:selectedRecord.companyName,bms_status:selectedRecord.lifecycleReady?'ready':'fcs_ready'})} className="mt-4 text-gold underline">Open company Deep Dive</button>
+    <DeepDiveButton type="button" onClick={()=>onDeepDive({symbol:selectedRecord.symbol,company_name:selectedRecord.companyName,bms_status:selectedRecord.lifecycleReady?'ready':'fcs_ready'})} className="mt-4 text-gold underline">Open company Deep Dive</DeepDiveButton>
   </div></main>;
   if(selectedRecord?.livePublication)return <main className="min-h-screen bg-app-bg px-4 pb-16 pt-24 text-zinc-100 md:px-6"><div className="mx-auto max-w-7xl">
     <button type="button" onClick={closeReport} className="mb-6 text-cyan-100 underline">{returnsToStart ? "Back to start page" : "Back to score library"}</button>
     <LatestPublishedFcs symbol={selectedRecord.symbol} companyName={selectedRecord.companyName} hasEarlierSnapshot={false}/>
-    <button type="button" onClick={()=>onDeepDive({symbol:selectedRecord.symbol,company_name:selectedRecord.companyName,bms_status:selectedRecord.lifecycleReady?'ready':'fcs_ready'})} className="mt-4 text-gold underline">Open company Deep Dive</button>
+    <DeepDiveButton type="button" onClick={()=>onDeepDive({symbol:selectedRecord.symbol,company_name:selectedRecord.companyName,bms_status:selectedRecord.lifecycleReady?'ready':'fcs_ready'})} className="mt-4 text-gold underline">Open company Deep Dive</DeepDiveButton>
   </div></main>;
   if (selectedRecord && selectedDetail) {
     return <ScoreDetailView record={selectedRecord} detail={selectedDetail} onBack={closeReport} onDeepDive={() => onDeepDive({ symbol: selectedRecord.symbol, company_name: selectedRecord.companyName, bms_status: selectedRecord.lifecycleReady ? "ready" : "fcs_ready" })} />;
@@ -382,7 +383,7 @@ function RecordRow({ record, onOpen, onDeepDive }: { record: FundamentalChangeRe
     <td className="px-3 py-4 font-mono text-sm text-zinc-300">{pct(record.universeRelativeStrength)}</td>
     <td className="px-3 py-4 font-mono text-sm text-zinc-300">{pct(record.sectorRelativeStrength)}</td>
     <td className="px-3 py-4 text-xs text-zinc-500">{record.momentumAsOf}</td>
-    <td className="px-3 py-4"><div className="flex flex-col gap-2"><button type="button" onClick={onOpen} className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-emerald-300/25 bg-emerald-300/[0.08] px-3 py-2 text-xs font-black   text-emerald-200 hover:bg-emerald-300/[0.14]">View BCS <ArrowRight className="h-3.5 w-3.5" /></button><button type="button" onClick={onDeepDive} className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-amber-300/25 bg-amber-300/[0.08] px-3 py-2 text-xs font-black   text-amber-200 hover:bg-amber-300/[0.14]"><BookOpen className="h-3.5 w-3.5" /> Deep Dive</button></div></td>
+    <td className="px-3 py-4"><div className="flex flex-col gap-2"><button type="button" onClick={onOpen} className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-emerald-300/25 bg-emerald-300/[0.08] px-3 py-2 text-xs font-black   text-emerald-200 hover:bg-emerald-300/[0.14]">View BCS <ArrowRight className="h-3.5 w-3.5" /></button><DeepDiveButton type="button" onClick={onDeepDive} className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-amber-300/25 bg-amber-300/[0.08] px-3 py-2 text-xs font-black   text-amber-200 hover:bg-amber-300/[0.14]"><BookOpen className="h-3.5 w-3.5" /> Deep Dive</DeepDiveButton></div></td>
   </tr>;
 }
 
@@ -441,7 +442,7 @@ function ScoreDetailView({ record, detail, onBack, onDeepDive }: { record: Funda
             <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-4"><div className="text-xs font-black   text-zinc-500">Momentum Radar</div><div className="mt-2 text-sm font-semibold text-white">{label(record.momentumState)} · {record.momentumScore ?? "—"}</div><div className="mt-1 text-xs text-zinc-500">Separate market-behaviour signal as of {record.momentumAsOf}</div></div>
             <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-4"><div className="text-xs font-black   text-zinc-500">Scoring policy</div><div className="mt-2 text-sm font-semibold text-white">27.78% / 27.78% / 27.78% / 16.66%</div><div className="mt-1 text-xs text-zinc-500">Earnings · Economics · Execution · Balance Sheet</div></div>
           </div>
-          <button type="button" onClick={onDeepDive} className="mt-5 inline-flex items-center gap-2 rounded-xl border border-amber-300/30 bg-amber-300/[0.09] px-4 py-3 text-xs font-black   text-amber-100 hover:bg-amber-300/[0.15]"><BookOpen className="h-4 w-4" /> Open independent Deep Dive</button>
+          <DeepDiveButton type="button" onClick={onDeepDive} className="mt-5 inline-flex items-center gap-2 rounded-xl border border-amber-300/30 bg-amber-300/[0.09] px-4 py-3 text-xs font-black   text-amber-100 hover:bg-amber-300/[0.15]"><BookOpen className="h-4 w-4" /> Open independent Deep Dive</DeepDiveButton>
         </header>
 
         <div className="space-y-5 p-5 md:p-8">

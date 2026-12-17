@@ -1,3 +1,4 @@
+import { DeepDiveButton } from "../deep-dive-access";
 import { useEffect, useRef, useState } from "react";
 import { Clock3, RefreshCw, X } from "lucide-react";
 import { isFundamentalReviewInProgress, type FundamentalReviewJob } from "../fundamental-review-contract";
@@ -56,7 +57,7 @@ export default function FundamentalReviewActivity({ onOpenExisting, onReturnToRa
           {job.resultAvailable && !["incomplete", "failed"].includes(job.status) && <button onClick={() => { setOpen(false); onOpenExisting(job.symbol); }} className="font-semibold text-emerald-200 underline">Open BCS report</button>}
           {!isFundamentalReviewInProgress(job.status) && !job.resultAvailable && <>
             <button onClick={() => { setOpen(false); onReturnToRadar(job.symbol); }} className="text-cyan-100 underline">Return to this company in Momentum Radar</button>
-            <button onClick={() => { setOpen(false); onDeepDive({ symbol: job.symbol, company_name: job.companyName, bms_status: "not_requested" }); }} className="text-amber-100 underline">Open company Deep Dive</button>
+            <DeepDiveButton onClick={() => { setOpen(false); onDeepDive({ symbol: job.symbol, company_name: job.companyName, bms_status: "not_requested" }); }} className="text-amber-100 underline">Open company Deep Dive</DeepDiveButton>
           </>}
         </div>
       </article>)}

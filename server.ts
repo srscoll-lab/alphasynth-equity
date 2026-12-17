@@ -5643,7 +5643,7 @@ For each item, preserve source_id and url. Return sentiment as positive, neutral
     }
     if (!preflight.requestEnabled) {
       return res.status(409).json({
-        error: "A new BCS request is not enabled because current and comparable evidence has not passed the company-specific four-factor preflight. Deep Dive remains available.",
+        error: "A new BCS request is not enabled because current and comparable evidence has not passed the company-specific four-factor preflight.",
         code: "FUNDAMENTAL_REVIEW_PREFLIGHT_NOT_READY",
         preflight,
       });

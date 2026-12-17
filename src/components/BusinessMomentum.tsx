@@ -1,3 +1,4 @@
+import { DeepDiveButton } from "../deep-dive-access";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowRight,
@@ -2019,7 +2020,7 @@ export default function BusinessMomentum({
                           <Eye className="w-4 h-4" />
                         </button>
 
-                        <button
+                        <DeepDiveButton
                           onClick={() => onDeepDive?.(selected)}
                           className={`flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-black   transition-all ${
                             selectedStage === "EMERGING" ||
@@ -2030,7 +2031,7 @@ export default function BusinessMomentum({
                         >
                           Deep Dive
                           <ArrowRight className="w-4 h-4" />
-                        </button>
+                        </DeepDiveButton>
                       </div>
                     </div>
 

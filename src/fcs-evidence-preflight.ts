@@ -84,7 +84,7 @@ function unavailableRecord(symbol: string): FcsEvidencePreflightRecord {
     requestEnabled: false,
     action: "deep_dive_only",
     reasonCodes: ["outside_verified_preflight_batch"],
-    reason: "No deterministic evidence preflight has been completed for this company. Deep Dive remains available.",
+    reason: "No deterministic evidence preflight has been completed for this company.",
     evidenceCheckedAt: expandedRadarData.generated_at,
     evidenceCutoff: expandedRadarData.market_data.as_of_date,
     evidence: {

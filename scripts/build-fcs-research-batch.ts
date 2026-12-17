@@ -5,6 +5,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { mergedPayload, normalisePayload } from "./fcs-lifecycle-score.ts";
 
 const names = new Map<string, string>();
+// Renamed since its filing (BAJAJNIV); the refreshed company list no longer holds the old symbol.
+const FORMER_NAMES: Record<string, string> = { MAHSCOOTER: "Maharashtra Scooters Limited" };
 for (const file of ["src/data/bmsMomentumRadarExpanded.json", "src/data/bmsMomentumRadar.json"])
   for (const c of JSON.parse(readFileSync(file, "utf8")).companies) names.set(c.symbol, c.company_name);
 // 3 Dec 2026: names for the companies ranked 751–1,000 (AMFI list), which are not in the radar files.
@@ -102,7 +104,11 @@ for (const file of ["output/fcs-xbrl-widened/scores.json", "output/fcs-xbrl-phas
   for (const r of JSON.parse(readFileSync(file, "utf8"))) if (r.publishable) standalone.set(r.symbol, r.fcs);
 // Owner exclusions. 1 Dec 2026: MEESHO left out — its only balance-sheet row compared free cash flow with the
 // previous quarter, not the year-ago quarter (owner: "Drop MEESHO first"). Re-admit once a year-ago figure is read.
-const OWNER_EXCLUDED = new Set(["MEESHO"]);
+// 17 Dec 2026: SIGMAADV left out (owner "Yes, correct them"): its margin compared two neighbouring quarters and no year-ago margin exists
+// (consolidated revenue a year earlier is zero). Re-admit from the Sep 2027 quarter.
+const OWNER_EXCLUDED = new Set(["MEESHO", "SIGMAADV"]);
+// 17 Dec 2026: Execution rows that compared a period flow with the quarter or year before it (scripts/build-flowfix-1217.ts). Read first.
+const FLOWFIX = { summary: "output/fcs-flowfix-1217/none.json", scores: "output/fcs-flowfix-1217/x0/scores.json", q0: "output/fcs-flowfix-1217/x0", fill0: "output/fcs-flowfix-1217/w0", latest: () => "2026-09-30" };
 // 3 Dec 2026: document-only reads that could not be checked against the PDF stay out until checked (KSHINTL: unreadable scan).
 const UNCHECKED = new Set(["KSHINTL"]); // SEDEMAC checked against its results PDF and presentation 3 Dec 2026: all 8 rows match
 // 15 Dec 2026: corrected evidence (scripts/build-livefix-1215.mjs) for 9 companies whose Execution came from another company's NSE
@@ -127,7 +133,7 @@ const LIFE373 = new Map<string, any>(JSON.parse(readFileSync("output/fcs-lifecyc
 // 16 Dec 2026: these compared Execution balances over different spans (year-ago in one quarter, previous quarter in another); pending until re-read. Their September score is unchanged.
 const UNEQUAL_SPAN = new Set(["ASTRAMICRO", "CENTUM", "DIFFNKG", "JNKINDIA", "TRANSRAILL"]);
 const companies: any[] = [];
-for (const set of [WIDE376, LIVEFIX, ...sets, ...BAND] as any[]) {
+for (const set of [FLOWFIX, WIDE376, LIVEFIX, ...sets, ...BAND] as any[]) {
   for (const found of rowsOf(set)) {
     const life = !found.lifecycle && !found.provisional && LIFE373.get(found.symbol);
     const row = life ? { ...found, quarters: life.quarters, lifecycle: life.lifecycle, reason: life.reason, method: life.method }
@@ -159,7 +165,7 @@ for (const set of [WIDE376, LIVEFIX, ...sets, ...BAND] as any[]) {
     }).sort((a: any, b: any) => ["earnings", "economics", "execution", "balance_sheet"].indexOf(a.factor) - ["earnings", "economics", "execution", "balance_sheet"].indexOf(b.factor));
     const kind = financialKind(row.symbol);
     companies.push({
-      symbol: row.symbol, companyName: names.get(row.symbol) || row.symbol,
+      symbol: row.symbol, companyName: names.get(row.symbol) || FORMER_NAMES[row.symbol] || row.symbol,
       ...(kind ? { lane: "financials", financialKind: kind } : {}),
       fcsScore: current.fcs, fcsPeriod: label(latest), periodEnd: latest,
       ...(row.provisional ? { provisional: true } : {}),

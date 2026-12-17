@@ -1,3 +1,4 @@
+import { DEEP_DIVE_ON } from "../deep-dive-access";
 import { useMemo, useState } from "react";
 import { ArrowRight, Search, ShieldAlert } from "lucide-react";
 import { cohortStats, currentList, fmtDate, pct, routeLabel, watchCohort, type WatchCompany } from "./watchlistStats";
@@ -49,7 +50,7 @@ export default function WatchList({ onOpenTrack, onOpenRadar, onDeepDive }: Prop
   );
   const radarCount = currentList.companies.filter((c) => readings.get(c.symbol)?.eligible).length;
   const addedCount = currentList.companies.filter((c) => !c.in_frozen_cohort).length;
-  const open = (c: { symbol: string; name: string }) => onDeepDive({ symbol: c.symbol, company_name: c.name, bms_status: "not_requested" });
+  const open = (c: { symbol: string; name: string }) => DEEP_DIVE_ON ? onDeepDive({ symbol: c.symbol, company_name: c.name, bms_status: "not_requested" }) : onOpenRadar(c.symbol);
 
   return (
     <main className="min-h-screen bg-app-bg pt-24 pb-16 px-4 md:px-6 text-zinc-100">

@@ -1,3 +1,4 @@
+import { DeepDiveButton } from "../deep-dive-access";
 import { useMemo } from "react";
 import { ArrowRight, BookOpen } from "lucide-react";
 import type { FundamentalChangeRecord } from "../data/fundamentalChangeLibrary";
@@ -98,7 +99,7 @@ export default function FeaturedFcs({ companies, library, radarAsOf, onBrowseLib
           <div className="mt-1 text-xs text-zinc-400">BCS evidence as of {report.fcsAsOf.slice(0, 10)}</div>
           <div className="mt-auto flex flex-wrap gap-2 pt-4">
             <button type="button" onClick={() => onBrowseLibrary(company.symbol)} className="inline-flex items-center gap-1 rounded-lg border border-emerald-300/35 bg-emerald-300/10 px-2.5 py-2 text-xs font-bold text-emerald-100 hover:bg-emerald-300/20"><ArrowRight className="h-3 w-3" /> View BCS</button>
-            <button type="button" onClick={() => onDeepDive({ symbol: company.symbol, company_name: company.company_name, bms_status: "ready" })} className="inline-flex items-center gap-1 rounded-lg border border-amber-300/30 bg-amber-300/10 px-2.5 py-2 text-xs font-bold text-amber-100 hover:bg-amber-300/20"><BookOpen className="h-3 w-3" /> Deep Dive</button>
+            <DeepDiveButton type="button" onClick={() => onDeepDive({ symbol: company.symbol, company_name: company.company_name, bms_status: "ready" })} className="inline-flex items-center gap-1 rounded-lg border border-amber-300/30 bg-amber-300/10 px-2.5 py-2 text-xs font-bold text-amber-100 hover:bg-amber-300/20"><BookOpen className="h-3 w-3" /> Deep Dive</DeepDiveButton>
           </div>
         </article>;
       })}

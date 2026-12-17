@@ -1,7 +1,9 @@
+import { unitText } from "../measure-labels";
+import { DeepDiveButton } from "../deep-dive-access";
 import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
 import BusinessChangeMap from "./BusinessChangeMap";
 
-type Evidence = { label: string; previous: number; current: number; unit: string; url: string; presentation: boolean };
+type Evidence = { label: string; previous: number; current: number; unit: string; url: string; presentation: boolean; earlier?: string };
 export type LandingCompany = {
   symbol: string; name: string; scores: [number, number, number]; revenue: [number, number]; profit: [number, number]; margin: [number, number];
   activelyTraded: boolean; financial: boolean; price: number | null; priceQuarters: number[] | null; priceNote: string | null; evidence: Evidence[];
@@ -66,7 +68,7 @@ const marginText = (value: number) => Math.abs(value) > 100 ? "not meaningful" :
 function evidenceValue(value: number, unit: string) {
   if (unit === "percent") return marginText(value);
   if (unit === "INR crore") return `${minus(value)}₹${crore(Math.abs(value))}\u00a0cr`;
-  return `${minus(value)}${number(value, Number.isInteger(value) ? 0 : Math.abs(value) < 100 ? 1 : 0)}${unit === "count" ? "" : ` ${unit}`}`;
+  return `${minus(value)}${number(value, Number.isInteger(value) ? 0 : Math.abs(value) < 1 ? 2 : Math.abs(value) < 100 ? 1 : 0)}${unitText(unit) && ` ${unitText(unit)}`}`;
 }
 
 const tone = { up: "up", down: "red", same: "" };
@@ -80,7 +82,7 @@ function Figures({ company, data }: { company: LandingCompany; data: LandingData
     <table className="figures">
       <thead><tr><th scope="col">Open a figure’s filing</th><th scope="col" className="r">A year ago</th><th scope="col" className="r">Latest</th></tr></thead>
       <tbody>{company.evidence.map((item, index) => <tr key={index}>
-        <td><a href={item.url} target="_blank" rel="noopener noreferrer">{item.label}</a>{item.presentation && " (company presentation)"}</td>
+        <td><a href={item.url} target="_blank" rel="noopener noreferrer">{item.label}</a>{item.presentation && " (company presentation)"}{item.earlier && `. Earlier figure is for ${item.earlier}, not a year ago`}</td>
         <td className="r num">{evidenceValue(item.previous, item.unit)}</td><td className="r num">{evidenceValue(item.current, item.unit)}</td></tr>)}</tbody>
     </table>
     <table className="figures">
@@ -137,7 +139,7 @@ export default function BusinessChangeLanding({ onOpenReport, onDeepDive, onOpen
   const toggleOpen = (symbol: string) => setOpen(open.includes(symbol) ? open.filter((item) => item !== symbol) : [...open, symbol]);
   const actions = (company: LandingCompany) => <div className="act">
     <button type="button" className="primary" onClick={() => leave(() => onOpenReport(company.symbol))}>Full report</button>
-    <button type="button" className="link" onClick={() => leave(() => onDeepDive({ symbol: company.symbol, company_name: company.name, bms_status: "ready" }))}>Deep dive: bull and bear case</button>
+    <DeepDiveButton type="button" className="link" onClick={() => leave(() => onDeepDive({ symbol: company.symbol, company_name: company.name, bms_status: "ready" }))}>Deep dive: bull and bear case</DeepDiveButton>
     <button type="button" className="link" onClick={() => leave(() => onOpenRadar(company.symbol))}>Price trend on the Radar</button>
   </div>;
 

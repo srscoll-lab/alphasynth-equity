@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { DEEP_DIVE_ON } from "./deep-dive-access";
 import { initializeApp } from 'firebase/app';
 import { 
   getAuth, 
@@ -537,13 +538,13 @@ function setTrackerUrl(url: URL, mode: string) {
 
 export default function App() {
   const requestedView = new URLSearchParams(window.location.search).get('view');
-  const requestedResearchView = requestedView === 'research';
-  const requestedDiscoveryView = requestedView === 'discovery';
+  const requestedResearchView = DEEP_DIVE_ON && requestedView === 'research';
+  const requestedDiscoveryView = DEEP_DIVE_ON && requestedView === 'discovery';
   const requestedDiscoverView = requestedView === 'discover';
   const requestedDiscoverMode = new URLSearchParams(window.location.search).get('mode');
   const requestedLibraryView = requestedView === 'fcs' || requestedView === 'library';
   const requestedValidationView = requestedView === 'tracker' || requestedView === 'validation';
-  const standaloneResearchMode = window.location.hostname.startsWith('research-only---');
+  const standaloneResearchMode = DEEP_DIVE_ON && window.location.hostname.startsWith('research-only---');
   // The BMS dashboard is the primary AlphaSynth landing experience.
   // Prevent the browser from restoring an old scroll position on refresh.
   useEffect(() => {
@@ -562,13 +563,15 @@ export default function App() {
   // tracker   = Momentum Radar, FCS Library or the secondary validation record
   // research  = independent company research workspace
   // discovery = preserved legacy landing experience (explicit URL only)
-  const [appView, setAppView] = useState<'discovery' | 'research' | 'tracker'>(
+  const [appView, setAppViewState] = useState<'discovery' | 'research' | 'tracker'>(
     requestedResearchView || standaloneResearchMode
       ? 'research'
       : requestedDiscoveryView
         ? 'discovery'
         : 'tracker'
   );
+  // While the deep dive is hidden, nothing can open the research page or the old landing page.
+  const setAppView = (view: 'discovery' | 'research' | 'tracker') => setAppViewState(DEEP_DIVE_ON ? view : 'tracker');
   const [trackerInitialMode, setTrackerInitialMode] = useState<'v1' | 'v2' | 'momentum' | 'sector' | 'library' | 'watchlist' | 'watchtrack' | 'home'>(
     requestedLibraryView ? 'library' : requestedValidationView ? 'v2' : requestedView === 'track' ? 'watchtrack' : requestedDiscoverView && requestedDiscoverMode === 'sectors' ? 'sector' : requestedDiscoverView ? 'momentum' : requestedView === 'watchlist' ? 'watchlist' : 'home'
   );
@@ -1456,9 +1459,10 @@ export default function App() {
   const [showBetaBanner, setShowBetaBanner] = useState<boolean>(() => localStorage.getItem('beta_banner_dismissed') !== 'true');
 
   useEffect(() => {
-    fetchMarketIntel();
     const saved = localStorage.getItem('insight_watchlist');
     if (saved) setWatchlist(JSON.parse(saved));
+    if (!DEEP_DIVE_ON) return; // the rest feeds the research page only
+    fetchMarketIntel();
     
     // Check backend config
     fetch('/api/health')
@@ -1495,6 +1499,7 @@ export default function App() {
 
   // FII/DII: fetch on mount, then every 2 hours during market hours only
   useEffect(() => {
+    if (!DEEP_DIVE_ON) return;
     fetchFiiDii();
     const TWO_HOURS = 2 * 60 * 60 * 1000;
     const interval = setInterval(() => {
@@ -3430,15 +3435,15 @@ ${list}
           {/* Visual Snapshot (The "Card") */}
           <div className="flex-1">
             <div id="capture-card" className="border border-app-border rounded-lg overflow-hidden bg-app-bg shadow-2xl relative">
-              <div className="absolute top-8 right-10 flex items-center gap-2 opacity-30 select-none">
+              <div className="absolute top-4 right-5 md:right-12 flex items-center gap-2 select-none">
                  <TrendingUp className="w-4 h-4 text-gold" />
                  <span className="text-xs font-black   text-gold">Institutional Audit</span>
               </div>
               
-              <div className="p-12 border-b border-app-border bg-app-surface/10">
-                  <div className="flex justify-between items-start mb-10">
+              <div className="p-5 pt-12 md:p-12 border-b border-app-border bg-app-surface/10">
+                  <div className="flex flex-wrap justify-between items-start gap-5 mb-10">
                       <div>
-                        <h1 className="text-6xl md:text-7xl font-display font-black tracking-tighter text-white mb-3">
+                        <h1 className="text-5xl md:text-7xl font-display font-black tracking-tighter text-white mb-3">
                             {lastReport.ticker}<span className="text-gold">.</span>
                         </h1>
                         <div className="flex items-center gap-4">
@@ -3446,7 +3451,7 @@ ${list}
                             <span className="text-zinc-500 text-xs font-bold tracking-tight ">{new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
                         </div>
                       </div>
-                      <div className="text-right">
+                      <div className="md:text-right">
                         <span className={`text-4xl md:text-5xl font-display font-black   ${
                             lastReport.rating === 'buy' ? 'text-positive ' : lastReport.rating === 'sell' ? 'text-negative ' : 'text-gold'
                         }`}>
@@ -3457,7 +3462,7 @@ ${list}
                   </div>
 
                   {/* High-Level Metrics Gauges on Share Card */}
-                  <div className="grid grid-cols-5 gap-4">
+                  <div className="grid grid-cols-5 gap-2 md:gap-4">
                      {[
                        { l: 'Valuation', v: lastReport.metrics?.valuation },
                        { l: 'Growth', v: lastReport.metrics?.growth },
@@ -3475,7 +3480,7 @@ ${list}
                   </div>
               </div>
 
-              <div className="p-12 space-y-12 bg-app-bg">
+              <div className="p-5 md:p-12 space-y-12 bg-app-bg">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
                       <div className="space-y-6">
                           <h3 className="text-xs font-black  text-positive  flex items-center gap-3">
@@ -4177,7 +4182,7 @@ ${list}
                   <LogOut className="w-4 h-4 text-zinc-500 group-hover:text-gold" />
                 </button>
               </div>
-            ) : (
+            ) : DEEP_DIVE_ON && (
               <button 
                 onClick={enterOpenResearch}
                 className={`look-cta px-4 py-2 text-xs font-semibold   bg-amber text-black rounded hover:bg-amber transition-all flex items-center gap-2  active:scale-95`}
@@ -4287,7 +4292,7 @@ ${list}
       )}
 
       {/* Open research entry — independent of BMS publication eligibility */}
-      <section className={`${appView === 'research' ? 'block' : 'hidden'} pt-32 pb-20 px-6 relative overflow-hidden`}>
+      {appView === 'research' && <section className={`pt-32 pb-20 px-6 relative overflow-hidden`}>
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[600px] bg-gold/5 blur-[120px] rounded-full -z-10" />
         <div className="max-w-7xl mx-auto text-center">
           <motion.div
@@ -4504,7 +4509,7 @@ ${list}
 
           </motion.div>
         </div>
-      </section>
+      </section>}
 
       {/* Dynamic Workflow Tab — visible only after deliberate Research entry */}
       {appView === 'research' && (

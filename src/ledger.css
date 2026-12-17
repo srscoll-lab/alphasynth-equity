@@ -7,9 +7,10 @@
 [data-look="ledger"] { background: var(--paper); }
 .ledger { background: var(--paper); color: var(--ink); min-height: 100vh; padding: 104px 28px 64px; font: 400 17px/1.5 Mukta, sans-serif; }
 .ledger .sheet { max-width: 1160px; margin: 0 auto; }
-.ledger h1 { font: 700 clamp(38px, 5.4vw, 66px)/1.02 "Anek Latin", sans-serif; font-stretch: 80%; letter-spacing: -.01em; max-width: 24ch; text-wrap: balance; }
-.ledger h2 { font: 700 30px/1.1 "Anek Latin", sans-serif; font-stretch: 85%; }
-.ledger h3 { font: 700 27px/1.1 "Anek Latin", sans-serif; font-stretch: 85%; }
+/* Keep these as separate font properties: the build merges "font:" + "font-stretch: 80%" into a rule browsers reject. */
+.ledger h1 { font-family: "Anek Latin", sans-serif; font-weight: 700; font-size: clamp(38px, 5.4vw, 66px); line-height: 1.02; font-stretch: 80%; letter-spacing: -.01em; max-width: 24ch; text-wrap: balance; }
+.ledger h2 { font-family: "Anek Latin", sans-serif; font-weight: 700; font-size: 30px; line-height: 1.1; font-stretch: 85%; }
+.ledger h3 { font-family: "Anek Latin", sans-serif; font-weight: 700; font-size: 27px; line-height: 1.1; font-stretch: 85%; }
 .ledger .lede { max-width: 62ch; margin-top: 14px; font-size: 19px; }
 .ledger .note { max-width: 66ch; margin-top: 14px; color: var(--red); font-weight: 600; }
 .ledger .small { font-size: 15px; line-height: 1.45; }
@@ -91,7 +92,7 @@
 [data-look="ledger"] > nav button { color: var(--cream); border-radius: 0; text-transform: none; letter-spacing: 0; box-shadow: none; }
 [data-look="ledger"] > nav > div > button span { color: var(--cream); }
 [data-look="ledger"] > nav > div > button > div { background: var(--cream); border-radius: 0; } [data-look="ledger"] > nav > div > button > div svg { color: var(--red); }
-[data-look="ledger"] > nav > div > button > span:nth-child(2) { font: 700 24px/1 "Anek Latin", sans-serif; font-stretch: 85%; letter-spacing: 0; }
+[data-look="ledger"] > nav > div > button > span:nth-child(2) { font-family: "Anek Latin", sans-serif; font-weight: 700; font-size: 24px; line-height: 1; font-stretch: 85%; letter-spacing: 0; }
 [data-look="ledger"] .look-menu { border: 0; background: none; border-radius: 0; }
 [data-look="ledger"] .look-menu button { font-size: 16px; font-weight: 500; background: none; border-bottom: 2px solid transparent; }
 [data-look="ledger"] .look-menu button:hover { border-color: #d59a92; } [data-look="ledger"] .look-menu button[aria-current="page"] { border-color: var(--cream); font-weight: 600; }
